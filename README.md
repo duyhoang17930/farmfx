@@ -371,9 +371,13 @@ each sprite stands off the ground under it.
 
 ![The cast at one scale](docs/preview/cast@2x.png)
 
+![Animated sheet: idle, walk and attack strips per character](docs/preview/sheet@2x.png)
+
 ![A boss fight at game resolution](docs/preview/mockup-dungeon@2x.png) ![A farm morning at game resolution](docs/preview/mockup-farm@2x.png)
 
-`node tools/showcase.mjs` renders the cast on the 16 px grid (the player beside every boss for scale) and two
+`node tools/showcase.mjs` renders the cast on the 16 px grid (the player beside every boss for scale), an animated
+sheet (player characters, livestock, dungeon enemies, bosses: Idle Cycle, Walk Cycle, Attack 1/2 strips of 4 real
+frames each) and two
 320 x 180 mock-ups with the HUD, enlarged nearest-neighbour (`--scale`, default 4). How the set is held to one
 style is in [docs/STYLE.md](docs/STYLE.md); `node tools/audit-style.mjs` measures it, see
 [docs/style-audit.md](docs/style-audit.md).

@@ -65,6 +65,57 @@ function out(name, frame, W, H, bgKind, labels = []) {
   out("cast", frame, W, H, "field", labels);
 }
 
+// ---------------------------------------------------------------- the animated sheet: groups, 4-frame strips
+// Every row is one character; every strip is one of its loops sampled at four even steps, labelled the way an
+// animator would (Idle Cycle, Walk Cycle, Attack 1...). The frames are the real asset at 1x, nothing redrawn.
+{
+  const people = (id, name) => [name, [["IDLE CYCLE", id, { anim: "idle", facing: "down" }], ["WALK CYCLE", id, { anim: "walk", facing: "down" }], ["WALK SIDE", id, { anim: "walk", facing: "right" }]]];
+  const beast = (id, name, attack = "attack") => [name, [["IDLE CYCLE", id, { state: "idle" }], ["WALK CYCLE", id, { state: "move" }], ["ATTACK 1", id, { state: attack }]]];
+  const boss = (id, name) => [name, [["IDLE CYCLE", id, { state: "idle" }], ["WALK CYCLE", id, { state: "move" }], ["ATTACK 1", id, { state: "attack" }], ["ATTACK 2", id, { state: "attack-heavy" }]]];
+  const sections = [
+    ["PLAYER CHARACTERS", 40, 34, [
+      ["PLAYER", [["IDLE CYCLE", "player/idle", {}], ["WALK CYCLE", "player/walk", {}], ["ATTACK 1", "player/sword-attack", {}], ["FARM", "player/watering", {}]]],
+      people("characters/ash", "ASH"), people("characters/clove", "CLOVE"), people("characters/farmer", "FARMER")]],
+    ["LIVESTOCK", 52, 40, [
+      ["COW", [["GRAZE", "animals/cow", { anim: "graze" }], ["WALK CYCLE", "animals/cow", { anim: "walk" }], ["IDLE CYCLE", "animals/cow", { anim: "idle" }]]],
+      ["SHEEP", [["GRAZE", "animals/sheep", { anim: "graze" }], ["WALK CYCLE", "animals/sheep", { anim: "walk" }], ["IDLE CYCLE", "animals/sheep", { anim: "idle" }]]],
+      ["CHICKEN", [["PECK CYCLE", "animals/chicken", {}]]]]],
+    ["DUNGEON ENEMIES", 60, 50, [
+      beast("enemies/skeleton", "SKELETON"), beast("enemies/goblin-warrior", "GOBLIN WARRIOR"), beast("enemies/blue-slime", "BLUE SLIME"),
+      beast("enemies/bat", "BAT"), beast("enemies/spider", "SPIDER")]],
+    ["BOSSES", 100, 92, [
+      boss("bosses/skeleton-king", "SKELETON KING"), boss("bosses/fire-dragon", "FIRE DRAGON"), boss("bosses/ancient-tree-guardian", "TREANT"),
+      boss("bosses/lava-titan", "LAVA TITAN"), boss("bosses/slime-king", "SLIME KING"), boss("bosses/ancient-demon", "ANCIENT DEMON")]],
+  ];
+  const NAME = 84, GAP = 12, W = NAME + 4 * (4 * 100 + GAP) + 8;
+  let H = 6;
+  for (const [, , ch, rows] of sections) H += 18 + rows.length * (ch + 14);
+  const frame = createFrame(W, H), labels = [], heads = [];
+  let y = 6;
+  for (const [title, cw, ch, rows] of sections) {
+    heads.push([title, y]); y += 18;
+    for (const [name, strips] of rows) {
+      labels.push([name, NAME / 2, y + ch / 2 + 4, [255, 240, 196]]);
+      let x = NAME;
+      for (const [label, id, o] of strips) {
+        const { mod } = await loadEffect(id), d = mod.meta.duration, loop = mod.meta.loop;
+        labels.push([label, x + 2 * cw, y + 2, [190, 200, 214]]);
+        for (let i = 0; i < 4; i++) await put(frame, id, x + cw * (i + 0.5), y + ch + 2, o, loop ? d * i / 4 : d * (i + 0.5) / 4);
+        x += 4 * cw + GAP;
+      }
+      y += ch + 14;
+    }
+  }
+  const rgba = composite(frame, new Uint8ClampedArray(W * H * 4), backdrop("field", W, H, 0, 0));
+  for (const [title, hy] of heads) {
+    for (let yy = hy; yy < hy + 13; yy++) for (let xx = 4; xx < W - 4; xx++) rgba.set([27, 31, 42, 255], (yy * W + xx) * 4);
+    rasterText(title, "mini", (x, yy) => rgba.set([255, 214, 120, 255], ((hy + 4 + yy) * W + 10 + x) * 4));
+  }
+  for (const [s2, cx, ly, fg] of labels) label(rgba, W, s2, cx, ly, fg);
+  save(join(OUT, `sheet@${K}x.png`), encodePNG(W * K, H * K, upscale(rgba, W, H, K)));
+  console.log(`sheet@${K}x.png  ${W}x${H} -> ${W * K}x${H * K}`);
+}
+
 // ---------------------------------------------------------------- a boss fight in the dungeon
 {
   const W = 320, H = 180, frame = createFrame(W, H);

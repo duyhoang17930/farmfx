@@ -91,7 +91,31 @@ export function drawCharacter(p, t, options, name) {
     const rows = walk ? walkFrames(still, f)[phase] : still;
     groundShadow(p, x, 0, 6, 2);
     p.sprite(rows, colors, x + FRAME_X, FRAME_Y + (walk ? 0 : idleBob));
+    if (options.satchel !== false) satchel(p, rows, f, x + FRAME_X, FRAME_Y + (walk ? 0 : idleBob));
   }
+}
+
+// A cross-body satchel drawn over the figure (the figure's own pixels are left as they are): a leather strap from
+// the shoulder to the opposite hip, the bag riding on that hip with a lit flap. It moves with the body's rows, so it
+// follows the walk and the idle bob. Turned away, only the strap shows; side-on, the bag sits at the back hip.
+const LEATHER = ["#3e2a26", "#64412e", "#8c5d3a", "#b47c4a"].map(hex);
+function satchel(p, rows, facing, ox, oy) {
+  const on = (x, y) => rows[y]?.[x] && rows[y][x] !== ".";
+  const torso = [];
+  for (let y = 15; y <= 21; y++) { const r = rows[y] ?? "", a = r.search(/[^.]/), b = r.search(/[^.]\.*$/); if (a >= 0) torso.push([y, a, b]); }
+  if (torso.length < 4) return;
+  const [y0, a0, b0] = torso[0], [y1, a1, b1] = torso[torso.length - 2];
+  const strap = (xa, ya, xb, yb) => {
+    const n = Math.max(Math.abs(xb - xa), Math.abs(yb - ya));
+    for (let k = 0; k <= n; k++) { const x = Math.round(xa + (xb - xa) * k / n), y = Math.round(ya + (yb - ya) * k / n); if (on(x, y)) p.px(ox + x, oy + y, LEATHER[1]); }
+  };
+  const bag = (x, y, flapLeft) => {
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) p.px(ox + x + i, oy + y + j, j === 0 ? LEATHER[3] : i === (flapLeft ? 0 : 2) || j === 2 ? LEATHER[0] : LEATHER[2]);
+    p.px(ox + x + 1, oy + y + 1, LEATHER[3]);
+  };
+  if (facing === "down") { strap(a0 + 1, y0, b1 - 1, y1); bag(b1 - 2, y1 - 1, false); }
+  else if (facing === "up") strap(b0 - 1, y0, a1 + 1, y1);
+  else { const back = facing === "right" ? a1 : b1 - 2; strap(Math.round((a0 + b0) / 2), y0, back + 1, y1); bag(back, y1 - 1, facing === "left"); }
 }
 
 // Supply the same indexed body to the chore rig. The rig still poses the hands
