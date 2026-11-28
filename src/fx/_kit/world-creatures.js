@@ -75,11 +75,25 @@ export function worldCreature(id,kind,spec){
     detailSlabs(layer.f,materialOf(spec),{min:kind==="boss"?36:scale>=1.1?56:80,seed:o.seed});
     // and a rim light on the lit edges, so it stands off dark floors
     if(kind!=="animal")rimLight(layer.f);
+    // jelly bodies are translucent: the inner fill (the two middle tones, away from the rim) lets the ground show
+    if(spec.family==="slime"||spec.family==="jelly"){
+      const f=layer.f,col=f.color,w=f.w,mids=new Set([C[2]>>>0,C[3]>>>0]);
+      const keep=col.slice();
+      for(let i=w;i<col.length-w;i++){
+        const c=keep[i]>>>0;
+        if(c>>>24!==255||!mids.has(c))continue;
+        if(keep[i-1]>>>24!==255||keep[i+1]>>>24!==255||keep[i-w]>>>24!==255||keep[i+w]>>>24!==255)continue;
+        col[i]=((c&0xffffff)|(170<<24))>>>0;
+      }
+    }
     const bounds=Math.min(L/2,size[0]/2)-1;
     p.shade(-bounds,-origin[1]+1,bounds,10,(x,y,v)=>{
-      const color=layer.get(x-shift,y-depth);
+      const color=layer.get(x-shift,y-depth), al=color>>>24;
       v.a=visibility;
-      return state==="hurt"&&phase<0.23&&color?C[4]:color;
+      if(state==="hurt"&&phase<0.23&&color)return C[4];
+      // translucent jelly is blended over what's below (a semi-transparent pixel in a sheet), not dithered
+      if(al&&al<255){p.blend(x,y,(color|0xff000000)>>>0,visibility*al/255);return 0;}
+      return color;
     });
     if(["stunned","phase","reward"].includes(state))for(let i=0;i<3;i++){
       const a=TAU*(phase+i/3);

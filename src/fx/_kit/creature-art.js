@@ -71,12 +71,14 @@ function eyes(p, x, y, side, C, glow, gap = 3) {
     p.px(ex - 1, y - 1, C[4] === undefined ? "#fff" : c$("#f4ecdc"));
   }
 }
+// the crown's own gold, a touch apart from the GOLD ramp, so a gold-bodied creature can be treated apart from it
+const CROWN = [c$("#5e3a26"), c$("#9a6a2e"), c$("#cf9a3c"), c$("#f2c650"), c$("#fff0a0")];
 function crown(p, x, y, w) {
-  p.poly([[x - w, y], [x - w, y - 5], [x - w / 2, y - 2.5], [x, y - 7], [x + w / 2, y - 2.5], [x + w, y - 5], [x + w, y]], GOLD[1]);
-  p.poly([[x - w + 1, y - 1], [x - w + 1, y - 3.5], [x - w / 2, y - 1.5], [x, y - 5.5], [x + w / 2, y - 1.5], [x + w - 1, y - 3.5], [x + w - 1, y - 1]], GOLD[3]);
-  p.line(x - w, y, x + w, y, GOLD[0]);
+  p.poly([[x - w, y], [x - w, y - 5], [x - w / 2, y - 2.5], [x, y - 7], [x + w / 2, y - 2.5], [x + w, y - 5], [x + w, y]], CROWN[1]);
+  p.poly([[x - w + 1, y - 1], [x - w + 1, y - 3.5], [x - w / 2, y - 1.5], [x, y - 5.5], [x + w / 2, y - 1.5], [x + w - 1, y - 3.5], [x + w - 1, y - 1]], CROWN[3]);
+  p.line(x - w, y, x + w, y, CROWN[0]);
   p.px(x, y - 3, RED[3]); p.px(x - w + 1, y - 2, WATER[4]); p.px(x + w - 1, y - 2, WATER[4]);
-  p.px(x - 1, y - 5, GOLD[4]);
+  p.px(x - 1, y - 5, CROWN[4]);
 }
 
 // ---------------------------------------------------------------- people and things shaped like them
@@ -235,13 +237,17 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
 
 // ---------------------------------------------------------------- slimes, ghosts, elementals and other odd shapes
 function slime(p, id, C, side, back, wind, beat) {
-  const a = Math.round(2 * wind + 2 * beat), y = -8 + a * 0.5, rx = 12 + a, ry = 9 - a * 0.6;
+  // squash and stretch: wide and low as it settles, tall and narrow as it springs, volume kept
+  const a = Math.round(3 * wind + 2 * beat), y = -8 + a * 0.6, rx = 12 + a, ry = 9 - a * 0.75;
   p.ellipse(0, -0.5, rx + 1, 2.4, C[0], 0.55);
   p.poly([[-rx, -1], [rx, -1], [rx * 0.86, y - ry * 0.55], [0, y - ry], [-rx * 0.86, y - ry * 0.55]], C[0]);
   blob(p, 0, y, rx, ry, C, 0.08);
   p.ellipse(-rx * 0.35, y - ry * 0.45, rx * 0.3, ry * 0.2, C[4]);
   p.px(-rx * 0.5, y - ry * 0.2, c$("#ffffff"));
-  for (const [dx, dy, r] of [[4, 2, 1.6], [-2, 4, 1], [7, -1, 1]]) p.ellipse(dx, y + dy, r, r, C[1]);
+  // a darker core floating inside the jelly, bubbles rising through it, a soft inner glow
+  p.ellipse(rx * 0.12, y + ry * 0.22, rx * 0.32, ry * 0.3, C[1]);
+  for (const [dx, dy, r] of [[4, 2, 1.6], [-2, 4, 1], [7, -1, 1]]) { p.ellipse(dx, y + dy, r, r, C[3]); p.px(dx - r * 0.4, y + dy - r * 0.4, C[4]); }
+  p.glow?.(0, y, rx * 0.9, C[3], 0.16);
   if (!back) {
     const ex = side * 3;
     for (const s of side ? [side] : [-1, 1]) { p.ellipse(ex + s * 3.5, y, 1.6, 2.2, c$("#1d1826")); p.px(ex + s * 3.5 - 0.6, y - 1.2, c$("#ffffff")); }
@@ -348,6 +354,14 @@ function winged(p, id, f, C, side, back, phase, wind, bite) {
   for (const a of [-1, 1]) {
     const lift = Math.round((dragon ? 6 : 8) * flap), span = dragon ? 24 : bat ? 16 : insect ? 11 : bee ? 9 : 14;
     const root = [a * 4, y - 2], tip = [a * span, y - 10 + lift], mid = [a * span * 0.55, y - 12 + lift * 0.6];
+    // a smear behind a fast wingbeat: dithered ghost tips along the path the wing just swept (pixel-art motion blur)
+    if (bat || f === "bird" || insect || bee) {
+      const prev = Math.round((dragon ? 6 : 8) * wave(phase - 0.05, f === "bird" ? 1 : 3));
+      if (Math.abs(prev - lift) >= 3) for (let k = 1; k <= 3; k++) {
+        const ly = y - 10 + lift + (prev - lift) * k / 3;
+        p.dot(a * span, ly, C[2], 0.55 - k * 0.13); p.dot(a * (span - 1), ly + 1, C[1], 0.45 - k * 0.12);
+      }
+    }
     if (insect || bee) {
       for (const dy of insect && !id.includes("lady") ? [-2, 3] : [0]) { p.ellipse(a * span * 0.55, y - 4 + dy + lift * 0.3, span * 0.5, 3, c$("#dff5ff"), 0.55); p.ellipse(a * span * 0.55, y - 4 + dy + lift * 0.3, span * 0.5, 3, (d) => (d > 0.8 ? c$("#9ec7d8") : 0)); }
     } else if (f === "bird") {
@@ -471,7 +485,9 @@ function crawler(p, id, f, C, side, back, phase, step, wind, beat, bite, tails) 
   const legs = arach ? 4 : crab ? 3 : 2;
   for (const a of [-1, 1]) for (let n = 0; n < legs; n++) {
     if (arach || crab) {
-      const sx = a * (3 + n * 1.4), kx = a * (10 + n * 2.2), ky = y - 6 + n * 2 + (n + (a > 0 ? 1 : 0)) % 2 * step, fx = a * (13 + n * 2.5);
+      // at rest the legs still twitch, each on its own beat; walking they step in alternate pairs
+      const twitch = step ? 0 : Math.round(wave(phase, 2, n * 0.27 + (a > 0 ? 0.5 : 0)) * 0.9);
+      const sx = a * (3 + n * 1.4), kx = a * (10 + n * 2.2), ky = y - 6 + n * 2 + (n + (a > 0 ? 1 : 0)) % 2 * step + twitch, fx = a * (13 + n * 2.5);
       p.polyline([[sx, y + n * 1.2], [kx, ky], [fx, 0]], C[0]); p.polyline([[sx, y - 1 + n * 1.2], [kx, ky - 1]], C[3]);
     } else {
       const lx = a * (n ? 5 : 3.5), front = n === 0, sx = lx + (front ? 1 : -1) * step * a * 0.4;
