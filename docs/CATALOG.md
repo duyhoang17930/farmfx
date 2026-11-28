@@ -1,6 +1,6 @@
 # Catalog
 
-1428 effects in 30 categories. Every one is a file in
+1430 effects in 30 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## characters
@@ -202,8 +202,9 @@ seasonal ground, path and water tiles, cliffs, foliage and crossings.
 | Coastal wildflowers | `tiles/coastal-wildflowers` | loop 2.4s | 32×32 | Wind-bent wildflowers with four cluster shapes, three bloom colors and picked stems. |
 | crystal floor | `tiles/crystal-floor` | loop 1s | 16×16 | A repeatable patterned floor with matching side edges. |
 | deep water | `tiles/deep-water` | loop 2.5s | 16×16 | A flowing 16 pixel water tile. |
-| Dirt path | `tiles/dirt-path` | loop 2s | 16×16 | A 16 px packed-earth path with configurable edges and seeded grit. |
+| Dirt path | `tiles/dirt-path` | loop 2s | 16×16 | A 16 px packed-earth path with configurable edges and seeded grit. Wandering verges, rounded turns, filleted crossings. |
 | dirt to stone | `tiles/dirt-to-stone` | loop 1s | 16×16 | Connects two ground materials with configurable edges and inside corners. |
+| display mat | `tiles/display-mat` | loop 1s | 16×16 | A cool dark slate mat for laying out goods: neutral, low contrast, framed where it meets the ground. |
 | Fallen log | `tiles/fallen-log` | loop 2s | 48×32 | A hollow fallen log with split bark, growth rings and small patches of moss. |
 | farmland corner | `tiles/farmland-corner` | loop 1s | 16×16 | Connects two ground materials with configurable edges and inside corners. |
 | farmland edge | `tiles/farmland-edge` | loop 1s | 16×16 | Connects two ground materials with configurable edges and inside corners. |
@@ -246,7 +247,7 @@ seasonal ground, path and water tiles, cliffs, foliage and crossings.
 | stone fence | `tiles/stone-fence` | loop 1s | 16×16 | A rail panel with posts and selectable joins. |
 | stone floor | `tiles/stone-floor` | loop 1s | 16×16 | A repeatable patterned floor with matching side edges. |
 | stone gate | `tiles/stone-gate` | loop 1s | 16×16 | A hinged gate with a configurable opening. |
-| Stone path | `tiles/stone-path` | loop 2s | 16×16 | Staggered 16 px flagstones with pale bevels and configurable path edges. |
+| Stone path | `tiles/stone-path` | loop 2s | 16×16 | Staggered 16 px flagstones with pale bevels and configurable path edges. Wandering verges, rounded turns, filleted crossings. |
 | stone stairs | `tiles/stone-stairs` | loop 1s | 16×16 | Broad stairs with lit step edges. |
 | stone wall | `tiles/stone-wall` | loop 1s | 16×16 | A tiled wall segment with selectable joins. |
 | Stump | `tiles/stump` | loop 2s | 32×32 | A low tree stump with three roots and a warm, ringed cut surface. |
@@ -385,9 +386,9 @@ storage, furniture and props with configurable active or open states.
 | Cooking pot | `objects/cooking-pot` | loop 2s | 48×48 | An iron pot above a brazier with optional steam and simmering broth. |
 | Crafting table | `objects/crafting-table` | loop 2s | 48×48 | A workshop table with a green cutting mat, plans and a shallow drawer. |
 | Crate | `objects/crate` | loop 2s | 48×48 | A braced wooden crate with visible slats and nail heads. |
-| crystal chest | `objects/crystal-chest` | loop 1s | 64×64 | A top-down crystal chest prop with shaded surfaces. |
-| dining table | `objects/dining-table` | loop 1s | 64×64 | A top-down dining table prop with shaded surfaces. |
-| donation box | `objects/donation-box` | loop 1s | 64×64 | A top-down donation box prop with shaded surfaces. |
+| crystal chest | `objects/crystal-chest` | loop 2s | 64×64 | A top-down crystal chest prop with shaded surfaces. |
+| dining table | `objects/dining-table` | loop 2s | 64×64 | A top-down dining table prop with shaded surfaces. |
+| donation box | `objects/donation-box` | loop 2s | 64×64 | A top-down donation box prop with shaded surfaces. |
 | double bed | `objects/double-bed` | loop 1s | 64×64 | A top-down double bed prop with shaded surfaces. |
 | Feeding trough | `objects/feeding-trough` | loop 2s | 48×48 | A low plank trough with optional feed in the top. |
 | fireplace | `objects/fireplace` | loop 2s | 64×64 | A top-down fireplace prop with shaded surfaces. |
@@ -395,27 +396,27 @@ storage, furniture and props with configurable active or open states.
 | flower pot | `objects/flower-pot` | loop 2s | 64×64 | A top-down flower pot prop with shaded surfaces. |
 | fountain | `objects/fountain` | loop 2s | 64×64 | A top-down fountain prop with shaded surfaces. |
 | Furnace | `objects/furnace` | loop 2s | 48×48 | A squat masonry furnace with optional glowing coals. |
-| golden chest | `objects/golden-chest` | loop 1s | 64×64 | A top-down golden chest prop with shaded surfaces. |
+| golden chest | `objects/golden-chest` | loop 2s | 64×64 | A top-down golden chest prop with shaded surfaces. |
 | Hay bale | `objects/hay-bale` | loop 2s | 48×48 | A rectangular bale with tied bands and loose golden straw. |
 | kitchen counter | `objects/kitchen-counter` | loop 1s | 64×64 | A top-down kitchen counter prop with shaded surfaces. |
 | Lamppost | `objects/lamp` | loop 2s | 48×48 | A tall iron path light with a warm, flickering glow when active. |
-| large storage chest | `objects/large-storage-chest` | loop 1s | 64×64 | A top-down large storage chest prop with shaded surfaces. |
-| locked chest | `objects/locked-chest` | loop 1s | 64×64 | A top-down locked chest prop with shaded surfaces. |
+| large storage chest | `objects/large-storage-chest` | loop 2s | 64×64 | A top-down large storage chest prop with shaded surfaces. |
+| locked chest | `objects/locked-chest` | loop 2s | 64×64 | A top-down locked chest prop with shaded surfaces. |
 | Mailbox | `objects/mailbox` | loop 2s | 48×48 | A rounded painted mailbox whose flag rises with the arrival of a letter. |
 | market cart | `objects/market-cart` | loop 1s | 64×64 | A top-down market cart prop with shaded surfaces. |
 | metal door | `objects/metal-door` | loop 1s | 64×64 | A top-down metal door prop with shaded surfaces. |
 | minecart | `objects/minecart` | loop 1s | 64×64 | A top-down minecart prop with shaded surfaces. |
 | minecart track | `objects/minecart-track` | loop 1s | 64×64 | A top-down minecart track prop with shaded surfaces. |
 | Mist beacon | `objects/mist-beacon` | loop 3.2s | 64×96 | A copper-braced weather station with a levitating crystal, orbiting shards and soft light when restored. |
-| notice board | `objects/notice-board` | loop 1s | 64×64 | A top-down notice board prop with shaded surfaces. |
+| notice board | `objects/notice-board` | loop 2s | 64×64 | A top-down notice board prop with shaded surfaces. |
 | painting | `objects/painting` | loop 2s | 64×64 | A top-down painting prop with shaded surfaces. |
-| quest board | `objects/quest-board` | loop 1s | 64×64 | A top-down quest board prop with shaded surfaces. |
+| quest board | `objects/quest-board` | loop 2s | 64×64 | A top-down quest board prop with shaded surfaces. |
 | refrigerator | `objects/refrigerator` | loop 1s | 64×64 | A top-down refrigerator prop with shaded surfaces. |
-| resource crate | `objects/resource-crate` | loop 1s | 64×64 | A top-down resource crate prop with shaded surfaces. |
+| resource crate | `objects/resource-crate` | loop 2s | 64×64 | A top-down resource crate prop with shaded surfaces. |
 | rug | `objects/rug` | loop 2s | 64×64 | A top-down rug prop with shaded surfaces. |
 | Shipping bin | `objects/shipping-bin` | loop 2s | 48×48 | A large wooden bin with an opening lid and a painted shipping arrow. |
 | Signpost | `objects/signpost` | loop 2s | 48×48 | A carved arrow sign with a short configurable label. |
-| silver chest | `objects/silver-chest` | loop 1s | 64×64 | A top-down silver chest prop with shaded surfaces. |
+| silver chest | `objects/silver-chest` | loop 2s | 64×64 | A top-down silver chest prop with shaded surfaces. |
 | statue | `objects/statue` | loop 2s | 64×64 | A top-down statue prop with shaded surfaces. |
 | stone door | `objects/stone-door` | loop 1s | 64×64 | A top-down stone door prop with shaded surfaces. |
 | stone pile | `objects/stone-pile` | loop 1s | 64×64 | A top-down stone pile prop with shaded surfaces. |
@@ -423,8 +424,8 @@ storage, furniture and props with configurable active or open states.
 | stove | `objects/stove` | loop 2s | 64×64 | A top-down stove prop with shaded surfaces. |
 | street lamp | `objects/street-lamp` | loop 2s | 64×64 | A top-down street lamp prop with shaded surfaces. |
 | torch | `objects/torch` | loop 2s | 64×64 | A top-down torch prop with shaded surfaces. |
-| trash bin | `objects/trash-bin` | loop 1s | 64×64 | A top-down trash bin prop with shaded surfaces. |
-| treasure chest | `objects/treasure-chest` | loop 1s | 64×64 | A top-down treasure chest prop with shaded surfaces. |
+| trash bin | `objects/trash-bin` | loop 2s | 64×64 | A top-down trash bin prop with shaded surfaces. |
+| treasure chest | `objects/treasure-chest` | loop 2s | 64×64 | A top-down treasure chest prop with shaded surfaces. |
 | wall clock | `objects/wall-clock` | loop 2s | 64×64 | A top-down wall clock prop with shaded surfaces. |
 | wardrobe | `objects/wardrobe` | loop 1s | 64×64 | A top-down wardrobe prop with shaded surfaces. |
 | water pump | `objects/water-pump` | loop 2s | 64×64 | A top-down water pump prop with shaded surfaces. |
@@ -1439,7 +1440,7 @@ animated combat hits, spells, projectiles and status effects.
 | Ground telegraph | `combat/ground-telegraph` | one-shot 1.1s | 128×80 | A circle, a lane or a cone that fills toward the attack cue on the ground plane. |
 | healing aura | `combat/healing-aura` | one-shot 2.9s | 256×136 | A seed of green light sinks into the floor and a soft ring rolls out from it; the floor glows where it passes and plus signs sprout and float up. |
 | heavy slash | `combat/heavy-slash` | one-shot 1.9s | 208×116 | A glint over the head, then a thick ember arc accelerates over the top into the floor: a white slam, glowing cracks, dust rolling both ways, grit and rising embers. |
-| ice arrow impact | `combat/ice-arrow-impact` | one-shot 2.8s | 224×112 | A block of ice takes a hit from the left: it jolts, cracks race over its faces, it flashes white and bursts into chunks that tumble, bounce and skid off in a roll of ice dust. |
+| ice arrow impact | `combat/ice-arrow-impact` | one-shot 2.8s | 240×128 | A block of ice takes a hit from the left: it jolts, cracks race over its faces, it flashes white and bursts into chunks that tumble, bounce and skid off in a roll of ice dust. |
 | ice ball | `combat/ice-ball` | loop 3s | 100×108 | A sphere of water floats and wobbles: a current circles inside it, the floor shows upside down through it, it shines, light gathers on the floor under it, and drips fall and plink. |
 | ice explosion | `combat/ice-explosion` | one-shot 3.4s | 288×192 | Frost spirals into a spinning snowflake, then a wave blooms three rings of ice crystals round the caster; snow drifts, frost creeps, and the ice melts back into the floor. |
 | ice shard | `combat/ice-shard` | loop 0.8s | 176×64 | A faceted ice spear flying right: a light pulse runs through its core, rings of cold air shear off the tip, frost peels off into a wake and crystals shed behind it. |
@@ -1453,7 +1454,7 @@ animated combat hits, spells, projectiles and status effects.
 | magic shield | `combat/magic-shield` | loop 2.4s | 184×104 | A glassy dome of hex plates over the hero: plates glint, tracers from the right slam into it, a ripple and cracks of light race across, sparks glance off. |
 | melee hit | `combat/melee-hit` | one-shot 0.9s | 128×88 | A heavy, soft thud: a white-hot lumpy blob cools to cream in a warm pool of light, inked wedges jab out and snap back, a squashed ring of dust puffs swells and drifts, clods drop. |
 | parry | `combat/parry` | one-shot 1s | 200×112 | Two blades clash: their edges flash in an X, a white four-point star rings out, a ring breaks into arcs and a fan of gold sparks sprays up and rains down. |
-| poison cloud | `combat/poison-cloud` | loop 4s | 256×100 | A miasma hugging the floor: ragged sheets of gas lit yellow-green from within, fading to violet, creep out in tongues that curl over at their tips; plumes twist up as ribbons. |
+| poison cloud | `combat/poison-cloud` | loop 4s | 256×100 | A miasma hugging the floor: violet sheets of gas with an acid-lit crest creep out in curling tongues; plumes twist up and bubbles well up through it and pop. |
 | poison hit | `combat/poison-hit` | one-shot 2.8s | 184×116 | A gob of acid bursts into a crown and spatters; it eats a glowing, smoking pit into the floor and boils down into it, spitting bright beads, pale steam curling off. |
 | ranged hit | `combat/ranged-hit` | one-shot 1.1s | 232×84 | A tracer streaks down onto the floor, glances off with a white-hot star and skips away at an angle, leaving a glowing skid while sparks skitter along the ground. |
 | regeneration aura | `combat/regeneration-aura` | one-shot 3.3s | 124×120 | A sprout pushes up and unfurls, a bud swells and opens round a glowing golden heart in a flare of healing light; its petals lift away one by one as motes. |
@@ -1606,6 +1607,7 @@ configurable light sources, darkness and shadows.
 | lava light | `lighting/lava-light` | loop 2.5s | 96×80 | A configurable lava light layer with adjustable radius and intensity. |
 | light flicker | `lighting/light-flicker` | loop 2.5s | 96×80 | A configurable light flicker layer with adjustable radius and intensity. |
 | light pulse | `lighting/light-pulse` | loop 2.5s | 96×80 | A configurable light pulse layer with adjustable radius and intensity. |
+| Light shaft | `lighting/light-shaft` | loop 4s | 112×176 | Daylight falling through a ceiling hole: a widening banded beam, rays, a stepped pool on the floor and drifting dust. |
 | magic light | `lighting/magic-light` | loop 1s | 96×80 | A configurable magic light layer with adjustable radius and intensity. |
 | point light | `lighting/point-light` | loop 1s | 96×80 | A configurable point light layer with adjustable radius and intensity. |
 | radial light | `lighting/radial-light` | loop 1s | 96×80 | A configurable radial light layer with adjustable radius and intensity. |

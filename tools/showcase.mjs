@@ -7,7 +7,7 @@
 //   node tools/showcase.mjs --out DIR --scale 3
 
 import { join } from "node:path";
-import { createFrame, createFx, composite, backdrop, stockActor } from "../src/core/index.js";
+import { createFrame, createFx, composite, backdrop, stockActor, painterFor } from "../src/core/index.js";
 import { rasterText, textWidth } from "../src/core/font.js";
 import { ROOT, allIds, loadEffect, save, upscale } from "./lib/fxlib.mjs";
 import { encodePNG } from "./lib/png.mjs";
@@ -117,25 +117,54 @@ function out(name, frame, W, H, bgKind, labels = []) {
 }
 
 // ---------------------------------------------------------------- a boss fight in the dungeon
+// Daylight falls through a hole in the ceiling between the player and the Skeleton King; everything outside it and
+// the torches steps down into the dark (three banded levels, not a gradient). Cracked flags and loose bones on the
+// floor, sparks off the swing, an impact flash and bone chips on the boss, his bar draining after the hit.
 {
   const W = 320, H = 180, frame = createFrame(W, H);
   const DUNGEON_STONE = ["#232a38", "#3a4558", "#526073", "#6f7f92", "#a3b3c2"];
   for (let r = 0; r < 12; r++) for (let c = 0; c < 20; c++) {
-    const wall = r < 2;
-    await put(frame, wall ? "dungeons/dungeon-wall" : "dungeons/dungeon-floor", c * T + 8, r * T + 12,
+    const wall = r < 2, cracked = !wall && c >= 7 && c <= 13 && r >= 5 && r <= 9 && (c + r) % 3 !== 0;
+    await put(frame, wall ? "dungeons/dungeon-wall" : cracked ? "dungeons/cracked-floor" : "dungeons/dungeon-floor", c * T + 8, r * T + 12,
       { tileX: c, tileY: r, ...(wall ? {} : { palette: DUNGEON_STONE }), edges: wall ? "EW" : "", corners: [] }, 0);
   }
+  // loose bones on the floor: a shaft with a knob at each end, some snapped
+  const pd = painterFor(frame), BONE_C = [0x5a4a4a, 0xa89a88, 0xd8ccb6, 0xf2ead8].map((v) => (0xff000000 | ((v & 255) << 16) | (v & 0xff00) | (v >>> 16)) >>> 0);
+  for (const [x, y, dx, dy, snapped] of [[118, 148, 4, 1, 0], [214, 132, -3, 2, 1], [232, 152, 4, -1, 0], [96, 116, 2, 2, 1], [262, 104, -4, 0, 0], [150, 160, 3, -2, 1]]) {
+    pd.place(0, 0); pd.line(x, y, x + dx, y + dy, BONE_C[2]); pd.px(x, y + 1, BONE_C[0]);
+    pd.px(x - Math.sign(dx), y, BONE_C[3]); if (!snapped) pd.px(x + dx + Math.sign(dx), y + dy, BONE_C[3]);
+  }
   const scene = [
-    ["dungeons/dungeon-torch", 40, 44], ["dungeons/dungeon-torch", 280, 44], ["objects/golden-chest", 296, 92],
-    ["dungeons/spike-trap", 60, 150], ["dungeons/skeleton-remains", 250, 160],
-    ["bosses/skeleton-king", 200, 104, { state: "attack" }], ["enemies/skeleton", 262, 128, { state: "move", facing: "left" }],
-    ["enemies/bat", 120, 70, { state: "move" }], ["player/sword-attack", 140, 130], ["combat/sword-slash", 152, 130],
-    ["combat/enemy-hit", 196, 96],
+    ["dungeons/dungeon-torch", 40, 44], ["dungeons/dungeon-torch", 280, 44], ["dungeons/cobweb", 14, 46], ["objects/golden-chest", 296, 100],
+    ["dungeons/spike-trap", 56, 156], ["dungeons/skeleton-remains", 268, 166],
+    ["bosses/skeleton-king", 184, 98, { state: "hurt" }, 0.55], ["enemies/skeleton", 262, 128, { state: "move", facing: "left" }],
+    ["enemies/bat", 98, 66, { state: "move" }], ["player/sword-attack", 168, 146, { facing: "up" }, 0.32],
   ].sort((a, b) => a[2] - b[2]);
-  for (const [id, x, y, o] of scene) await put(frame, id, x, y, o);
+  for (const [id, x, y, o, t] of scene) await put(frame, id, x, y, o, t);
+  // the swing, its sparks, the hit
+  await put(frame, "combat/sword-slash", 170, 138, { angle: -Math.PI / 2 }, 0.12);
+  await put(frame, "particles/spark", 174, 120, {}, 0.2);
+  await put(frame, "particles/star", 160, 128, {}, 0.3);
+  await put(frame, "combat/enemy-hit", 184, 86, {}, 0.08);
+  await put(frame, "particles/stone-chip", 188, 84, { palette: ["#5a4a4a", "#a89a88", "#d8ccb6", "#f2ead8"] }, 0.18);
+  // light: the shaft and the torches
+  await put(frame, "lighting/light-shaft", 176, 124, { height: 120, pool: 30 }, 1.2);
+  for (const x of [40, 280]) await put(frame, "lighting/torch-light", x, 36, {}, 0.4);
+  // chiaroscuro: step everything away from the light down into the dark, in three bands
+  const near = (x, y) => {
+    const v = Math.max(0, Math.min(1, (y - 4) / 120)), w = 6 + 24 * v, beam = y < 124 ? Math.abs(x - 176) / (w * 1.25) : 99;
+    const pool = Math.hypot((x - 176) / 44, (y - 124) / 22);
+    const torch = Math.min(Math.hypot((x - 40) / 34, (y - 40) / 24), Math.hypot((x - 280) / 34, (y - 40) / 24));
+    return Math.min(beam, pool, torch);
+  };
+  const dk = painterFor(frame), DARK = 0xff1a0e0e;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const d = near(x, y), a = d < 1 ? 0 : d < 1.6 ? 1 / 3 : d < 2.4 ? 1 / 2 : 2 / 3;
+    if (a) dk.blendPx(x, y, DARK, a);
+  }
   // HUD
   await put(frame, "ui/health-bar", 52, 14, { value: 0.72 }, 0);
-  await put(frame, "ui/hud/boss-health-bar", 236, 14, { value: 62, max: 100, label: "Skeleton King" }, 0);
+  await put(frame, "ui/hud/boss-health-bar", 236, 14, { value: 58, trail: 76, max: 100, label: "Skeleton King" }, 0.45);
   await put(frame, "ui/hotbar", 160, 164, { selected: 1 }, 0);
   out("mockup-dungeon", frame, W, H, null);
 }

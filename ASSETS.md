@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1428 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1430 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -169,7 +169,7 @@
 | turkey | [`animals/turkey`](src/fx/animals/turkey.js) | — |
 | turtle | [`animals/turtle`](src/fx/animals/turtle.js) | — |
 
-## Tiles (71)
+## Tiles (72)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -189,6 +189,7 @@
 | deep water | [`tiles/deep-water`](src/fx/tiles/deep-water.js) | — |
 | Dirt path | [`tiles/dirt-path`](src/fx/tiles/dirt-path.js) | [GIF](docs/preview/tiles-dirt-path.gif) |
 | dirt to stone | [`tiles/dirt-to-stone`](src/fx/tiles/dirt-to-stone.js) | — |
+| display mat | [`tiles/display-mat`](src/fx/tiles/display-mat.js) | — |
 | Fallen log | [`tiles/fallen-log`](src/fx/tiles/fallen-log.js) | [GIF](docs/preview/tiles-fallen-log.gif) |
 | farmland corner | [`tiles/farmland-corner`](src/fx/tiles/farmland-corner.js) | — |
 | farmland edge | [`tiles/farmland-edge`](src/fx/tiles/farmland-edge.js) | — |
@@ -1531,7 +1532,7 @@
 | water drop | [`particles/water-drop`](src/fx/particles/water-drop.js) | — |
 | wood chip | [`particles/wood-chip`](src/fx/particles/wood-chip.js) | — |
 
-## Lighting (20)
+## Lighting (21)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1547,6 +1548,7 @@
 | lava light | [`lighting/lava-light`](src/fx/lighting/lava-light.js) | — |
 | light flicker | [`lighting/light-flicker`](src/fx/lighting/light-flicker.js) | — |
 | light pulse | [`lighting/light-pulse`](src/fx/lighting/light-pulse.js) | — |
+| Light shaft | [`lighting/light-shaft`](src/fx/lighting/light-shaft.js) | — |
 | magic light | [`lighting/magic-light`](src/fx/lighting/magic-light.js) | — |
 | point light | [`lighting/point-light`](src/fx/lighting/point-light.js) | — |
 | radial light | [`lighting/radial-light`](src/fx/lighting/radial-light.js) | — |

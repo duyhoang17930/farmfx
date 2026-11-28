@@ -153,6 +153,7 @@ import * as tiles_crystal_floor from "./tiles/crystal-floor.js";
 import * as tiles_deep_water from "./tiles/deep-water.js";
 import * as tiles_dirt_path from "./tiles/dirt-path.js";
 import * as tiles_dirt_to_stone from "./tiles/dirt-to-stone.js";
+import * as tiles_display_mat from "./tiles/display-mat.js";
 import * as tiles_fallen_log from "./tiles/fallen-log.js";
 import * as tiles_farmland_corner from "./tiles/farmland-corner.js";
 import * as tiles_farmland_edge from "./tiles/farmland-edge.js";
@@ -1401,6 +1402,7 @@ import * as lighting_lantern_light from "./lighting/lantern-light.js";
 import * as lighting_lava_light from "./lighting/lava-light.js";
 import * as lighting_light_flicker from "./lighting/light-flicker.js";
 import * as lighting_light_pulse from "./lighting/light-pulse.js";
+import * as lighting_light_shaft from "./lighting/light-shaft.js";
 import * as lighting_magic_light from "./lighting/magic-light.js";
 import * as lighting_point_light from "./lighting/point-light.js";
 import * as lighting_radial_light from "./lighting/radial-light.js";
@@ -1585,6 +1587,7 @@ export const effects = {
   "tiles/deep-water": tiles_deep_water,
   "tiles/dirt-path": tiles_dirt_path,
   "tiles/dirt-to-stone": tiles_dirt_to_stone,
+  "tiles/display-mat": tiles_display_mat,
   "tiles/fallen-log": tiles_fallen_log,
   "tiles/farmland-corner": tiles_farmland_corner,
   "tiles/farmland-edge": tiles_farmland_edge,
@@ -2833,6 +2836,7 @@ export const effects = {
   "lighting/lava-light": lighting_lava_light,
   "lighting/light-flicker": lighting_light_flicker,
   "lighting/light-pulse": lighting_light_pulse,
+  "lighting/light-shaft": lighting_light_shaft,
   "lighting/magic-light": lighting_magic_light,
   "lighting/point-light": lighting_point_light,
   "lighting/radial-light": lighting_radial_light,

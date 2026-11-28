@@ -8,7 +8,7 @@ export function hudAsset(id){
   const first=id.split("-")[0], palette=colors[first]??GOLD;
   const bar=id.endsWith("-bar"), map=id==="minimap", compass=id==="compass", labelName=first.toUpperCase();
   return ui(id.replaceAll("-"," "),`A HUD ${id.replaceAll("-"," ")} with externally supplied state.`,
-    map?80:128,map?80:32,{value:.65,max:1,label:id==="interaction-prompt"?"E INTERACT":labelName,count:8,markerX:0,markerY:0},(p,_phase,C,o)=>{
+    map?80:128,map?80:32,{value:.65,max:1,trail:null,label:id==="interaction-prompt"?"E INTERACT":labelName,count:8,markerX:0,markerY:0},(p,_phase,C,o)=>{
     if(map){
       frame(p,-37,-37,74,74,C);
       p.rect(-30,-30,60,60,WATER[1]);
@@ -21,6 +21,12 @@ export function hudAsset(id){
       label(p,o.label,-55,-7,24);
       p.rect(-54,1,109,7,C[0]);p.rect(-53,2,107,5,C[2]);
       const fill=Math.round(107*clamp(o.value/Math.max(.001,o.max)));
+      // the chunk just lost: it flashes white on the hit, then drains down to the new value over the loop
+      if(o.trail!=null&&o.trail>o.value){
+        const was=Math.round(107*clamp(o.trail/Math.max(.001,o.max))), u=Math.min(1,_phase/0.85), drain=u<.2?0:(u-.2)/.8;
+        const now=Math.round(was+(fill-was)*drain*drain*(3-2*drain));
+        if(now>fill)p.rect(-53+fill,2,now-fill,5,_phase<.12?CREAM[4]:palette[4]);
+      }
       if(fill){p.rect(-53,2,fill,5,palette[2]);p.line(-53,2,-54+fill,2,palette[4]);}
       if(first==="boss"||first==="resource")for(const x of [-31,-8,15,38])p.line(x,3,x,6,C[0]);
     }else if(compass){
@@ -31,5 +37,5 @@ export function hudAsset(id){
       label(p,o.label,eventIcons[first]?-34:-53,-3,20);
       if(id!=="interaction-prompt")p.text(String(o.count).slice(0,6),54,-3,GOLD[4],{font:"mini",align:"right"});
     }
-  },{duration:1,fps:1});
+  },{duration:1,fps:bar?12:1});
 }
