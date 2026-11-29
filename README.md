@@ -6,7 +6,7 @@ seasons, and a farmer who hoes, waters, sows and harvests. Play them live, recol
 them into a browser game, or export sprite sheets for any engine.
 
 Built on [pixelfx](https://github.com/patch-gg/pixelfx) by Patch: the same core, tools, gallery and acting
-system, with a library made for farms instead of fights.
+system, with a library made for farms instead of fights..
 
 [catalog](docs/CATALOG.md) · [use one](#use-one) · [farmer actions](#farmer-actions) · [make your own](#make-your-own) ·
 [license](#license)
