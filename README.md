@@ -1,4 +1,13 @@
-# farmfx.
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="farmfx: pixel art assets and animations for farming games, written as code" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-ES_modules-F7B93E?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript ES modules">
+  <img src="https://img.shields.io/badge/Node.js-18%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 18+">
+  <img src="https://img.shields.io/badge/Runtime_dependencies-0-5F9A4C?style=flat-square" alt="Runtime dependencies 0">
+  <img src="https://img.shields.io/badge/License-MIT-C08C46?style=flat-square" alt="License MIT">
+</p>
 
 **<!-- count -->1430<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
 code.** Crops that grow from seed to harvest, animals going about their day, tilled and watered soil, weather and
