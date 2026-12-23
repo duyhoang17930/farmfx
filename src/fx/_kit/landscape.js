@@ -1,6 +1,7 @@
 import { clamp, fit, mix, noise2, rand } from "../../core/index.js";
 import { asset, cacheArt, LEAF, RED, STEEL, WOOD, round, wave } from "./art.js";
 import { groundShadow } from "./sprite.js";
+import { leafy, limb, stem, tiers } from "./foliage.js";
 import { waterGlint } from "./world-terrain.js";
 
 export function pathTile(name, desc, palette, stone = false) {
@@ -66,30 +67,23 @@ const pineCanopy = cacheArt(42, 48, -21, -54, (p,C,sway) => {
 });
 
 export function treeAsset(name, type, palette) {
-  return asset({name, desc: {oak:"A broad oak with a forked trunk and swaying layered foliage.",
-    pine:"A tall pine with four staggered tiers of evergreen needles.", cherry:"A cherry tree with spring blossoms or ripe fruit in its swaying canopy."}[type],
+  return asset({name, desc: {oak:"A broad oak with a forked trunk and swaying clustered foliage, lit from the top left.",
+    pine:"A tall pine with three scalloped tiers of evergreen needles.", cherry:"A cherry tree with spring blossoms or ripe fruit in its swaying canopy."}[type],
     tags:["tree",type,"foliage"], size:[48,64], origin:[24,54], palette, options:{fruit:true}}, (p,ph,C,o)=>{
     const sway = Math.round(wave(ph) * 1.1);
     groundShadow(p,0,-1,12,3.4);
-    p.poly([[-4,0],[-1,-8],[-1,-27],[3,-27],[3,-7],[6,0],[2,-1],[0,0]],WOOD[1]);
-    p.line(-2,-1,0,-22,WOOD[3]);
-    p.line(1,-8,2,-15,WOOD[2]);
     if (type === "pine") {
-      pineCanopy(p,C,sway);
-    } else {
-      p.beam(-1,-11,-11+sway,-26,3,WOOD[2]);
-      p.beam(2,-15,10+sway,-29,3,WOOD[1]);
-      for (const [x,y,rx,ry] of [[-10,-28,9,8],[11,-29,9,8],[6,-37,11,9],[-6,-38,11,9],[1,-30,11,8]]) {
-        round(p,x+sway,y,rx,ry,C);
-      }
-      for (const [x,y] of [[-13,-30],[-8,-38],[3,-41],[12,-33],[2,-30],[-4,-27]]) {
-        p.line(x+sway,y,x+sway+2,y-1,C[4]);
-        if (type === "cherry") {
-          round(p,x+sway,y+2,o.fruit ? 1.9 : 1.3,1.5,o.fruit ? RED : C);
-          if (o.fruit) p.line(x+sway,y+1,x+sway+1,y-1,LEAF[1]);
-        }
-      }
+      stem(p,WOOD,{top:-10,w:5});
+      tiers(p,[[-53,-39,7],[-46,-27,11],[-37,-9,15]],C,{dx:sway,seed:o.seed});
+      return;
     }
+    stem(p,WOOD,{top:-24,w:7,bend:-1});
+    limb(p,WOOD,-1,-15,-9+sway,-26,3);
+    limb(p,WOOD,1,-18,9+sway,-28,3);
+    const blobs = [[-11,-29,8,7],[11,-30,8,7],[-6,-39,10,8],[6,-38,10,8],[0,-31,11,8],[0,-44,8,6]];
+    const dots = type === "cherry" ? [[-12,-31],[-7,-40],[3,-42],[11,-33],[2,-30],[-3,-27],[8,-38],[-1,-36]] : null;
+    leafy(p,blobs.map(([x,y,rx,ry])=>[x,y,rx,ry]),C,{seed:o.seed,dx:sway,dots,
+      dotColor: o.fruit ? RED[2] : C[4], dotLight: o.fruit ? RED[4] : null});
   });
 }
 
