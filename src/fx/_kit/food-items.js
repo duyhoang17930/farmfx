@@ -33,20 +33,18 @@ function grill(p,x,y,C) {
 }
 
 const items = {
-  bread: ["A golden loaf with scored crust and a pale cut end.",CRUST,(p,x,y,C)=>{
-    poly(p,x,y,[[-5,0],[-3,-3],[0,-4],[3,-4],[5,-2],[5,1],[2,4],[-2,4],[-5,3]],C[0]);
-    poly(p,x,y,[[-4,0],[-2,-2],[0,-3],[3,-3],[4,-2],[4,0],[2,2],[-2,3],[-4,2]],C[3]);
-    p.line(x-3,y-1,x-1,y-2,C[4]);
-    p.line(x-1,y-2,x,y,C[2]);
-    p.line(x+2,y-3,x+2,y-1,C[2]);
-    p.ellipse(x-3,y+1,1.55,1.75,CREAM[3]);
-    p.px(x-3,y,CREAM[4]);
+  bread: ["A domed loaf with three scored slashes and a darker base.",CRUST,(p,x,y,C)=>{
+    poly(p,x,y,[[-6,2],[-5,-1],[-3,-3],[0,-4],[3,-4],[5,-3],[6,0],[6,2],[4,4],[-4,4]],C[0]);
+    poly(p,x,y,[[-5,2],[-4,-1],[-3,-2],[0,-3],[3,-3],[4,-2],[5,0],[5,2]],C[3]);
+    poly(p,x,y,[[-5,2],[5,2],[4,3],[-4,3]],C[2]);
+    for(const k of [-3,0,3]){p.line(x+k-0.5,y-2,x+k+1,y,CREAM[4]);p.px(x+k+1,y-1,C[2]);}
+    p.line(x-4,y,x-3,y-2,C[4]);
   }],
-  toast: ["A browned bread slice with a dark crust and toasted crumbs.",BAKED,(p,x,y,C)=>{
-    poly(p,x,y,[[-4,-4],[-2,-5],[3,-4],[5,-2],[4,0],[3,4],[1,5],[-5,3],[-4,-1]],C[0]);
-    poly(p,x,y,[[-3,-3],[-1,-4],[3,-3],[4,-2],[3,0],[2,3],[0,4],[-4,2],[-3,-1]],C[3]);
-    p.line(x-2,y-3,x+2,y-2,C[4]);
-    for(const [dx,dy] of [[-2,1],[0,-1],[1,2],[2,0]])p.px(x+dx,y+dy,C[1]);
+  toast: ["A square slice of toast with a crust rim and a pat of butter.",BAKED,(p,x,y,C)=>{
+    poly(p,x,y,[[-4,5],[-4,-1],[-5,-3],[-3,-5],[3,-5],[5,-3],[4,-1],[4,5]],C[0]);
+    poly(p,x,y,[[-3,4],[-3,-1],[-4,-3],[-2,-4],[2,-4],[4,-3],[3,-1],[3,4]],C[1]);
+    poly(p,x,y,[[-2,3],[-2,-1],[-3,-3],[2,-3],[3,-3],[2,-1],[2,3]],C[3]);
+    p.rect(x-1,y,3,2,GOLD[4]);p.px(x-1,y,CREAM[4]);p.line(x-2,y-2,x+1,y-2,C[4]);
   }],
   sandwich: ["A triangular sandwich with green lettuce and red filling between two bread slices.",CRUST,(p,x,y,C)=>{
     poly(p,x,y,[[-5,1],[0,-5],[5,0],[5,2],[1,5],[-4,4]],C[0]);
@@ -87,12 +85,12 @@ const items = {
     p.px(x-4,y,C[4]);
     p.line(x-1,y+3,x+2,y+2,LEAF[3]);
   }],
-  "cooked-meat": ["A browned steak with a caramelized rim and short grill marks.",BAKED,(p,x,y,C)=>{
-    poly(p,x,y,[[-5,-2],[-2,-4],[2,-3],[5,-1],[5,2],[2,4],[-3,5],[-5,2]],C[0]);
-    poly(p,x,y,[[-4,-2],[-2,-3],[2,-2],[4,-1],[4,2],[1,3],[-3,4],[-4,2]],C[2]);
-    p.line(x-3,y-2,x-1,y-3,C[4]);
-    p.line(x+1,y+3,x+3,y+2,C[3]);
-    grill(p,x,y,C);
+  "cooked-meat": ["A roast on the bone, glazed brown, the bone end sticking out.",BAKED,(p,x,y,C)=>{
+    p.line(x+1,y+1,x+4,y+4,CREAM[1]);p.line(x+2,y+1,x+5,y+4,CREAM[3]);
+    for(const [dx,dy] of [[4,5],[5,3.5]]){p.ellipse(x+dx,y+dy,1.4,1.4,CREAM[1]);p.ellipse(x+dx-0.3,y+dy-0.3,0.9,0.9,CREAM[4]);}
+    p.ellipse(x-1,y-1,5,4.3,C[0]);p.ellipse(x-1.2,y-1.3,4.3,3.6,C[2]);
+    p.ellipse(x-2,y-2.2,2.8,2.1,C[3]);p.line(x-4,y-2,x-2,y-4,C[4]);
+    p.line(x-2,y+1,x+1,y,C[1]);
   }],
   "fried-egg": ["A sunny-side-up egg with a golden yolk and an irregular white edge.",CREAM,(p,x,y,C)=>{
     poly(p,x,y,[[-5,0],[-4,-2],[-2,-3],[1,-3],[3,-4],[5,-2],[5,2],[3,4],[0,5],[-4,3]],C[1]);
@@ -172,13 +170,12 @@ const items = {
     p.px(x-2,y-1,WOOD[3]);
     p.polyline([[x,y-3],[x+1,y-4],[x,y-5]],CREAM[4]);
   }],
-  "cheese-pizza": ["A triangular pizza slice with a thick crust and melted cheese.",GOLD,(p,x,y,C)=>{
-    poly(p,x,y,[[-5,-4],[0,-5],[5,-2],[4,0],[-3,5],[-4,2]],CRUST[0]);
-    poly(p,x,y,[[-4,-3],[0,-4],[4,-2],[2,0],[-3,4]],C[3]);
-    p.polyline([[x-4,y-3],[x,y-4],[x+3,y-2]],CRUST[3]);
-    p.line(x-2,y-1,x-2,y+2,C[4]);
-    p.px(x+1,y-1,C[2]);
-    p.px(x-1,y+1,AMBER[2]);
+  "cheese-pizza": ["A pizza slice, point down: a thick crust, melted cheese, rounds of pepperoni.",GOLD,(p,x,y,C)=>{
+    poly(p,x,y,[[-6,-4],[-5,-5],[5,-5],[6,-4],[0,6]],CRUST[0]);
+    poly(p,x,y,[[-5,-3],[5,-3],[0,5]],C[3]);
+    poly(p,x,y,[[-5,-4],[5,-4],[5,-3],[-5,-3]],CRUST[3]);p.line(x-4,y-5,x+4,y-5,CRUST[4]);
+    for(const [dx,dy] of [[-2,-1],[2,-1],[0,2]]){p.ellipse(x+dx,y+dy,1.3,1.1,RED[2]);p.px(x+dx-0.5,y+dy-0.5,RED[4]);}
+    p.px(x-3,y-1,C[4]);p.px(x+3,y,C[2]);p.px(x-3,y+0.5,C[2]);
   }],
   burger: ["A sesame bun stacked over lettuce, cheese and a dark patty.",CRUST,(p,x,y,C)=>{
     p.ellipse(x,y+2,5.15,2.5,C[0]);

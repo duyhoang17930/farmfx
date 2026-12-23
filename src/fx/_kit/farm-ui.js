@@ -52,10 +52,11 @@ const icons = {
     if(w>3.1){p.line(x,y-2,x,y+2,GOLD[4]);p.px(x+1,y-1,GOLD[2]);}
   },
   ingot(p,x,y) {
-    p.poly([[x-6,y+2],[x-5,y-1],[x-2,y-4],[x+4,y-4],[x+6,y-1],[x+5,y+3],[x-4,y+4]],STEEL[0]);
-    p.poly([[x-5,y+1],[x-2,y-3],[x+4,y-3],[x+5,y-1],[x+2,y+1]],STEEL[3]);
-    p.poly([[x-5,y+2],[x+2,y+2],[x+5,y],[x+4,y+2],[x-4,y+3]],STEEL[2]);
-    p.line(x-2,y-3,x+3,y-3,STEEL[4]);
+    p.poly([[x-4,y-4],[x+4,y-4],[x+6,y+3],[x+5,y+4],[x-5,y+4],[x-6,y+3]],STEEL[0]);
+    p.poly([[x-4,y-1],[x+4,y-1],[x+5,y+3],[x-5,y+3]],STEEL[2]);
+    p.poly([[x-3,y-3],[x+3,y-3],[x+4,y-1],[x-4,y-1]],STEEL[3]);
+    p.poly([[x+4,y-1],[x+5,y+3],[x+3,y+3]],STEEL[1]);
+    p.line(x-3,y-3,x+2,y-3,STEEL[4]);p.line(x-4,y-1,x+3,y-1,STEEL[4]);
   },
 };
 

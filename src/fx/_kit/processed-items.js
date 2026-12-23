@@ -18,14 +18,19 @@ function board(p,x,y,C,grain) {
   for (const [ax,ay,bx,by] of grain) p.line(x+ax,y+ay,x+bx,y+by,C[1]);
 }
 
+export function bar(p,x,y,C) {
+  poly(p,x,y,[[-4,-4],[4,-4],[6,3],[5,4],[-5,4],[-6,3]],C[0]);
+  poly(p,x,y,[[-4,-1],[4,-1],[5,3],[-5,3]],C[2]);
+  poly(p,x,y,[[-3,-3],[3,-3],[4,-1],[-4,-1]],C[3]);
+  poly(p,x,y,[[4,-1],[5,3],[3,3]],C[1]);
+  p.line(x-3,y-3,x+2,y-3,C[4]);p.line(x-4,y-1,x+3,y-1,C[4]);p.px(x-4,y,C[3]);
+}
+
 function ingot(desc,palette,stamps) {
   return [desc,palette,(p,x,y,C) => {
-    poly(p,x,y,[[-5,2],[-3,-3],[2,-4],[5,-2],[5,1],[2,4],[-3,4]],C[0]);
-    poly(p,x,y,[[-4,2],[-2,-3],[2,-3],[4,-2],[2,1],[-2,2]],C[3]);
-    poly(p,x,y,[[-4,2],[-2,3],[2,2],[4,-1],[4,1],[2,3],[-2,4]],C[2]);
-    p.line(x-4,y+1,x-2,y-2,C[4]);
-    p.line(x-2,y-3,x+2,y-3,C[4]);
-    for (const [ax,ay,bx,by] of stamps) p.line(x+ax,y+ay,x+bx,y+by,C[1]);
+    // a cast bar seen from the front and above: a narrow lit top, a wider front face, the far end in shade
+    bar(p,x,y,C);
+    for (const [ax,ay,bx,by] of stamps) p.line(x+ax,y+Math.max(0,ay+1),x+bx,y+Math.max(0,by+1),C[1]);
   }];
 }
 

@@ -392,7 +392,9 @@ style is in [docs/STYLE.md](docs/STYLE.md); `node tools/audit-style.mjs` measure
 [docs/style-audit.md](docs/style-audit.md).
 
 Review items, weapons, equipment and tools on a neutral background at [native scale](docs/preview/item-icons.png)
-or [2x nearest-neighbor](docs/preview/item-icons@2x.png). To regenerate both previews, run `node tools/item-preview.mjs`.
+or [2x nearest-neighbor](docs/preview/item-icons@2x.png). To regenerate both previews, run `node tools/item-preview.mjs`. The framed
+boards per item family ([food](docs/preview/food-items.png), [gems](docs/preview/gem-items.png) and the rest) come
+from `node tools/item-groups.mjs [family ...]`.
 
 `node tools/pack-previews.mjs` redraws the [tree pack](docs/preview/tree-pack.png) and the
 [island scene](docs/preview/island-exploration.png) from the library. To look over everything at once, run

@@ -13,14 +13,23 @@ const OPAL = ramp(["#443d5c","#77708d","#b7aabc","#dccddd","#faf4e2"]);
 const JADE = ramp(["#2d443e","#41645a","#658671","#9ab394","#d4dfb0"]);
 const AMBER = ramp(["#4c303d","#844637","#b86b38","#d98a45","#ffc778"]);
 
+// a faceted stone: a ring of facets between the girdle and a table, each lit by how it faces the light from the
+// upper left, the table pale, a glint in its corner and a dark rim round the whole
+function cut(p,x,y,C,outer,k=0.5,ty=-0.5) {
+  const A=outer.map(([a,b])=>[x+a,y+b]), T=outer.map(([a,b])=>[x+a*k,y+b*k+ty]), n=A.length;
+  p.poly(A,C[2]);
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n, mx=(A[i][0]+A[j][0])/2-x, my=(A[i][1]+A[j][1])/2-y, d=(-mx-my)/Math.hypot(mx,my);
+    p.poly([A[i],A[j],T[j],T[i]],d>0.6?C[4]:d>0.1?C[3]:d>-0.5?C[2]:C[1]);
+  }
+  p.poly(T,C[3]);
+  p.polyline([...A,A[0]],C[0]);
+  p.px(T[0][0]+0.5,T[0][1]+0.5,C[4]);p.px(x-2,y-3,CREAM[4]);
+}
+
 const items = {
-  ruby: ["A cushion-cut red gem with a broad pink highlight.",RUBY,(p,x,y,C)=>{
-    poly(p,x,y,[[-5,-2],[-3,-4],[3,-4],[5,-2],[5,2],[3,5],[-3,5],[-5,2]],C[0]);
-    poly(p,x,y,[[-4,-2],[-2,-3],[2,-3],[4,-2],[4,2],[2,4],[-2,4],[-4,2]],C[2]);
-    poly(p,x,y,[[-4,-2],[-2,-3],[2,-3],[3,-1],[1,1],[-2,1]],C[3]);
-    p.polyline([[x-3,y-2],[x-1,y-3],[x+1,y-3]],C[4]);
-    p.polyline([[x-4,y+2],[x-2,y+1],[x+1,y+1],[x+3,y+3]],C[1]);
-    p.px(x+4,y+1,C[3]);
+  ruby: ["A cushion-cut red gem: a ring of facets round a pale table, a glint at the top.",RUBY,(p,x,y,C)=>{
+    cut(p,x,y,C,[[-3,-5],[3,-5],[5,-3],[5,3],[3,5],[-3,5],[-5,3],[-5,-3]]);
   }],
   emerald: ["A tall step-cut emerald with clipped corners and mint facets.",EMERALD,(p,x,y,C)=>{
     poly(p,x,y,[[-4,-3],[-2,-5],[2,-5],[4,-3],[4,3],[2,5],[-2,5],[-4,3]],C[0]);
@@ -31,13 +40,8 @@ const items = {
     p.line(x-2,y-3,x+1,y-3,C[4]);
     p.line(x+2,y-1,x+2,y+2,C[2]);
   }],
-  sapphire: ["An oval cobalt gem with an asymmetric star of blue facets.",SAPPHIRE,(p,x,y,C)=>{
-    poly(p,x,y,[[-5,-1],[-4,-3],[-2,-4],[2,-4],[4,-3],[5,-1],[5,1],[3,4],[-3,4],[-5,1]],C[0]);
-    p.ellipse(x,y,4.3,3.3,C[2]);
-    poly(p,x,y,[[-4,-1],[-2,-3],[1,-3],[0,-1],[-2,1]],C[3]);
-    poly(p,x,y,[[0,-1],[3,-2],[4,0],[2,3],[0,2]],C[1]);
-    p.polyline([[x-3,y-1],[x-1,y-2],[x+1,y-2]],C[4]);
-    p.line(x-1,y+1,x+2,y+2,C[3]);
+  sapphire: ["An oval-cut cobalt gem with facets stepping down from a bright table.",SAPPHIRE,(p,x,y,C)=>{
+    cut(p,x,y,C,Array.from({length:10},(_,i)=>{const a=Math.PI*2*i/10-Math.PI*0.6;return [Math.cos(a)*5.5,Math.sin(a)*4.3];}),0.48);
   }],
   amethyst: ["A violet triangular cut with a lilac crown and deep plum edges.",AMETHYST,(p,x,y,C)=>{
     poly(p,x,y,[[0,-5],[2,-4],[5,1],[5,3],[2,5],[-3,5],[-5,3],[-4,0]],C[0]);
@@ -56,13 +60,8 @@ const items = {
     p.line(x-1,y-3,x-2,y-1,C[4]);
     p.line(x+1,y-1,x,y+2,C[4]);
   }],
-  topaz: ["An amber-yellow pear cut with a pointed tip and a pale center.",TOPAZ,(p,x,y,C)=>{
-    poly(p,x,y,[[0,-5],[2,-3],[4,0],[5,2],[3,5],[-3,5],[-5,2],[-4,0],[-2,-3]],C[0]);
-    poly(p,x,y,[[0,-4],[2,-2],[4,1],[4,2],[2,4],[-2,4],[-4,2],[-3,0]],C[2]);
-    poly(p,x,y,[[0,-4],[1,-1],[3,1],[1,2],[-2,2],[-2,-1]],C[3]);
-    p.line(x-3,y+1,x-1,y-2,C[4]);
-    p.line(x-2,y+2,x+1,y+2,C[4]);
-    p.line(x,y+3,x+3,y+2,C[1]);
+  topaz: ["A golden pear cut, pointed at the top, facets round a pale table.",TOPAZ,(p,x,y,C)=>{
+    cut(p,x,y,C,[[0,-6],[2.5,-3],[4.5,0],[4.5,2.5],[2.5,5],[-2.5,5],[-4.5,2.5],[-4.5,0],[-2.5,-3]],0.45,0.5);
   }],
   quartz: ["A rose-tinged hexagonal quartz prism with an unpolished base.",QUARTZ,(p,x,y,C)=>{
     poly(p,x,y,[[1,-5],[4,-3],[4,-1],[-1,5],[-4,4],[-5,1],[-3,-2]],C[0]);
