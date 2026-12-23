@@ -1,3 +1,4 @@
+import { hex } from "../../core/index.js";
 import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, box, plate, round } from "./art.js";
 import { withSurfaceDetail } from "./surface-detail.js";
 const accents={health:RED,energy:WATER,luck:GOLD,speed:LEAF,magnet:VIOLET,defense:STEEL,strength:WOOD,
@@ -13,7 +14,7 @@ const descriptions={
  amulet:"A hanging amulet with a faceted pendant.",
  cape:"A draped cape with a darker lining and neck clasp.",
 };
-const INK="#1d1826";
+const INK=hex("#1d1826");
 // a pair of boots side-on, toes to the right, the far one a step behind and in shade
 function boots(p,prefix,C){
   const iron=prefix==="iron",tall=prefix!=="speed";
