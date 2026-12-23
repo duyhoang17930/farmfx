@@ -25,16 +25,31 @@ export function gable(p, x, foot, w, h, peak, C, roof, depth=6) {
   groundShadow(p,x+depth*0.5,foot,w/2+depth+1,4);
   const a=x-w/2,b=x+w/2,y=foot-h, top=y-peak;
   box(p,a,foot,w,h,depth,C);
-  p.poly([[a,y],[x,top],[b,y]],C[2]);
-  for(let j=4;j<w-1;j+=4){const xp=a+j; p.line(xp,y+1,xp,foot-2,C[1]);p.line(xp+1,y+2,xp+1,foot-3,C[3]);}
+  // clapboard: a board every three rows, each seam a shadow with a lit lip under it
+  for(let yy=foot-4;yy>y+1;yy-=3){p.line(a+1,yy,b-2,yy,C[1]);p.line(a+2,yy+1,b-2,yy+1,C[3]);}
+  for(let yy=foot-4;yy>y-depth;yy-=3)p.line(b,yy,b+depth-1,yy-depth+1,C[0]);
+  // corner posts, a stone footing, and the roof's shadow along the top of the wall
+  p.line(a+1,y+1,a+1,foot-2,C[4]);p.line(b-2,y+1,b-2,foot-2,C[3]);
+  p.rect(a,foot-2,w,2,STEEL[1]);for(let xx=a+1;xx<b-1;xx+=4){p.px(xx,foot-2,STEEL[2]);p.px(xx+2,foot-1,STEEL[2]);}
+  p.poly([[b-1,foot],[b+depth,foot-depth],[b+depth,foot-depth-2],[b-1,foot-2]],STEEL[0]);
+  // the roof: a dark shell, the lit plane, then shingle courses staggered down the slope
   p.poly([[a-2,y],[x,top-2],[x+depth+2,top-depth-2],[b+depth+2,y-depth],[b+2,y]],roof[0]);
   p.poly([[x+1,top],[x+depth+1,top-depth-1],[b+depth+1,y-depth],[b+1,y-1]],roof[2]);
+  const sx=(b-x)/peak, n=Math.floor(peak/2.5);
+  for(let k=1;k<=n;k++){
+    const u=k/n, px=x+1+(b-x)*u, py=top+peak*u;
+    p.line(Math.round(px),Math.round(py),Math.round(px+depth),Math.round(py-depth),roof[1]);
+    p.line(Math.round(px-1),Math.round(py-1),Math.round(px+depth-1),Math.round(py-depth-1),roof[3]);
+    for(let j=(k%2)+1;j<depth;j+=2)p.px(Math.round(px+j-1),Math.round(py-j+1),roof[1]);
+  }
+  // the gable end, in front of the roof's underside: upright boards and a round vent
+  p.poly([[a,y],[x,top],[b,y]],C[2]);
+  for(let xx=a+3;xx<b-2;xx+=3){const ty=Math.ceil(y-peak*(1-Math.abs(xx-x)/(w/2)))+2;if(ty<y)p.line(xx,ty,xx,y,C[1]);}
+  const vy=Math.round(y-peak*0.45);p.circle(x,vy,2.4,CREAM[1]);p.circle(x,vy,1.4,NIGHT);p.line(x-1,vy,x+1,vy,CREAM[2]);
+  p.line(a,y+1,b-1,y+1,C[0]);
   p.polyline([[a-2,y],[x,top-2],[b+1,y]],roof[4]);
   p.polyline([[a-1,y+1],[x,top],[b,y+1]],CREAM[1]);
-  for(const u of [0.32,0.54,0.75,0.9]){
-    const px=x+(b-x)*u,py=top+peak*u;
-    p.line(px+2,py-1,px+depth,py-depth,roof[3]);
-  }
+  p.line(x,top-2,x+depth+1,top-depth-3,roof[4]); // ridge cap
 }
 
 export function cabin(config) {
