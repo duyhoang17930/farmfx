@@ -37,8 +37,14 @@ export function biomeSprite(path){
     }else if(id==="sand-dune"){
       p.ellipse(0,-3,17,7,C[2]);p.arc(0,2,15,3,3.36,5.93,C[4]);p.line(-11,-1,12,-1,C[1]);
     }else if(id==="grave"){
-      p.ellipse(0,-2,17,6,C[0]);p.ellipse(0,-3,13,4,C[1]);p.rect(-7,-16,14,10,C[0]);
-      p.rect(-6,-15,11,8,C[3]);p.line(-6,-15,3,-15,C[4]);p.polyline([[4,-13],[1,-12],[2,-10]],C[1]);
+      // a headstone with a rounded top and a carved cross, a heaped mound of earth before it, a few flowers
+      p.poly([[-7,-8],[-7,-19],[-5,-22],[0,-24],[5,-22],[7,-19],[7,-8]],C[0]);
+      p.poly([[-6,-8],[-6,-19],[-4,-21],[0,-23],[4,-21],[6,-19],[6,-8]],C[2]);
+      p.poly([[-6,-8],[-6,-19],[-4,-21],[-1,-22.5],[-1,-8]],C[3]);p.polyline([[-5,-19],[-3,-21],[0,-22]],C[4]);
+      p.line(0,-20,0,-12,C[0]);p.line(-2.5,-17,2.5,-17,C[0]);p.polyline([[4,-15],[3,-13],[4,-11]],C[1]);
+      p.ellipse(0,-3,10,5,WOOD[0]);p.ellipse(0,-3.5,9,4,WOOD[1]);p.ellipse(-1,-4.5,6,2.4,WOOD[2]);
+      for(const [x,y] of[[-6,-2],[5,-1],[-2,-1],[7,-4]])p.line(x,y,x+(x<0?-1:1),y-2,LEAF[2]);
+      for(const [x,y,c] of[[-4,-6,VIOLET[3]],[-2,-7,GOLD[3]]]){p.line(x,y+2,x,y,LEAF[1]);p.px(x,y-0.5,c);}
     }else if(vegetation.test(id)){
       for(let i=0;i<7;i++){
         const x=i*4-12, h=6+rand(i,3,o.seed)*13, u=wave(t,1,i/7)*3;
