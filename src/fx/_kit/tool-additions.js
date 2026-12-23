@@ -1,4 +1,5 @@
 import { asset, CREAM, GOLD, LEAF, RED, STEEL, WATER, WOOD, box, round, wave } from "./art.js";
+import { backpack } from "./gear-sprites.js";
 import { hex } from "../../core/index.js";
 const DARK=["#1f1a26","#2f2a38","#4a4454","#6c6576"].map(hex);
 import { toolColors } from "./tool-tiers.js";
@@ -63,8 +64,18 @@ function drawTool(p,kind,C,phase,gold){
       break;
     }
     case "jackhammer":{
-      const y=Math.round(swing*2);p.beam(0,-9,0,-1+y,3,C[4]);box(p,-7,-8+y,13,15,2,RED);
-      p.beam(-9,-28,9,-28,3,C[1]);p.line(-6,-27,5,-27,C[4]);break;
+      // a T handle with rubber grips, a red motor housing with cooling fins, a steel barrel, the chisel hammering
+      const y=-Math.round(Math.abs(swing)*2);
+      p.beam(-10,-28,10,-28,3,C[1]);p.line(-9,-29,9,-29,C[4]);
+      for(const a of[-1,1]){p.rect(a<0?-11:7,-30,4,4,DARK[1]);p.line(a<0?-10:8,-30,a<0?-8:10,-30,DARK[3]);}
+      p.rect(-1.5,-27,3,4,C[2]);
+      p.poly([[-5,-24],[5,-24],[6,-21],[6,-12],[4,-10],[-4,-10],[-6,-12],[-6,-21]],RED[1]);
+      p.poly([[-5,-23],[4,-23],[5,-21],[5,-12],[3,-11],[-4,-11],[-5,-12],[-5,-21]],RED[3]);
+      for(const r of[-20,-17,-14])p.line(-5,r,5,r,RED[1]);p.line(-4,-22,-4,-12,RED[4]);
+      p.rect(-2.5,-10,5,5+y*0.5,C[1]);p.line(-2,-10,-2,-6,C[4]);
+      p.poly([[-1.5,-5+y],[1.5,-5+y],[1.5,-2+y],[0,0+y],[-1.5,-2+y]],C[3]);p.line(-1,-5+y,-1,-2+y,C[4]);
+      if(!y)for(const [dx,dy] of[[-4,-1],[4,-2],[-6,-3],[5,-4]])p.px(dx,dy,STEEL[3]);
+      break;
     }
     case "spray":{
       round(p,0,0,9,4,STEEL);p.beam(0,-2,0,-15,5,C[2]);
@@ -76,8 +87,7 @@ function drawTool(p,kind,C,phase,gold){
     }
     case "pipe":p.beam(-9,-2,-9,-13,8,C[1]);p.beam(-9,-13,9,-13,8,C[2]);
       p.line(-11,-11,-11,-3,C[4]);p.ellipse(10,-13,3,5,C[3]);p.ellipse(10,-13,1.5,3,C[0]);p.ring(-3,-21,5,1.6,RED[3]);break;
-    case "pack":p.arc(0,-14,10,2,Math.PI,Math.PI*2,C[1]);box(p,-10,0,19,17,4,C);
-      p.rect(-6,-10,11,8,C[1]);p.line(-5,-10,4,-10,C[4]);p.line(-7,-18,-7,-2,GOLD[2]);break;
+    case "pack":backpack(p,"leather",C);break;
     case "bait":p.arc(0,-9,7,3,-0.3+swing*0.1,4.3,RED[3]);p.px(5,-13,RED[4]);break;
     case "hook-wire":p.line(4,-27,4,-10,C[4]);p.arc(-2,-10,6,2,0,3.45,C[3]);p.px(-8,-13,C[4]);p.ring(4,-27,2,1,C[2]);break;
     case "detector":shaft(p,0,-3,6,-26);p.ellipse(-3,-2,11,4,C[0]);p.ellipse(-3,-2,9,2.7,C[3]);

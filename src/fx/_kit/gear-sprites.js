@@ -45,7 +45,7 @@ function gloves(p,prefix,C){
   }
 }
 // a rucksack: a rounded bag, a flap buckled down over it, a front pocket, straps at the sides, a grab loop on top
-function backpack(p,prefix,C){
+export function backpack(p,prefix,C){
   const w=prefix==="large"?13:10.5, top=prefix==="large"?-25:-23;
   p.arc(0,top,4,1.6,Math.PI,Math.PI*2,C[1]);
   for(const a of[-1,1]){p.rect(a*w-(a<0?1:0),top+5,1.5,top*-1-7,C[0]);}
