@@ -7,6 +7,14 @@ const builds = {
   horse: { body:[12,6.6],   leg:9, head:[4.2,7],  ear:[1.6,3.3], tail:"mane", face:"mane" },
   cat:   { body:[7.5,4.6],  leg:4, head:[4.4,4.3],ear:[1.75,3], tail:"high", face:"whiskers" },
   dog:   { body:[8.5,5.1],  leg:5, head:[4.8,4.5],ear:[2.2,3.2], tail:"wag", face:"nose" },
+  // long ears that stand up, a short stiff mane and a pale muzzle
+  donkey:{ body:[10.5,6.2], leg:7, head:[3.9,5.6],ear:[1.4,4.6], tail:"mane", face:"mane", neck:3.2 },
+  // slender, long in the leg and neck, branching antlers
+  deer:  { body:[9.5,5.2],  leg:9, head:[3.5,4.2],ear:[2.3,2],   tail:"stub", face:"antlers", neck:2.4 },
+  // the young: a white calf with black patches, a woolly lamb, a piglet
+  calf:  { body:[7.6,4.7],  leg:5, head:[4,4],    ear:[2.4,1.5], tail:"stub", face:"nose", spots:true },
+  lamb:  { body:[7.4,5],    leg:4, head:[3.2,3.5],ear:[2.4,1.3], tail:"stub", face:"nose", wool:true },
+  piglet:{ body:[7.2,4.6],  leg:3, head:[3.9,3.6],ear:[2,2.5],   tail:"curl", face:"snout" },
 };
 function drawTail(g,x,y,R,C,M,kind) {
   if (kind==="curl") {
@@ -39,6 +47,12 @@ function drawHead(g, x,y,s,R,C,M,b,back=false) {
     }
     if(!back)g.poly([[x-2,y+ry-1],[x+2,y+ry-1],[x+1,y+ry+3]],C[1]);
   }
+  if(b.face==="antlers")for(const d of s?[-1,1]:[-1,1]){
+    const bx=x+d*(s?1:2.2)-(s?1:0),by=y-ry+0.5;
+    g.tube([[bx,by],[bx+d*1.5,by-4],[bx+d*3.5,by-8]],0.7,M[3]);
+    g.line(bx+d*1.2,by-3,bx-d*0.5,by-6,M[3]);g.line(bx+d*2.6,by-6,bx+d*4.5,by-6.5,M[3]);
+    g.set(bx+d*3.5,by-8,M[4]);
+  }
   if(b.face==="mane"){
     g.tube([[x-2,y-ry],[x-3,y-ry*.6],[x-2,y-1]],1.2,M[1]);
     g.line(x-2,y-ry+1,x-3,y-ry*.6,M[3]);
@@ -64,15 +78,21 @@ export function quadruped(id,name,desc,palette,marking) {
     shadow:[bodyWidth*.83,bodyWidth+4,2.7],drawAnimal(g,f,R,C,M){
       const side=f!=="up"&&f!=="down",back=f==="up",x=side?-2:0;
       const y=-bodyHeight-b.leg+R.bob, width=side?bodyWidth:bodyWidth*.77, dx=width*.54;
-      const headX=side?width*.74:0,headY=y+(back?-bodyHeight-3:side?-bodyHeight+1:1)+Math.round(R.graze*(side?5:2));
+      const front=!side&&!back;
+      // facing us the head rides high on the chest, its ears breaking the outline, so the face reads over the body
+      const headX=side?width*.74:0,headY=y+(back?-bodyHeight-3:side?-bodyHeight+1:-bodyHeight*.45)+Math.round(R.graze*(side?5:3));
       for(const d of [-1,1])leg(g,x+d*dx,y+2,x+d*(dx+R.stride),-3-d*R.heel,1.2,C,M,true);
       if(side)drawTail(g,x-width+1,y-2,R,C,M,b.tail);
       if(back)drawHead(g,headX,headY,side,R,C,M,b,true);
-      if(id==="horse"&&side)g.tube([[4,y],[6,y-5],[headX,headY]],3.5,C[2]);
-      coat(g,x,y,width,side?bodyHeight:bodyHeight+2,C);
+      if((id==="horse"||b.neck)&&side)g.tube([[4,y],[6,y-5],[headX,headY]],b.neck??3.5,C[2]);
+      coat(g,x,y,width,side?bodyHeight:bodyHeight+2,C,Number(front));
       if(id==="cat")for(const off of [-5,-2,1])g.line(x+off,y-3,x+off+2,y,M[2]);
       if(id==="dog")g.ellipse(x-4,y-1,width*.32,bodyHeight*.48,M[2]);
       if(id==="goat")g.line(x-4,y-3,x+2,y-4,C[4]);
+      if(b.spots){g.ellipse(x-3,y-1.5,2.8,2.1,M[1]);g.ellipse(x+3.5,y+1,2,1.6,M[1]);if(!side)g.ellipse(x+2,y-2.5,1.6,1.2,M[1]);}
+      if(b.wool)for(const [dx,dy] of [[-5,-1],[-2.5,-3],[0.5,-3.5],[3.5,-3],[5.5,-1],[-3,1.5],[1,1],[4,1.5]]){
+        g.ellipse(x+dx*width/7.4,y+dy,2.1,1.8,C[dy<-2?4:3]);g.set(x+dx*width/7.4-0.5,y+dy-0.8,C[4]);g.set(x+dx*width/7.4+1,y+dy+1,C[2]);
+      }
       for(const d of [-1,1])leg(g,x+d*dx,y+bodyHeight*.65,x+d*(dx-R.stride),-Math.max(0,d*R.heel),1.4,C,M);
       if(back)drawTail(g,0,y+1,R,C,M,b.tail);
       else drawHead(g,headX,headY,side,R,C,M,b);
