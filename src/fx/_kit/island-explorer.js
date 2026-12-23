@@ -9,8 +9,8 @@ import { groundShadow } from "./sprite.js";
 const HEAD = {
   down: [
     ".....ooooo.....", "....oyYYYYo.g..", "...oyYYYYYYogG.", "...orrrrrrGo...", "ooyyYYYYYYYYyoo",
-    "oyyyyyyyyyyyyyo", ".oKKKKKKKKKKKo.", ".oKKkFKKKFkKKo.", ".oKSWeFFFWeSKo.", ".oKSeeFFFeeSKo.",
-    "..oKSbFmFbSKo..", "...ooSSSSSoo...", ".....ooooo.....",
+    "oyyyyyyyyyyyyyo", ".oKKKKKKKKKKKo.", ".oKKkFKKKFkKKo.", ".oKSFeFFFeFSKo.", ".oKSFeFFFeFSKo.",
+    "..oKSbFFFbSKo..", "...ooSSSSSoo...", ".....ooooo.....",
   ],
   up: [
     ".....ooooo.....", "..g.oyYYYYo....", ".GgoyYYYYYYo...", "...oGrrrrrro...", "ooyyYYYYYYYYyoo",
@@ -19,8 +19,8 @@ const HEAD = {
   ],
   right: [
     "....ooooo......", "...oyYYYYo.....", ".GoyYYYYYYo....", "gGorrrrrrro....", "ooyyYYYYYYYYyoo",
-    "oyyyyyyyyyyyyyo", ".oKKKKKKKkKKo..", ".oKKKKKKkFKFo..", ".oKKKKKKFFWeFo.", "..oKKKKKSFeeFFo",
-    "..oKKKKSSFbFmo.", "...oKKoSSSSSo..", "......ooooo....",
+    "oyyyyyyyyyyyyyo", ".oKKKKKKKkKKo..", ".oKKKKKKkFKFo..", ".oKKKKKKFFFeFo.", "..oKKKKKSFFeFFo",
+    "..oKKKKSSFbFFo.", "...oKKoSSSSSo..", "......ooooo....",
   ],
 };
 const HOOD = ["#2a2133", "#c9984a", "#f2cf7a", "#dc9170", "#f6bd8b"]; // outline, straw shade, straw, skin shade, skin
@@ -148,13 +148,14 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
       line([lean - 6, yy - 9], [lean - 6, yy - 5], CAPE[2]);
     }
   }
-  if (!keeper && !side && !back) { // the big scythe slung on the back: its blade curls out past the hat
-    rect(lean - 9, yy - 22, 2, 20, WOOD[0]); rect(lean - 8, yy - 21, 1, 18, WOOD[3]); rect(lean - 9, yy - 12, 2, 2, WOOD[1]);
-    rect(lean - 9, yy - 3, 2, 1, STEEL[2]);
-    rect(lean - 10, yy - 24, 4, 2, STEEL[1]);
-    poly([[lean - 7, yy - 25], [lean - 2, yy - 27], [lean + 3, yy - 26], [lean + 6, yy - 24], [lean + 3, yy - 25], [lean - 1, yy - 25], [lean - 7, yy - 22]], STEEL[0]);
-    poly([[lean - 6, yy - 25], [lean - 2, yy - 26], [lean + 2, yy - 25.5], [lean - 1, yy - 24.6], [lean - 6, yy - 23]], STEEL[2]);
-    line([lean - 5, yy - 26], [lean + 2, yy - 26.5], STEEL[4]);
+  if (!keeper && !side && !back) { // the big scythe carried on the back over the right shoulder: the snath rises past
+    // the side of the head and the blade curls back over the crown of the hat
+    line([lean + 5, yy - 6], [lean + 8, yy - 23], WOOD[0]); line([lean + 6, yy - 6], [lean + 9, yy - 23], WOOD[0]);
+    line([lean + 6, yy - 7], [lean + 8, yy - 22], WOOD[3]);
+    rect(lean + 7, yy - 25, 3, 2, STEEL[1]); p.px(x(lean + 9), yy - 25, STEEL[3]);
+    poly([[lean + 10, yy - 25], [lean + 7, yy - 28], [lean + 2, yy - 29], [lean - 3, yy - 27.5], [lean - 6, yy - 24], [lean - 2, yy - 26], [lean + 3, yy - 26.5], [lean + 8, yy - 24]], STEEL[0]);
+    poly([[lean + 8, yy - 25.5], [lean + 6, yy - 27.4], [lean + 2, yy - 28], [lean - 3, yy - 26.6], [lean + 2, yy - 27], [lean + 6, yy - 26]], STEEL[2]);
+    line([lean + 5, yy - 28], [lean - 1, yy - 27.8], STEEL[4]);
   }
   arm(far, [far[0] - (side ? motion.arms : 1), yy - 6 + (side ? 0 : motion.arms)], false);
   for (let i = 0; i < 2; i++) {
