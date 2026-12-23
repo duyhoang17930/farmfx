@@ -5,7 +5,7 @@ const markers={
   "level-up-toast":"experience-orb","skill-unlock-toast":"skill-point","recipe-unlock-toast":"paper",
   "achievement-toast":"golden-egg","quest-start-toast":"ancient-scroll","quest-complete-toast":"gold-key","inventory-full-toast":"wood",
   "insufficient-resource-toast":"stone","insufficient-gold-toast":"coin","crafting-complete-toast":"gear","building-complete-toast":"brick",
-  "island-unlock-toast":"gold-key","new-biome-toast":"treasure-map","rare-item-toast":"ruby","save-success-toast":"star",
+  "island-unlock-toast":"gold-key","new-biome-toast":"treasure-map","rare-item-toast":"ruby","save-success-toast":"ancient-tablet",
   "error-toast":"poison-potion","warning-toast":"bomb","tutorial-popup":"paper",
 };
 export function uiMessage(id){
