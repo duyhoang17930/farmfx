@@ -16,17 +16,22 @@ export const forge = machine("Forge","An open hearth under a blackened hood with
   if(o.active) vapor(p,0,-38,t,o.seed);
 });
 
-export const anvil = machine("Anvil","A steel anvil on a banded stump with a hammer resting beside the horn.",STEEL,(p,C)=>{
-  box(p,-9,0,19,13,4,WOOD);
-  p.poly([[-9,-6],[9,-6],[14,-10],[14,-12],[9,-8],[-9,-8]],C[1]);
-  p.poly([[-13,-15],[-9,-21],[-18,-23],[-18,-26],[10,-26],[21,-24],[16,-21],
-    [9,-20],[6,-15],[10,-13],[-14,-13]],C[0]);
-  p.poly([[-17,-25],[9,-25],[20,-24],[13,-22],[-11,-22]],C[4]);
-  p.poly([[-9,-21],[8,-21],[5,-15],[8,-14],[-11,-14]],C[2]);
-  p.line(-5,-20,-7,-15,C[3]);
-  p.beam(1,-26,7,-29,2,WOOD[3]);
-  p.rect(5,-31,7,3,C[1]);
-  p.line(5,-31,11,-31,C[3]);
+export const anvil = machine("Anvil","A steel anvil on an iron-banded stump, a glowing bar on its face and a hammer resting by the horn.",STEEL,(p,C)=>{
+  // the stump: a round of oak with two iron bands and its sawn top showing rings
+  p.poly([[-11,0],[-10,-12],[10,-12],[11,0]],WOOD[1]);p.poly([[-9,-1],[-8,-12],[8,-12],[9,-1]],WOOD[2]);
+  p.line(-6,-11,-6,-2,WOOD[3]);p.line(4,-11,5,-2,WOOD[1]);
+  for(const y of [-9,-4]){p.rect(-11,y,22,2,C[0]);p.line(-10,y,10,y,C[2]);}
+  p.ellipse(0,-12,10,2.6,WOOD[3]);p.ellipse(0,-12,6,1.4,WOOD[2]);
+  // the anvil: a splayed foot, a waisted body, a broad face with a hardy hole, a long tapering horn
+  p.poly([[-12,-13],[11,-13],[8,-16],[-9,-16]],C[0]);p.poly([[-11,-14],[10,-14],[7,-16],[-8,-16]],C[1]);
+  p.poly([[-6,-16],[6,-16],[4,-21],[-5,-21]],C[0]);p.poly([[-5,-16],[5,-16],[3,-21],[-4,-21]],C[2]);p.line(-4,-17,-3,-20,C[3]);
+  p.poly([[-14,-21],[10,-21],[22,-23],[12,-25],[-14,-26],[-16,-24]],C[0]);
+  p.poly([[-14,-22],[10,-22],[20,-23],[11,-24.5],[-13,-25]],C[2]);
+  p.line(-13,-25,11,-24.5,C[4]);p.line(11,-24,20,-23,C[3]);p.line(-13,-22,9,-22,C[1]);
+  p.rect(-11,-25,2,1,C[0]);
+  // a bar fresh from the forge, glowing, and the hammer
+  p.rect(-6,-28,9,2,RED[2]);p.line(-6,-28,2,-28,GOLD[4]);p.px(3,-27,RED[1]);p.glow(-2,-27,7,GOLD[3],.35);
+  p.beam(-12,-11,-18,-2,2,WOOD[3]);p.rect(-15,-14,5,4,C[0]);p.rect(-14,-13,3,2,C[3]);
 },{moving:false});
 
 function saw(p,x,y,r,C,t) {
