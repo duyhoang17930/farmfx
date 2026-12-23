@@ -24,7 +24,7 @@ function shaft(p,x,y,ex,ey,C=WOOD){p.beam(x,y,ex,ey,3,C[0]);p.line(x,y,ex,ey,C[2
 const S2=Math.SQRT1_2;
 function sword(p,id,C){
   const mat=id.split("-")[0], big=id==="greatsword", dagger=id==="dagger";
-  const L=dagger?13:big?31:25, w=big?3:dagger?1.7:mat==="stone"?2.6:2, g=big?6:dagger?3:mat==="golden"?5:4;
+  const L=dagger?18:big?36:31, w=big?3.4:dagger?2:mat==="stone"?3:2.5, g=big?7:dagger?4:mat==="golden"?6:5;
   const ox=big?-8:-6, oy=big?-6:-8;
   const at=(a,b)=>[ox+(a+b)*S2,oy+(b-a)*S2];
   const poly=(pts,c)=>p.poly(pts.map(([a,b])=>at(a,b)),c), line=(a0,b0,a1,b1,c)=>p.line(...at(a0,b0),...at(a1,b1),c);
@@ -45,28 +45,37 @@ function sword(p,id,C){
   else if(mat!=="stone"&&!dagger)line(2,0.3,L*0.65,0.3,C[1]);                           // the fuller
   // the crossguard square to the blade, a wrapped grip, a pommel
   const G=mat==="golden"||big||mat==="crystal"?GOLD:mat==="wooden"||mat==="stone"?WOOD:mat==="obsidian"?VIOLET:STEEL;
-  poly([[-0.6,-g],[1,-g],[1,g],[-0.6,g]],G[0]);line(0.2,-g+0.6,0.2,g-0.6,G[3]);line(0.2,-g+0.6,0.2,-1,G[4]);
-  if(mat==="golden")for(const k of[-1,1]){p.px(...at(1.4,k*g),G[3]);p.px(...at(2,k*(g-0.6)),G[2]);}
-  if(dagger)for(const k of[-1,1])p.px(...at(1.6,k*g),G[2]);
-  const gl=big?8:dagger?5:6;
-  poly([[-gl,-1.3],[-0.6,-1.3],[-0.6,1.3],[-gl,1.3]],WOOD[0]);line(-gl+0.5,-0.4,-1,-0.4,WOOD[2]);
-  for(let a=-gl+1;a<-1;a+=2)line(a,-1,a+1,1,WOOD[3]);
-  const [px,py]=at(-gl-1.4,0);round(p,px,py,1.8,1.8,G);
+  // the guard: outlined, its arms swept a little toward the point at the tips, a stone set where it meets the blade
+  const tipUp=mat==="golden"||mat==="obsidian"||big?1.6:0.8;
+  poly([[-1.6,-g-0.8],[1.2+tipUp,-g-1.2],[2.2,-g+1],[2.2,g-1],[1.2+tipUp,g+1.2],[-1.6,g+0.8]],G[0]);
+  poly([[-0.8,-g],[0.8+tipUp,-g-0.3],[1.4,-g+1.2],[1.4,g-1.2],[0.8+tipUp,g+0.3],[-0.8,g]],G[2]);
+  line(0,-g+0.2,0,-1.2,G[4]);line(0,1.2,0,g-0.4,G[3]);
+  const gem=mat==="golden"||big?RED:mat==="crystal"?WATER:mat==="obsidian"?VIOLET:null;
+  if(gem){round(p,...at(0.4,0),1.4,1.4,gem);p.px(...at(0.2,-0.5),gem[4]);}else p.px(...at(0.4,0),G[4]);
+  // the grip: a dark core wrapped with leather bands, the wraps catching light on the lit side
+  const gl=big?10:dagger?6:8, wrap=mat==="golden"||mat==="crystal"?RED:mat==="obsidian"?VIOLET:WOOD;
+  poly([[-gl,-1.9],[-1.2,-1.9],[-1.2,1.9],[-gl,1.9]],WOOD[0]);
+  poly([[-gl+0.6,-1.1],[-1.6,-1.1],[-1.6,1.1],[-gl+0.6,1.1]],wrap[1]);
+  for(let a=-gl+1.2;a<-1.6;a+=1.8){line(a,-1.1,a+0.9,1.1,wrap[3]);p.px(...at(a+0.1,-0.8),wrap[4]);}
+  // the pommel: a round cap with a rim light
+  const [px,py]=at(-gl-1.6,0);round(p,px,py,2.3,2.3,G);p.px(px-1,py-1,G[4]);
   if(mat==="golden"||big)p.px(px,py,RED[3]);
 }
 // a staff: a long shaft, and a head that says its element
 // draws through p, grown k times about (ax, ay): a staff head gets room for its detail at 1 px lines
 function around(p,ax,ay,k){
   const X=(x)=>ax+(x-ax)*k,Y=(y)=>ay+(y-ay)*k,P=(pts)=>pts.map(([x,y])=>[X(x),Y(y)]);
-  return {px:(x,y,c)=>p.px(X(x),Y(y),c),line:(x0,y0,x1,y1,c,a)=>p.line(X(x0),Y(y0),X(x1),Y(y1),c,a),
+  return {px:(x,y,c)=>p.px(X(x),Y(y),c),beam:(x0,y0,x1,y1,w,c)=>p.beam(X(x0),Y(y0),X(x1),Y(y1),w*k,c),line:(x0,y0,x1,y1,c,a)=>p.line(X(x0),Y(y0),X(x1),Y(y1),c,a),
     poly:(pts,c,a)=>p.poly(P(pts),c,a),polyline:(pts,c,a)=>p.polyline(P(pts),c,a),
     ellipse:(x,y,rx,ry,c,a)=>p.ellipse(X(x),Y(y),rx*k,ry*k,c,a),glow:(x,y,r,c,a)=>p.glow(X(x),Y(y),r*k,c,a),
     arc:(x,y,r,w,a0,a1,c,a)=>p.arc(X(x),Y(y),r*k,Math.max(1,w*k),a0,a1,c,a)};
 }
 function staff(q,id,C){
-  const wand=id==="magic-wand", hx=wand?3:5, hy=wand?-21:-22;
-  shaft(q,-9,1,hx,hy+(wand?2:4),wand?VIOLET:WOOD);
-  const p=around(q,hx,hy+3,wand?1.2:1.4);
+  const wand=id==="magic-wand", hx=wand?5:6, hy=wand?-23:-19;
+  const sx=wand?-8:-13, sy=wand?0:6;
+  q.beam(sx,sy,hx,hy+(wand?2:4),4,WOOD[0]);shaft(q,sx,sy,hx,hy+(wand?2:4),wand?VIOLET:WOOD);
+  if(!wand){q.beam(sx+4,sy-4.5,sx+6,sy-6.8,4.4,RED[1]);q.line(sx+3.6,sy-5,sx+5.6,sy-7.2,RED[3]);q.px(sx-0.5,sy+0.5,STEEL[3]);}
+  const p=around(q,hx,hy+3,wand?1.5:1.75);
   const orb=(x,y,r,c)=>{round(p,x,y,r,r,c);p.glow(x,y,r+4,c[3],0.3);};
   if(wand){
     p.line(hx-2,hy+5,hx,hy+3,GOLD[3]);
@@ -88,12 +97,13 @@ function staff(q,id,C){
     p.glow(hx,hy-3,9,C[4],0.25);
   }else if(id==="lightning-staff"){
     // a fork of two copper tines with a bolt crackling between them, a storm-gold stone at the throat
-    for(const k of[-1,1])p.polyline([[hx,hy+3],[hx+k*3.5,hy],[hx+k*3.5,hy-7],[hx+k*2.5,hy-8]],GOLD[1]);
+    for(const k of[-1,1]){const T=[[hx,hy+3],[hx+k*3.5,hy],[hx+k*3.5,hy-7],[hx+k*2.5,hy-8]];
+      for(let i=1;i<T.length;i++)p.beam(...T[i-1],...T[i],1.4,GOLD[0]);for(let i=1;i<T.length;i++)p.beam(...T[i-1],...T[i],0.7,GOLD[2]);}
     orb(hx,hy+1.5,2.2,C);
     p.polyline([[hx-2.5,hy-7],[hx+1,hy-5],[hx-1,hy-3.5],[hx+2.5,hy-2]],CREAM[4]);p.glow(hx,hy-5,7,GOLD[4],0.35);
   }else if(id==="poison-staff"){
     // a gnarled crook that curls over a sickly drop, a drip falling from it
-    p.polyline([[hx,hy+4],[hx+1,hy-1],[hx-1,hy-6],[hx-5,hy-7],[hx-7,hy-4],[hx-6,hy-1]],WOOD[1]);
+    {const T=[[hx,hy+4],[hx+1,hy-1],[hx-1,hy-6],[hx-5,hy-7],[hx-7,hy-4],[hx-6,hy-1]];for(let i=1;i<T.length;i++)p.beam(...T[i-1],...T[i],1.7,WOOD[0]);for(let i=1;i<T.length;i++)p.beam(...T[i-1],...T[i],0.9,WOOD[2]);}
     p.polyline([[hx+0.5,hy+3],[hx+0.5,hy-1],[hx-1.5,hy-5],[hx-5,hy-6]],WOOD[3]);
     for(const [lx,ly] of [[hx+1,hy-2],[hx-4,hy-7.5]])p.ellipse(lx,ly,1.4,0.8,LEAF[3]);
     orb(hx-4,hy-2,2.4,C);p.px(hx-4,hy+2,C[3]);p.px(hx-4,hy+4,C[2]);
@@ -112,7 +122,12 @@ export function weaponSprite(id){
     if(kind==="sword")sword(p,id,C);else if(kind==="pole"){
       shaft(p,-11,1,8,-28);
       if(id==="spear"){
-        p.poly([[4,-24],[6,-31],[15,-36],[12,-28],[8,-25]],C[1]);p.line(7,-31,14,-35,C[4]);
+        const at=(a,b)=>[6+(a+b)*S2,-25+(b-a)*S2],poly=(pts,c)=>p.poly(pts.map(([a,b])=>at(a,b)),c);
+        poly([[-1,-2.4],[3,-4],[9,-2.6],[15,0],[9,2.6],[3,4],[-1,2.4]],C[0]);
+        poly([[0,-1.6],[3,-3],[9,-1.8],[13.5,0],[0,0]],C[3]);poly([[0,0],[13.5,0],[9,1.8],[3,3],[0,1.6]],C[2]);
+        p.line(...at(1,-0.4),...at(12,-0.4),C[4]);
+        for(const a of[-2.5,-4])p.beam(...at(a,-2.2),...at(a,2.2),1.6,RED[2]);p.px(...at(-2.5,-1),RED[4]);
+        p.line(...at(-3,2),...at(-9,5),RED[3]);p.line(...at(-3,2),...at(-8,6.5),RED[2]);
       }else{
         // a double bit: two crescent blades either side of the haft, the edges ground bright, a spike on top
         const u=[0.55,-0.84],v=[0.84,0.55],c=[6,-25],at=(a,b)=>[c[0]+u[0]*a+v[0]*b,c[1]+u[1]*a+v[1]*b];
@@ -173,10 +188,21 @@ export function weaponSprite(id){
         p.ellipse(0,-16,1.6,1.6,RED[3]);p.px(-0.5,-16.6,RED[4]);
       }
     }else if(kind==="staff")staff(p,id,C);else if(kind==="arrow"){
-      p.line(-12,0,12,-23,WOOD[3]);p.line(-11,0,12,-22,WOOD[4]);
-      p.poly([[9,-23],[17,-27],[14,-19],[11,-22]],C[2]);p.line(10,-23,16,-26,C[4]);
-      p.line(-11,0,-11,-7,id==="arrow"?CREAM[3]:C[3]);p.line(-11,0,-4,2,id==="arrow"?CREAM[4]:C[4]);
-      if(id==="explosive-arrow"){p.ellipse(11,-21,3.4,2.7,C[1]);p.px(13,-23,GOLD[4]);}
+      // on the diagonal like the swords: a, along the shaft from nock to point; b, across it
+      const at=(a,b)=>[-13+(a+b)*S2,1+(b-a)*S2],poly=(pts,c)=>p.poly(pts.map(([a,b])=>at(a,b)),c),line=(a0,b0,a1,b1,c)=>p.line(...at(a0,b0),...at(a1,b1),c);
+      const head=id==="arrow"?STEEL:C, feather=id==="ice-arrow"?C:id==="explosive-arrow"?WOOD:[CREAM[1],CREAM[2],CREAM[3],CREAM[4],CREAM[4]];
+      p.beam(...at(1,0),...at(30,0),3,WOOD[0]);line(1,0,30,0,WOOD[3]);line(2,-0.6,29,-0.6,WOOD[4]);
+      // three vanes at the nock, a pair of binding wraps ahead of them
+      for(const k of[-1,1]){poly([[0.5,0],[1.2,k*2.9],[4,k*2.9],[12,k*1.4],[13,0]],WOOD[0]);poly([[1.6,k*0.6],[2,k*2],[4.2,k*2],[11,k*0.7]],feather[k<0?3:2]);
+        line(3,k*1.6,9,k*0.8,feather[k<0?4:1]);}
+      for(const a of[11.5,13])line(a,-1,a,1,RED[2]);
+      p.px(...at(0.4,0),WOOD[0]);
+      // a barbed head: outlined, one face lit, a ridge down the middle
+      poly([[27,-1.6],[27,-4.4],[36.5,0],[27,4.4],[27,1.6],[25,1.6],[25,-1.6]],WOOD[0]);
+      poly([[28,-1.2],[28,-3.2],[35,0],[28,0]],head[3]);poly([[28,0],[35,0],[28,3.2],[28,1.2]],head[2]);line(28.5,-2,34,-0.4,head[4]);
+      if(id==="fire-arrow"){for(const [a,b,r] of [[31,-3,2.4],[29,-4.5,1.6],[33,-2.5,1.4]])p.circle(...at(a,b),r,GOLD[3]);p.px(...at(31,-3),CREAM[4]);}
+      if(id==="ice-arrow")for(const [a,b] of [[30,-3.5],[33,3],[26,-3]])p.px(...at(a,b),C[4]);
+      if(id==="explosive-arrow"){round(p,...at(23,0),3.4,3.4,C);p.px(...at(22,-1.5),C[4]);line(23,-3.4,21,-5.5,GOLD[2]);p.px(...at(20.6,-6),GOLD[4]);}
     }else{
       // a boomerang: two broad arms meeting at a rounded elbow, painted bands near the tips
       const arms=[[[-1,-25],[-7,-15],[-13,-5]],[[-1,-25],[7,-21],[15,-15]]];
