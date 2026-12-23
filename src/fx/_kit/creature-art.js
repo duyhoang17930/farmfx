@@ -10,6 +10,8 @@ import { CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, wave } from "./art.
 
 const L = [-0.45, -0.62, 0.64];
 const BONE = CREAM, CAPE = [c$("#3a2236"), c$("#5e2f45"), c$("#8c3f52"), c$("#b85a62"), c$("#e48a7c")];
+const ZSHIRT = [c$("#22283a"), c$("#33405a"), c$("#4a5c78"), c$("#687c96"), c$("#90a2b8")];
+const MOSS = [c$("#1e2a1c"), c$("#2f4228"), c$("#465c34"), c$("#627842"), c$("#8a9a5a")];
 const GLOW = { red: c$("#ff6a4d"), gold: c$("#ffd75e"), ice: c$("#bff6ff"), green: c$("#d6f56a"), violet: c$("#e7a4ff") };
 
 /** The ramp step a point on a sphere gets: d 0 at the centre to 1 at the rim, a the angle round it. */
@@ -136,8 +138,21 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
     : demon ? [[-W - 3, top + 2], [-3, top - 1], [3, top - 1], [W + 3, top + 2], [W + 1.5, top + 5], [W - 3, tb - 2], [W - 3.5, tb], [-W + 3.5, tb], [-W + 3, tb - 2], [-W - 1.5, top + 5]]
     : [[-W, top], [W, top], [W - 1.5, tb - 3], [W - 3, tb], [-W + 3, tb], [-W + 1.5, tb - 3]];
   if (!wizard) panel(p, torso,
-    treant ? WOOD : golem ? body : knight ? STEEL : mummy ? BONE : bone ? [c$("#2b2532"), c$("#3f3646"), c$("#5b4e5a"), c$("#7a6a73"), c$("#a3929a")] : demon ? C : [c$("#2c2433"), c$("#4a3a44"), c$("#6a5150"), c$("#8c6c5c"), c$("#b2917a")], -W, W);
+    treant ? WOOD : golem ? body : knight ? STEEL : mummy ? BONE : bone ? [c$("#2b2532"), c$("#3f3646"), c$("#5b4e5a"), c$("#7a6a73"), c$("#a3929a")] : demon ? C : id === "zombie" ? ZSHIRT : id === "swamp-monster" ? MOSS : [c$("#2c2433"), c$("#4a3a44"), c$("#6a5150"), c$("#8c6c5c"), c$("#b2917a")], -W, W);
   else panel(p, [[-W, top], [W, top], [W + 1, top + 8], [-W - 1, top + 8]], body, -W, W, 3);
+  if (id === "zombie" && !back) {
+    // a shirt gone to rags: torn into tongues at the hem, a rip showing the grey skin, a row of stitches
+    for (let x = -W + 2.5; x < W - 2; x += 2.6) p.tri(x - 1, tb, x + 1, tb, x, tb - 2.4, skin[2]);
+    p.poly([[2, top + 3], [4.5, top + 4], [3.5, top + 7], [1.5, top + 6]], skin[2]); p.px(2.5, top + 5, skin[1]);
+    p.line(-4, top + 6, -1.5, top + 9, ZSHIRT[0]); for (let k = 0; k < 3; k++) p.line(-4.2 + k, top + 7.4 + k, -2.8 + k, top + 6.6 + k, CREAM[3]);
+    p.line(0, top, 0, top + 2, ZSHIRT[4]);
+  }
+  if (id === "swamp-monster") {
+    // a hulk of mud and moss: clumps on the shoulders, weed hanging in strands, a drip of water
+    for (const [mx, my, r] of [[-W + 1, top + 0.5, 3], [W - 1, top + 0.5, 3], [-2, top + 8, 2.2], [3, tb - 3, 2.4]]) blob(p, mx, my, r, r * 0.75, LEAF);
+    for (const x of [-W + 2, -1, 4, W - 2]) p.polyline([[x, top + 1], [x + 0.5, top + 6], [x - 0.5, tb + 2]], LEAF[1]);
+    p.px(-3, tb, WATER[4]); p.px(5, tb + 2, WATER[3]);
+  }
   if (bone && !back) {
     // a ribcage: curved ribs either side of the breastbone with dark gaps between, a spine, a pelvis
     for (let r = 0; r < 4; r++) for (const a of [-1, 1]) p.polyline([[a * 1, top + 2.5 + r * 2.2], [a * (W - 2), top + 2 + r * 2.4], [a * (W - 2.5), top + 3.5 + r * 2.4]], BONE[r & 1 ? 2 : 3]);
@@ -181,7 +196,7 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
     p.line(-W + 1, top + 1, W - 2, tb - 2, WOOD[1]); p.line(-W + 1.5, top + 1, W - 1.5, tb - 2, WOOD[3]); p.px(0.5, tb - 5, skin[1]);
     blob(p, 0, tb - 1.5, 1.8, 1.6, BONE); p.px(-0.6, tb - 1.8, c$("#1d1826")); p.px(0.6, tb - 1.8, c$("#1d1826"));
   }
-  if (!bone && !golem && !mummy && !treant && !wizard && !knight) { p.line(-W + 1, tb - 3, W - 1, tb - 3, WOOD[1]); p.px(0, tb - 3, GOLD[3]); }
+  if (!bone && !golem && !mummy && !treant && !wizard && !knight && id !== "swamp-monster") { p.line(-W + 1, tb - 3, W - 1, tb - 3, WOOD[1]); p.px(0, tb - 3, GOLD[3]); }
   // arms, held things
   for (const a of [-1, 1]) {
     const sx = a * (W + (demon ? 1.5 : -0.5)), reach = a === 1 ? beat * 5 : 0, hx2 = a * (W + (golem ? 4.5 : 3) + reach), hy2 = top + (golem ? 17 : 11) - beat * (golem ? 4 : 2) + step * a * 0.5;
@@ -195,7 +210,7 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
       blob(p, hx2, hy2 + 3, 1.6, 1.4, [c$("#2a2030"), c$("#5a4a68"), c$("#8a7c98"), c$("#b0a2bc"), c$("#d4c8dc")]);
     } else if (zombie && !back) limb(p, sx, top + 2, ex, ey, armW, armC, 2);
     else jointed(p, sx, top + 2, ex, ey, armW, armC, 2, a * (golem ? 1 : 1.6), bone);
-    if (zombie && !back) limb(p, ex, ey, ex + a * 1, ey + 6, 3, skin);
+    if (zombie && !back) { limb(p, ex, ey, a * (W - 2.5), top + 9.5, 3, skin); blob(p, a * (W - 2.5), top + 10.5, 2, 1.8, skin); for (const d of [-1, 0, 1]) p.px(a * (W - 2.5) + d, top + 12.2, skin[1]); }
     else if (golem) {
       blob(p, hx2, hy2, 4.6, 4.2, body);
       for (let k = -1; k <= 1; k++) p.line(hx2 + k * 1.6 - 0.5, hy2 + 1.5, hx2 + k * 1.6 + 0.5, hy2 + 3.2, body[0]); // knuckles
@@ -205,7 +220,7 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
       p.polyline([[sx + a * 1.5, top - 2], [sx + a * 0.3, top + 0.5], [sx + a * 1.8, top + 2.5]], armC[0]);
     }
     else if (treant) { for (const d of [-1, 0, 1]) p.line(hx2, hy2, hx2 + a * 2 + d * 2, hy2 + 3, WOOD[2]); blob(p, hx2 + a * 2, hy2 - 1, 2.2, 1.8, id.includes("corrupted") ? VIOLET : LEAF); }
-    else if (!wizard) blob(p, hx2, hy2, demon ? 2.4 : 1.8, demon ? 2.2 : 1.8, skin);
+    else if (!wizard && !(zombie && !back)) blob(p, hx2, hy2, demon ? 2.4 : 1.8, demon ? 2.2 : 1.8, skin);
     if (demon) for (const d of [-1, 0, 1]) p.line(hx2 + d * 1.2, hy2 + 1.5, hx2 + d * 1.6 + a * 0.4, hy2 + 3.5, CREAM[4]);
     if (golem && (crystal || ice)) {
       const x = sx, y = top - 1;
@@ -250,7 +265,7 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
     if (!back) { p.ellipse(hx, hy + 2, 4, 3, c$("#1a1422")); eyes(p, hx, hy + 2, side, body, GLOW.violet, 1.5); }
   } else {
     const hr = bone ? 6 : demon ? 5.2 : 6;
-    if (id.startsWith("goblin") || id === "zombie" || id === "swamp-monster" || demon === false && f === "folk")
+    if (id.startsWith("goblin") || demon === false && f === "folk" && id !== "zombie" && id !== "swamp-monster")
       for (const a of side ? [-side] : [-1, 1]) { p.tri(hx + a * 4, hy - 2, hx + a * 12, hy - 6, hx + a * 5, hy + 2, skin[1]); p.line(hx + a * 5, hy - 1, hx + a * 10, hy - 5, skin[3]); }
     if (demon) {
       for (const a of side ? [-side] : [-1, 1]) { p.tri(hx + a * 4, hy - 1, hx + a * 8.5, hy - 4, hx + a * 4.5, hy + 2, C[1]); p.line(hx + a * 5, hy - 0.5, hx + a * 7.5, hy - 3, C[3]); }
@@ -284,7 +299,23 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
         if (demon) p.line(hx - 2 + side * 2, hy + 3.5, hx + 2 + side * 2, hy + 3.5, c$("#2a1218"));
       }
     }
-    if (id === "swamp-monster") for (const a of [-1, 0, 1]) p.polyline([[hx + a * 4, hy - 5], [hx + a * 5, hy + 1], [hx + a * 4.5, hy + 8]], LEAF[1]);
+    if (id === "zombie") {
+      // lank dark hair, a split scalp, sunken sockets the glow sits in, a slack stitched mouth
+      for (const [x0, x1] of [[-5, -6], [-3, -4], [-1, -1.5], [2, 2.5], [4, 5.5]]) p.line(hx + x0, hy - 5, hx + x1, hy - 1, c$("#2a2230"));
+      p.ellipse(hx, hy - 5.2, 5, 1.6, c$("#2a2230"));
+      if (!back) {
+        p.line(hx + 1 + side, hy - 4, hx + 3 + side, hy - 2, skin[0]);
+        p.line(hx - 2 + side * 2, hy + 3.5, hx + 2 + side * 2, hy + 3.5, c$("#2a1a24"));
+        for (const k of [-1, 1]) p.px(hx + k + side * 2, hy + 3, CREAM[2]);
+      }
+    }
+    if (id === "swamp-monster") {
+      // weed matted over the head like wet hair, a lily pad stuck on top, strands hanging past the face
+      p.ellipse(hx, hy - 3.5, 6.5, 3.2, LEAF[1]); p.ellipse(hx - 1, hy - 4.5, 4.5, 1.8, LEAF[2]);
+      p.ellipse(hx + 2, hy - 7, 3.2, 1.2, LEAF[3]); p.tri(hx + 2, hy - 7, hx + 5, hy - 7.6, hx + 5, hy - 6.4, LEAF[1]);
+      for (const a of back ? [-2, -1, 0, 1, 2] : [-2, -1.2, 1.2, 2]) p.polyline([[hx + a * 2.6, hy - 3], [hx + a * 2.9, hy + 2], [hx + a * 2.5, hy + 7]], a % 2 ? LEAF[1] : LEAF[2]);
+      if (!back) p.ellipse(hx + side * 2, hy + 3.8, 2, 1, c$("#1a1a14"));
+    }
   }
   if (king && !id.includes("pharaoh")) crown(p, hx, hy - (golem ? 7 : 5), 5);
 }
@@ -569,10 +600,11 @@ function crawler(p, id, f, C, side, back, phase, step, wind, beat, bite, tails) 
     if (!back) eyes(p, 0, y - 1, side, C, null, 3);
     return;
   }
+  if (id === "scorpion") return scorpion(p, C, side, back, phase, step, beat);
   // legs: arachnids and crabs sprawl, beasts stand
   const legs = arach ? 4 : crab ? 3 : 2;
   // a spider: the head end (cephalothorax) nearest the way it faces, the abdomen behind it
-  const spider = f === "spider", ce = back ? [0, y - 6] : side ? [side * 4, y + 1] : [0, y + 1], ab = back ? [0, y + 1] : side ? [-side * 6, y - 4] : [0, y - 6];
+  const spider = f === "spider" && id !== "scorpion", ce = back ? [0, y - 6] : side ? [side * 4, y + 1] : [0, y + 1], ab = back ? [0, y + 1] : side ? [-side * 6, y - 4] : [0, y - 6];
   const nearLegs = [];
   if (spider) for (let n = 3; n >= 0; n--) for (const a of [-1, 1]) {
     // arched legs: up from the body to a knee held high, then down to a pointed foot; back pairs darker
@@ -605,8 +637,8 @@ function crawler(p, id, f, C, side, back, phase, step, wind, beat, bite, tails) 
       p.polyline([[sx, y + n * 1.2], [kx, ky], [fx, 0]], C[0]); p.polyline([[sx, y - 1 + n * 1.2], [kx, ky - 1]], C[3]);
     } else {
       const lx = a * (n ? 5 : 3.5), front = n === 0, sx = lx + (front ? 1 : -1) * step * a * 0.4;
-      limb(p, a * (n ? 5.5 : 4), y + 2, sx, -1, 3, C, 1);
-      p.rect(sx - 1.4, -1.6, 2.8, 1.6, id.includes("deer") || id.includes("donkey") || id.includes("boar") ? c$("#2a2030") : C[0]);
+      const lean = /wolf/.test(id); limb(p, a * (n ? 5.5 : 4) * (lean ? 0.8 : 1), y + 2, sx * (lean ? 0.8 : 1), -1, lean ? 2.2 : 3, C, lean ? 2 : 1);
+      p.rect(sx * (lean ? 0.8 : 1) - (lean ? 1.1 : 1.4), -1.6, lean ? 2.2 : 2.8, 1.6, id.includes("deer") || id.includes("donkey") || id.includes("boar") ? c$("#2a2030") : C[0]);
     }
   }
   if (crab) for (const a of [-1, 1]) { const ex = a * 13, ey = y - 4 - beat * 3; limb(p, a * 6, y - 1, ex, ey, 2.4, C); blob(p, ex + a, ey - 2, 3.5, 3, C); p.line(ex + a * 2, ey - 4, ex + a * 0.5, ey - 1, C[0]); }
@@ -617,7 +649,7 @@ function crawler(p, id, f, C, side, back, phase, step, wind, beat, bite, tails) 
     p.tri(3, y - 11 - beat * 2, 5, y - 11 - beat * 2, 1, y - 14 - beat * 2, CREAM[4]);
   }
   // tail behind the body
-  if (tails.has(id)) {
+  if (tails.has(id) && !/wolf/.test(id)) {
     const fox = id === "fox", sq = id === "squirrel", rac = id === "raccoon", bushy = fox || sq || rac || /wolf/.test(id);
     const tx = -side * 9 || -9, sw = Math.round(wave(phase) * 2);
     if (sq) { blob(p, tx * 0.9, y - 8 + sw, 5, 8, C); p.arc(tx * 0.9, y - 8 + sw, 4, 1, -2, 1, C[4]); }
@@ -671,6 +703,7 @@ function crawler(p, id, f, C, side, back, phase, step, wind, beat, bite, tails) 
     if (!back) eyes(p, side * 9, y, side, C, null, 1.5);
     return;
   }
+  if (wolf) return canine(p, id, C, side, back, y, bite);
   blob(p, -side * 2, y, 10, 7, C);
   if (wool) for (const [x, yy] of [[-6, -4], [0, -6], [6, -4], [-7, 1], [7, 1], [-3, 2], [3, 2]]) blob(p, x - side * 2, y + yy, 3.6, 3.2, CREAM);
   if (boar) for (let x = -5; x <= 5; x += 2) p.line(x - side * 2, y - 7, x - side * 2 + 1, y - 10, C[0]);
@@ -692,6 +725,99 @@ function crawler(p, id, f, C, side, back, phase, step, wind, beat, bite, tails) 
     else p.px(sx, hy + 2.5, c$("#1d1826"));
   }
   if (id === "angry-boar" && !back) p.line(hx - 4 + side * 2, hy - 3, hx - 1 + side * 2, hy - 2, c$("#1d1826")), p.line(hx + 4 + side * 2, hy - 3, hx + 1 + side * 2, hy - 2, c$("#1d1826"));
+}
+
+/** A scorpion: a low segmented body, two big pincers held forward, the tail arched over its back to a sting. */
+function scorpion(p, C, side, back, phase, step, beat) {
+  const y = -6 + step * 0.3, s = side, strike = beat;
+  const dark = c$("#1d1826");
+  // legs: four short pairs sprawled under the body, walking in alternate pairs
+  for (let n = 3; n >= 0; n--) for (const a of [-1, 1]) {
+    const lift = (n + (a > 0 ? 1 : 0)) % 2 * step, twitch = step ? 0 : Math.round(wave(phase, 2, n * 0.3 + (a > 0 ? 0.5 : 0)) * 0.6);
+    let sx, sy, kx, ky, fx, fy;
+    if (s) { const along = 1.5 - n, far = a !== s; sx = s * (1 - n * 2.2); sy = y + (far ? -1 : 0.5); kx = sx + s * along * 1.6 + (far ? -s : 0); ky = y - 4 + twitch - lift - (far ? 1 : 0); fx = sx + s * along * 3.2; fy = (far ? -1.5 : 0) - lift; }
+    else { const k = back ? 3 - n : n; sx = a * 4; sy = y + 2 - k * 2.2; kx = a * (8.5 + k * 0.6); ky = sy - 3.5 + twitch - lift; fx = a * (10 + k * 1.2); fy = -k * 1.4 - lift; }
+    const tone = s ? (a === s ? 2 : 1) : 1;
+    if (s) { limb(p, sx, sy, kx, ky, 1.2, C, tone); limb(p, kx, ky, fx, fy, 0.9, C, tone); }
+    else { p.polyline([[sx, sy], [kx, ky], [fx, fy]], C[0]); p.px(kx, ky - 1, C[3]); }
+  }
+  // the tail: a chain of shrinking segments to a bulb and a curved sting, swung forward on the attack
+  const T = s ? [[-s * 8, y], [-s * 11, y - 4], [-s * 11.5, y - 9], [-s * 9, y - 13], [-s * 5 + s * strike * 4, y - 15 + strike * 2]]
+    : back ? [[0, y + 4], [0, y + 1], [0, y - 3], [0, y - 7.5], [0, y - 11 + strike * 3]]
+      : [[0, y - 8], [0, y - 11.5], [0, y - 15], [0.5, y - 18], [1, y - 20 + strike * 4]];
+  const tail = () => {
+    for (let i = 0; i < T.length - 1; i++) { blob(p, T[i][0], T[i][1], 3 - i * 0.25, 2.6 - i * 0.2, C); p.arc(T[i][0], T[i][1], 2.2 - i * 0.2, 0.7, 0.3, Math.PI - 0.3, C[0]); }
+    const [bx, by] = T[T.length - 1];
+    blob(p, bx, by, 2.4, 2.2, [C[0], RED[1], RED[2], RED[3], C[4]]);
+    const dir = s || 1, tip = s ? [bx + s * 3, by + 2.5] : [bx + 0.5, by + 3.2];
+    p.polyline([[bx + dir * 1.5, by + 0.5], [tip[0] - dir * 0.6, tip[1] - 1], tip], CREAM[4]); p.px(tip[0], tip[1], dark);
+  };
+  const pincers = () => {
+    for (const a of s ? [-s, s] : [-1, 1]) {
+      const far = s && a !== s, sh = far ? -1.5 : 0;
+      let ax, ay, ex, ey, cx, cy, dx, dy;
+      if (s) { ax = s * 5; ay = y + 1 + sh; ex = s * 9; ey = y - 1 + sh; cx = s * 12 + (far ? -s : 0); cy = y + sh; dx = s; dy = 0; }
+      else if (back) { ax = a * 3; ay = y - 5; ex = a * 7.5; ey = y - 7; cx = a * 8; cy = y - 11; dx = 0; dy = -1; }
+      else { ax = a * 3.5; ay = y + 2.5; ex = a * 9; ey = y; cx = a * 11.5; cy = y + 3; dx = 0; dy = 1; }
+      const tone = far ? 1 : 2;
+      limb(p, ax, ay, ex, ey, 2, C, tone); limb(p, ex, ey, cx, cy, 1.8, C, tone);
+      p.ellipse(cx, cy, 3.6, 3.1, C[0]); blob(p, cx, cy, 3.1, 2.6, far ? [C[0], C[0], C[1], C[2], C[3]] : C);
+      // two fingers: the fixed one outside, the moving one inside, open while it idles, snapping shut on the attack
+      const open = strike ? 0.4 : 1.2, ox = dy ? a : 0, oy = dx ? -1 : 0;
+      const fx = cx + dx * 2.2, fy = cy + dy * 2.2;
+      p.polyline([[fx + ox * 1.2 + oy * 0, fy + oy * 1.2], [fx + dx * 2 + ox * open, fy + dy * 2 + oy * open]], C[1]);
+      p.polyline([[fx - ox * 1, fy - oy * 1], [fx + dx * 2 - ox * open * 0.6, fy + dy * 2 - oy * open * 0.6]], C[3]);
+    }
+  };
+  // body segments, head end first toward the viewer
+  const segs = s ? [0, 1, 2, 3, 4].map((i) => [s * (4 - i * 2.8), y]) : back ? [0, 1, 2, 3, 4].map((i) => [0, y - 6 + i * 2.3]) : [0, 1, 2, 3, 4].map((i) => [0, y + 2 - i * 2.3]);
+  const body = () => {
+    for (let i = segs.length - 1; i >= 0; i--) { const [x, yy] = segs[i], r = i ? 5.6 - i * 0.35 : 4.8; blob(p, x, yy, s ? 3 : r, s ? 3.4 - i * 0.15 : 2.6, C, 0.1); if (i) s ? p.line(x + s * 1.4, yy - 2.6, x + s * 1.4, yy + 1.5, C[0]) : p.line(x - r + 1, yy + 1.6, x + r - 1, yy + 1.6, C[0]); }
+    const [hx, hy] = segs[0];
+    if (!back) { if (s) glowEye(p, hx + s * 1.5, hy - 1.5, GLOW.red); else for (const a of [-1, 1]) glowEye(p, hx + a * 1.3, hy - 1, GLOW.red); }
+  };
+  if (back) { pincers(); body(); tail(); }
+  else if (s) { tail(); body(); pincers(); }
+  else { tail(); body(); pincers(); }
+}
+
+/** A wolf: lean and deep-chested, a ruff at the neck, a long muzzle, tall pointed ears, a bushy tail. */
+function canine(p, id, C, side, back, y, bite) {
+  const s = side, snow = id.includes("snow"), dark = c$("#1d1826"), eyeC = snow ? GLOW.ice : GLOW.gold;
+  const ruff = (cx, cy, w) => { for (let k = -w; k <= w; k += 1.6) p.tri(cx + k - 1, cy, cx + k + 1, cy, cx + k + (s ? -s * 0.6 : 0), cy + 2.4, C[3]); };
+  if (s) {
+    // the brush tail hangs from the rump in a curve, paler at the tip
+    p.polyline([[-s * 7, y - 3], [-s * 10, y - 1], [-s * 11, y + 3]], C[1]);
+    blob(p, -s * 10.5, y + 1, 2.4, 3.6, C); p.ellipse(-s * 11, y + 3.6, 1.4, 1.2, C[4]);
+    // side-on: a long body, the chest deeper than the tucked loin, the head held forward of the shoulders
+    p.poly([[s * 6, y - 4], [s * 7, y + 3], [s * 1, y + 3.5], [-s * 6, y + 1.5], [-s * 8, y - 2], [-s * 6, y - 4.5], [0, y - 5]], C[2]);
+    blob(p, s * 4, y - 0.5, 5, 4.6, C, 0.1); blob(p, -s * 5, y - 1.5, 4, 3.4, C, 0.1);
+    p.line(-s * 6, y - 4.5, s * 5, y - 5, C[3]); p.line(-s * 3, y + 2.5, s * 2, y + 3, C[1]);
+    const hx = s * 9, hy = y - 7 + bite;
+    ruff(s * 6, y - 5, 2.4);
+    p.tri(hx - s * 4, hy - 1.5, hx + s * 0.5, hy - 3, hx - s * 1.8, hy - 11, C[1]); p.tri(hx - s * 2.8, hy - 3, hx - s * 0.6, hy - 3.6, hx - s * 1.9, hy - 8.5, C[3]);
+    blob(p, hx, hy, 4.6, 4, C, 0.1);
+    p.poly([[hx + s * 2, hy - 1.5], [hx + s * 7, hy + 0.5], [hx + s * 7, hy + 2], [hx + s * 2, hy + 3]], C[2]); p.line(hx + s * 2, hy - 1.5, hx + s * 7, hy + 0.5, C[3]);
+    p.px(hx + s * 7, hy + 0.5, dark); p.line(hx + s * 3, hy + 2.4, hx + s * 6, hy + 2 + bite, C[0]);
+    if (bite) p.px(hx + s * 5, hy + 2.8, CREAM[4]);
+    glowEye(p, hx + s * 1.5, hy - 0.5, eyeC); p.px(hx + s * 0.5, hy - 1.5, C[0]);
+    return;
+  }
+  // facing us or away: a deep chest and the shoulders, hindquarters peeking behind, the tail tip over one haunch
+  blob(p, back ? 3 : -6, y - 3, 2.6, 3.4, C); p.ellipse(back ? 3.5 : -6.5, y - 5.5, 1.4, 1.2, C[4]);
+  blob(p, 0, y - 3, 6.5, 5, C, 0.1);
+  blob(p, 0, y + 0.5, 5.2, 5.5, C, 0.1);
+  const hx = 0, hy = y - 8 + bite;
+  for (const a of [-1, 1]) { p.tri(hx + a * 0.8, hy - 3, hx + a * 6, hy - 1.5, hx + a * 4.6, hy - 11.5, C[1]); p.tri(hx + a * 2.2, hy - 4, hx + a * 4.8, hy - 3.5, hx + a * 4.3, hy - 9, back ? C[2] : C[3]); }
+  if (back) { blob(p, hx, hy, 5.4, 4.6, C); ruff(0, y - 4, 5); return; }
+  ruff(0, y - 3.5, 5.5);
+  blob(p, hx, hy, 5.4, 4.6, C, 0.1);
+  for (const a of [-1, 1]) p.tri(hx + a * 4.8, hy, hx + a * 6.2, hy + 1.5, hx + a * 4, hy + 2.5, C[2]); // cheek fur
+  // the muzzle toward us: a paler bridge, a dark nose, the jaw below
+  p.poly([[hx - 2, hy - 1], [hx + 2, hy - 1], [hx + 2.4, hy + 3.5], [hx - 2.4, hy + 3.5]], C[3]); p.line(hx, hy - 1, hx, hy + 2, C[4]);
+  p.ellipse(hx, hy + 3.2, 1.4, 0.9, dark);
+  p.line(hx - 1.5, hy + 5 + bite, hx + 1.5, hy + 5 + bite, C[0]); if (bite) { p.px(hx - 1, hy + 4.4, CREAM[4]); p.px(hx + 1, hy + 4.4, CREAM[4]); }
+  for (const a of [-1, 1]) { glowEye(p, hx + a * 2.6, hy - 0.5, eyeC); p.line(hx + a * 1.5, hy - 2, hx + a * 3.6, hy - 1.4, C[0]); }
 }
 
 /** Draw one creature, feet at (0, 0). spec: { family, palette }, C its ramp, the rest its pose this frame. */
