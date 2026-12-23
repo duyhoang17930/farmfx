@@ -324,12 +324,22 @@ function nature(p, id, C, t) {
     // statue: a robed figure holding up a torch, on a stepped plinth
     front(p, -12, 0, 24, 5, STONE, 2); topFace(p, -12, -5, 24, 3, STONE, 3);
     front(p, -8, -7, 16, 7, STONE, 2);
-    p.poly([[-6, -14], [6, -14], [5, -34], [-4, -34]], STONE[2]); p.poly([[-6, -14], [-1, -14], [-1, -34], [-4, -34]], STONE[3]);
-    p.polyline([[-6, -14], [-4, -34], [5, -34], [6, -14]], STONE[0]);
-    for (const x of [-3, 0, 3]) p.line(x, -30, x, -15, STONE[1]);
-    round(p, 0, -38, 4, 4.3, STONE);
-    p.line(4, -33, 8, -44, STONE[1]); p.line(5, -33, 9, -44, STONE[3]); p.poly([[6, -45], [11, -45], [10, -48], [7, -48]], STONE[2]);
-    p.px(8, -50, GOLD[4]); p.glow(8, -50, 6, GOLD[4], 0.3);
+    // the robe flares from the shoulders to the plinth, folds falling straight; lit from the left
+    const robe = [[-8, -14], [8, -14], [6, -24], [5, -32], [-5, -32], [-6, -24]];
+    p.poly(robe, STONE[2]); p.poly([[-8, -14], [-2, -14], [-2, -32], [-5, -32], [-6, -24]], STONE[3]);
+    for (const x of [-4, 0, 3, 6]) p.line(x, -26, x + (x > 0 ? 0.5 : -0.5), -15, STONE[1]);
+    p.polyline([...robe, robe[0]], STONE[0]);
+    // one arm hugs a book to the chest, the other raises a torch high
+    p.poly([[-6, -30], [-1, -26], [-2, -23], [-7, -27]], STONE[2]); p.rect(-4, -27, 5, 4, STONE[1]); p.line(-4, -27, 0, -27, STONE[4]);
+    p.beam(4, -31, 7, -40, 3, STONE[2]); p.line(4, -31, 6, -40, STONE[3]);
+    p.poly([[5, -41], [9, -41], [8, -44], [6, -44]], STONE[1]); p.line(6, -44, 8, -44, STONE[3]);
+    p.poly([[6, -45], [8, -49], [9, -45]], GOLD[3]); p.px(7.5, -46, GOLD[4]); p.glow(7.5, -46, 6, GOLD[4], 0.35);
+    // the head, a laurel round the brow
+    round(p, 0, -36, 3.6, 3.8, STONE);
+    for (const x of [-3, -1.5, 1.5, 3]) p.px(x, -38.5, LEAF[2]);
+    // a bronze plaque on the plinth, moss creeping up its foot
+    p.rect(-4, -5, 8, 3, GOLD[1]); p.line(-3, -4, 3, -4, GOLD[3]);
+    p.ellipse(-9, -1, 3, 1, LEAF[2]); p.px(-10, -2, LEAF[3]);
     p.ellipse(-2, -9, 3, 1, LEAF[2]); p.px(-4, -9, LEAF[4]);
   }
 }
