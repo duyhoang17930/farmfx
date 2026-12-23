@@ -20,15 +20,43 @@ const specs={
   "treasure-detector":["A detector with a search coil and signal display.","detector"],
 };
 const moving=new Set(["compass","drill","chainsaw","jackhammer","spray","detector","bait"]);
-function shaft(p,x=-12,y=0,x1=1,y1=-22){p.beam(x,y,x1,y1,4,WOOD[0]);p.line(x-1,y-1,x1-1,y1-1,WOOD[4]);}
+function shaft(p,x=-12,y=0,x1=1,y1=-22){p.beam(x,y,x1,y1,4,WOOD[0]);p.beam(x,y,x1,y1,2,WOOD[2]);p.line(x-0.6,y-0.8,x1-0.6,y1-0.8,WOOD[4]);p.px(x,y,WOOD[1]);}
+// an outlined crescent between an outer and an inner arc about (cx, cy): sickle and hook blades
+function crescent(p,cx,cy,R,r,dx,dy,a0,a1,C){
+  const n=14,out=[],inn=[];
+  for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;out.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R]);inn.push([cx+dx+Math.cos(a)*r,cy+dy+Math.sin(a)*r]);}
+  const pts=[...out,...inn.reverse()];
+  p.poly(pts.map(([x,y])=>[x+(x-cx)*0.08,y+(y-cy)*0.08]),C[0]);p.poly(pts,C[2]);
+  p.polyline(out.slice(1,-2),C[3]);p.polyline(inn.slice(2,-1),C[4]);
+}
 function drawTool(p,kind,C,phase,gold){
   const swing=wave(phase);
   switch(kind){
-    case "hoe":shaft(p);p.poly([[-1,-25],[9,-25],[13,-22],[11,-18],[-1,-20]],C[1]);p.line(-1,-24,11,-22,C[4]);break;
-    case "hook":shaft(p,-9,1,0,-17);p.arc(1,-18,10,3,-2.9,0.45,C[2]);p.arc(1,-18,9,1,-2.9,-0.7,C[4]);break;
+    case "hoe":{
+      // a long haft, an iron collar, a neck bending forward and a broad flat blade hanging edge-down
+      shaft(p,-13,4,2,-25);
+      p.rect(-1,-29,6,6,C[0]);p.rect(0,-28,4,4,C[2]);p.line(0,-28,3,-28,C[4]);
+      p.beam(4,-26,10,-26,3,C[0]);p.line(5,-27,10,-27,C[3]);
+      p.poly([[8,-29],[16,-29],[17,-27],[17,-13],[15,-12],[8,-14]],C[0]);
+      p.poly([[9,-28],[15,-28],[16,-26],[16,-14],[9,-15]],C[2]);p.poly([[9,-28],[12,-28],[12,-14.5],[9,-15]],C[3]);
+      p.line(9,-15,15,-13.5,C[4]);p.line(10,-27,15,-27,C[4]);p.px(13,-24,C[1]);
+      break;
+    }
+    case "hook":{
+      // a sickle: a short turned handle with a brass ferrule, the blade sweeping round in a crescent, edge inside
+      shaft(p,-11,4,-3,-8);p.beam(-4,-7,-2,-10,4.4,GOLD[0]);p.line(-4,-8,-2,-10,GOLD[3]);
+      crescent(p,5,-15,11,8.6,1.2,1.6,-3.3,0.55,C);
+      p.px(-6,-19,C[4]);break;
+    }
     case "scissors":
-      for(const a of [-1,1]){p.ring(a*6,-4,5,1.9,RED[2]);p.beam(a*4,-9,-a*6,-25,4,C[2]);p.line(a*3,-10,-a*5,-25,C[4]);}
-      p.circle(0,-15,2,C[1]);break;
+      // shears: two long tapering blades crossing at a pivot, looped red grips below
+      for(const a of [-1,1]){
+        p.ring(a*6,-3,5,2.6,RED[0]);p.ring(a*6,-3,4.4,1.4,RED[2]);p.arc(a*6,-3,4.4,1,Math.PI*1.1,Math.PI*1.6,RED[4]);
+        p.beam(a*3,-8,0,-15,3,RED[0]);
+        p.beam(a*1,-14,-a*6,-27,5,C[0]);p.beam(a*1,-14,-a*6,-27,3,a<0?C[3]:C[2]);
+        p.poly([[-a*4.5,-28],[-a*8.5,-30.5],[-a*7.5,-25.5]],C[0]);p.line(-a*0.5,-16,-a*6,-26.5,C[4]);p.px(-a*7.5,-29,C[3]);
+      }
+      round(p,0,-15,2.2,2.2,STEEL);p.px(0,-15,STEEL[4]);break;
     case "bucket":p.arc(0,-17,9,2,Math.PI,Math.PI*2,C[2]);p.poly([[-10,-17],[10,-17],[7,0],[-7,0]],C[1]);
       p.line(-7,-14,-5,-1,C[3]);p.ellipse(0,-17,10,3.5,C[3]);p.ellipse(0,-17,8,2.3,CREAM[4]);break;
     case "net":
@@ -53,8 +81,19 @@ function drawTool(p,kind,C,phase,gold){
       p.circle(0,-13,1.3,C[2]);p.px(0,-13,C[4]);
       p.line(-7,-20,-4,-22,CREAM[4]);break;
     }
-    case "grapple":p.ring(-4,-8,10,2.6,WOOD[3]);p.ring(-4,-8,7,1.4,GOLD[2]);
-      p.beam(-2,-10,8,-23,4,C[2]);p.arc(8,-22,7,1.8,0.2,2.9,C[4]);break;
+    case "grapple":{
+      // a coil of rope, and a shank with an eye rising to three outlined, barbed flukes
+      for(const [r,c] of [[11,WOOD[1]],[8.5,WOOD[2]],[6,WOOD[1]]]){p.ellipse(-5,-3,r,r*0.45,WOOD[0]);p.ellipse(-5,-3,r-1.2,r*0.45-1,c);}
+      p.ellipse(-5,-3,4.5,1.6,WOOD[0]);for(let x=-14;x<5;x+=3)p.px(x,-5,WOOD[3]);
+      p.polyline([[1,-4],[3,-9],[2,-12]],WOOD[3]);
+      p.ring(2,-13,2.4,1.4,C[1]);
+      p.beam(2,-15,8,-26,3.6,C[0]);p.beam(2,-15,8,-26,1.8,C[2]);p.line(2,-16,7,-25,C[4]);
+      for(const [ex,ey,bx,by] of [[1,-23,3,-21],[15,-27,13,-24],[9,-33,8,-30]]){
+        p.beam(8,-26,ex,ey,4.6,C[0]);p.beam(8,-26,ex,ey,2.6,C[2]);p.line(8,-27,ex,ey-1,C[4]);
+        p.poly([[ex+(ex-8)*0.2,ey+(ey+26)*0.2],[bx-1,by-1],[bx+1,by+1]],C[0]);p.px(ex,ey,C[4]);
+      }
+      round(p,8,-26,2.4,2.4,C);break;
+    }
     case "drill":{
       // a pistol drill: grip and battery below, the motor body, a chuck and a spiral bit that turns
       const DK=DARK;
@@ -123,8 +162,19 @@ function drawTool(p,kind,C,phase,gold){
       if(gold)p.circle(0,-17,1.5,RED[3]),p.px(-0.5,-17.5,CREAM[4]);
       break;
     }
-    case "pipe":p.beam(-9,-2,-9,-13,8,C[1]);p.beam(-9,-13,9,-13,8,C[2]);
-      p.line(-11,-11,-11,-3,C[4]);p.ellipse(10,-13,3,5,C[3]);p.ellipse(10,-13,1.5,3,C[0]);p.ring(-3,-21,5,1.6,RED[3]);break;
+    case "pipe":{
+      // a steel elbow on a flange, bolted collars at the joints, a red hand-wheel valve on top
+      p.rect(-15,-2,12,3,C[0]);p.rect(-14,-2,10,2,C[2]);
+      p.beam(-9,-2,-9,-13,9,C[0]);p.beam(-9,-2,-9,-13,7,C[2]);p.line(-12,-12,-12,-2,C[4]);p.line(-6,-11,-6,-2,C[1]);
+      p.beam(-9,-13,11,-13,9,C[0]);p.beam(-9,-13,11,-13,7,C[2]);p.line(-8,-16,11,-16,C[4]);p.line(-6,-10,11,-10,C[1]);
+      p.circle(-9,-13,4.5,C[2]);p.px(-11,-15,C[4]);
+      for(const x of [2,12]){p.rect(x-1.5,-18,3,10,C[0]);p.rect(x-0.5,-17,1,8,C[3]);p.px(x,-17,C[4]);p.px(x,-10,C[1]);}
+      p.ellipse(13,-13,1.6,3.4,C[0]);
+      p.rect(-4,-22,3,6,C[0]);p.rect(-3,-21,1,5,C[3]);
+      p.ring(-2.5,-23,5,1.8,RED[1]);p.ring(-2.5,-23,5,0.8,RED[3]);p.line(-7,-23,2,-23,RED[2]);p.line(-2.5,-26,-2.5,-20,RED[2]);
+      round(p,-2.5,-23,1.4,1.2,RED);p.px(-5,-26,RED[4]);
+      break;
+    }
     case "pack":backpack(p,"leather",C);break;
     case "bait":{
       // an open tin of bait: soil inside, two pink worms rearing out and wriggling, their saddles banded darker
@@ -141,9 +191,28 @@ function drawTool(p,kind,C,phase,gold){
       p.text?.("BAIT",0,-4,STEEL[0],{font:"mini",align:"center"});
       break;
     }
-    case "hook-wire":p.line(4,-27,4,-10,C[4]);p.arc(-2,-10,6,2,0,3.45,C[3]);p.px(-8,-13,C[4]);p.ring(4,-27,2,1,C[2]);break;
-    case "detector":shaft(p,0,-3,6,-26);p.ellipse(-3,-2,11,4,C[0]);p.ellipse(-3,-2,9,2.7,C[3]);
-      p.rect(2,-29,9,7,C[1]);p.rect(4,-28,4,3,LEAF[2+Number(swing>0)]);break;
+    case "hook-wire":{
+      // a fish hook: a line tied to the eye, a long shank, a round bend and a barbed point turned back up
+      p.line(4,-33,4,-27,CREAM[3]);p.ring(4,-25,2.2,1.4,C[0]);p.ring(4,-25,2.2,0.7,C[3]);
+      p.beam(4,-23,4,-8,2.6,C[0]);p.line(4,-23,4,-8,C[3]);p.line(3,-22,3,-9,C[4]);
+      p.arc(-2,-8,6,2.6,-0.1,Math.PI+0.15,C[0]);p.arc(-2,-8,6,1,-0.1,Math.PI+0.15,C[3]);p.arc(-2,-8,5.5,1,0.4,1.8,C[4]);
+      p.beam(-8,-8,-8,-15,2.6,C[0]);p.line(-8,-8,-8,-15,C[3]);
+      p.poly([[-9,-17],[-8,-20],[-5,-14],[-7,-15]],C[0]);p.poly([[-8.4,-17],[-8,-19],[-6,-15]],C[3]);
+      p.px(-8,-19,C[4]);break;
+    }
+    case "detector":{
+      // a metal detector: the search coil low on a jointed stem, a control box with a blinking dial, an arm cuff
+      p.beam(-1,-4,4,-18,3.4,STEEL[0]);p.line(-1,-5,4,-18,STEEL[3]);
+      p.beam(4,-18,8,-31,3.4,DARK[0]);p.line(4,-19,8,-31,DARK[3]);p.rect(3,-20,3,3,DARK[1]);
+      p.ellipse(-3,-1,12,4.2,DARK[0]);p.ellipse(-3,-1,10.6,3,C[2]);p.ellipse(-3,-1.4,7,1.6,DARK[1]);
+      p.line(-12,-2,-4,-4,C[4]);p.rect(-2,-4,3,3,DARK[0]);
+      p.rect(6,-26,11,8,DARK[0]);p.rect(7,-25,9,6,DARK[2]);p.line(7,-25,15,-25,DARK[3]);
+      const blink=swing>0;p.rect(8,-24,5,3,blink?LEAF[3]:LEAF[1]);p.px(9,-24,LEAF[4]);
+      p.circle(14.5,-22.5,1.2,RED[blink?3:1]);
+      p.arc(8,-32,4,2,Math.PI*0.9,Math.PI*1.9,DARK[0]);p.arc(8,-32,4,1,Math.PI,Math.PI*1.8,DARK[3]);
+      if(blink)for(const [x,y] of [[-15,-7],[9,-6],[-3,-8]])p.px(x,y,GOLD[4]);
+      break;
+    }
   }
 }
 export function extraTool(id){

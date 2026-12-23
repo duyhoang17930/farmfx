@@ -99,9 +99,25 @@ export const tools = {
   },
 };
 
+// draws through p grown k times about the origin: shapes and stroke widths scale, single-pixel lines and dots stay
+// one pixel, so a small icon is enlarged without its highlights going blocky
+function grown(p,k){
+  const P=(pts)=>pts.map(([x,y])=>[x*k,y*k]);
+  const wrap={
+    poly:(pts,c,a)=>p.poly(P(pts),c,a),polyline:(pts,c,a)=>p.polyline(P(pts),c,a),
+    beam:(x0,y0,x1,y1,w,c,a)=>p.beam(x0*k,y0*k,x1*k,y1*k,w*k,c,a),line:(x0,y0,x1,y1,c,a)=>p.line(x0*k,y0*k,x1*k,y1*k,c,a),
+    px:(x,y,c,a)=>p.px(x*k,y*k,c,a),dot:(x,y,c,a)=>p.dot(x*k,y*k,c,a),rect:(x,y,w,h,c,a)=>p.rect(x*k,y*k,w*k,h*k,c,a),
+    ellipse:(x,y,rx,ry,c,a)=>p.ellipse(x*k,y*k,rx*k,ry*k,c,a),circle:(x,y,r,c,a)=>p.circle(x*k,y*k,r*k,c,a),
+    glow:(x,y,r,c,a)=>p.glow(x*k,y*k,r*k,c,a),arc:(x,y,r,w,a0,a1,c,a)=>p.arc(x*k,y*k,r*k,w*k,a0,a1,c,a),
+    ring:(x,y,r,w,c,a)=>p.ring(x*k,y*k,r*k,w*k,c,a),text:(s,x,y,c,o)=>p.text?.(s,x*k,y*k,c,o),
+  };
+  return new Proxy(p,{get:(t,n)=>wrap[n]??(typeof t[n]==="function"?t[n].bind(t):t[n])});
+}
+// hand tools are drawn on a 32 px grid and shown grown onto the 48 px canvas the newer tools use, so the whole
+// tool shelf reads at one size; the scarecrow keeps its own field sprite
 export function equipment(id,name,desc,palette,field=false){
-  const size=field?[48,48]:[32,32];
-  return asset({name,desc,tags:["equipment",id],size,origin:[size[0]/2,field?38:27],palette,bg:field?"field":"dark",
+  const size=field?[48,48]:[48,48], k=field?1:1.4;
+  return asset({name,desc,tags:["equipment",id],size,origin:[24,field?38:38],palette,bg:field?"field":"dark",
     options:toolTiers.has(id)?{tier:0}:{}},
-    (p,ph,C,o)=>{if(field)groundShadow(p,0,0,8,2.5);tools[id](p,toolColors(C,o.tier),ph);});
+    (p,ph,C,o)=>{if(field)groundShadow(p,0,0,8,2.5);tools[id](k===1?p:grown(p,k),toolColors(C,o.tier),ph);});
 }
