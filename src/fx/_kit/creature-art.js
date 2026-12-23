@@ -329,8 +329,19 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
       else if (id === "desert-pharaoh") { blob(p, hx, hy + 1, 4.5, 4.8, GOLD); for (const s2 of side ? [side] : [-1, 1]) { p.line(hx + s2 * 2.5 - 1 + side, hy, hx + s2 * 2.5 + 1 + side, hy, c$("#1d1826")); glowEye(p, hx + s2 * 2.5 + side, hy, GLOW.ice); } p.line(hx - 1 + side, hy + 4, hx + 1 + side, hy + 4, GOLD[1]); p.rect(hx - 0.5 + side, hy + 5, 1, 3, WATER[1]); }
       else if (mummy) glowEye(p, hx + 2 + side * 2, hy, GLOW.gold);
       else if (!knight || id.includes("skeleton")) {
-        eyes(p, hx, hy, side, skin, demon ? GLOW.gold : id === "zombie" || id === "swamp-monster" ? GLOW.green : null, 2.5);
-        if (id.startsWith("goblin")) { p.px(hx + side * 3, hy + 2, skin[1]); p.px(hx - 2 + side * 2, hy + 4, CREAM[4]); p.px(hx + 2 + side * 2, hy + 4, CREAM[4]); }
+        if (id.startsWith("goblin")) {
+          // a goblin's face: beady yellow eyes under a scowling brow, a long hooked nose, a wide grin full of teeth
+          const ink = c$("#1d1826"), o = side * 2;
+          for (const sd of side ? [side] : [-1, 1]) {
+            const ex = hx + sd * 2.6 + o;
+            p.rect(ex - 1, hy - 1, 2.2, 2, c$("#f2d65a")); p.px(ex + (sd > 0 ? -0.2 : 0.4), hy - 0.4, ink);
+            p.line(ex - sd * 1.4, hy - 1.4, ex + sd * 1.8, hy - 2.8, skin[0]);
+          }
+          p.poly([[hx + o - 1, hy - 0.5], [hx + o + 1, hy - 0.5], [hx + o + 1.2 + side * 2, hy + 3], [hx + o - 1.2 + side * 1.5, hy + 3]], skin[3]);
+          p.line(hx + o + 1, hy, hx + o + 1.2 + side * 2, hy + 3, skin[1]); p.px(hx + o + side * 2, hy + 3, skin[1]);
+          p.line(hx + o - 3.2, hy + 4, hx + o + 3.2, hy + 4, ink); p.px(hx + o - 3.6, hy + 3.4, ink); p.px(hx + o + 3.6, hy + 3.4, ink);
+          for (const dx of [-2.4, -0.8, 0.8, 2.4]) p.px(hx + o + dx, hy + 4.6, CREAM[4]);
+        } else eyes(p, hx, hy, side, skin, demon ? GLOW.gold : id === "zombie" || id === "swamp-monster" ? GLOW.green : null, 2.5);
         if (id === "goblin-king") for (const a of side ? [side] : [-1, 1]) p.tri(hx + a * 2.6 + side * 2 - 0.8, hy + 5, hx + a * 2.6 + side * 2 + 0.8, hy + 5, hx + a * 3 + side * 2, hy + 2, CREAM[4]);
         if (demon) p.line(hx - 2 + side * 2, hy + 3.5, hx + 2 + side * 2, hy + 3.5, c$("#2a1218"));
       }
@@ -359,20 +370,33 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
 // ---------------------------------------------------------------- slimes, ghosts, elementals and other odd shapes
 function slime(p, id, C, side, back, wind, beat) {
   // squash and stretch: wide and low as it settles, tall and narrow as it springs, volume kept
-  const king = id === "slime-king", a = Math.round(3 * wind + 2 * beat), y = (king ? -11 : -8) + a * 0.6, rx = 12 + a, ry = (king ? 12 : 9) - a * 0.75;
-  p.ellipse(0, -0.5, rx + 1, 2.4, C[0], 0.55);
-  p.poly([[-rx, -1], [rx, -1], [rx * 0.86, y - ry * 0.55], [0, y - ry], [-rx * 0.86, y - ry * 0.55]], C[0]);
-  blob(p, 0, y, rx, ry, C, 0.08);
-  p.ellipse(-rx * 0.35, y - ry * 0.45, rx * 0.3, ry * 0.2, C[4]);
-  p.px(-rx * 0.5, y - ry * 0.2, c$("#ffffff"));
+  const king = id === "slime-king", a = Math.round(3 * wind + 2 * beat), rx = (king ? 12 : 10.5) + a, ry = (king ? 12 : 12.5) - a * 0.75;
+  // a gumdrop of jelly: round and flat-bottomed where it sits, drawn up to a soft point that leans as it wobbles
+  const y = -1 - ry * 0.75, lean = (wind - 0.5) * 2.4;
+  const shape = (R, H, grow) => {
+    const right = [], left = [];
+    for (let i = 0; i <= 16; i++) {
+      const v = -1 + i * (1.75 / 16), w = v < 0 ? R * Math.pow(1 - Math.pow(-v, 1.7), 0.62) : R * Math.sqrt(Math.max(0, 1 - v * v));
+      const x = v < 0 ? lean * v * v : 0, yy = y + v * H - (v < -0.95 ? grow : 0);
+      right.push([x + w, yy]); left.unshift([x - w, yy]);
+    }
+    return [...right, ...left];
+  };
+  p.poly(shape(rx + 1.1, ry + 1.2, 0.6), C[0]);
+  p.poly(shape(rx, ry, 0), (x, yy) => { const u = x / rx, v = (yy - y) / ry; return u < -0.42 && v < 0.35 ? C[3] : u > 0.48 || v > 0.5 ? C[1] : C[2]; });
+  // the glossy shine: a big soft highlight high on the lit side with a sharp spark in it, a second small one
+  p.ellipse(-rx * 0.42, y - ry * 0.28, rx * 0.2, ry * 0.3, C[4]); p.px(-rx * 0.48, y - ry * 0.42, c$("#ffffff")); p.px(-rx * 0.48, y - ry * 0.32, c$("#ffffff"));
+  p.px(-rx * 0.22, y - ry * 0.62, C[4]);
+  p.line(rx * 0.25, y + ry * 0.62, rx * 0.6, y + ry * 0.42, C[3]);
   // a darker core floating inside the jelly, bubbles rising through it, a soft inner glow
   p.ellipse(rx * 0.12, y + ry * 0.22, rx * 0.32, ry * 0.3, C[1]);
   for (const [dx, dy, r] of [[4, 2, 1.6], [-2, 4, 1], [7, -1, 1]]) { p.ellipse(dx, y + dy, r, r, C[3]); p.px(dx - r * 0.4, y + dy - r * 0.4, C[4]); }
   p.glow?.(0, y, rx * 0.9, C[3], 0.16);
   if (!back) {
     const ex = side * 3;
-    for (const s of side ? [side] : [-1, 1]) { p.ellipse(ex + s * 3.5, y, 1.6, 2.2, c$("#1d1826")); p.px(ex + s * 3.5 - 0.6, y - 1.2, c$("#ffffff")); }
-    p.arc(ex, y + 2, 2.4, 1, 0.3, Math.PI - 0.3, c$("#1d1826"));
+    for (const s of side ? [side] : [-1, 1]) { p.ellipse(ex + s * 3.3, y + 1, 1.7, 2.6, c$("#1d1826")); p.px(ex + s * 3.3 - 0.6, y - 0.4, c$("#ffffff")); p.px(ex + s * 3.3 + 0.5, y + 2.2, C[3]); }
+    p.arc(ex, y + 3.4, 1.8, 1, 0.4, Math.PI - 0.4, c$("#1d1826"));
+    for (const s of side ? [side] : [-1, 1]) p.px(ex + s * 5.6, y + 3.4, C[3]);
   }
   if (id.includes("crystal")) for (const [x, h] of [[-4, 7], [1, 10], [5, 6]]) { p.poly([[x - 2, y - ry + 2], [x, y - ry - h + 4], [x + 2, y - ry + 2]], WATER[4]); p.line(x, y - ry - h + 5, x, y - ry + 1, c$("#ffffff")); }
   if (id === "poison-slime") for (const [x, dy] of [[-6, -1], [3, -3], [8, 1]]) { p.ring(x, y - ry * 0.4 + dy, 1.6, 0.8, C[4]); }
@@ -904,16 +928,18 @@ function canine(p, id, C, side, back, y, bite) {
   blob(p, 0, y - 3, 6.5, 5, C, 0.1);
   blob(p, 0, y + 0.5, 5.2, 5.5, C, 0.1);
   const hx = 0, hy = y - 8 + bite;
-  for (const a of [-1, 1]) { p.tri(hx + a * 0.8, hy - 3, hx + a * 6, hy - 1.5, hx + a * 4.6, hy - 11.5, C[1]); p.tri(hx + a * 2.2, hy - 4, hx + a * 4.8, hy - 3.5, hx + a * 4.3, hy - 9, back ? C[2] : C[3]); }
-  if (back) { blob(p, hx, hy, 5.4, 4.6, C); ruff(0, y - 4, 5); return; }
-  ruff(0, y - 3.5, 5.5);
-  blob(p, hx, hy, 5.4, 4.6, C, 0.1);
-  for (const a of [-1, 1]) p.tri(hx + a * 4.8, hy, hx + a * 6.2, hy + 1.5, hx + a * 4, hy + 2.5, C[2]); // cheek fur
-  // the muzzle toward us: a paler bridge, a dark nose, the jaw below
-  p.poly([[hx - 2, hy - 1], [hx + 2, hy - 1], [hx + 2.4, hy + 3.5], [hx - 2.4, hy + 3.5]], C[3]); p.line(hx, hy - 1, hx, hy + 2, C[4]);
-  p.ellipse(hx, hy + 3.2, 1.4, 0.9, dark);
-  p.line(hx - 1.5, hy + 5 + bite, hx + 1.5, hy + 5 + bite, C[0]); if (bite) { p.px(hx - 1, hy + 4.4, CREAM[4]); p.px(hx + 1, hy + 4.4, CREAM[4]); }
-  for (const a of [-1, 1]) { glowEye(p, hx + a * 2.6, hy - 0.5, eyeC); p.line(hx + a * 1.5, hy - 2, hx + a * 3.6, hy - 1.4, C[0]); }
+  // ears set wide and swept out, not tall: a canine skull, not a bat's
+  for (const a of [-1, 1]) { p.tri(hx + a * 1.8, hy - 2.5, hx + a * 6.8, hy - 0.5, hx + a * 6, hy - 8.5, C[0]); p.tri(hx + a * 2.5, hy - 2.8, hx + a * 6, hy - 1, hx + a * 5.6, hy - 7.2, C[1]); p.tri(hx + a * 3.6, hy - 3, hx + a * 5.3, hy - 2, hx + a * 5.2, hy - 5.8, back ? C[2] : c$("#2a2030")); }
+  if (back) { blob(p, hx, hy, 6, 4.8, C); ruff(0, y - 4, 5); return; }
+  ruff(0, y - 3.5, 6.5);
+  blob(p, hx, hy, 6, 4.8, C, 0.1);
+  for (const a of [-1, 1]) { p.tri(hx + a * 5, hy - 1, hx + a * 7.6, hy + 2, hx + a * 4.2, hy + 3.5, C[2]); p.line(hx + a * 5.4, hy + 0.5, hx + a * 7, hy + 2, C[3]); } // cheek fur
+  // the muzzle toward us: a long pale bridge, a broad dark nose, a snarl baring the fangs
+  p.poly([[hx - 2.2, hy - 2], [hx + 2.2, hy - 2], [hx + 3.2, hy + 4.5], [hx + 2, hy + 6], [hx - 2, hy + 6], [hx - 3.2, hy + 4.5]], C[3]); p.line(hx - 0.5, hy - 2, hx - 0.5, hy + 2.5, C[4]);
+  p.ellipse(hx, hy + 3.6, 1.8, 1.1, dark); p.px(hx - 0.6, hy + 3.2, C[4]);
+  p.line(hx - 2.5, hy + 5.6 + bite, hx + 2.5, hy + 5.6 + bite, dark);
+  for (const a of [-1, 1]) p.tri(hx + a * 1.9 - 0.6, hy + 5.2 + bite, hx + a * 1.9 + 0.6, hy + 5.2 + bite, hx + a * 1.9, hy + 7.4 + bite, CREAM[4]);
+  for (const a of [-1, 1]) { p.rect(hx + a * 3 - 1, hy - 1, 2, 1.5, dark); glowEye(p, hx + a * 3, hy - 0.5, eyeC); p.line(hx + a * 1.2, hy - 1.8, hx + a * 4.6, hy - 3, C[0]); p.line(hx + a * 1.4, hy - 2.6, hx + a * 4.2, hy - 3.6, C[4]); }
 }
 
 // ---------------------------------------------------------------- a few animals drawn on their own
