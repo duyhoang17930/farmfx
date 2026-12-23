@@ -348,7 +348,47 @@ function slime(p, id, C, side, back, wind, beat) {
     crown(p, 0, y - ry + 2, 6);
   }
 }
+/** A ghost: a pale dome tapering to a tail that curls and sways, stubby arms up, dark hollow eyes and a round
+ *  wail of a mouth. A dark spirit: a hooded wraith in a tattered robe, a void for a face lit by two red eyes. */
+function spook(p, id, C, side, back, phase, wind, beat) {
+  const y = -19 + Math.round(2 * wind) - 3 * beat, sw = Math.sin(phase * Math.PI * 2) * 2.5, ink = c$("#1d1826");
+  if (id.includes("dark")) {
+    const R = [c$("#120c1a"), c$("#231a30"), c$("#3a2c4c"), c$("#56456c"), c$("#7c6898")];
+    for (let i = 0; i < 4; i++) { const k = (phase + i / 4) % 1; p.dot((i - 1.5) * 5 + Math.sin(k * 6 + i) * 2, y - 12 - k * 10, R[3], (1 - k) * 0.6); }
+    const hem = [];
+    for (let i = 0; i <= 10; i++) { const u = i / 10, x = -12 + u * 24; hem.push([x + Math.sin(phase * 6.3 + u * 4) * 1.5, y + 16 + (i % 2 ? -4 : 1) + Math.sin(phase * 6.3 + u * 7) * 1.2]); }
+    const robe = [[-6, y - 4], [6, y - 4], [11, y + 6], ...hem.reverse(), [-11, y + 6]];
+    p.poly(robe, (x) => (x < -4 ? R[3] : x > 4 ? R[1] : R[2]));
+    p.polyline([...robe, robe[0]], R[0]);
+    for (const k of [-5, 0, 5]) p.line(k * 0.4, y, k, y + 14, R[1]);
+    for (const a of [-1, 1]) { p.beam(a * 7, y + 2, a * 13, y + 7 + Math.sin(phase * 6.3 + a) * 1.5, 3, R[2]); p.line(a * 13, y + 8, a * 15, y + 11, R[3]); p.line(a * 12, y + 8, a * 13, y + 12, R[3]); }
+    p.poly([[0, y - 18], [8, y - 6], [7, y + 2], [-7, y + 2], [-8, y - 6]], R[2]);
+    p.polyline([[0, y - 18], [8, y - 6], [7, y + 2]], R[1]); p.polyline([[0, y - 18], [-8, y - 6], [-7, y + 2]], R[4]);
+    if (!back) {
+      p.ellipse(side * 1.5, y - 4, 5, 5.5, R[0]);
+      for (const a of side ? [side] : [-1, 1]) { const ex = side * 2.5 + (side ? 0 : a * 2.2); p.rect(ex - 0.5, y - 5, 2, 1, GLOW.red); p.glow?.(ex, y - 5, 3, GLOW.red, 0.6); }
+    }
+    p.glow?.(0, y, 16, VIOLET[1], 0.25);
+    return;
+  }
+  const G = [c$("#3c3a58"), c$("#8a88b0"), c$("#c8cbe6"), c$("#e9edfa"), c$("#ffffff")];
+  // the tail first, curling off behind
+  const T = [[0, y + 4], [side ? -side * 2 : 1, y + 10], [(side ? -side * 6 : 4) + sw, y + 15], [(side ? -side * 10 : 8) + sw, y + 13]];
+  for (let i = 1; i < T.length; i++) p.beam(...T[i - 1], ...T[i], 8 - i * 2.2 + 1.5, G[0]);
+  for (let i = 1; i < T.length; i++) p.beam(...T[i - 1], ...T[i], 8 - i * 2.2, G[i > 1 ? 2 : 3]);
+  p.poly([[-9.5, y], [9.5, y], [6, y + 9], [-6, y + 9]], (x) => (x < -2 ? G[3] : x > 4 ? G[2] : G[3]));
+  for (const a of [-1, 1]) { p.line(a * 9.5, y, a * 6, y + 9, G[0]); }
+  blob(p, 0, y, 9.5, 9, G, 0.15);
+  for (const a of [-1, 1]) { const ay = y + 1 + Math.sin(phase * 6.3 + a) * 1.5; p.beam(a * 8, y + 3, a * 12, ay - 2, 3.6, G[0]); p.beam(a * 8, y + 3, a * 12, ay - 2, 2.2, G[3]); }
+  if (!back) {
+    for (const a of side ? [side] : [-1, 1]) { const ex = side * 3 + (side ? 0 : a * 3.2); p.rect(ex - 1, y - 3, 2, 4, ink); p.px(ex - 1, y - 3, G[2]); }
+    p.rect(side * 3.5 - 1, y + 3, 2, 3, ink);
+    p.px(-6 + side, y + 2, c$("#f2b8c8")); p.px(6 + side, y + 2, c$("#f2b8c8"));
+  }
+  p.glow?.(0, y, 16, GLOW.ice, 0.18);
+}
 function ghost(p, id, f, C, side, back, phase, wind, beat) {
+  if (f === "ghost") return spook(p, id, C, side, back, phase, wind, beat);
   const elemental = f === "elemental", y = -17 + Math.round(2 * wind) - 3 * beat;
   const fire = id.includes("fire"), ice = id.includes("ice"), bolt = id.includes("lightning");
   const glow = fire ? GLOW.gold : ice ? GLOW.ice : bolt ? GLOW.gold : f === "ghost" && id.includes("dark") ? GLOW.red : GLOW.violet;
