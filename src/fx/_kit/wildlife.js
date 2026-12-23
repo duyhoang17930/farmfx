@@ -15,8 +15,34 @@ const builds = {
   calf:  { body:[7.6,4.7],  leg:5, head:[4,4],    ear:[2.4,1.5], tail:"stub", face:"nose", spots:true },
   lamb:  { body:[7.4,5],    leg:4, head:[3.2,3.5],ear:[2.4,1.3], tail:"stub", face:"nose", wool:true },
   piglet:{ body:[7.2,4.6],  leg:3, head:[3.9,3.6],ear:[2,2.5],   tail:"curl", face:"snout" },
+  // woodland: a fox with a white-tipped brush, a masked raccoon with a ringed tail, a squirrel under its plume,
+  // and a turtle in a plated shell
+  fox:     { body:[8.5,4.6], leg:6, head:[3.8,3.6], ear:[2,3.2],  tail:"brush",  face:"fox" },
+  raccoon: { body:[8.5,5.4], leg:4, head:[4.2,3.8], ear:[1.8,2],  tail:"ringed", face:"mask" },
+  squirrel:{ body:[5.5,4],   leg:3, head:[3.2,3],   ear:[1.3,2.4],tail:"plume",  face:"squirrel" },
+  turtle:  { body:[8,4.6],   leg:2, head:[2.6,2.4], ear:[0,0],    tail:"stub",   face:"turtle", shell:true, noEars:true, neck:1.8 },
 };
 function drawTail(g,x,y,R,C,M,kind) {
+  if (kind==="brush") { // a fox's brush: full, drooping, tipped white
+    const ex=x-8,ey=y+1+R.tail*.5;
+    g.tube([[x,y],[x-4,y+1],[ex,ey]],u=>1.4+Math.sin(u*Math.PI)*1.5,C[2]);
+    g.line(x-1,y-1,x-6,y,C[3]);
+    g.ellipse(ex,ey,1.8,1.5,M[4]);
+    return;
+  }
+  if (kind==="ringed") { // a raccoon's tail, banded dark
+    const P=[[x,y],[x-3,y+1],[x-7,y-1+R.tail*.5]];
+    g.tube(P,1.8,C[3]);
+    for(const u of [.35,.65,.97]){const px=x+(P[2][0]-x)*u,py=y+(P[2][1]-y)*u+Math.sin(u*Math.PI);g.ellipse(px,py,.55,1.9,M[1]);}
+    return;
+  }
+  if (kind==="plume") { // a squirrel's plume, curling up over its back
+    const P=[[x,y],[x-3,y-2],[x-4,y-7],[x-2,y-11+R.tail*.3],[x+1,y-12+R.tail*.3]];
+    g.tube(P,u=>1.6+u*1.6,C[2]);
+    g.tube(P.slice(1,4),1,C[3]);
+    g.set(P[4][0],P[4][1]-1,C[4]);
+    return;
+  }
   if (kind==="curl") {
     g.line(x,y,x-3,y-2+R.tail/2,M[2]);g.ellipse(x-3,y-2+R.tail/2,1.6,1.25,M[3]);g.set(x-3,y-2+R.tail/2,C[1]);
   } else if (kind==="mane") {
@@ -31,7 +57,7 @@ function drawTail(g,x,y,R,C,M,kind) {
 function drawHead(g, x,y,s,R,C,M,b,back=false) {
   const [rx,ry]=b.head,[ew,eh]=b.ear;
   const ears=s?[[-rx*.65,-ry*.72],[rx*.25,-ry*.73]]:[[-rx*.8,-ry*.7],[rx*.8,-ry*.7]];
-  for(const [dx,dy] of ears){
+  if(!b.noEars)for(const [dx,dy] of ears){
     if(b.face==="nose") {
       g.ellipse(x+dx,y+dy+2,ew,eh+1,M[1]);g.ellipse(x+dx-.4,y+dy+1,ew*.62,eh*.68,M[3]);
     } else {
@@ -58,6 +84,8 @@ function drawHead(g, x,y,s,R,C,M,b,back=false) {
     g.line(x-2,y-ry+1,x-3,y-ry*.6,M[3]);
   }
   if(back)return;
+  if(b.face==="fox")g.ellipse(x+(s?rx*.35:0),y+ry*.4,rx*(s?.7:.8),ry*.45,M[4]); // white cheeks
+  if(b.face==="mask")g.ellipse(x+(s?rx*.35:0),y-ry*.12,rx*(s?.7:.95),ry*.32,M[1]); // the bandit mask
   const mx=x+(s?rx*.61:0),my=y+ry*.55;
   const muzzle=b.face==="snout"?[4,2.6]:b.face==="mane"?[3,2.9]:[2.7,1.85];
   g.ellipse(mx,my,...muzzle,b.face==="snout"?M[3]:M[2]);
@@ -80,12 +108,20 @@ export function quadruped(id,name,desc,palette,marking) {
       const y=-bodyHeight-b.leg+R.bob, width=side?bodyWidth:bodyWidth*.77, dx=width*.54;
       const front=!side&&!back;
       // facing us the head rides high on the chest, its ears breaking the outline, so the face reads over the body
-      const headX=side?width*.74:0,headY=y+(back?-bodyHeight-3:side?-bodyHeight+1:-bodyHeight*.45)+Math.round(R.graze*(side?5:3));
+      const headX=side?width*.74:0,headY=y+(back?-bodyHeight-3:side?-bodyHeight+1:b.shell?bodyHeight*.55:-bodyHeight*.45)+Math.round(R.graze*(side?5:3));
       for(const d of [-1,1])leg(g,x+d*dx,y+2,x+d*(dx+R.stride),-3-d*R.heel,1.2,C,M,true);
       if(side)drawTail(g,x-width+1,y-2,R,C,M,b.tail);
+      if(front&&b.tail==="plume")drawTail(g,x+3,y+1,R,C,M,b.tail); // the plume shows up behind
       if(back)drawHead(g,headX,headY,side,R,C,M,b,true);
       if((id==="horse"||b.neck)&&side)g.tube([[4,y],[6,y-5],[headX,headY]],b.neck??3.5,C[2]);
-      coat(g,x,y,width,side?bodyHeight:bodyHeight+2,C,Number(front));
+      if(b.shell){ // a domed shell with plates and a pale rim
+        const sh=side?bodyHeight+1:bodyHeight+2;
+        g.ellipse(x,y+sh*.55,width+.8,sh*.35,M[3]);
+        coat(g,x,y-1,width,sh,M);
+        for(const d of [-1,0,1])g.line(x+d*width*.45,y-sh*.75,x+d*width*.5,y+sh*.5,M[1]);
+        g.line(x-width*.8,y-1,x+width*.8,y-1,M[1]);
+        g.set(x-width*.3,y-sh*.55,M[4]);
+      } else coat(g,x,y,width,side?bodyHeight:bodyHeight+2,C,Number(front));
       if(id==="cat")for(const off of [-5,-2,1])g.line(x+off,y-3,x+off+2,y,M[2]);
       if(id==="dog")g.ellipse(x-4,y-1,width*.32,bodyHeight*.48,M[2]);
       if(id==="goat")g.line(x-4,y-3,x+2,y-4,C[4]);
