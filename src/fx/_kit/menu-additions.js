@@ -36,7 +36,7 @@ export function gameMenu(id){
   return ui(id.replaceAll("-"," "),`A configurable ${id.replaceAll("-"," ")} panel with selection and display data.`,
     192,144,{title:words(id),entries:samples[id]??["CONTINUE","BACK"],items:processItems[id]??itemIds,selected:0,value:.62,footer:"CLOSE"},(p,_phase,C,o)=>{
     frame(p,-93,-69,186,138,C);
-    p.rect(-83,-60,166,15,C[0]);p.text(String(o.title).slice(0,25),0,-56,GOLD[4],{font:"mini",align:"center"});
+    p.rect(-83,-60,166,15,C[0]);p.line(-82,-59,82,-59,GOLD[2]);p.line(-82,-47,82,-47,GOLD[1]);for(const a of [-1,1]){p.poly([[a*78,-53],[a*75,-56],[a*72,-53],[a*75,-50]],GOLD[3]);p.px(a*75,-55,GOLD[4]);}p.text(String(o.title).slice(0,25),0,-56,GOLD[4],{font:"mini",align:"center"});
     label(p,o.footer,-79,55,22,C[4]);
     const entries=Array.isArray(o.entries)?o.entries:[];
     const selected=Number(o.selected);

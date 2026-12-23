@@ -19,10 +19,23 @@ export function ui(name,desc,width,height,options,paint,extra={}){
     origin:[width/2,height/2],palette:UI,bg:"dark",duration:2.4,options,...extra},paint);
 }
 
+// A carved wooden frame round an inset panel in the asset palette, brass nails at the corners: the board look of
+// cozy farm menus, so every window, toast and bar reads as one family.
 export function frame(p,x,y,w,h,C){
-  panel(p,x,y,w,h,{outline:C[0],rim:C[4],top:C[2],body:C[1],low:C[3]},{r:3});
-  p.line(x+3,y+2,x+w-4,y+2,C[3]);
-  p.px(x+2,y+3,C[4]);
+  const b=h<30?2:4;
+  panel(p,x,y,w,h,{outline:WOOD[0],rim:WOOD[4],top:WOOD[3],body:WOOD[2],low:WOOD[1]},{r:3});
+  if(b>2){
+    // grain along the top and bottom rails
+    for(const [gy,gx0,gx1] of [[y+2,x+8,x+w*0.4],[y+h-3,x+w*0.55,x+w-10]])p.line(gx0,gy,gx1,gy,WOOD[1]);
+    p.line(x+2,y+8,x+2,y+h-9,WOOD[1]);p.line(x+w-3,y+10,x+w-3,y+h-7,WOOD[1]);
+  }
+  const ix=x+b,iy=y+b,iw=w-b*2,ih=h-b*2;
+  p.rect(ix,iy,iw,ih,C[0]);
+  p.rect(ix+1,iy+1,iw-2,ih-2,C[1]);
+  p.rect(ix+1,iy+1,iw-2,Math.min(ih-3,b>2?6:Math.floor((ih-2)*0.45)),C[2]);if(b>2)p.rect(ix+1,iy+7,iw-2,2,C[3]===undefined?C[2]:C[2],0.5);
+  p.line(ix+1,iy+ih-2,ix+iw-2,iy+ih-2,C[1]);
+  p.line(ix+1,iy+1,ix+iw-2,iy+1,C[0]);
+  if(b>2)for(const [nx,ny] of [[x+2,y+2],[x+w-3,y+2],[x+2,y+h-3],[x+w-3,y+h-3]]){p.px(nx,ny,GOLD[1]);p.px(nx,ny,GOLD[3]);}
 }
 export function label(p,s,x,y,max,C=CREAM[4]){
   p.text([...String(s??"").normalize("NFC")].slice(0,max).join(""),x,y,C,{font:"mini"});
