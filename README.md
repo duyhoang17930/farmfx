@@ -394,6 +394,11 @@ style is in [docs/STYLE.md](docs/STYLE.md); `node tools/audit-style.mjs` measure
 Review items, weapons, equipment and tools on a neutral background at [native scale](docs/preview/item-icons.png)
 or [2x nearest-neighbor](docs/preview/item-icons@2x.png). To regenerate both previews, run `node tools/item-preview.mjs`.
 
+`node tools/pack-previews.mjs` redraws the [tree pack](docs/preview/tree-pack.png) and the
+[island scene](docs/preview/island-exploration.png) from the library. To look over everything at once, run
+`node tools/review.mjs`: it writes a still sheet for every category, the composites and the showcase to
+`records/review/index.html` (pass category names to render only those).
+
 ## adventure assets and audio
 
 The [catalog](docs/CATALOG.md) includes player clips, enemies, bosses, terrain, buildings, dungeon props, UI, and
