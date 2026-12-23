@@ -22,27 +22,60 @@ export function ui(name,desc,width,height,options,paint,extra={}){
 // A carved wooden frame round an inset panel in the asset palette, brass nails at the corners: the board look of
 // cozy farm menus, so every window, toast and bar reads as one family.
 export function frame(p,x,y,w,h,C){
-  const b=h<30?2:4;
-  panel(p,x,y,w,h,{outline:WOOD[0],rim:WOOD[4],top:WOOD[3],body:WOOD[2],low:WOOD[1]},{r:3});
-  if(b>2){
-    // grain along the top and bottom rails
-    for(const [gy,gx0,gx1] of [[y+2,x+8,x+w*0.4],[y+h-3,x+w*0.55,x+w-10]])p.line(gx0,gy,gx1,gy,WOOD[1]);
-    p.line(x+2,y+8,x+2,y+h-9,WOOD[1]);p.line(x+w-3,y+10,x+w-3,y+h-7,WOOD[1]);
+  const b=h<30?3:5, X1=x+w-1, Y1=y+h-1;
+  // the wooden board: dark outline, lit top-left bevel, shaded bottom-right, two tones of plank between
+  panel(p,x,y,w,h,{outline:WOOD[0],rim:WOOD[3],top:WOOD[3],body:WOOD[2],low:WOOD[1]},{r:3});
+  p.line(x+3,y+1,X1-3,y+1,WOOD[4]);p.line(x+1,y+3,x+1,Y1-3,WOOD[4]);
+  p.line(x+3,Y1-1,X1-3,Y1-1,WOOD[1]);p.line(X1-1,y+3,X1-1,Y1-3,WOOD[1]);
+  if(b>3){
+    // grain streaks and the joints between the planks of the rails
+    for(const [gy,gx0,gx1] of [[y+2,x+10,x+w*0.38],[y+3,x+w*0.55,X1-14],[Y1-2,x+w*0.6,X1-10],[Y1-3,x+12,x+w*0.3]])p.line(gx0,gy,gx1,gy,WOOD[2]);
+    for(const jx of [x+Math.round(w*0.3),x+Math.round(w*0.72)]){p.line(jx,y+1,jx,y+b-1,WOOD[1]);p.line(jx+1,y+2,jx+1,y+b-1,WOOD[4]);}
+    for(const jy of h>60?[y+Math.round(h*0.5)]:[]){p.line(x+1,jy,x+b-1,jy,WOOD[1]);p.line(X1-b+1,jy,X1-1,jy,WOOD[1]);}
   }
+  // the panel sits recessed in the board: shadow along its top and left, a lit lip along the bottom
   const ix=x+b,iy=y+b,iw=w-b*2,ih=h-b*2;
-  p.rect(ix,iy,iw,ih,C[0]);
-  p.rect(ix+1,iy+1,iw-2,ih-2,C[1]);
-  p.rect(ix+1,iy+1,iw-2,Math.min(ih-3,b>2?6:Math.floor((ih-2)*0.45)),C[2]);if(b>2)p.rect(ix+1,iy+7,iw-2,2,C[3]===undefined?C[2]:C[2],0.5);
-  p.line(ix+1,iy+ih-2,ix+iw-2,iy+ih-2,C[1]);
-  p.line(ix+1,iy+1,ix+iw-2,iy+1,C[0]);
-  if(b>2)for(const [nx,ny] of [[x+2,y+2],[x+w-3,y+2],[x+2,y+h-3],[x+w-3,y+h-3]]){p.px(nx,ny,GOLD[1]);p.px(nx,ny,GOLD[3]);}
+  p.rect(ix-1,iy-1,iw+2,ih+2,WOOD[0]);
+  p.rect(ix,iy,iw,ih,C[1]);
+  p.rect(ix,iy,iw,Math.min(ih-2,b>3?7:Math.floor(ih*0.4)),C[2]);
+  p.line(ix,iy,ix+iw-1,iy,C[0]);p.line(ix,iy,ix,iy+ih-1,C[0]);
+  if(b>3){p.line(ix+1,iy+1,ix+iw-1,iy+1,C[0]);p.line(ix+1,iy+1,ix+1,iy+ih-1,C[0]);}
+  p.line(ix+1,iy+ih-1,ix+iw-1,iy+ih-1,C[2]);
+  // brass corner brackets, each with a rivet
+  if(b>3)for(const [sx,sy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){
+    const cx=sx>0?x:X1-8, cy=sy>0?y:Y1-8, R=(dx,dy,w,h,c)=>p.rect(sx>0?cx+dx:cx+9-dx-w,sy>0?cy+dy:cy+9-dy-h,w,h,c);
+    R(0,0,9,4,GOLD[0]);R(0,0,4,9,GOLD[0]);
+    R(1,1,7,2,GOLD[3]);R(1,1,2,7,GOLD[3]);R(1,1,7,1,GOLD[4]);R(1,1,1,7,GOLD[4]);
+    R(2,2,1,1,GOLD[1]);R(6,1,1,2,GOLD[2]);R(1,6,2,1,GOLD[2]);
+  }else for(const [nx,ny] of [[x+1,y+1],[X1-1,y+1],[x+1,Y1-1],[X1-1,Y1-1]])p.px(nx,ny,GOLD[3]);
+}
+// A raised button: outline, lit top, face, shaded underside. The selected one is brass with dark text room.
+export function button(p,x,y,w,h,C,selected=false){
+  p.rect(x,y,w,h,WOOD[0]);
+  p.rect(x+1,y+1,w-2,h-2,selected?GOLD[2]:C[2]);
+  p.line(x+1,y+1,x+w-2,y+1,selected?GOLD[4]:C[3]);p.px(x+1,y+2,selected?GOLD[3]:C[3]);
+  p.line(x+1,y+h-2,x+w-2,y+h-2,selected?GOLD[1]:C[1]);
+}
+// A recessed gauge track with a glossy fill: highlight on top, shade on the lower rows, notch marks.
+export function gauge(p,x,y,w,h,value,R,C,notches=4){
+  p.rect(x,y,w,h,WOOD[0]);p.rect(x+1,y+1,w-2,h-2,C[0]);p.line(x+1,y+h-2,x+w-2,y+h-2,C[1]);
+  const full=Math.round((w-2)*clamp(value));
+  if(full>0){
+    p.rect(x+1,y+1,full,h-2,R[2]);
+    if(h>4)p.rect(x+1,y+h-3,full,2,R[1]);
+    p.line(x+1,y+1,x+full,y+1,R[4]);if(h>5)p.line(x+2,y+2,x+Math.max(2,full*0.6),y+2,R[3]);
+    p.line(x+full,y+1,x+full,y+h-2,R[3]);
+  }
+  for(let i=1;i<notches;i++){const nx=x+Math.round(w*i/notches);p.line(nx,y+1,nx,y+h-2,WOOD[0],.45);}
 }
 export function label(p,s,x,y,max,C=CREAM[4]){
   p.text([...String(s??"").normalize("NFC")].slice(0,max).join(""),x,y,C,{font:"mini"});
 }
 export function slot(p,x,y,C,selected=false){
-  p.rect(x,y,15,15,selected?GOLD[3]:C[0]);p.rect(x+1,y+1,13,13,selected?GOLD[1]:C[2]);
-  p.rect(x+2,y+2,11,11,C[1]);p.line(x+2,y+13,x+12,y+13,selected?GOLD[4]:C[3]);
+  p.rect(x,y,15,15,selected?GOLD[4]:WOOD[0]);p.rect(x+1,y+1,13,13,selected?GOLD[2]:C[0]);
+  p.rect(x+2,y+2,11,11,C[1]);p.line(x+2,y+2,x+12,y+2,C[0]);p.line(x+2,y+2,x+2,y+12,C[0]);
+  p.line(x+2,y+13,x+12,y+13,selected?GOLD[3]:C[2]);p.line(x+13,y+3,x+13,y+13,selected?GOLD[3]:C[2]);
+  if(selected)for(const [cx,cy] of [[x,y],[x+14,y],[x,y+14],[x+14,y+14]])p.px(cx,cy,GOLD[3]);
 }
 
 export const ITEM_IDS=["carrot","apple","wheat","seed","wood","ore","fish","egg","milk","coin","berry","stone"];
@@ -99,8 +132,5 @@ export function meter(p,ph,C,o,kind){
     p.poly([[-27,-7],[-35,1],[-30,1],[-32,6],[-23,-2],[-28,-2]],GOLD[3]);
     p.line(-28,-5,-32,-1,GOLD[4]);
   }
-  p.rect(-21,-5,58,10,C[0]);p.rect(-20,-4,56,8,C[2]);
-  const full=Math.round(value*54);
-  if(full>0){p.rect(-19,-3,full,6,main[2]);p.line(-19,-3,-20+full,-3,main[4]);}
-  for(const x of [-6,8,22])p.line(x,-4,x,3,C[0],.35);
+  gauge(p,-21,-5,59,10,value,main,C,4);
 }

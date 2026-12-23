@@ -1,6 +1,7 @@
 import { clamp } from "../../core/index.js";
 import { CREAM, GOLD, LEAF, RED, WATER } from "./art.js";
-import { frame, icon, itemGrid, label, slot, ui } from "./farm-ui.js";
+import { button, frame, gauge, icon, itemGrid, label, slot, ui } from "./farm-ui.js";
+import { WOOD } from "./art.js";
 
 const looks = {
   buttons:"main-menu pause-menu game-over-menu respawn-menu credits-menu",
@@ -36,7 +37,12 @@ export function gameMenu(id){
   return ui(id.replaceAll("-"," "),`A configurable ${id.replaceAll("-"," ")} panel with selection and display data.`,
     192,144,{title:words(id),entries:samples[id]??["CONTINUE","BACK"],items:processItems[id]??itemIds,selected:0,value:.62,footer:"CLOSE"},(p,_phase,C,o)=>{
     frame(p,-93,-69,186,138,C);
-    p.rect(-83,-60,166,15,C[0]);p.line(-82,-59,82,-59,GOLD[2]);p.line(-82,-47,82,-47,GOLD[1]);for(const a of [-1,1]){p.poly([[a*78,-53],[a*75,-56],[a*72,-53],[a*75,-50]],GOLD[3]);p.px(a*75,-55,GOLD[4]);}p.text(String(o.title).slice(0,25),0,-56,GOLD[4],{font:"mini",align:"center"});
+    // a ribbon banner for the title: forked tails tucked behind, a brass-edged face, studs either side
+    for(const a of [-1,1]){p.poly([[a*84,-58],[a*72,-58],[a*72,-46],[a*84,-46],[a*80,-52]],WOOD[0]);p.poly([[a*83,-57],[a*73,-57],[a*73,-47],[a*83,-47],[a*79,-52]],C[0]);}
+    p.rect(-72,-61,144,17,WOOD[0]);p.rect(-71,-60,142,15,C[3]);p.rect(-71,-53,142,8,C[2]);
+    p.line(-71,-60,70,-60,GOLD[3]);p.line(-71,-59,70,-59,C[4]);p.line(-71,-46,70,-46,GOLD[1]);
+    for(const a of [-1,1]){p.poly([[a*66,-53],[a*63,-56],[a*60,-53],[a*63,-50]],GOLD[2]);p.px(a*63,-55,GOLD[4]);p.px(a*63,-51,GOLD[0]);}
+    p.text(String(o.title).slice(0,22),0,-55,WOOD[0],{font:"mini",align:"center"});p.text(String(o.title).slice(0,22),0,-56,CREAM[4],{font:"mini",align:"center"});
     label(p,o.footer,-79,55,22,C[4]);
     const entries=Array.isArray(o.entries)?o.entries:[];
     const selected=Number(o.selected);
@@ -56,7 +62,7 @@ export function gameMenu(id){
         const x=-61+i*49;slot(p,x,-21,C,i===selected);icon(p,item,x+7,-14,0);
         if(i<2)p.line(x+23,-14,x+34,-14,C[4]);
       }
-      p.rect(-58,10,116,10,C[0]);p.rect(-57,11,114*clamp(o.value),8,LEAF[3]);
+      gauge(p,-58,10,116,10,o.value,LEAF,C,5);
     }else if(kind==="skills"){
       for(let i=0;i<12;i++){
         const x=i%4*39-64,y=Math.floor(i/4)*27-35;
@@ -67,9 +73,10 @@ export function gameMenu(id){
     }else{
       for(const [i,entry] of entries.slice(0,5).entries()){
         const y=-35+i*16,x=kind==="buttons"?-47:-73,w=kind==="buttons"?94:147;
-        p.rect(x,y,w,13,i===selected?C[3]:C[0]);p.line(x+1,y+1,x+w-2,y+1,i===selected?GOLD[4]:C[2]);
-        label(p,entry,x+5,y+4,kind==="buttons"?20:27,CREAM[4]);
-        if(kind==="settings"){p.rect(4,y+6,65,3,C[1]);p.circle(4+64*clamp(o.value),y+7,2,GOLD[4]);}
+        const on=i===selected;button(p,x,y,w,13,C,on);
+        label(p,entry,x+5,y+4,kind==="buttons"?20:27,on?WOOD[0]:CREAM[4]);
+        if(on)p.poly([[x-7,y+3],[x-3,y+6],[x-7,y+9]],GOLD[4]);
+        if(kind==="settings"){p.rect(4,y+5,65,4,WOOD[0]);p.rect(5,y+6,63*clamp(o.value),2,GOLD[3]);const kx=Math.round(4+64*clamp(o.value));p.rect(kx-2,y+3,5,8,WOOD[0]);p.rect(kx-1,y+4,3,6,GOLD[3]);p.line(kx-1,y+4,kx+1,y+4,GOLD[4]);}
       }
       if(id==="game-over-menu")p.circle(59,-19,8,RED[2]);
     }
