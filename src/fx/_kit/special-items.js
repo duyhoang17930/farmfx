@@ -1,5 +1,6 @@
 import { CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, round } from "./art.js";
 import { inventoryItems, itemPoly as poly } from "./inventory-items.js";
+import { bar } from "./processed-items.js";
 
 function carved(desc,C,paint){return [desc,C,paint];}
 function key(desc,C,teeth,rune){
@@ -40,8 +41,7 @@ const entries={
     round(p,x+1,y+2,2,2,GOLD);
   }),
   "gold-bar":carved("A heavy gold bullion bar with an inset face.",GOLD,(p,x,y,C)=>{
-    poly(p,x,y,[[-5,3],[-3,-2],[2,-4],[5,-2],[5,2],[1,5],[-4,5]],C[0]);
-    poly(p,x,y,[[-4,3],[-2,-2],[2,-3],[4,-2],[1,1]],C[4]);p.line(x-3,y+3,x+3,y+1,C[2]);
+    bar(p,x,y,C);p.rect(x-2,y,4,2,C[1]);p.line(x-2,y,x+1,y,C[3]);p.px(x+3,y-2,CREAM[4]);
   }),
   "bronze-key":key("A bronze key with one tooth.",WOOD,1,false),
   "silver-key":key("A silver key with two teeth.",STEEL,2,false),
