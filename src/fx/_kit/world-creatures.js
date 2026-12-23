@@ -5,8 +5,10 @@ import { groundShadow, Layer, twinkle } from "./sprite.js";
 import { detailSlabs, rimLight } from "./surface-detail.js";
 
 /** The surface a family is made of, for the detail worked into its big flat areas. */
-function materialOf(spec){
+function materialOf(spec,C){
   const {family:f,palette:pal}=spec;
+  // a dragon's wing membrane is skin, not scale: leave its shade (the ramp's second tone) smooth
+  if(f==="dragon"){const m=C[1]&0xffffff;return c=>(c&0xffffff)===m?"none":"scales";}
   if(f==="golem")return pal==="crystal"||pal==="ice"?"facets":"cracks";
   if(f==="elemental")return pal==="ice"?"facets":"bubbles";
   if(f==="treant"||f==="plant"||f==="mimic")return "grain";
@@ -72,7 +74,7 @@ export function worldCreature(id,kind,spec){
     drawCreature(new Scaled(layer.begin(-L/2,-L+12),scale),spec,id,C,{phase,state,facing:o.facing,tails});
     // a creature drawn big gets fills to match: 1 px material detail in every slab, so it has the texel density
     // of the small sprites round it
-    detailSlabs(layer.f,materialOf(spec),{min:kind==="boss"?36:scale>=1.1?56:80,seed:o.seed});
+    detailSlabs(layer.f,materialOf(spec,C),{min:kind==="boss"?36:scale>=1.1?56:80,seed:o.seed});
     // and a rim light on the lit edges, so it stands off dark floors
     if(kind!=="animal")rimLight(layer.f);
     // jelly bodies are translucent: the inner fill (the two middle tones, away from the rim) lets the ground show

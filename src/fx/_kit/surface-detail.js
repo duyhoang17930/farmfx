@@ -110,6 +110,7 @@ export function detailSlabs(f, material, { min = 48, seed = 1 } = {}) {
   const out = color.slice();
   for (const r of big) {
     const mat = typeof material === "function" ? material(r.c) : material, fn = PATTERNS[mat] ?? PATTERNS.mottle;
+    if (mat === "none") continue;
     const dark = neighbour(r.c, palette, -1), light = neighbour(r.c, palette, 1);
     const id = region[r.list[0]], rw = r.x1 - r.x0 + 1, rh = r.y1 - r.y0 + 1, s = seed * 31 + (r.c & 0xffff);
     for (const i of r.list) {
