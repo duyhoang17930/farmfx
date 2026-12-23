@@ -9,18 +9,18 @@ import { groundShadow } from "./sprite.js";
 const HEAD = {
   down: [
     ".....ooooo.....", "....oyYYYYo.g..", "...oyYYYYYYogG.", "...orrrrrrGo...", "ooyyYYYYYYYYyoo",
-    "oyyyyyyyyyyyyyo", ".ooKKKKKKKKKoo.", "..oKkFFFFFkKo..", "..oSFeFFFeFSo..", "...oSFFFFFSo...",
-    "....oSSSSSo....", ".....ooooo.....",
+    "oyyyyyyyyyyyyyo", ".oKKKKKKKKKKKo.", ".oKKkFKKKFkKKo.", ".oKSWeFFFWeSKo.", ".oKSeeFFFeeSKo.",
+    "..oKSbFmFbSKo..", "...ooSSSSSoo...", ".....ooooo.....",
   ],
   up: [
     ".....ooooo.....", "..g.oyYYYYo....", ".GgoyYYYYYYo...", "...oGrrrrrro...", "ooyyYYYYYYYYyoo",
-    "oyyyyyyyyyyyyyo", ".ooKKKKKKKKKoo.", "..oKKkKKKkKKo..", "..oKKKKKKKKKo..", "...oKkKKKkKo...",
-    "....oSSSSSo....", ".....ooooo.....",
+    "oyyyyyyyyyyyyyo", ".oKKKKKKKKKKKo.", ".oKKkKKKKKkKKo.", ".oKKKkKKKkKKKo.", ".oKkKKKKKKKkKo.",
+    "..oKKkKKKkKKo..", "...oKKKKKKKo...", "....ooooooo....",
   ],
   right: [
     "....ooooo......", "...oyYYYYo.....", ".GoyYYYYYYo....", "gGorrrrrrro....", "ooyyYYYYYYYYyoo",
-    "oyyyyyyyyyyyyyo", ".oKKKKKKkFFFo..", ".oKKKKKKFFeFo..", "..oKKKKKSFFFFo.", "..oKKKKSSFFSo..",
-    "...oooooSSSo...", "........ooo....",
+    "oyyyyyyyyyyyyyo", ".oKKKKKKKkKKo..", ".oKKKKKKkFKFo..", ".oKKKKKKFFWeFo.", "..oKKKKKSFeeFFo",
+    "..oKKKKSSFbFmo.", "...oKKoSSSSSo..", "......ooooo....",
   ],
 };
 const HOOD = ["#2a2133", "#c9984a", "#f2cf7a", "#dc9170", "#f6bd8b"]; // outline, straw shade, straw, skin shade, skin
@@ -32,7 +32,7 @@ const PANTS = ramp(["#2b2230", "#4a3a3a", "#6b5246"]);
 const SCARF = ramp(["#5a2430", "#a8343a", "#d8503f", "#ff8a5a"]);
 const CAPE = ramp(["#2e1420", "#5e2030", "#8e2e38", "#bb4440"]);
 const SHIRT = ramp(["#b3a090", "#efe2c4"]);
-const eye = hex("#2a2133");
+const eye = hex("#2a2133"), SHINE = hex("#fff6e8"), BLUSH = hex("#ea8f7c"), MOUTH = hex("#a8584e");
 
 const KEEPER_HEAD = {
   down: [
@@ -148,6 +148,14 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
       line([lean - 6, yy - 9], [lean - 6, yy - 5], CAPE[2]);
     }
   }
+  if (!keeper && !side && !back) { // the big scythe slung on the back: its blade curls out past the hat
+    rect(lean - 9, yy - 22, 2, 20, WOOD[0]); rect(lean - 8, yy - 21, 1, 18, WOOD[3]); rect(lean - 9, yy - 12, 2, 2, WOOD[1]);
+    rect(lean - 9, yy - 3, 2, 1, STEEL[2]);
+    rect(lean - 10, yy - 24, 4, 2, STEEL[1]);
+    poly([[lean - 7, yy - 25], [lean - 2, yy - 27], [lean + 3, yy - 26], [lean + 6, yy - 24], [lean + 3, yy - 25], [lean - 1, yy - 25], [lean - 7, yy - 22]], STEEL[0]);
+    poly([[lean - 6, yy - 25], [lean - 2, yy - 26], [lean + 2, yy - 25.5], [lean - 1, yy - 24.6], [lean - 6, yy - 23]], STEEL[2]);
+    line([lean - 5, yy - 26], [lean + 2, yy - 26.5], STEEL[4]);
+  }
   arm(far, [far[0] - (side ? motion.arms : 1), yy - 6 + (side ? 0 : motion.arms)], false);
   for (let i = 0; i < 2; i++) {
     const foot = side ? -2 + i * 3 + motion.sideFeet[i] : -4 + i * 5;
@@ -175,7 +183,12 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
     rect(lean - 5, yy - 6, 11, 2, coat[2]);
     rect(lean - 3, upper - 11, 2, 5, coat[3]); rect(lean - 5, yy - 6, 2, 2, coat[3]);
     rect(lean + 3, upper - 10, 1, 4, coat[1]); rect(lean + 4, yy - 6, 1, 2, coat[1]);
-    if (!side && !back) { p.px(x(lean), yy - 5, coat[0]); p.px(x(lean), yy - 4, coat[0]); } // the split at the front
+    if (!side && !back) { // the coat split at the front shows its dark lining, its edges trimmed in gold
+      poly([[lean - 0.5, yy - 7], [lean + 0.5, yy - 7], [lean + 2, yy - 3], [lean - 2, yy - 3]], CAPE[0]);
+      line([lean - 1, yy - 7], [lean - 2, yy - 4], GOLD[2]); line([lean + 1, yy - 7], [lean + 2, yy - 4], GOLD[3]);
+      line([lean, upper - 10], [lean, yy - 8], GOLD[2]);
+    }
+    if (!back) { rect(lean - 6, yy - 3, 4, 1, GOLD[1]); rect(lean + 3, yy - 3, 3, 1, GOLD[1]); }
     if (!back) { // a V of shirt at the neck
       const vx = side ? lean + 2 : lean;
       rect(vx - 1, upper - 11, 2, 1, SHIRT[1]); p.px(x(vx), upper - 10, SHIRT[0]);
@@ -194,7 +207,7 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
     rect(lean - 4, yy - 6, 9, 1, WOOD[0]);
     if (!back) { rect(lean + (side ? 1 : 0), yy - 6, 2, 1, GOLD[3]); }
     const px0 = lean + (side ? -1 : 2);
-    rect(px0, upper - 13, 4, 3, WOOD[0]); rect(px0, upper - 13, 3, 2, WOOD[2]); rect(px0, upper - 13, 3, 1, WOOD[4]);
+    rect(px0, upper - 13, 4, 3, STEEL[0]); rect(px0, upper - 13, 3, 2, STEEL[2]); rect(px0, upper - 13, 3, 1, STEEL[4]); rect(px0, upper - 11, 4, 1, GOLD[2]);
     if (back) { // the cape hangs over the back
       poly([[lean - 5, upper - 12], [lean + 5, upper - 12], [lean + 6, yy - 1], [lean + 2, yy - 2 + swing], [lean - 2, yy - 1], [lean - 6, yy - 2 - swing]], CAPE[0]);
       poly([[lean - 4, upper - 11], [lean + 4, upper - 11], [lean + 5, yy - 2], [lean - 5, yy - 3]], CAPE[2]);
@@ -245,10 +258,10 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
     ? { o: KEEPER_HAT[0], H: KEEPER_HAT[3], h: KEEPER_HAT[2], L: KEEPER_HAT[1], l: KEEPER_HAT[4],
       B: KEEPER_HAIR[0], M: KEEPER_HAIR[1], R: KEEPER_HAIR[2], S: palette[3], F: palette[4], e: eye,
       w: KEEPER_FEATHER[0], W: KEEPER_FEATHER[1] }
-    : { o: palette[0], y: palette[1], Y: palette[2], r: BAND, g: SPRIG[0], G: SPRIG[1], K: HAIR[0], k: HAIR[1], S: palette[3], F: palette[4], e: eye };
+    : { o: palette[0], y: palette[1], Y: palette[2], r: BAND, g: SPRIG[0], G: SPRIG[1], K: HAIR[0], k: HAIR[1], S: palette[3], F: palette[4], e: eye, W: SHINE, b: BLUSH, m: MOUTH };
   const heads = keeper ? KEEPER_HEAD : HEAD;
   const offset = keeper ? 8 : 7;
-  p.sprite(heads[view] ?? heads.down, colors, (mirrored ? -lean : lean) - offset, yy - (keeper ? 26 : 24), { flip: mirrored });
+  p.sprite(heads[view] ?? heads.down, colors, (mirrored ? -lean : lean) - offset, yy - (keeper ? 26 : 25), { flip: mirrored });
   if (!back || !tool) {
     if (tool) heldTool();
     arm(shoulder, grip, true);
