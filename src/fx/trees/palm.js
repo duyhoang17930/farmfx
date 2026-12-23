@@ -1,29 +1,59 @@
-import { GOLD, round, wave } from "../_kit/art.js";
-import { branch, tree } from "../_kit/tree-crowns.js";
+import { hex } from "../../core/index.js";
+import { GOLD, wave } from "../_kit/art.js";
+import { tree } from "../_kit/tree-crowns.js";
+import { Layer } from "../_kit/sprite.js";
 
-export const { meta, draw } = tree("Palm", "A leaning tropical palm with ringed bark, wind-tossed fronds and coconuts.",
-  ["#285047","#3b6851","#50905f","#86b56c","#c1d984"], (p, phase, C, bark) => {
-    const sway = Math.round(wave(phase) * 1.35);
-    const top = 3+sway;
-    branch(p, [[-5,1],[-5,-11],[-2,-26],[top,-42]], 9, bark);
-    p.beam(-5,-12,-2,-25,6,bark[0]);
-    p.line(-6,-11,-3,-26,bark[3]);
-    p.line(-5,-12,-2,-26,bark[2]);
-    for (const [x,y] of [[-5,-4],[-5,-10],[-4,-16],[-3,-22],[-1,-28],[0,-34]]) {
-      p.line(x-2,y-1,x+2,y,bark[1]);
+const crownLayer = new Layer(72, 52), OUT = hex("#16261c");
+
+// A palm the way pixel artists draw one: a curved trunk of stacked rings, light on the left; fronds as arching
+// midribs combed with leaflets that hang from both sides and shorten to the tip, back fronds darker, a cluster of
+// coconuts where they meet.
+const RING = ["#3d2b26", "#6a4a36", "#93704d", "#b8956a", "#d9bd8c"].map(hex);
+const FRONDS = [ // tip x, tip y, arch (how far the midrib bows up), back
+  [-11, -51, 4, 1], [13, -50, 4, 1], [-24, -43, 6, 1], [26, -42, 6, 1],
+  [-25, -29, 8, 0], [26, -28, 8, 0], [-15, -23, 7, 0], [17, -22, 7, 0], [3, -52, 2, 0],
+];
+const bez = (a, c, b, u) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * c + u * u * b;
+
+export const { meta, draw } = tree("Palm", "A leaning tropical palm with a ringed trunk, combed fronds and coconuts.",
+  ["#24452f", "#36703c", "#53964a", "#80bf5c", "#c2e07c"], (p, phase, C) => {
+    const sway = wave(phase) * 1.4, tx = 4 + Math.round(sway), ty = -39;
+    // the trunk: rings from the root up a gentle curve, tapering
+    for (let i = 0; i <= 15; i++) {
+      const u = i / 15, x = bez(-4, -7, tx, u), y = bez(0, -24, ty + 2, u), w = 3.4 - u * 1.3;
+      p.ellipse(x, y, w + 1, 2.2, RING[0]);
+      p.ellipse(x, y, w, 1.6, i % 2 ? RING[2] : RING[3]);
+      p.line(x - w + 0.5, y, x - w * 0.2, y, RING[4]);
+      p.px(x + w - 0.5, y + 0.5, RING[1]);
     }
-    for (const [tx,ty,bow] of [[-27,-36,-13],[25,-35,-11],[-19,-24,-10],[20,-23,-9],
-      [-16,-47,-7],[17,-47,-7],[1,-52,-1]]) {
-      const x = tx+sway, y = ty+Math.round(wave(phase,1,tx/70));
-      const midX = Math.round((top+x)/2), midY = Math.round((-42+y)/2)+bow;
-      p.poly([[top,-42],[midX-2,midY],[x,y],[midX+2,midY+5],[top+2,-40]],C[0]);
-      p.poly([[top,-42],[midX-1,midY+1],[x,y],[midX+1,midY+4]],C[2]);
-      p.polyline([[top,-42],[midX,midY+1],[x,y]],C[3]);
-      for (const k of [0.30,0.53,0.74]) {
-        const lx = midX+(x-midX)*k, ly = midY+(y-midY)*k+2;
-        p.line(lx,ly,lx-Math.sign(x-top)*2,ly+4,C[1]);
+    // the fronds on their own layer, back ones first, then one dark rim round the whole crown
+    const q = crownLayer.begin(-36, -64);
+    for (const back of [1, 0]) for (const [fx, fy, arch, b] of FRONDS) {
+      if (b !== back) continue;
+      const ex = fx + sway * (fy < -45 ? 1.4 : 1), ey = fy + Math.round(wave(phase, 1, fx / 60));
+      const cx = (tx + ex) / 2, cy = Math.min(ty, ey) - arch;
+      const K = back ? [C[0], C[1], C[2]] : [C[1], C[2], C[3]], hi = back ? C[2] : C[4];
+      const n = 12;
+      for (let k = 1; k <= n; k++) {
+        const u = k / n, x = bez(tx, cx, ex, u), y = bez(ty, cy, ey, u);
+        const dx = bez(tx, cx, ex, u + 0.01) - x, dy = bez(ty, cy, ey, u + 0.01) - y, len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len, L = 5 * Math.sin(Math.PI * Math.min(1, u * 1.15)) + 1;
+        // leaflets on both sides of the midrib, drooping
+        q.line(x, y, x + nx * L, y + ny * L + L * 0.55, K[0]);
+        q.line(x, y, x - nx * L, y - ny * L + L * 0.55, K[1]);
+        if (k % 2) q.line(x, y, x - nx * L * 0.7, y - ny * L * 0.7 + L * 0.4, K[2]);
+      }
+      for (let k = 0; k < n; k++) { // the midrib, lit along its top
+        const u0 = k / n, u1 = (k + 1) / n;
+        q.line(bez(tx, cx, ex, u0), bez(ty, cy, ey, u0), bez(tx, cx, ex, u1), bez(ty, cy, ey, u1), k < n * 0.6 ? hi : K[2]);
       }
     }
-    round(p,top-3,-40,2.7,3.1,GOLD);
-    round(p,top+2,-39,2.7,2.8,GOLD);
+    crownLayer.outline(OUT);
+    crownLayer.draw(p, 0, 0);
+    // coconuts tucked under the crown
+    for (const [x, y] of [[-3, 1], [2, 2], [-0.5, 4]]) {
+      p.ellipse(tx + x, ty + y, 2.6, 2.4, RING[0]);
+      p.ellipse(tx + x - 0.3, ty + y - 0.3, 2, 1.8, GOLD[1]);
+      p.px(tx + x - 1, ty + y - 1, GOLD[3]);
+    }
   });

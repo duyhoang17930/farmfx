@@ -1,24 +1,34 @@
+import { rand } from "../../core/index.js";
 import { wave } from "../_kit/art.js";
-import { branch, crown, tree, trunk } from "../_kit/tree-crowns.js";
+import { leafy, limb, stem } from "../_kit/foliage.js";
+import { tree } from "../_kit/tree-crowns.js";
 
-export const { meta, draw } = tree("Willow", "A slanted trunk under a spreading canopy with hanging green fronds.",
-  ["#243b38","#33564b","#4a7351","#6c9660","#a9ba78"], (p, phase, C, bark, seed) => {
-    const sway = Math.round(wave(phase) * 1.35);
-    branch(p, [[0,-12],[-9,-27],[-19+sway,-35]], 6, bark);
-    branch(p, [[-1,-15],[9,-26],[19+sway,-32]], 5, bark);
-    trunk(p, bark, { top: -38, bend: -5, width: 6 });
-    for (const [x,y,rx,ry] of [[-17,-34,11,10],[15,-32,13,11],[-6,-44,16,9],[8,-40,16,10]]) {
-      crown(p,x+sway,y,rx,ry,C,seed+x);
-    }
-    for (const [i,[x,y,len]] of [[-24,-35,17],[-19,-34,22],[-14,-35,15],[-9,-32,15],
-      [9,-33,17],[14,-33,24],[19,-33,20],[24,-33,16]].entries()) {
-      const drift = Math.round(wave(phase,1,i*0.06)*2.3);
-      const stem = [[x+sway,y],[x+sway+2,y+5],[x+drift,y+len-4],[x+drift-1,y+len]];
-      p.beam(...stem[0],...stem[1],4,C[1]);
-      p.polyline(stem,C[0]);
-      for (let j = 1; j < stem.length; j++) {
-        p.line(stem[j-1][0]-1,stem[j-1][1],stem[j][0]-1,stem[j][1],C[2]);
+// A weeping willow: a broad leafy dome on a stout, leaning trunk, and a curtain of foliage falling from the dome
+// almost to the ground, longest at the sides so the whole tree reads as a fountain. The curtain is streaked in
+// vertical strands, lit on the left, with a ragged hem; it parts in the middle so the trunk shows, and its hem
+// swings more than its top in the wind.
+export const { meta, draw } = tree("Willow", "A leaning trunk under a broad dome with a curtain of hanging green fronds.",
+  ["#1f3a30", "#2f5640", "#46784b", "#6c9c5c", "#a8c97a"], (p, phase, C, bark, seed) => {
+    const sway = wave(phase) * 1.3;
+    const curtain = (front) => {
+      for (let x = -26; x <= 26; x++) {
+        const ax = Math.abs(x);
+        if (front && ax < 7) continue;
+        const top = -40 + ax * 0.22, r = rand(x, 3, seed + (front ? 1 : 0));
+        const hem = front ? -14 + ax * -0.05 - (ax < 11 ? 12 - ax : 0) * 1.2 + r * 8 : -20 + r * 4;
+        for (let y = Math.floor(top); y <= hem; y++) {
+          const u = (y - top) / (hem - top), xx = x + Math.round(sway * u * u * 1.6);
+          const streak = (x + 40) % 3, edge = y >= hem - 1;
+          const c = !front ? C[1] : edge ? C[1] : x < -16 && streak === 0 ? C[4] : streak === 0 ? C[3] : streak === 1 ? C[2] : C[1];
+          p.px(xx, y, c);
+        }
+        if (front) p.px(x + Math.round(sway * 1.6), Math.floor(hem) + 1, C[0]);
       }
-      p.line(x+sway-1,y+2,x+drift-1,y+len-4,C[3]);
-    }
+    };
+    curtain(false);
+    stem(p, bark, { top: -36, bend: -3, w: 7 });
+    limb(p, bark, -2, -28, -14, -38, 3);
+    limb(p, bark, 0, -30, 13, -40, 3);
+    curtain(true);
+    leafy(p, [[-16, -37, 11, 7], [16, -37, 11, 7], [-7, -45, 12, 8], [8, -45, 12, 8], [0, -40, 15, 8]], C, { seed, dx: Math.round(sway * 0.5) });
   });
