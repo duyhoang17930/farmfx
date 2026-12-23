@@ -111,6 +111,24 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
       line(at(-2, -4), at(1, -1), STEEL[3]);
       line(at(1, -1), at(1, 2), STEEL[4]);
       line(at(1, 2), at(-2, 5), STEEL[3]);
+    } else if (tool === "hammer") {
+      // a blocky head across the handle: a flat striking face one end, a split claw the other
+      blade([[-1.5, -3], [2, -3], [2, 2], [-1.5, 2]], STEEL[0]);
+      blade([[-0.5, -2], [1, -2], [1, 1], [-0.5, 1]], STEEL[2]);
+      line(at(1, -2), at(1, 1), STEEL[4]);
+      line(at(0, 2), at(-1.5, 5), STEEL[1]); line(at(1, 2), at(0.5, 5), STEEL[1]);
+    } else if (tool === "hoe") {
+      // a flat blade set square to the handle, its edge turned down to the soil
+      line(at(0, 0), at(0, 2), STEEL[1]);
+      blade([[-1.5, 2], [2.5, 2], [3, 6], [-1.5, 6]], STEEL[0]);
+      blade([[-0.5, 3], [1.5, 3], [2, 5], [-0.5, 5]], STEEL[2]);
+      line(at(-1.5, 6), at(3, 6), STEEL[4]);
+    } else if (tool === "shovel") {
+      // a spade blade running on from the handle, shoulders square, the tip pointed
+      blade([[-1, -2.5], [3.5, -3], [6.5, 0], [3.5, 3], [-1, 2.5]], STEEL[0]);
+      blade([[0, -1.5], [3.5, -2], [5.5, 0], [3.5, 2], [0, 1.5]], STEEL[2]);
+      line(at(0.5, -1), at(4, -1), STEEL[4]); line(at(-1, 0), at(0, 0), WOOD[1]);
+      line(at(-12.5, -1.5), at(-12.5, 1.5), WOOD[3]);
     } else {
       blade([[-4,-2],[0,-3],[3,0],[0,3],[-4,2]],STEEL[0]);
       line(at(-2,-1),at(2,0),STEEL[4]);

@@ -44,10 +44,23 @@ function held(p,id,x,y,reach,t) {
   } else if(id==="orb"){
     p.circle(xx,y,3.1,VIOLET[2]);p.px(xx-1,y-1,VIOLET[4]);p.glow(xx,y,5,VIOLET[3],0.32);
   } else if(id==="sword"||id==="spear"||id==="greatsword"||id==="scythe") {
-    const length=id==="spear"?10:id==="greatsword"?8:5;
-    p.line(x-2,y+2,x+length,y-4,STEEL[1]);p.line(x,y+1,x+length,y-5,STEEL[4]);
-    p.line(x-1,y-1,x+2,y+2,WOOD[3]);
-    if(id==="scythe")p.arc(x+length,y-4,5,1.5,-2.9,-0.2,STEEL[3]);
+    // along the blade up and out from the fist; across, square to it
+    const u=[0.8,-0.6],v=[0.6,0.8],at=(a,b)=>[x+u[0]*a+v[0]*b,y+u[1]*a+v[1]*b];
+    const L=(a0,b0,a1,b1,c)=>{const [x0,y0]=at(a0,b0),[x1,y1]=at(a1,b1);p.line(x0,y0,x1,y1,c);};
+    if(id==="spear"){
+      L(-5,0,10,0,WOOD[1]);L(-5,-0.6,10,-0.6,WOOD[3]);
+      p.poly([at(10,-1.5),at(13,-1.2),at(15.5,0),at(13,1.2),at(10,1.5)],STEEL[1]);L(10.5,-0.4,14.5,-0.2,STEEL[4]);
+      L(9.5,-1.2,9.5,1.2,RED[3]);
+    } else if(id==="scythe"){
+      L(-4,0,9,0,WOOD[1]);L(-4,-0.6,9,-0.6,WOOD[3]);L(2,0,2,-2,WOOD[3]);
+      p.arc(...at(9,4),5,1.5,-2.9,-0.2,STEEL[1]);p.arc(...at(9,4),5,0.6,-2.9,-0.6,STEEL[4]);
+    } else {
+      const big=id==="greatsword",len=big?11:7,w=big?1.6:1;
+      L(-2.5,0,0,0,WOOD[1]);p.px(...at(-3,0),GOLD[3]);                       // grip and pommel
+      L(0.5,-2.5-w*0.5,0.5,2.5+w*0.5,GOLD[2]);                              // crossguard
+      p.poly([at(1,-w),at(len,-w),at(len+2,0),at(len,w),at(1,w)],STEEL[1]);  // blade, pointed
+      L(1.5,-w*0.3,len,-w*0.3,STEEL[4]);if(big)L(2,0.6,len-1,0.6,STEEL[2]);
+    }
   } else if(id){
     icon(p,id,xx,y,0);
   }
@@ -79,9 +92,12 @@ export function playerClip(id) {
       mode==="rest"?1.35:mode==="rise"?(1-ease.outCubic(phase))*1.35:0;
     const lean=mode==="push"?2:mode==="pull"||mode==="hurt"?-2:mode==="rush"?3:swing?Math.round(3*wave(phase,1,-0.1)):0;
     const prop=["watering-can","bow","rod","orb","shield","bread","milk","wood","fish","seed","gear","stone","carrot","sword","spear","greatsword","scythe"].includes(item);
-    const gripY=mode==="use"?-7-6*pulse:mode==="reach"?-6+5*pulse:mode==="cheer"?-13-4*pulse:
-      swing?-10-7*wave(phase):mode==="scatter"?-7-4*action:-8;
-    const gripX=side?(swing?3+7*action:6+3*action):4+2*action;
+    const gripAt=(ph)=>{
+      const pl=Math.sin(Math.PI*ph),ac=mode==="combo"?Math.sin(2*Math.PI*ph)**2:pl;
+      return [side?(swing?3+7*ac:6+3*ac):4+2*ac,
+        mode==="use"?-7-6*pl:mode==="reach"?-6+5*pl:mode==="cheer"?-13-4*pl:swing?-10-7*wave(ph):mode==="scatter"?-7-4*ac:-8];
+    };
+    const [gripX,gripY]=gripAt(phase);
     const hand=(item||mode==="cheer")?[Math.round(gripX),Math.round(gripY)]:undefined;
     const tip=swing&&!prop?[Math.round(gripX+6+3*action),Math.round(gripY-3-5*wave(phase))]:undefined;
     const lift=Math.round(-height-5*Math.sin(roll)**2-(mode==="roll"?14*Math.sin(roll/2)**2:0));
