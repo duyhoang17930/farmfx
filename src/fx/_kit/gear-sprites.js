@@ -32,16 +32,20 @@ function boots(p,prefix,C){
 }
 // a pair of gloves, palms toward us: four fingers, a thumb turned in, a flared cuff
 function gloves(p,prefix,C){
-  for(const x of [-7,7]){
-    const a=x<0?1:-1;
-    p.poly([[x+a*4.5,-15],[x+a*8.5,-19],[x+a*9.5,-17.5],[x+a*6,-11]],C[0]);p.poly([[x+a*4.5,-14.5],[x+a*8,-18],[x+a*8.6,-17.3],[x+a*5.6,-12]],C[2]);
-    plate(p,[[x-5,-20],[x+5,-20],[x+5.5,-9],[x-5.5,-9]],C);
-    for(const k of [-3.75,-1.25,1.25,3.75]){p.ellipse(x+k,-21,1.4,1.6,C[0]);p.ellipse(x+k,-21,0.9,1.1,C[k<0?3:2]);}
-    for(const k of [-2.5,0,2.5])p.line(x+k,-21,x+k,-17,C[1]);
-    plate(p,[[x-6,-9],[x+6,-9],[x+7,-2],[x-7,-2]],C,3);p.line(x-6,-9,x+6,-9,C[0]);p.line(x-5,-8,x+5,-8,C[4]);
-    if(prefix==="mining")for(const k of [-3,0,3]){p.rect(x+k-1,-19,2,2,STEEL[3]);p.px(x+k-1,-19,STEEL[4]);}
-    if(prefix==="farming")for(const [dx,dy] of [[-2,-14],[2,-12],[0,-16]])p.px(x+dx,dy,CREAM[3]);
-    if(prefix==="leather")p.line(x-4,-12,x+4,-12,C[1]);
+  // a pair seen from the back of the hand: a flared cuff, the hand, four fingers with a little gap between them and
+  // a thumb angled out; the far glove a step back and in shade
+  for(const [x,far] of [[-6,true],[6,false]]){
+    const a=x<0?-1:1, T=far?[C[0],C[0],C[1],C[2],C[3]]:C, y0=far?-2:0;
+    p.beam(x+a*4,-13+y0,x+a*8,-19+y0,4.2,T[0]);p.beam(x+a*4,-13+y0,x+a*8,-19+y0,2.6,T[2]);
+    for(const [k,h] of [[-3.3,6],[-1.1,8],[1.1,8.5],[3.3,6.5]]){
+      const fx=x-a*k*0.0+k;p.beam(fx,-16+y0,fx,-16-h+y0,3.2,T[0]);p.beam(fx,-16+y0,fx,-16-h+y0,1.8,T[k<0?3:2]);p.px(fx-0.5,-16-h+1+y0,T[4]);
+    }
+    plate(p,[[x-5,-18+y0],[x+5,-18+y0],[x+5,-8+y0],[x-5,-8+y0]],T);
+    p.line(x-3,-15+y0,x+3,-15+y0,T[1]);
+    plate(p,[[x-6,-8+y0],[x+6,-8+y0],[x+7,-1+y0],[x-7,-1+y0]],T,3);p.line(x-6,-8+y0,x+6,-8+y0,T[0]);p.line(x-5,-7+y0,x+5,-7+y0,T[4]);
+    if(prefix==="mining")for(const k of [-3.3,-1.1,1.1,3.3]){p.rect(x+k-1,-19+y0,2,2,STEEL[3]);p.px(x+k-1,-19+y0,STEEL[4]);}
+    if(prefix==="farming")for(const [dx,dy] of [[-2,-13],[2,-11],[0,-15]])p.px(x+dx,dy+y0,CREAM[3]);
+    if(prefix==="leather")for(let k=-4;k<=4;k+=2)p.px(x+k,-5+y0,CREAM[3]);
   }
 }
 // a rucksack: a rounded bag, a flap buckled down over it, a front pocket, straps at the sides, a grab loop on top
@@ -96,9 +100,22 @@ function gearBase(id){
       p.polyline([[-10,-29],[-7,-19],[0,-12],[7,-19],[10,-29]],GOLD[2]);
       p.line(-9,-28,-6,-19,GOLD[4]);round(p,0,-10,6.3,7.4,C);p.px(0,-12,CREAM[4]);
     }else{
-      plate(p,[[-5,-28],[6,-27],[12,-12],[13,-2],[4,-5],[-3,-3],[-13,-2],[-12,-12]],C);
-      p.line(-2,-25,-5,-6,C[1]);p.line(7,-20,9,-6,C[1]);
-      p.line(-5,-24,-9,-6,C[4]);p.line(3,-22,6,-8,C[1]);round(p,0,-25,2.6,2.2,GOLD);
+      // a cloak hung from the shoulders: a short mantle over a flaring drape that falls in folds, open at the
+      // front to show its dark lining, a wavy hem, and a pair of clasps joined by a chain at the throat
+      if(prefix==="explorer"){p.ellipse(0,-27,8,4.5,C[0]);p.ellipse(0,-27,6.5,3.2,C[1]);}
+      p.poly([[-11,-25],[11,-25],[16,-3],[-16,-3]],C[0]);
+      const hem=[[15,-3],[11,-1],[6,-3],[2,-1],[-2,-1],[-6,-3],[-11,-1],[-15,-3]];
+      p.poly([[-9,-27],[9,-27],[13,-15],[15,-3],...hem.slice(1,-1),[-15,-3],[-13,-15]],C[2]);
+      p.poly([[3,-24],[9,-27],[13,-15],[15,-3],[11,-1],[6,-3]],C[1]);
+      for(const k of[-10,-5,5,10]){p.line(k*0.45,-22,k,-3,C[k<0?1:0]);p.line(k*0.45-1,-22,k-1,-3,C[k<0?3:2]);}
+      p.poly([[-1.5,-22],[1.5,-22],[3,-2],[-3,-2]],INK);
+      p.polyline(hem,C[0]);
+      p.poly([[-11,-27],[11,-27],[13,-21],[7,-18],[0,-19],[-7,-18],[-13,-21]],C[3]);
+      p.line(-10,-27,10,-27,C[4]);p.polyline([[-13,-21],[-7,-18],[0,-19],[7,-18],[13,-21]],C[1]);
+      round(p,0,-22,2.6,2.4,GOLD);p.px(-1,-23,GOLD[4]);p.px(0,-22,RED[3]);
+      if(prefix==="fire")for(const x of[-12,-7,-2,3,8,13]){p.tri(x-1.5,-2,x+1.5,-2,x,-6,GOLD[3]);p.px(x,-4,GOLD[4]);}
+      if(prefix==="ice"){p.polyline([[-15,-4],[-12,-6],[-9,-4],[-6,-6],[-3,-4],[0,-6],[3,-4],[6,-6],[9,-4],[12,-6],[15,-4]],CREAM[4]);p.glow(0,-12,10,C[4],0.15);}
+      if(prefix==="explorer"){p.rect(-11,-11,4,4,WOOD[2]);p.line(-11,-11,-8,-11,WOOD[4]);}
     }
   });
 }
