@@ -1,8 +1,9 @@
 import { clamp, ease, fit, hex, seg } from "../../core/index.js";
 import { groundShadow } from "../_kit/sprite.js";
+import { shingles } from "../_kit/building-additions.js";
 
 const TRIM = ["#514350", "#766471", "#afa09a", "#dbccb0", "#f0e3c3"].map(hex);
-const ROOF = ["#302c43", "#41374d", "#58445b", "#78566b", "#9c7180"].map(hex);
+const ROOF = ["#2e2a3a", "#463e52", "#625668", "#85737f", "#ab979c"].map(hex);
 const STRAW = hex("#c49a53");
 
 export const meta = {
@@ -36,7 +37,9 @@ export function draw(p, t, o) {
     p.line(x + 1, y, x + 1, -2, C[3]);
   }
   p.poly([[-25, -23], [-18, -33], [-11, -39], [0, -42], [14, -39], [21, -33], [26, -24], [18, -18], [12, -29], [5, -35], [-9, -35], [-16, -29], [-22, -19]], ROOF[0]);
-  p.poly([[-16, -32], [-10, -38], [0, -41], [14, -38], [21, -32], [24, -25], [18, -20], [12, -30], [4, -36], [-10, -36]], ROOF[2]);
+  const roof = [[-16, -32], [-10, -38], [0, -41], [14, -38], [21, -32], [24, -25], [18, -20], [12, -30], [4, -36], [-10, -36]];
+  p.poly(roof, ROOF[2]);
+  shingles(p, roof, ROOF);
   for (const [x, y] of [[9, -37], [15, -34], [18, -30], [20, -27], [22, -24]]) p.line(x - 4, y, x, y, ROOF[3]);
   for (const [x, y] of [[-6, -39], [3, -39], [6, -38], [10, -35], [14, -32], [16, -29], [18, -26], [20, -23]]) {
     p.line(x, y, x + 2, y - 1, ROOF[1]);

@@ -20,6 +20,36 @@ const civic=/hall|library|museum|temple|shrine|church|bank/;
 const roofs=[RED,LEAF,WATER,WOOD,VIOLET,STEEL];
 const thatch=ramp(["#443e2d","#77633d","#a7904e","#c9b375","#e3d69d"]);
 const rotwood=ramp(["#282d2c","#3f4440","#5d5948","#76745a","#a6a27b"]);
+// civic halls are cut sandstone, workshops brick: both laid in courses instead of a flat grey slab
+const SAND=ramp(["#4a3b3a","#7d6656","#b39a7c","#d8c3a0","#f1e4c6"]);
+const BRICK=ramp(["#3d2a2e","#6b3a36","#9a5045","#c06e58","#e3a07e"]);
+
+/** Courses on a box's front face (x..x+w, y-h..y) and its side, for stone and brick walls. */
+function masonry(p,x,y,w,h,d,wall){
+  if(wall!==SAND&&wall!==BRICK)return;
+  const brick=wall===BRICK,rowH=brick?3:4,len=brick?6:9;
+  for(let yy=y-2,k=0;yy>y-h+1;yy-=rowH,k++){
+    p.line(x+1,yy,x+w-2,yy,wall[1]);
+    for(let xx=x+1+(k%2?len>>1:0);xx<x+w-2;xx+=len){
+      p.line(xx,yy-1,xx,Math.max(y-h+2,yy-rowH+1),wall[1]);
+      p.px(xx+1,Math.max(y-h+2,yy-rowH+1),wall[3]);
+    }
+    p.line(x+w,yy,x+w+d-1,yy-d+1,wall[0]);
+  }
+}
+/** Shingle courses over a roof polygon: a shadow row every three pixels, notched in a staggered pattern. */
+export function shingles(p,pts,C){
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  for(const [x,y] of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+  const inside=(x,y)=>{let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];
+    if((yi>y)!==(yj>y)&&x<((xj-xi)*(y-yi))/(yj-yi)+xi)c=!c;}return c;};
+  for(let y=Math.ceil(y0)+1;y<y1-1;y++)for(let x=Math.ceil(x0)+1;x<x1-1;x++){
+    if(!inside(x+.5,y+.5)||!inside(x+.5,y-.5)||!inside(x+.5,y+1.5))continue;
+    const row=Math.floor((y-y0)/3),r=(y-Math.floor(y0))%3;
+    if(r===0)p.px(x,y,C[1]);else if(r===1&&(x+row*2)%5===0)p.px(x,y,C[1]);else if(r===1&&(x+row*2)%5===1)p.px(x,y,C[3]);
+  }
+}
+
 
 // Each building gets its own outline, so they read apart before the sign or roof colour does.
 const shapes={
@@ -45,8 +75,9 @@ function doorway(p,x,y,w,h,C,open){
 }
 function gable(p,W,h,top,C){
   p.poly([[-W-5,-h],[-W+4,-h-10],[0,top],[W+5,-h-4],[W+3,-h+4],[-W-3,-h+4]],C[0]);
-  p.poly([[-W-3,-h],[-W+5,-h-9],[0,top+1],[W+3,-h-4],[W,-h+2],[-W+1,-h+2]],C[2]);
-  p.line(-W+6,-h-9,0,top+2,C[4]);p.line(-W,-h+1,W,-h+1,C[3]);
+  const face=[[-W-3,-h],[-W+5,-h-9],[0,top+1],[W+3,-h-4],[W,-h+2],[-W+1,-h+2]];
+  p.poly(face,C[2]);shingles(p,face,C);
+  p.line(-W+6,-h-9,0,top+2,C[4]);p.line(-W+1,-h+3,W-1,-h+3,C[0]);p.line(-W,-h+1,W,-h+1,C[3]);
 }
 function siding(p,W,h,wall){for(let i=0;i<8;i++){const y=-3-i*5;if(y>-h)p.line(-W+2,y,W-3,y,wall[1]);}}
 function awning(p,x0,x1,y,A){
@@ -75,7 +106,7 @@ export function extraBuilding(id){
     options:{open:false,active:true,...(id==="watchtower"?{snow:false}:id==="fishing-hut"?{thatch:false}:id==="potion-shop"?{weathered:false}:{})}},(p,t,C,o)=>{
     groundShadow(p,0,0,W+5,6);
     const weathered=id==="potion-shop"&&o.weathered;
-    const wall=weathered?rotwood:mode==="industry"||mode==="civic"||mode==="gate"||id==="magic-tower"?STEEL:WOOD;
+    const wall=weathered?rotwood:mode==="civic"?SAND:mode==="industry"?BRICK:mode==="gate"||id==="magic-tower"?STEEL:WOOD;
     let signY=null,signX=0;
     if(shape==="gate"){
       const magic=id.includes("portal"),dungeon=id.includes("dungeon");
@@ -129,7 +160,7 @@ export function extraBuilding(id){
       if(id==="clock-tower"){p.circle(0,-46,9,GOLD[2]);p.circle(0,-46,7,CREAM[3]);p.line(0,-46,3,-48,STEEL[0]);p.line(0,-46,0,-51,STEEL[0]);}
       else window(p,0,-40,C,o.active);
     }else if(shape==="store"){
-      const h=33;box(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);gable(p,W,h,-54,weathered?rotwood:C);
+      const h=33;box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);gable(p,W,h,-54,weathered?rotwood:C);
       exhaust(p,W-11,-52,7,15,WOOD);
       if(weathered){
         p.polyline([[-W,-32],[-16,-32],[-13,-29],[-5,-31],[4,-31],[7,-28],[16,-30],[W,-30]],LEAF[2]);
@@ -139,30 +170,40 @@ export function extraBuilding(id){
       shopWindow(p,-W+4,-14,14,o.active);shopWindow(p,W-18,-14,14,o.active);
       doorway(p,0,0,7,18,wall,o.open);signY=-h+10;
     }else if(shape==="tall"){
-      const h=52;box(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);gable(p,W,h,-72,C);
+      const h=52;box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);gable(p,W,h,-72,C);
       exhaust(p,W-10,-70,7,15,WOOD);if(o.active&&index%2===0)vapor(p,W-7,-70,t,o.seed,CREAM,2);
       p.rect(-W,-27,W*2,3,WOOD[1]);for(let x=-W+2;x<W;x+=4)p.px(x,-30,WOOD[3]);
       for(const x of [-15,15]){window(p,x,-15,C,o.active);window(p,x,-41,C,o.active);}
       window(p,0,-41,C,o.active);doorway(p,0,0,7,19,wall,o.open);signY=-24;
     }else if(shape==="ruin"){
-      const h=33;box(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);gable(p,W,h,-54,C);
+      const h=33;box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);gable(p,W,h,-54,C);
       for(const [x,y,w] of [[-12,-45,6],[5,-49,5],[-20,-38,4]])p.rect(x,y,w,4,STEEL[0]);
       for(const x of [-17,17]){p.rect(x-5,-24,11,13,WOOD[0]);p.line(x-5,-24,x+5,-12,WOOD[3]);p.line(x+5,-24,x-5,-12,WOOD[3]);}
       p.line(-W+3,-8,-W+12,-2,LEAF[2]);p.line(W-4,-6,W-12,-1,LEAF[2]);
       doorway(p,0,0,8,21,wall,true);signY=-h+10;
     }else if(shape==="dome"){
       const h=34;
-      p.ellipse(4,-h-8,W-7,17,C[0]);p.ellipse(4,-h-8,W-9,15,C[2]);
-      p.arc(4,-h-8,W-12,13,-3.05,-.1,C[3]);p.arc(4,-h-8,12,14,-2.8,-.3,C[1]);
-      p.rect(1,-h-30,6,8,C[1]);p.px(4,-h-31,GOLD[4]);
-      box(p,-W,0,W*2,h,8,wall);
+      // a ribbed dome lit from the top left, with a little lantern on its crown
+      const R=W-9,Ry=15,cy=-h-8;
+      p.ellipse(4,cy,R+2,Ry+2,C[0]);
+      for(let y=Math.floor(cy-Ry);y<=cy;y++)for(let x=4-R;x<=4+R;x++){
+        const u=(x+.5-4)/R,v=(y+.5-cy)/Ry;if(u*u+v*v>1)continue;
+        const lit=-.6*u-.55*v;p.px(x,y,C[lit>.55?4:lit>.15?3:lit>-.3?2:1]);
+      }
+      for(const k of [-.62,-.22,.22,.62])for(let y=Math.floor(cy-Ry*Math.sqrt(1-k*k))+1;y<=cy;y++){
+        const v=(y+.5-cy)/Ry,x=Math.round(4+k*R*Math.sqrt(Math.max(0,1-v*v)));p.px(x,y,C[1]);
+      }
+      p.rect(4-R,cy-1,R*2+1,2,CREAM[3]);p.line(4-R,cy+1,4+R,cy+1,CREAM[1]);
+      p.rect(1,cy-Ry-6,7,6,CREAM[1]);p.rect(2,cy-Ry-5,5,4,o.active?GOLD[3]:WATER[2]);p.line(4,cy-Ry-5,4,cy-Ry-2,CREAM[1]);
+      p.poly([[0,cy-Ry-6],[4,cy-Ry-10],[8,cy-Ry-6]],C[1]);p.line(4,cy-Ry-10,4,cy-Ry-13,GOLD[3]);p.px(4,cy-Ry-14,GOLD[4]);
+      box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);
       p.rect(-W-2,-h+1,W*2+4,4,CREAM[3]);
       for(const x of [-W+5,-W+13,W-13,W-5])post(p,x,0,h-4,CREAM);
       for(const x of [-9,9])window(p,x,-20,C,o.active);
       p.rect(-W-2,-2,W*2+12,3,CREAM[2]);doorway(p,0,0,6,15,wall,o.open);signY=-h+11;
     }else if(shape==="portico"){
       const h=36,hall=id==="town-hall";
-      box(p,-W,0,W*2,h,8,wall);
+      box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);
       if(hall){p.rect(-5,-h-34,10,16,CREAM[2]);p.rect(-4,-h-33,8,14,CREAM[3]);p.circle(0,-h-27,3,GOLD[3]);
         p.poly([[-7,-h-34],[0,-h-44],[7,-h-34]],C[2]);p.line(0,-h-44,0,-h-52,WOOD[0]);p.poly([[1,-h-52],[8,-h-49],[1,-h-46]],RED[3]);}
       p.poly([[-W-3,-h-3],[0,-h-19],[W+3,-h-3]],C[0]);p.poly([[-W,-h-4],[0,-h-17],[W,-h-4]],C[2]);
@@ -173,13 +214,17 @@ export function extraBuilding(id){
     }else if(shape==="temple"){
       const h=28;
       for(let i=0;i<3;i++)p.rect(-W-6+i*3,-2-i*3,W*2+12-i*6,3,CREAM[2+(i%2)]);
-      box(p,-W+4,-8,W*2-8,h,6,wall);
-      p.poly([[-W-6,-h-6],[-W+2,-h-16],[W-2,-h-16],[W+6,-h-6],[W-4,-h-10],[-W+4,-h-10]],C[2]);
+      box(p,-W+4,-8,W*2-8,h,6,wall);masonry(p,-W+4,-8,W*2-8,h,6,wall);
+      const lower=[[-W-6,-h-6],[-W+2,-h-16],[W-2,-h-16],[W+6,-h-6],[W-4,-h-10],[-W+4,-h-10]];
+      p.poly(lower.map(([x,y])=>[x+(x<0?-1:1),y+1]),C[0]);p.poly(lower,C[2]);shingles(p,lower,C);
       p.line(-W+2,-h-16,W-2,-h-16,C[4]);
-      p.rect(-W+10,-h-24,W*2-20,8,wall[2]);
-      p.poly([[-W+4,-h-22],[-W+12,-h-32],[W-12,-h-32],[W-4,-h-22],[W-12,-h-26],[-W+12,-h-26]],C[1]);
-      p.line(0,-h-32,0,-h-40,GOLD[3]);p.px(0,-h-41,GOLD[4]);
-      for(const x of [-W+9,W-9])post(p,x,-8,h-4,CREAM);
+      for(const d of [-1,1]){p.px(d*(W+7),-h-7,C[2]);p.px(d*(W+8),-h-8,C[3]);p.px(d*(W+8),-h-9,C[4]);} // upswept eave tips
+      p.rect(-W+10,-h-24,W*2-20,8,wall[2]);masonry(p,-W+10,-h-16,W*2-20,8,0,wall);
+      const upper=[[-W+4,-h-22],[-W+12,-h-32],[W-12,-h-32],[W-4,-h-22],[W-12,-h-26],[-W+12,-h-26]];
+      p.poly(upper.map(([x,y])=>[x+(x<0?-1:1),y+1]),C[0]);p.poly(upper,C[1]);shingles(p,upper,[C[0],C[0],C[1],C[2],C[3]]);
+      for(const d of [-1,1]){p.px(d*(W-3),-h-23,C[1]);p.px(d*(W-2),-h-24,C[3]);}
+      p.line(0,-h-32,0,-h-40,GOLD[3]);p.px(0,-h-41,GOLD[4]);p.circle(0,-h-35,1.5,GOLD[3]);
+      for(const x of [-W+9,W-9])post(p,x,-8,h-4,RED);
       doorway(p,0,-8,6,15,wall,o.open);signY=-h-10;
     }else if(shape==="steeple"){
       const h=34;box(p,-W+8,0,W*2-8,h,8,wall);gable(p,W-4,h,-56,C);
@@ -199,7 +244,7 @@ export function extraBuilding(id){
       p.line(0,-43,0,-52,GOLD[3]);p.px(0,-53,GOLD[4]);
       doorway(p,0,0,5,13,WOOD,o.open);if(o.active)p.glow(0,-8,6,GOLD[4],.22);signY=-14;
     }else if(shape==="sawtooth"){
-      const h=34;box(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);
+      const h=34;box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);
       const seg=(W*2)/3;
       for(let i=0;i<3;i++){const x0=-W+i*seg;
         p.poly([[x0,-h],[x0+seg-3,-h-15],[x0+seg,-h-15],[x0+seg,-h]],C[0]);p.poly([[x0+1,-h-1],[x0+seg-3,-h-13],[x0+seg-1,-h-13],[x0+seg-1,-h-1]],C[2]);
@@ -220,23 +265,28 @@ export function extraBuilding(id){
       const h=24;
       p.ellipse(4,-h-6,W+1,16,C[0]);p.ellipse(4,-h-6,W-1,14,C[2]);
       for(let x=-W+6;x<W;x+=7)p.line(x,-h-6-Math.round(Math.sqrt(Math.max(0,1-((x-4)/W)**2))*13),x,-h+2,C[1]);
-      box(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);
+      box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);
       p.rect(-15,-20,30,20,STEEL[0]);for(let y=-18;y<0;y+=3)p.line(-14,y,14,y,STEEL[o.open?1:2]);
       for(const x of [-W+5,W-9])p.rect(x,-10,5,10,WOOD[2]);signX=-W+10;signY=-h+8;
     }else if(shape==="lab"){
-      const h=32;box(p,-W,0,W*2,h,8,wall);
-      p.ellipse(-8,-h-6,11,9,WATER[1]);p.ellipse(-8,-h-6,9,7,WATER[3]);p.px(-11,-h-10,CREAM[4]);
+      const h=32;box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);
+      p.ellipse(-8,-h-6,11,9,STEEL[0]);p.ellipse(-8,-h-6,10,8,WATER[2]);p.ellipse(-10,-h-8,6,4,WATER[3]);
+      for(const a of [-6,-1,4])p.line(-8+a,-h-14+Math.abs(a)*0.5,-8+a*1.5,-h+1,STEEL[1]);p.line(-18,-h-6,2,-h-6,STEEL[1]);
+      p.px(-12,-h-11,CREAM[4]);p.px(-11,-h-12,CREAM[4]);p.rect(-20,-h-1,24,2,STEEL[1]);
       p.line(W-6,-h-6,W-6,-h-26,STEEL[1]);p.line(W-10,-h-20,W-2,-h-20,STEEL[1]);p.px(W-6,-h-27,o.active&&wave(t,2)>0?RED[4]:RED[2]);
       p.rect(W-2,-20,7,20,STEEL[1]);p.rect(W-1,-19,5,18,LEAF[3]);
       for(const x of [-16,16])window(p,x,-18,C,o.active);doorway(p,0,0,7,19,wall,o.open);signY=-h+8;
     }else if(shape==="smithy"){
       const h=26;
-      stack(p,-W+2,-h-34,11,STEEL);if(o.active)vapor(p,-W+7,-h-34,t,o.seed,CREAM,3);
-      box(p,-W,0,W*2,h,7,STEEL);
-      p.poly([[-W-4,-h+2],[-W-4,-h-6],[W+6,-h-16],[W+6,-h-8]],C[0]);p.poly([[-W-2,-h+1],[-W-2,-h-5],[W+4,-h-14],[W+4,-h-8]],C[2]);
+      stack(p,-W+2,-h-34,11,BRICK);for(let y=-h-31;y<-h;y+=3)p.line(-W+3,y,-W+11,y,BRICK[1]);if(o.active)vapor(p,-W+7,-h-34,t,o.seed,CREAM,3);
+      box(p,-W,0,W*2,h,7,wall);masonry(p,-W,0,W*2,h,7,wall);
+      p.poly([[-W-4,-h+2],[-W-4,-h-6],[W+6,-h-16],[W+6,-h-8]],C[0]);
+      const roof=[[-W-2,-h+1],[-W-2,-h-5],[W+4,-h-14],[W+4,-h-8]];p.poly(roof,C[2]);shingles(p,roof,C);
+      p.line(-W-2,-h-5,W+4,-h-14,C[4]);p.line(-W,-h+2,W,-h+2,BRICK[0]);
       p.rect(-6,-20,W+2,20,STEEL[0]);p.rect(-5,-19,W,19,WOOD[0]);
       p.rect(-2,-10,12,10,STEEL[1]);p.rect(0,-9,8,4,o.active?GOLD[4]:RED[2]);if(o.active)p.glow(4,-8,8,GOLD[4],.3);
-      p.rect(-W+6,-5,9,3,STEEL[1]);p.rect(-W+8,-2,5,2,STEEL[0]);signX=-W+12;signY=-h+9;
+      p.rect(-W+5,-6,10,3,STEEL[0]);p.rect(-W+6,-6,8,2,STEEL[2]);p.line(-W+6,-6,-W+12,-6,STEEL[4]);p.px(-W+4,-5,STEEL[1]);
+      p.rect(-W+8,-3,4,3,STEEL[0]);p.rect(-W+9,-3,2,2,STEEL[1]);signX=-W+12;signY=-h+9;
     }else if(shape==="gambrel"){
       const h=34;box(p,-W,0,W*2,h,8,RED);
       for(let x=-W+3;x<W;x+=4)p.line(x,-h+2,x,-2,RED[1]);
@@ -301,7 +351,7 @@ export function extraBuilding(id){
       box(p,-12,-18,24,18,6,WOOD);p.poly([[-16,-34],[0,-44],[16,-34],[16,-30],[-16,-30]],C[2]);
       doorway(p,0,-18,4,10,WOOD,o.open);for(const x of [-W,W-1,0])post(p,x,0,8,WOOD);signY=-28;
     }else{ // a gabled cottage, with something of its trade beside it
-      const h=33;box(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);gable(p,W,h,-54,C);
+      const h=33;box(p,-W,0,W*2,h,8,wall);masonry(p,-W,0,W*2,h,8,wall);siding(p,W,h,wall);gable(p,W,h,-54,C);
       exhaust(p,W-11,-52,7,15,WOOD);if(o.active&&index%2===0)vapor(p,W-8,-52,t,o.seed,CREAM,2);
       for(const x of [-17,17])window(p,x,-18,C,o.active);doorway(p,0,0,8,21,wall,o.open);
       if(id==="lumber-house")for(let i=0;i<5;i++)p.circle(W+3+(i%3)*5-(i>2?-2:0),-3-(i>2?5:0),3,WOOD[i%2?2:3]);
