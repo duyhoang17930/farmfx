@@ -1,4 +1,5 @@
-import { ramp, rand } from "../../core/index.js";
+import { hex, ramp, rand } from "../../core/index.js";
+const hexDark=["#0d0a12","#1a1520"].map(hex);
 import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, box, post, wave } from "./art.js";
 import { icon } from "./farm-ui.js";
 import { groundShadow } from "./sprite.js";
@@ -109,26 +110,43 @@ export function extraBuilding(id){
     const wall=weathered?rotwood:mode==="civic"?SAND:mode==="industry"?BRICK:mode==="gate"||id==="magic-tower"?STEEL:WOOD;
     let signY=null,signX=0;
     if(shape==="gate"){
-      const magic=id.includes("portal"),dungeon=id.includes("dungeon");
-      const rock=dungeon?STEEL:wall;
-      const face=[[-W,0],[-W,-29],[-19,-48],[-11,-61],[12,-58],[23,-48],[W,-26],[W,0]];
-      p.poly(face,dungeon?STEEL[1]:C[2]);p.polyline([...face,face[0]],rock[0]);
-      p.polyline([[-25,-25],[-15,-47],[-8,-56],[9,-54]],dungeon?STEEL[3]:C[4]);
-      if(dungeon){ // cut stone courses and a keystone
-        for(let y=-6;y>-46;y-=6)for(let x=-W+3+((y/6)%2?4:0);x<W-3;x+=9)p.line(x,y,x+6,y,STEEL[2]);
-        p.poly([[-4,-40],[4,-40],[3,-34],[-3,-34]],STEEL[3]);
+      const magic=id.includes("portal"),dungeon=id.includes("dungeon"),mine=id.includes("mine");
+      const R=STEEL;
+      // a hill of piled boulders, back to front, so the outline is lumpy, each stone lit from the top left
+      const boulder=(x,y,rx,ry)=>{p.ellipse(x,y,rx,ry,R[0]);p.ellipse(x,y+0.3,rx-1,ry-1,R[1]);
+        p.ellipse(x-rx*0.2,y-ry*0.25,rx*0.7,ry*0.6,R[2]);p.ellipse(x-rx*0.38,y-ry*0.45,rx*0.32,ry*0.25,R[3]);};
+      for(const [x,y,rx,ry] of [[-6,-44,13,11],[11,-42,12,10],[-21,-31,11,11],[22,-28,10,11],[0,-26,24,22],
+        [-27,-11,8,11],[27,-11,8,11],[-19,-8,10,8],[19,-8,10,8]])boulder(x,y,rx,ry);
+      // moss and tufts over the crown of the hill
+      for(const [x,y,r] of [[-8,-53,5],[3,-54,4],[13,-50,4],[-20,-40,3.5]]){p.ellipse(x,y,r,r*0.55,LEAF[1]);p.ellipse(x-0.5,y-0.6,r-1,r*0.4,LEAF[3]);}
+      for(const x of [-12,7,18])p.line(x,-56+Math.abs(x)/6,x+1,-59+Math.abs(x)/6,LEAF[4]);
+      // the mouth: an arch stepping into the dark
+      const arch=(w,h,dy=0)=>{const pts=[[-w,0]];for(let i=0;i<=10;i++){const a=Math.PI*(1-i/10);pts.push([Math.cos(a)*w,-h+w*0.9-Math.sin(a)*w*0.9+dy]);}pts.push([w,0]);return pts;};
+      const mouth=arch(12,28);
+      p.poly(mouth,R[0]);p.poly(arch(10,26,1),hexDark[1]);p.poly(arch(7,22,2),hexDark[0]);
+      p.polyline(mouth.slice(1,-1),R[3]);
+      if(!dungeon&&!magic)for(const [x,h] of [[-6,3],[-1,4],[4,2.5],[8,2]])p.tri(x-1.2,-26+Math.abs(x)*0.6,x+1.2,-26+Math.abs(x)*0.6,x,-26+Math.abs(x)*0.6+h,R[1]);
+      if(dungeon){ // an arch of cut voussoirs and a keystone, a portcullis half raised
+        for(let i=0;i<9;i++){const a0=Math.PI*(1-i/9),a1=Math.PI*(1-(i+1)/9),r0=12,r1=17,cy=-17;
+          const q=[[Math.cos(a0)*r0,cy-Math.sin(a0)*r0],[Math.cos(a0)*r1,cy-Math.sin(a0)*r1],[Math.cos(a1)*r1,cy-Math.sin(a1)*r1],[Math.cos(a1)*r0,cy-Math.sin(a1)*r0]];
+          p.poly(q,i===4?STEEL[4]:i&1?STEEL[2]:STEEL[3]);p.polyline([...q,q[0]],STEEL[0]);}
+        for(const a of [-1,1]){p.rect(a>0?12:-17,-17,5,17,STEEL[2]);p.line(a>0?12:-17,-17,a>0?16:-13,-17,STEEL[0]);p.line(a>0?12:-17,-9,a>0?16:-13,-9,STEEL[0]);}
+        for(let x=-9;x<=9;x+=3){p.line(x,-27+Math.abs(x)*0.5,x,-12,STEEL[1]);p.px(x,-11,STEEL[3]);}
+        p.line(-10,-20,10,-20,STEEL[1]);
+        for(const x of [-21,21]){p.line(x,-10,x,-20,WOOD[1]);p.rect(x-1,-23,3,3,GOLD[3]);if(o.active)p.glow(x,-23,5,GOLD[4],.28);}
       }
-      p.poly([[-15,0],[-15,-24],[-10,-34],[4,-36],[14,-27],[15,0]],STEEL[0]);
-      p.polyline([[-15,0],[-15,-24],[-10,-34],[4,-36],[14,-27],[15,0]],C[4]);
-      if(magic){
-        for(const x of [-21,20]) {
-          p.poly([[x-3,-25],[x,-34],[x+4,-25],[x,-22]],VIOLET[1]);
-          p.line(x,-32,x,-25,WATER[4]);
-        }
-        if(o.active){p.ellipse(0,-18,11,15,VIOLET[2]);p.arc(0,-19,10,2,-Math.PI+t*6.28,t*6.28,VIOLET[4]);p.glow(0,-18,10,VIOLET[3],.17);}
+      if(mine){ // a timber frame with braces, rails running out, a lantern on the lintel
+        for(const x of [-14,13]){p.rect(x,-27,3,27,WOOD[1]);p.line(x,-27,x,-1,WOOD[3]);}
+        p.rect(-16,-30,33,4,WOOD[1]);p.line(-16,-30,16,-30,WOOD[4]);p.line(-11,-26,-8,-29,WOOD[2]);p.line(11,-26,8,-29,WOOD[2]);
+        for(let y=-1;y>-12;y-=3)p.line(-7+y*0.3,y,7-y*0.3,y,WOOD[0]);
+        p.line(-6,1,-3,-12,STEEL[3]);p.line(6,1,3,-12,STEEL[3]);
+        p.line(0,-26,0,-23,STEEL[1]);p.rect(-1,-23,3,3,GOLD[3]);if(o.active)p.glow(0,-21,7,GOLD[4],.3);
       }
-      if(id.includes("mine")){p.line(-19,-4,18,-4,WOOD[4]);p.line(-7,1,-4,-23,STEEL[3]);p.line(7,1,4,-23,STEEL[3]);}
-      if(dungeon)for(const x of [-21,21]){p.line(x,-10,x,-20,WOOD[1]);p.rect(x-1,-23,3,3,GOLD[3]);if(o.active)p.glow(x,-23,5,GOLD[4],.28);}
+      if(magic){ // a ring of standing stone carved with runes, the gate swirling
+        for(let i=0;i<7;i++){const a=Math.PI*(1-i/6),x=Math.cos(a)*15,y=-15-Math.sin(a)*15;p.rect(x-1,y-1,3,3,STEEL[3]);p.px(x,y,o.active?VIOLET[4]:VIOLET[2]);}
+        for(const x of [-21,20]){p.poly([[x-3,-25],[x,-34],[x+4,-25],[x,-22]],VIOLET[1]);p.line(x,-32,x,-25,WATER[4]);}
+        if(o.active){p.ellipse(0,-14,10,13,VIOLET[2]);p.arc(0,-15,9,2,-Math.PI+t*6.28,t*6.28,VIOLET[4]);p.arc(0,-15,5,1,t*6.28,Math.PI+t*6.28,VIOLET[3]);p.glow(0,-14,10,VIOLET[3],.17);}
+      }
     }else if(shape==="tower"){
       const mage=id==="magic-tower",watch=id==="watchtower";
       box(p,-W,0,W*2,59,7,wall);
