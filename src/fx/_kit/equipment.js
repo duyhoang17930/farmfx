@@ -17,8 +17,13 @@ export const tools = {
   },
   pickaxe(p,C) {
     grip(p,-7,-1,3,-19);
-    p.poly([[-10,-17],[-8,-21],[-1,-24],[7,-23],[12,-19],[13,-14],[8,-18],[2,-20],[-3,-20]],C[0]);
-    p.polyline([[-9,-17],[-7,-21],[-1,-23],[6,-22],[11,-18]],C[3]);p.line(-2,-22,5,-22,C[4]);
+    // a curved head: a long pick on one side, a shorter chisel point on the other, ringed by an iron collar
+    p.poly([[-11,-13],[-8,-19],[-2,-23],[3,-24],[8,-23],[12,-20],[14,-14],[11,-17],[7,-20],[3,-21],[-2,-20],[-7,-17]],C[0]);
+    p.poly([[-10,-14],[-7,-19],[-2,-22],[3,-23],[8,-22],[11.5,-19.5],[13,-15.5],[10.5,-18],[7,-20],[3,-20.5],[-2,-19.5],[-7,-16.5]],C[2]);
+    p.polyline([[-9,-15.5],[-6.5,-19.5],[-2,-22],[3,-23],[8,-22],[11,-19.5]],C[4]);
+    p.polyline([[-7,-17],[-2,-20],[3,-20.5],[7,-20]],C[1]);
+    p.px(-11,-13,C[3]);p.px(14,-14,C[3]);
+    p.rect(0,-24,5,5,C[0]);p.rect(1,-23,3,3,C[3]);p.px(1,-23,C[4]);
   },
   shovel(p,C) {
     grip(p,-6,-1,5,-21);
@@ -68,9 +73,15 @@ export const tools = {
     for(const x of [-4,4])p.line(x,-16,x,-6,STEEL[2]);p.rect(-7,-5,14,4,STEEL[1]);p.line(-5,-4,4,-4,STEEL[4]);
   },
   sprinkler(p,C,ph) {
-    round(p,0,-3,6,3,STEEL);p.beam(0,-3,0,-13,4,STEEL[2]);
-    const x=wave(ph)*6,y=-12+wave(ph,1,0.25)*2;
-    p.beam(-x,y,x,-25-y,3,C[2]);p.px(0,-14,C[4]);
+    // an impact sprinkler: a spike in the soil, a brass swivel body, a nozzle cocked upward and a spring arm that
+    // knocks the head round a step at a time, the jet arcing out and breaking into drops
+    round(p,0,-3,6,3,STEEL);p.ellipse(0,-3,4,1.4,WOOD[1]);
+    p.beam(0,-3,0,-11,3,STEEL[2]);p.line(-1,-10,-1,-4,STEEL[4]);
+    const dir=Math.sin(ph*Math.PI*2)>0?1:-1,tick=Math.floor(ph*12)%2;
+    round(p,0,-13,3.5,3,GOLD);p.px(-1,-14,GOLD[4]);
+    p.beam(0,-14,dir*7,-19,2.4,GOLD[1]);p.line(0,-15,dir*6,-19.5,GOLD[3]);p.circle(dir*7,-19,1.3,GOLD[2]);
+    p.beam(-dir*2,-17,dir*(4+tick),-21-tick,1,STEEL[3]);p.px(dir*(4+tick),-22-tick,STEEL[4]);
+    for(let i=0;i<8;i++){const u=i/8;p.dot(dir*(8+u*14),-19-u*6+u*u*16,WATER[u<.5?4:3],0.95-u*0.5);}
     for(let i=0;i<12;i++){
       const u=(ph*2+i/12)%1,a=i*2.399+ph*Math.PI*2;
       p.dot(Math.cos(a)*(6+12*u),-12-8*Math.sin(u*Math.PI)+8*u+Math.sin(a)*3,WATER[4],1-u*0.82);
