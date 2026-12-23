@@ -2,8 +2,9 @@ import { hex, ramp } from "../../core/index.js";
 import { GOLD, STEEL, WOOD } from "./art.js";
 import { groundShadow } from "./sprite.js";
 
-// The farmhand: a wide straw hat with a leather band and a sprig of green tucked in it, dark hair under the brim, a navy tunic with a leather pauldron
-// and belt, a red scarf that streams behind, leather boots and a sickle slung across the back.
+// The farmhand: a wide straw hat with a leather band and a sprig of green tucked in it, dark hair under the brim, a
+// navy tunic flaring over the thighs with a V of shirt at the neck, a leather pauldron and belt, a short crimson
+// cape clasped in gold that swings with the stride, leather boots, and a sickle slung across the back.
 // Side pixels face right and are mirrored for left.
 const HEAD = {
   down: [
@@ -29,6 +30,8 @@ export const WINDKEEPER = ["#243848", "#386879", "#6fb0aa", "#db9067", "#ffd3a1"
 const COAT = ramp(["#1e2434", "#2c3f58", "#3d5f78", "#5b88a0", "#8cc0c8"]);
 const PANTS = ramp(["#2b2230", "#4a3a3a", "#6b5246"]);
 const SCARF = ramp(["#5a2430", "#a8343a", "#d8503f", "#ff8a5a"]);
+const CAPE = ramp(["#2e1420", "#5e2030", "#8e2e38", "#bb4440"]);
+const SHIRT = ramp(["#b3a090", "#efe2c4"]);
 const eye = hex("#2a2133");
 
 const KEEPER_HEAD = {
@@ -116,6 +119,17 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
   };
 
   if (shadow) groundShadow(p, 0, keeper ? 1 : 0, keeper ? 7 : 6.5, 2, keeper ? 0.75 : 1);
+  const swing = step === 1 ? 1 : step === 3 ? -1 : 0;
+  if (!keeper && !back) { // the cape, behind everything else
+    if (side) {
+      poly([[lean - 4, upper - 12], [lean, upper - 12], [lean - 1, yy - 2], [lean - 6 - swing, yy - 1], [lean - 7 - swing, yy - 3]], CAPE[0]);
+      poly([[lean - 3, upper - 11], [lean - 1, upper - 11], [lean - 2, yy - 3], [lean - 5 - swing, yy - 2], [lean - 6 - swing, yy - 4]], CAPE[1]);
+      line([lean - 3, upper - 9], [lean - 5 - swing, yy - 3], CAPE[2]);
+    } else {
+      poly([[lean - 5, upper - 12], [lean + 5, upper - 12], [lean + 7, yy - 4], [lean - 7, yy - 4]], CAPE[0]);
+      line([lean - 6, yy - 9], [lean - 6, yy - 5], CAPE[2]);
+    }
+  }
   arm(far, [far[0] - (side ? motion.arms : 1), yy - 6 + (side ? 0 : motion.arms)], false);
   for (let i = 0; i < 2; i++) {
     const foot = side ? -2 + i * 3 + motion.sideFeet[i] : -4 + i * 5;
@@ -132,10 +146,23 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
     }
   }
   const shoulderWidth = keeper ? 5 : 4, coatWidth=keeper?6:5;
-  poly([[lean - shoulderWidth, upper - 12], [lean + shoulderWidth, upper - 12], [lean + coatWidth, yy - 5],
-    [lean + 3, yy - 3], [lean - 4, yy - 4], [lean - coatWidth, yy - 6]], coat[0]);
-  rect(lean - 3, upper - 11, keeper ? 9 : 7, keeper ? 5 : 6, coat[2]);
-  rect(lean - 3, upper - 11, 2, keeper ? 4 : 5, coat[3]);
+  if (keeper) {
+    poly([[lean - shoulderWidth, upper - 12], [lean + shoulderWidth, upper - 12], [lean + coatWidth, yy - 5],
+      [lean + 3, yy - 3], [lean - 4, yy - 4], [lean - coatWidth, yy - 6]], coat[0]);
+    rect(lean - 3, upper - 11, 9, 5, coat[2]);
+    rect(lean - 3, upper - 11, 2, 4, coat[3]);
+  } else { // a tunic that flares over the thighs
+    poly([[lean - 4, upper - 12], [lean + 4, upper - 12], [lean + 5, yy - 7], [lean + 6, yy - 3], [lean - 6, yy - 3], [lean - 5, yy - 7]], coat[0]);
+    rect(lean - 3, upper - 11, 7, 6, coat[2]);
+    rect(lean - 5, yy - 6, 11, 2, coat[2]);
+    rect(lean - 3, upper - 11, 2, 5, coat[3]); rect(lean - 5, yy - 6, 2, 2, coat[3]);
+    rect(lean + 3, upper - 10, 1, 4, coat[1]); rect(lean + 4, yy - 6, 1, 2, coat[1]);
+    if (!side && !back) { p.px(x(lean), yy - 5, coat[0]); p.px(x(lean), yy - 4, coat[0]); } // the split at the front
+    if (!back) { // a V of shirt at the neck
+      const vx = side ? lean + 2 : lean;
+      rect(vx - 1, upper - 11, 2, 1, SHIRT[1]); p.px(x(vx), upper - 10, SHIRT[0]);
+    }
+  }
   if (keeper) {
     rect(lean + 4, upper - 10, 1, 4, coat[1]);
     rect(lean - 2, yy - 5, 4, 1, coat[1]);
@@ -148,8 +175,14 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
     // belt with a brass buckle, and a leather pauldron on the near shoulder
     rect(lean - 4, yy - 6, 9, 1, WOOD[0]);
     if (!back) { rect(lean + (side ? 1 : 0), yy - 6, 2, 1, GOLD[3]); }
-    rect(lean + (side ? 0 : 2), upper - 12, 3, 2, WOOD[1]);
-    rect(lean + (side ? 0 : 2), upper - 12, 3, 1, WOOD[3]);
+    const px0 = lean + (side ? -1 : 2);
+    rect(px0, upper - 13, 4, 3, WOOD[0]); rect(px0, upper - 13, 3, 2, WOOD[2]); rect(px0, upper - 13, 3, 1, WOOD[4]);
+    if (back) { // the cape hangs over the back
+      poly([[lean - 5, upper - 12], [lean + 5, upper - 12], [lean + 6, yy - 1], [lean + 2, yy - 2 + swing], [lean - 2, yy - 1], [lean - 6, yy - 2 - swing]], CAPE[0]);
+      poly([[lean - 4, upper - 11], [lean + 4, upper - 11], [lean + 5, yy - 2], [lean - 5, yy - 3]], CAPE[2]);
+      line([lean - 1, upper - 9], [lean - 2, yy - 3], CAPE[1]); line([lean + 2, upper - 9], [lean + 3, yy - 3], CAPE[1]);
+      line([lean - 3, upper - 11], [lean - 4, yy - 4], CAPE[3]);
+    }
     if (back || side) { // a sickle slung across the back, its blade showing past the head
       const d = side ? -1 : 1, hx = lean + (side ? 2 : -3), tx = lean + d * 7;
       line([hx, yy - 4], [tx, yy - 16], WOOD[0]);
@@ -168,13 +201,14 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
     line([lean - 2, yy - 11], [lean + 2, yy - 6], WOOD[3]);
     rect(lean + 1, yy - 7, 3, 3, WOOD[1]);
   }
-  rect(lean - 4, upper - 13, 8, 3, scarf[0]);
-  rect(lean - 3, upper - 13, 7, 2, scarf[2]);
-  rect(lean - 4, upper - 11, 2, 3, scarf[1]);
-  if (!keeper && (side || back)) { // the scarf streams behind
-    const tailX = lean - (side ? 6 : 4), tailY = yy - 8 + (step === 1 ? -1 : step === 3 ? 1 : 0);
-    poly([[lean - 3, yy - 12], [tailX - 2, tailY - 1], [tailX, tailY + 1], [lean - 2, yy - 10]], scarf[1]);
-    line([lean - 3, yy - 11], [tailX - 1, tailY - 1], scarf[2]);
+  if (keeper) {
+    rect(lean - 4, upper - 13, 8, 3, scarf[0]);
+    rect(lean - 3, upper - 13, 7, 2, scarf[2]);
+    rect(lean - 4, upper - 11, 2, 3, scarf[1]);
+  } else { // the cape's collar, clasped in gold at the front
+    rect(lean - 4, upper - 13, 8, 2, CAPE[1]);
+    rect(lean - 3, upper - 13, 6, 1, CAPE[3]);
+    if (!back) { rect(lean + (side ? 1 : -1), upper - 12, 2, 1, GOLD[3]); p.px(x(lean + (side ? 1 : -1)), upper - 12, GOLD[4]); }
   }
   if (keeper) {
     const tailX = lean - (side || back ? 5 : 4);
