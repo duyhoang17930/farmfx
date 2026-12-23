@@ -81,22 +81,72 @@ function helmet(p,prefix,C){
   if(prefix==="golden"){p.poly([[-3,-29],[0,-36],[3,-29]],RED[3]);p.line(0,-35,0,-30,RED[4]);p.ellipse(0,-15,1.3,1.1,RED[3]);}
   if(prefix==="crystal"){for(const [x,h] of[[-5,5],[0,8],[5,5]]){p.poly([[x-2,-27+Math.abs(x)*0.3],[x,-27-h],[x+2,-27+Math.abs(x)*0.3]],C[3]);p.line(x,-27-h+1,x,-27,C[4]);}p.glow(0,-31,6,C[4],0.3);}
 }
+// a cuirass seen from the front: layered pauldrons, a breastplate pinched at the waist, a collar, a belt and tassets,
+// with each material's own finish: stitching and laces, rivets and lames, gilt trim and a gem, crystal facets
+function armor(p,prefix,C){
+  const leather=prefix==="leather", gold=prefix==="golden", crystal=prefix==="crystal";
+  // tassets under the belt
+  for(const x of[-6,0,6]){plate(p,[[x-3.2,-9],[x+3.2,-9],[x+2.8,-2],[x-2.8,-2]],C,x<0?3:x>0?1:2);p.line(x-2,-3,x+2,-3,C[leather?2:4]);}
+  // the breastplate
+  const chest=[[-8,-27],[-3,-26],[3,-26],[8,-27],[10.5,-21],[9.5,-14],[7.5,-9],[-7.5,-9],[-9.5,-14],[-10.5,-21]];
+  plate(p,chest,C);
+  p.polyline([[-8,-18],[-4,-15.5],[0,-17],[4,-15.5],[8,-18]],C[1]);
+  if(!leather){p.line(0,-25,0,-10,C[4]);p.line(1,-25,1,-10,C[1]);}
+  // the collar: a dark neck opening ringed by a rolled gorget
+  p.ellipse(0,-26.5,4.4,2,INK);p.arc(0,-27,5.4,1.4,0.15,Math.PI-0.15,C[3]);p.arc(0,-27,5.4,1,0.3,1.2,C[4]);
+  // pauldrons: two lames each, rimmed
+  for(const a of[-1,1]){
+    for(const [dy,r] of[[0,6],[3,5]]){p.ellipse(a*10.5,-23+dy,r,3.6,C[0]);p.ellipse(a*10.5-0.4,-23.4+dy,r-1,2.6,a<0?C[3]:C[2]);p.line(a*10.5-r+2,-25.2+dy,a*10.5+r-3,-25.4+dy,C[4]);}
+    if(!leather)for(const dx of[-3,0,3])p.px(a*10.5+dx,-21,C[4]);
+  }
+  // the belt and buckle
+  p.rect(-8,-11,16,3,WOOD[0]);p.rect(-7.5,-10.5,15,2,WOOD[2]);p.line(-7,-10.5,7,-10.5,WOOD[3]);
+  p.rect(-2,-11.5,4,4,GOLD[0]);p.rect(-1,-10.5,2,2,GOLD[3]);p.px(-1,-10.5,GOLD[4]);
+  if(leather){
+    for(let y=-24;y<=-13;y+=2){p.px(-8.5+(y+24)*0.1,y,CREAM[2]);p.px(8.5-(y+24)*0.1,y,CREAM[2]);}
+    for(let y=-23;y<=-15;y+=2.6){p.line(-1.6,y,1.6,y+1.6,CREAM[3]);p.line(1.6,y,-1.6,y+1.6,CREAM[3]);}
+    p.line(0,-24,0,-13,C[0]);
+  }else if(gold){
+    p.polyline([[-9.5,-21],[-8,-17],[-6.5,-13]],GOLD[4]);p.polyline([[9.5,-21],[8,-17],[6.5,-13]],C[1]);
+    p.poly([[0,-23],[2.6,-20.5],[0,-17.5],[-2.6,-20.5]],GOLD[0]);round(p,0,-20.5,1.8,2,RED);p.px(-0.6,-21.4,CREAM[4]);
+    for(const a of[-1,1])p.arc(a*4.5,-18,2.2,1,a<0?-0.2:Math.PI*0.2,a<0?Math.PI*0.8:Math.PI*1.2,GOLD[4]);
+  }else if(crystal){
+    for(const [x0,y0,x1,y1] of[[-8,-24,-2,-12],[-4,-26,4,-14],[3,-25,8,-15]])p.line(x0,y0,x1,y1,C[4]);
+    p.poly([[0,-23],[2.2,-20],[0,-16.5],[-2.2,-20]],C[4]);p.glow?.(0,-20,8,C[4],0.3);
+  }else{
+    for(const y of[-14,-12.5])p.line(-8.5,y,8.5,y,C[1]);
+    for(const [x,y] of[[-7.5,-24],[7.5,-24],[-8.5,-15],[8.5,-15],[-6,-9.8],[6,-9.8]])p.px(x,y,C[4]);
+  }
+}
+// a ring in three-quarter view: the far side of the band thin, the near side broad and lit, a raised setting on top
+// and a stone cut to say what the ring does
+function ring(p,prefix,C){
+  const cx=0,cy=-9,R=8.4,r=6.6,pt=(a)=>[cx+Math.cos(a)*R,cy+Math.sin(a)*r];
+  const band=prefix==="defense"||prefix==="strength"?STEEL:GOLD;
+  for(let i=0;i<16;i++){const a0=Math.PI+i*Math.PI/16,a1=a0+Math.PI/16;p.beam(...pt(a0),...pt(a1),2.4,band[0]);p.beam(...pt(a0),...pt(a1),1,band[1]);}
+  for(let i=0;i<16;i++){const a0=i*Math.PI/16,a1=a0+Math.PI/16;p.beam(...pt(a0),...pt(a1),4.6,band[0]);}
+  for(let i=0;i<16;i++){const a0=i*Math.PI/16,a1=a0+Math.PI/16;p.beam(...pt(a0),...pt(a1),2.8,i<4?band[2]:i<11?band[3]:band[2]);}
+  p.polyline([pt(0.5),pt(1.2),pt(1.9),pt(2.5)].map(([x,y])=>[x,y+0.6]),band[4]);
+  if(prefix==="speed")for(const a of[-1,1]){p.poly([[a*7,-13],[a*14,-18],[a*13,-15],[a*15,-14],[a*12,-12],[a*13,-10.5],[a*8,-10]],CREAM[0]);p.poly([[a*7.6,-12.5],[a*13,-16.6],[a*12,-14.6],[a*13.6,-13.8],[a*11.4,-12],[a*8,-10.8]],CREAM[4]);p.line(a*9,-12,a*12.5,-15,CREAM[2]);}
+  // the setting: a cup with prongs gripping the stone
+  p.poly([[-4.5,-14],[4.5,-14],[3,-18],[-3,-18]],band[0]);p.poly([[-3.6,-14.6],[3.6,-14.6],[2.4,-17.4],[-2.4,-17.4]],band[2]);p.line(-3,-15,3,-15,band[4]);
+  const g=prefix==="luck"?LEAF:C, y=-22;
+  if(prefix==="health"){p.poly([[0,y+5],[-5.5,y-0.5],[-5,y-3.5],[-2.5,y-4.5],[0,y-2.5],[2.5,y-4.5],[5,y-3.5],[5.5,y-0.5]],g[0]);p.poly([[0,y+3.6],[-4.4,y-0.6],[-4,y-3],[-2.4,y-3.6],[0,y-1.6],[2.4,y-3.6],[4,y-3],[4.4,y-0.6]],g[2]);p.poly([[-4,y-2.6],[-2.4,y-3.2],[-0.6,y-1.4],[-2,y+1]],g[3]);p.px(-2.6,y-2.4,CREAM[4]);}
+  else if(prefix==="luck")for(const [dx,dy] of[[-2.3,-2.3],[2.3,-2.3],[-2.3,2.3],[2.3,2.3]]){round(p,dx*0.95,y+dy*0.95,2.7,2.7,g);p.line(0,y,dx*0.6,y+dy*0.6,g[1]);}
+  else if(prefix==="defense"){const sh=[[-4.6,y-4.5],[4.6,y-4.5],[4.2,y+0.5],[0,y+5],[-4.2,y+0.5]];plate(p,sh,C);p.line(0,y-3.5,0,y+3.5,C[4]);p.line(-3,y-1,3,y-1,C[4]);}
+  else if(prefix==="strength"){p.rect(-4.5,y-4.5,9,9,RED[0]);p.rect(-3.5,y-3.5,7,7,RED[2]);p.poly([[-3.5,y-3.5],[3.5,y-3.5],[1.5,y-1.5],[-1.5,y-1.5]],RED[4]);p.poly([[-3.5,y-3.5],[-1.5,y-1.5],[-1.5,y+1.5],[-3.5,y+3.5]],RED[3]);p.poly([[3.5,y+3.5],[1.5,y+1.5],[-1.5,y+1.5],[-3.5,y+3.5]],RED[1]);}
+  else if(prefix==="magnet"){p.arc(0,y,4.2,3,Math.PI,Math.PI*2,C[0]);p.arc(0,y,4.2,1.6,Math.PI,Math.PI*2,C[2]);for(const a of[-1,1]){p.rect(a*4.2-1.5,y,3,4,C[0]);p.rect(a*4.2-0.8,y,1.6,3.3,C[2]);p.rect(a*4.2-1.5,y+2.4,3,2,STEEL[3]);}p.line(-3,y-3.6,0,y-4.4,C[4]);}
+  else{p.poly([[0,y-5],[4.5,y-2.5],[4.5,y+2.5],[0,y+5],[-4.5,y+2.5],[-4.5,y-2.5]],g[0]);p.poly([[0,y-4],[3.6,y-2],[3.6,y+2],[0,y+4],[-3.6,y+2],[-3.6,y-2]],g[2]);p.poly([[0,y-4],[3.6,y-2],[0,y],[-3.6,y-2]],g[4]);p.poly([[-3.6,y-2],[0,y],[0,y+4],[-3.6,y+2]],g[3]);p.px(-1.5,y-2.5,CREAM[4]);}
+  for(const [x,yy] of[[-6,y-6],[6.5,y-3]])p.px(x,yy,CREAM[4]);p.px(-6,y-7,CREAM[2]);p.px(-7,y-6,CREAM[2]);p.px(-5,y-6,CREAM[2]);p.px(-6,y-5,CREAM[2]);
+}
 export function gearSprite(id){ return withSurfaceDetail(gearBase(id),undefined,{min:24}); }
 function gearBase(id){
   const [prefix,kind]=id.split("-"), palette=accents[prefix];
   return asset({name:id.replaceAll("-"," "),desc:descriptions[kind],size:[48,48],origin:[24,36],palette,
     tags:["equipment",kind,prefix],bg:"dark",duration:1,fps:1},(p,_phase,C)=>{
-    if(kind==="helmet")helmet(p,prefix,C);else if(kind==="armor"){
-      plate(p,[[-13,-24],[-6,-28],[-3,-25],[3,-25],[6,-28],[13,-24],[11,-17],[8,-17],[8,-5],[-8,-5],[-8,-17],[-11,-17]],C);
-      p.line(-8,-17,-5,-14,C[1]);p.line(8,-17,5,-14,C[1]);p.line(0,-18,0,-6,C[1]);p.px(-1,-15,C[4]);
-      p.polyline([[-6,-22],[0,-19],[6,-22]],C[4]);p.line(-8,-9,8,-9,C[3]);
-    }else if(kind==="boots")boots(p,prefix,C);
+    if(kind==="helmet")helmet(p,prefix,C);else if(kind==="armor")armor(p,prefix,C);else if(kind==="boots")boots(p,prefix,C);
     else if(kind==="gloves")gloves(p,prefix,C);
-    else if(kind==="backpack")backpack(p,prefix,C);else if(kind==="ring"){
-      p.ring(0,-13,10,3.4,GOLD[0]);p.ring(0,-13,10,1.4,GOLD[2]);p.arc(0,-13,10,1,2.6,4.4,GOLD[4]);
-      p.poly([[0,-29],[6,-24],[5,-19],[-5,-19],[-6,-24]],C[1]);
-      p.poly([[0,-28],[4,-24],[0,-20],[-4,-24]],C[3]);p.px(-1,-25,C[4]);
-    }else if(kind==="amulet"){
+    else if(kind==="backpack")backpack(p,prefix,C);else if(kind==="ring")ring(p,prefix,C);else if(kind==="amulet"){
       p.polyline([[-10,-29],[-7,-19],[0,-12],[7,-19],[10,-29]],GOLD[2]);
       p.line(-9,-28,-6,-19,GOLD[4]);round(p,0,-10,6.3,7.4,C);p.px(0,-12,CREAM[4]);
     }else{
