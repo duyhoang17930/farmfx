@@ -2,6 +2,7 @@ import { ease, rand, seg, TAU } from "../../core/index.js";
 import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, box, post, round, wave } from "./art.js";
 import { hot, vapor } from "./machine.js";
 import { groundShadow, twinkle } from "./sprite.js";
+import { chest } from "./scene-props.js";
 import { terrain } from "./world-terrain.js";
 import { withSurfaceDetail } from "./surface-detail.js";
 
@@ -17,6 +18,36 @@ const props={
   light:"dungeon-torch dungeon-brazier", remains:"cobweb skeleton-remains",
   storage:"dungeon-barrel dungeon-crate dungeon-chest boss-chest",
 };
+// a fountain: a stone basin round a pool, a column carrying a bowl that spills in two arcs, the water glowing
+function fountain(p,W,phase,active){
+  p.poly([[-18,-3],[18,-3],[17,1],[-17,1]],STEEL[1]);p.line(-17,0,17,0,STEEL[0]);
+  for(const x of[-12,-4,4,12])p.line(x,-2,x,0,STEEL[0]);
+  p.ellipse(0,-4,18.5,6.5,STEEL[0]);p.ellipse(0,-4.5,17.5,5.6,STEEL[3]);p.ellipse(0,-4.5,15,4.3,W[1]);
+  p.ellipse(0,-5,13.5,3.4,W[2]);p.ellipse(-4,-6,5,1.2,W[3]);
+  p.beam(0,-6,0,-18,4,STEEL[2]);p.line(-1,-7,-1,-17,STEEL[4]);
+  p.ellipse(0,-19,7.5,2.8,STEEL[0]);p.ellipse(0,-19.5,6.5,2,STEEL[3]);p.ellipse(0,-19.6,5,1.3,W[3]);
+  for(const a of[-1,1])for(let i=0;i<6;i++){
+    const u=((phase*2+i/6)%1),x=a*(4+u*9),y=-20-6*u+16*u*u;
+    p.px(x,y,u<0.5?W[4]:W[3]);
+  }
+  p.px(0,-23-Math.round(wave(phase,4)),W[4]);
+  if(active)p.glow(0,-6,16,W[3],0.3);
+}
+// a guardian carved in stone: hooded, robed, hands folded on the pommel of a sword planted point-down; eyes lit
+function guardian(p,S,active){
+  p.poly([[-11,-1],[11,-1],[11,-9],[-11,-9]],S[1]);p.poly([[-11,-9],[11,-9],[9,-12],[-9,-12]],S[3]);
+  p.polyline([[-11,-1],[-11,-9],[-9,-12],[9,-12],[11,-9],[11,-1]],S[0]);p.line(-10,-5,10,-5,S[0]);
+  const robe=[[-7,-12],[7,-12],[5,-30],[-5,-30]];
+  p.poly(robe,S[2]);p.poly([[-7,-12],[-1,-12],[-1,-30],[-5,-30]],S[3]);p.polyline([...robe,robe[0]],S[0]);
+  for(const x of[-4,3])p.line(x,-26,x+(x<0?-1:1),-13,S[1]);
+  p.poly([[-6,-29],[6,-29],[4,-36],[0,-40],[-4,-36]],S[2]);p.poly([[-6,-29],[-1,-29],[-1,-39],[-4,-36]],S[3]);
+  p.ellipse(0,-32,2.8,2.4,STEEL[0]);
+  for(const x of[-1,1]){p.px(x,-32,active?GOLD[4]:S[1]);if(active)p.glow(x,-32,3,GOLD[4],0.4);}
+  p.rect(-0.5,-24,2,12,S[4]);p.line(1,-24,1,-13,S[2]);p.line(-3.5,-24,4,-24,GOLD[2]);
+  p.ellipse(0.5,-26,3,1.6,S[3]);p.px(0.5,-28,GOLD[3]);
+  p.polyline([[4,-20],[2,-17],[3,-14]],S[0]);
+  for(const [x,y] of[[-9,-12],[-6,-13],[8,-2],[10,-11]])p.px(x,y,LEAF[2]);
+}
 function rune(p,x,y,C,a=1){
   p.polyline([[x-4,y+2],[x,y-4],[x+4,y+2],[x-4,y+2]],C[3],a);p.px(x,y,C[4]);
 }
@@ -96,10 +127,13 @@ export function dungeonAsset(id){
       }
     }else if(kind==="shrine"){
       const isCircle=/spawner|circle/.test(id);
-      p.ellipse(0,-2,20,7,C[1]);p.ellipse(0,-4,17,4.5,(/fountain/.test(id)?WATER:C)[2]);
-      if(!isCircle)box(p,-12,-4,24,13,5,C);
-      if(id==="ancient-statue"){p.beam(0,-15,0,-29,12,C[2]);round(p,0,-31,6.8,6.5,C);}
-      else if(isCircle||active)rune(p,0,isCircle?-5:-18,C);
+      if(/fountain/.test(id)){fountain(p,id==="healing-fountain"?LEAF:WATER,phase,active);}
+      else if(id==="ancient-statue"){guardian(p,STEEL,active);}
+      else{
+        p.ellipse(0,-2,20,7,C[1]);p.ellipse(0,-4,17,4.5,C[2]);
+        if(!isCircle)box(p,-12,-4,24,13,5,C);
+        if(isCircle||active)rune(p,0,isCircle?-5:-18,C);
+      }
       if(id==="sacrifice-altar"){p.line(-12,-11,11,-11,RED[2]);p.circle(0,-22,4,RED[3]);}
       if(active)for(let i=0;i<4;i++)twinkle(p,(rand(i,2,o.seed)-.5)*30,-8-((phase+i/4)%1)*23,1.9,C[3],C[4]);
     }else if(kind==="light"){
@@ -118,6 +152,8 @@ export function dungeonAsset(id){
     }else{
       const w=id.includes("boss")?18:13;
       if(id.includes("barrel")){round(p,0,-10,12,13,C);p.ellipse(0,-20,11,4,C[3]);p.line(-9,-8,9,-8,C[1]);}
+      else if(id==="dungeon-chest")chest(p,"silver-chest",STEEL,phase,o);
+      else if(id==="boss-chest")chest(p,"golden-chest",GOLD,phase,o);
       else {box(p,-w,0,w*2,15,4,C);p.poly([[-w,-15],[w,-15],[w+3,o.open?-25:-19],[-w+3,o.open?-25:-19]],C[2]);
         p.rect(-4,-16,8,6,GOLD[3]);p.px(0,-13,C[0]);}
     }

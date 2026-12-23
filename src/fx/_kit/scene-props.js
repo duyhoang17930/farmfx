@@ -20,7 +20,7 @@ function dome(p,w,y,r,C,M){
   p.line(-w/2,y,w/2,y,C[0]);
 }
 function lock(p,y,M,dark){p.rect(-3,y-1,6,7,M[1]);p.rect(-2,y,4,5,M[3]);p.px(-2,y,M[4]);p.rect(-0.5,y+2,1,2,dark);}
-function chest(p,id,C,t,o){
+export function chest(p,id,C,t,o){
   const dark=STEEL[0],glint=(x,y,phase=0)=>{const k=(t+phase)%1;if(k<0.18)twinkle(p,x,y,2*Math.sin(k/0.18*Math.PI),GOLD[4],GOLD[3]);};
   if(id==="treasure-chest"){
     const w=28,h=11;
