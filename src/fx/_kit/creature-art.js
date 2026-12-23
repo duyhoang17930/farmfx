@@ -91,7 +91,7 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
   const skin = bone ? BONE : C;
   // at rest the body breathes: the chest rises and settles half a step over the loop
   const breath = step || beat ? 0 : wind * 0.7;
-  const W = 7 * big, top = -21 * big + step - 2 * beat + breath, hy = top - (golem ? -1.5 : demon ? 3.5 : 5.5), hx = side * 2;
+  const W = 7 * big, top = -21 * big + step - 2 * beat + breath, hy = top - (golem ? -1.5 : demon ? 3.5 : treant ? 1 : 5.5), hx = side * 2;
   // a cape or a robe hangs behind everything
   if (king && !mummy && !golem) flowingCape(p, W, top, back, phase);
   // a treant stands on roots that spread over the ground
@@ -168,6 +168,19 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
     if (lava || crystal) { const c = lava ? GLOW.gold : GLOW.ice; p.poly([[0, top + 4], [2.5, top + 6.5], [0, top + 9], [-2.5, top + 6.5]], c); p.glow?.(0, top + 6.5, 9, c, 0.45); }
   }
   if (knight) { p.line(-W + 1, top + 5, W - 1, top + 5, STEEL[4]); p.rect(-1, top + 1, 2, 10, STEEL[1]); }
+  if (id === "desert-pharaoh" && !back) {
+    // a broad usekh collar in bands of gold, lapis and carnelian; a gold belt over a pleated white kilt
+    for (const [r, c] of [[W - 0.5, GOLD[3]], [W - 2, WATER[2]], [W - 3.4, GOLD[2]], [W - 4.6, RED[3]]]) p.arc(0, top - 0.5, r, 1.3, 0.25, Math.PI - 0.25, c);
+    p.poly([[-W + 1, tb - 1], [W - 1, tb - 1], [W + 0.5, tb + 5], [-W - 0.5, tb + 5]], CREAM[4]);
+    for (let x = -W + 2; x < W - 1; x += 2) p.line(x, tb, x + 0.5, tb + 4, CREAM[2]);
+    p.rect(-W + 1, tb - 2, W * 2 - 2, 2, GOLD[3]); p.poly([[-1.5, tb], [1.5, tb], [1, tb + 5], [-1, tb + 5]], GOLD[2]);
+  }
+  if (id === "goblin-king" && !back) {
+    // a pot belly bulging out of the vest, leather straps crossed over it, a skull for a buckle
+    blob(p, 0, tb - 4, W - 2, 4.6, skin, 0.15);
+    p.line(-W + 1, top + 1, W - 2, tb - 2, WOOD[1]); p.line(-W + 1.5, top + 1, W - 1.5, tb - 2, WOOD[3]); p.px(0.5, tb - 5, skin[1]);
+    blob(p, 0, tb - 1.5, 1.8, 1.6, BONE); p.px(-0.6, tb - 1.8, c$("#1d1826")); p.px(0.6, tb - 1.8, c$("#1d1826"));
+  }
   if (!bone && !golem && !mummy && !treant && !wizard && !knight) { p.line(-W + 1, tb - 3, W - 1, tb - 3, WOOD[1]); p.px(0, tb - 3, GOLD[3]); }
   // arms, held things
   for (const a of [-1, 1]) {
@@ -222,9 +235,13 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
     if (!back) p.line(hx - 4 + side, hy - 1.5, hx + 4 + side, hy - 1.5, body[0]); // a heavy brow
     if (!back) eyes(p, hx, hy, side, body, lava ? GLOW.gold : crystal || ice ? GLOW.ice : id === "dark-knight" ? GLOW.red : GLOW.gold, 2.5);
   } else if (treant) {
-    blob(p, hx, hy, 7, 6.5, WOOD);
-    for (const [x, y, r] of [[-6, -6, 5], [5, -7, 5.5], [0, -10, 5.5], [-9, -1, 3.5], [9, -2, 3.5]]) blob(p, hx + x, hy + y, r, r * 0.85, id.includes("corrupted") ? VIOLET : LEAF);
-    if (!back) eyes(p, hx, hy + 1, side, WOOD, id.includes("corrupted") ? GLOW.violet : GLOW.green, 2.5);
+    // no head of its own: a crown of foliage over the trunk and shoulders, the face carved into the bark below it
+    const leaves = id.includes("corrupted") ? VIOLET : LEAF, glow = id.includes("corrupted") ? GLOW.violet : GLOW.green;
+    for (const [x, y, r] of [[-12, -1, 4.5], [12, -2, 4.5], [-8, -7, 6], [8, -8, 6.5], [0, -11, 7], [-4, -4, 5], [5, -4, 5]]) blob(p, hx + x * 0.5 + x * 0.5 * big, hy - 1 + y * 0.85, r * big, r * 0.8 * big, leaves);
+    if (!back) {
+      for (const a of side ? [side] : [-1, 1]) { const ex = hx + a * 2.6 + side * 1.5; p.ellipse(ex, hy + 3, 1.9, 1.5, c$("#1a1210")); glowEye(p, ex, hy + 3, glow); }
+      p.ellipse(hx + side * 1.5, hy + 7.5, 2.6, 1.3, c$("#1a1210")); p.line(hx - 4 + side, hy + 1, hx - 1 + side, hy + 2, WOOD[0]); p.line(hx + 4 + side, hy + 1, hx + 1 + side, hy + 2, WOOD[0]);
+    }
   } else if (wizard) {
     blob(p, hx, hy + 1, 6, 5.5, body);
     p.poly([[hx - 8, hy + 1], [hx + 8, hy + 1], [hx + 3, hy - 9], [hx + 6, hy - 15], [hx - 1, hy - 10]], body[1]);
@@ -246,7 +263,15 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
     }
     if (demon) for (const a of [-1, 1]) { p.poly([[hx + a * 3, hy - 4], [hx + a * 7, hy - 9], [hx + a * 6, hy - 13], [hx + a * 9, hy - 9], [hx + a * 6, hy - 3]], CREAM[3]); p.line(hx + a * 6, hy - 12, hx + a * 8, hy - 9, CREAM[1]); }
     if (mummy && id !== "desert-pharaoh") { for (let r = 0; r < 3; r++) p.line(hx - 5, hy - 3 + r * 3, hx + 5, hy - 2 + r * 3, BONE[r & 1 ? 1 : 4]); }
-    if (id === "desert-pharaoh") { p.poly([[hx - 7, hy - 3], [hx + 7, hy - 3], [hx + 8, hy + 6], [hx + 4, hy + 2], [hx - 4, hy + 2], [hx - 8, hy + 6]], GOLD[3]); for (let r = 0; r < 3; r++) p.line(hx - 7, hy - 1 + r * 2.5, hx - 5, hy - 1 + r * 2.5, WATER[1]), p.line(hx + 5, hy - 1 + r * 2.5, hx + 7, hy - 1 + r * 2.5, WATER[1]); }
+    if (id === "desert-pharaoh") {
+      // the nemes: a striped cloth over the crown flaring into lappets that fall to the shoulders, a cobra rearing
+      // at the brow
+      const nem = [[hx - 6, hy - 6], [hx + 6, hy - 6], [hx + 8, hy - 1], [hx + 9.5, hy + 9], [hx + 5, hy + 9], [hx + 4.5, hy + 2], [hx - 4.5, hy + 2], [hx - 5, hy + 9], [hx - 9.5, hy + 9], [hx - 8, hy - 1]];
+      p.poly(nem, GOLD[3]); p.polyline([...nem, nem[0]], GOLD[0]);
+      for (let r = 0; r < 6; r++) { const yy = hy - 4 + r * 2.2; p.line(hx - 9, yy, hx - 5, yy, WATER[2]); p.line(hx + 5, yy, hx + 9, yy, WATER[2]); }
+      for (let k = -2; k <= 2; k++) p.line(hx + k * 2, hy - 6, hx + k * 2.4, hy - 3, WATER[2]);
+      if (!back) { p.line(hx + side * 2, hy - 7, hx + side * 2, hy - 4, GOLD[4]); p.ellipse(hx + side * 2, hy - 7.5, 1.2, 1, GOLD[2]); p.px(hx + side * 2, hy - 7.5, RED[3]); }
+    }
     if (knight && !id.includes("skeleton-king")) { p.ellipse(hx, hy - 1, 6.5, 6, STEEL[2]); p.ellipse(hx - 1, hy - 2, 4.5, 4, STEEL[3]); p.line(hx - 4, hy + 1, hx + 4, hy + 1, c$("#141018")); p.tri(hx - 1, hy - 7, hx + 1, hy - 7, hx, hy - 12, RED[3]); }
     if (!back) {
       if (bone || id === "skeleton-king") { for (const a of side ? [side] : [-1, 1]) p.ellipse(hx + a * 2.5 + side * 2, hy, 1.6, 1.8, c$("#191420")); p.px(hx + side * 2, hy + 2, c$("#191420")); for (let j = -2; j <= 2; j++) p.px(hx + j + side * 2, hy + 4, j & 1 ? BONE[1] : BONE[4]); glowEye(p, hx - 2.5 + side * 2, hy, GLOW.red); if (!side) glowEye(p, hx + 2.5, hy, GLOW.red); }
@@ -255,6 +280,7 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
       else if (!knight || id.includes("skeleton")) {
         eyes(p, hx, hy, side, skin, demon ? GLOW.gold : id === "zombie" || id === "swamp-monster" ? GLOW.green : null, 2.5);
         if (id.startsWith("goblin")) { p.px(hx + side * 3, hy + 2, skin[1]); p.px(hx - 2 + side * 2, hy + 4, CREAM[4]); p.px(hx + 2 + side * 2, hy + 4, CREAM[4]); }
+        if (id === "goblin-king") for (const a of side ? [side] : [-1, 1]) p.tri(hx + a * 2.6 + side * 2 - 0.8, hy + 5, hx + a * 2.6 + side * 2 + 0.8, hy + 5, hx + a * 3 + side * 2, hy + 2, CREAM[4]);
         if (demon) p.line(hx - 2 + side * 2, hy + 3.5, hx + 2 + side * 2, hy + 3.5, c$("#2a1218"));
       }
     }
@@ -351,6 +377,35 @@ function oddity(p, id, f, C, side, back, phase, wind, beat, bite) {
     p.rect(-8 + wind * 2, y - jaw + 3, 16, jaw * 2 - 4, c$("#3a1220"));
     for (let x = -7; x <= 7; x += 3) { p.tri(x - 1 + wind * 2, y - jaw + 3, x + 1 + wind * 2, y - jaw + 3, x + wind * 2, y - jaw + 6, CREAM[4]); p.tri(x - 1 + wind * 2, y + jaw - 1, x + 1 + wind * 2, y + jaw - 1, x + wind * 2, y + jaw - 4, CREAM[4]); }
     for (const [x, dy] of [[-6, -4], [0, -6], [6, -4]]) p.px(x + wind * 2, y - jaw + dy, C[4]);
+  } else if (f === "worm" && id.includes("queen")) {
+    // a worm queen rearing out of the sand: a mound and a ring of thrown sand at its foot, an S-curved body of
+    // armoured rings thickening toward the head, and a round maw facing the way it looks, ringed with teeth
+    const SAND = [c$("#6e5c4a"), c$("#9c8a70"), c$("#c4b494"), c$("#dfd3b6"), c$("#f6eedc")];
+    p.ellipse(0, -1, 17, 4.5, SAND[1]); p.ellipse(-1, -2, 15, 3.4, SAND[2]); p.ellipse(-3, -2.6, 8, 1.6, SAND[3]);
+    const lunge = beat * 4, n = 8, rear = side ? -side : 0;
+    const pts = [];
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, sway = Math.sin(u * 3.2 + phase * Math.PI * 2) * (1 - u) * 3;
+      pts.push([rear * (1 - u) * 6 + sway + side * u * u * (5 + lunge), -2 - u * 26 + lunge * u * u * 0.4, 5.2 + u * 2.6]);
+    }
+    for (let i = 0; i < n; i++) { // rings, bottom up: each lit top-left, a dark seam and a pale plate along it
+      const [x, yy, r] = pts[i];
+      blob(p, x, yy, r, r * 0.8, C);
+      p.arc(x, yy, r - 0.8, 0.9, -2.6, -0.5, C[4]);
+      p.arc(x, yy + 0.5, r, 1, 0.3, 2.8, C[1]);
+    }
+    for (let i = 0; i < 4; i++) { const a2 = phase * 6.28 + i * 1.6; p.px(Math.cos(a2) * 15, -2 - Math.abs(Math.sin(a2)) * 3, SAND[4]); }
+    const [hx2, hy2, hr] = pts[n];
+    blob(p, hx2, hy2, hr + 1, hr, C);
+    if (!back) {
+      const mx = hx2 + side * 2.5, my = hy2 + 1, mr = side ? 3.5 : 4.8;
+      p.ellipse(mx, my, mr + 1, mr + 0.6, C[0]);
+      p.ellipse(mx, my, mr, mr - 0.4, c$("#2a1218"));
+      p.ellipse(mx, my + 0.5, mr * 0.5, mr * 0.45, c$("#14080c"));
+      for (let k = 0; k < 10; k++) { const a2 = k / 10 * 6.28; p.px(mx + Math.cos(a2) * (mr - 0.6), my + Math.sin(a2) * (mr - 1), CREAM[4]); }
+      p.glow?.(mx, my, 6, RED[3], 0.2);
+    } else for (let k = -1; k <= 1; k++) p.line(hx2 + k * 3, hy2 - 4, hx2 + k * 3.5, hy2 + 4, C[1]);
+    crown(p, hx2 - side, hy2 - hr + 1, 5);
   } else if (f === "worm") {
     for (let n = 5; n >= 0; n--) {
       const x = -6 + n * 4.5, yy = -6 - n * 0.8 + Math.round(2 * wave(phase, 1, n / 7)), r = 7 - n * 0.6;
@@ -516,7 +571,33 @@ function crawler(p, id, f, C, side, back, phase, step, wind, beat, bite, tails) 
   }
   // legs: arachnids and crabs sprawl, beasts stand
   const legs = arach ? 4 : crab ? 3 : 2;
+  // a spider: the head end (cephalothorax) nearest the way it faces, the abdomen behind it
+  const spider = f === "spider", ce = back ? [0, y - 6] : side ? [side * 4, y + 1] : [0, y + 1], ab = back ? [0, y + 1] : side ? [-side * 6, y - 4] : [0, y - 6];
+  const nearLegs = [];
+  if (spider) for (let n = 3; n >= 0; n--) for (const a of [-1, 1]) {
+    // arched legs: up from the body to a knee held high, then down to a pointed foot; back pairs darker
+    const twitch = step ? 0 : Math.round(wave(phase, 2, n * 0.27 + (a > 0 ? 0.5 : 0)) * 0.9);
+    const lift = (n + (a > 0 ? 1 : 0)) % 2 * step;
+    // each pair placed apart: facing us, the back pairs kneel higher and reach wider; side-on they splay fore and
+    // aft along the body, the far side darker and a little higher
+    let sx, sy, kx, ky, fx, fy;
+    if (side) {
+      const near = a === side, d = side, along = 1.5 - n; // +1.5 front pair .. -1.5 back pair
+      sx = ce[0] - d * n * 0.8; sy = ce[1] - (near ? 0 : 1);
+      kx = sx + d * along * 5; ky = sy - 9 + Math.abs(along) * 1.2 + twitch - lift;
+      fx = sx + d * along * 10 + d * 0.5; fy = (near ? 0 : -2) - lift;
+    } else {
+      sx = ce[0] + a * 2.2; sy = ce[1] + (back ? 1 - n : n - 1) * 0.7;
+      kx = sx + a * (4.5 + n * 2.6); ky = sy - (back ? 3 + n * 1.1 : 5 + n * 1.9) + twitch - lift;
+      fx = sx + a * (7.5 + n * 3.6); fy = (back ? -(3 - n) : -n) * 1.3 - lift;
+    }
+    const tone = side ? (a === side ? 2 : 1) : n > 1 ? 1 : 2;
+    if (side && a === side) { nearLegs.push([sx, sy, kx, ky, fx, fy, tone]); continue; }
+    limb(p, sx, sy, kx, ky, 1.7, C, tone); limb(p, kx, ky, fx, fy, 1.1, C, tone);
+    p.px(kx, ky - 1, C[4]);
+  }
   for (const a of [-1, 1]) for (let n = 0; n < legs; n++) {
+    if (spider) break;
     if (arach || crab) {
       // at rest the legs still twitch, each on its own beat; walking they step in alternate pairs
       const twitch = step ? 0 : Math.round(wave(phase, 2, n * 0.27 + (a > 0 ? 0.5 : 0)) * 0.9);
@@ -544,6 +625,29 @@ function crawler(p, id, f, C, side, back, phase, step, wind, beat, bite, tails) 
     else p.line(0, y, tx * 0.7, y - 3 + sw, C[1]);
   }
   // body
+  if (spider) {
+    const venom = id.includes("poison"), mark = venom ? GLOW.green : id.includes("giant") ? RED[3] : C[4];
+    // the abdomen: big, furred at the rim, an hourglass (or chevrons) on its back
+    blob(p, ab[0], ab[1], 8.5, 7.5, C);
+    for (let i = 0; i < 9; i++) { const t = Math.PI * (1.05 + i * 0.1); p.line(ab[0] + Math.cos(t) * 8.5, ab[1] + Math.sin(t) * 7.5, ab[0] + Math.cos(t) * 9.6, ab[1] + Math.sin(t) * 8.6, C[0]); }
+    if (!back || true) {
+      const mx = ab[0], my = ab[1] - (back ? 0 : 0.5);
+      if (id.includes("giant")) { p.tri(mx - 2.5, my - 3, mx + 2.5, my - 3, mx, my, mark); p.tri(mx - 2.5, my + 3, mx + 2.5, my + 3, mx, my, mark); }
+      else for (const k of [-2, 0.5, 3]) p.polyline([[mx - 3, my + k - 1], [mx, my + k + 1], [mx + 3, my + k - 1]], mark);
+    }
+    // the head end, with a cluster of eyes and curved fangs
+    blob(p, ce[0], ce[1], 5.5, 4.5, C, 0.1);
+    for (const [sx, sy, kx, ky, fx, fy, tone] of nearLegs) { limb(p, sx, sy, kx, ky, 1.7, C, tone); limb(p, kx, ky, fx, fy, 1.1, C, tone); p.px(kx, ky - 1, C[4]); }
+    if (!back) {
+      const ex = ce[0] + side * 2.5, g2 = venom ? GLOW.green : GLOW.red;
+      for (const [dx, dy] of side ? [[0, -1.5], [1.5, -0.5], [-1, -2.5], [1, -2.8]] : [[-1.4, -1], [1.4, -1], [-3, -2.2], [3, -2.2], [-1, -3], [1, -3]]) glowEye(p, ex + dx, ce[1] + dy, g2);
+      for (const a of side ? [side] : [-1, 1]) {
+        const fx0 = ce[0] + (side ? side * 4 : a * 1.6), fy0 = ce[1] + 2.5;
+        p.polyline([[fx0, fy0], [fx0 + a * 0.5, fy0 + 2], [fx0 - a * 0.6, fy0 + 3.5]], CREAM[4]); p.px(fx0, fy0, C[0]);
+      }
+    }
+    return;
+  }
   if (arach) {
     blob(p, -side * 2, y + 3, 8, 7, C); p.ellipse(-side * 2, y + 4, 3, 3.5, id.includes("poison") ? GLOW.green : C[4]);
     blob(p, side * 2, y - 4, 5.5, 4.5, C);
