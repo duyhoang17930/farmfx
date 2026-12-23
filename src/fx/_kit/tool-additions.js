@@ -1,4 +1,6 @@
 import { asset, CREAM, GOLD, LEAF, RED, STEEL, WATER, WOOD, box, round, wave } from "./art.js";
+import { hex } from "../../core/index.js";
+const DARK=["#1f1a26","#2f2a38","#4a4454","#6c6576"].map(hex);
 import { toolColors } from "./tool-tiers.js";
 import { groundShadow } from "./sprite.js";
 
@@ -39,11 +41,25 @@ function drawTool(p,kind,C,phase,gold){
       p.line(0,-13,Math.sin(phase*6.28)*7,-13+Math.cos(phase*6.28)*7,RED[3]);p.circle(0,-13,2,C[2]);break;
     case "grapple":p.ring(-4,-8,10,2.6,WOOD[3]);p.ring(-4,-8,7,1.4,GOLD[2]);
       p.beam(-2,-10,8,-23,4,C[2]);p.arc(8,-22,7,1.8,0.2,2.9,C[4]);break;
-    case "drill":
+    case "drill":{
+      // a pistol drill: grip and battery below, the motor body, a chuck and a spiral bit that turns
+      const DK=DARK;
+      p.poly([[-9,-12],[-3,-12],[-4,-4],[-9,-4]],DK[0]);p.poly([[-8,-12],[-4,-12],[-5,-5],[-8,-5]],DK[2]);
+      for(const y of [-10,-8,-6])p.line(-8,y,-6,y,DK[1]);
+      p.rect(-3,-11,1,2,GOLD[3]);
+      p.rect(-11,-4,9,4,DK[0]);p.rect(-10,-4,7,3,DK[2]);p.line(-10,-4,-4,-4,DK[3]);p.px(-5,-2,LEAF[3]);
+      p.rect(-12,-21,15,10,RED[0]);p.rect(-11,-20,13,8,RED[2]);p.rect(-11,-20,13,2,RED[3]);p.line(-10,-20,0,-20,RED[4]);
+      for(const x of [-9,-7,-5])p.px(x,-15,RED[1]);
+      p.rect(3,-19,4,6,C[0]);p.rect(3,-18,3,4,C[2]);p.line(3,-18,5,-18,C[4]);
+      p.line(7,-16,17,-16,C[1]);
+      for(let i=0;i<5;i++){const x=8+i*2,o=(i+Math.floor(phase*8))%2;p.px(x,-17+o*2,C[4]);p.px(x+1,-15-o*2,C[2]);}
+      p.px(18,-16,C[4]);
+      break;
+    }
     case "chainsaw":{
       box(p,-13,-9,17,11,4,RED);p.ring(-7,-8,5,2,WOOD[1]);p.rect(3,-22,13,8,C[1]);
       p.line(4,-21,15,-21,C[4]);
-      for(let i=0;i<4;i++){const x=4+i*3+Math.floor(phase*6)%3;p.px(x,-14,C[4]);if(kind==="drill")p.line(x,-20,x-2,-17,C[3]);}
+      for(let i=0;i<4;i++){const x=4+i*3+Math.floor(phase*6)%3;p.px(x,-14,C[4]);p.px(x+1,-22,C[4]);}
       break;
     }
     case "jackhammer":{
