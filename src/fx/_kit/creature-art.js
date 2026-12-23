@@ -820,6 +820,199 @@ function canine(p, id, C, side, back, y, bite) {
   for (const a of [-1, 1]) { glowEye(p, hx + a * 2.6, hy - 0.5, eyeC); p.line(hx + a * 1.5, hy - 2, hx + a * 3.6, hy - 1.4, C[0]); }
 }
 
+// ---------------------------------------------------------------- a few animals drawn on their own
+/** A lobster: a segmented tail ending in a fan, a smooth carapace, two heavy claws held forward and long
+ *  antennae sweeping back. Side-on it lies along the ground; facing us the tail rises behind it. */
+function lobster(p, C, side, back, phase, step) {
+  const y = -6 + step * 0.3, dark = c$("#1d1826"), snap = Math.max(0, wave(phase, 2)) * 1.2;
+  const dir = back ? -1 : 1;
+  const at = (t) => side ? [side * t * 9, y] : [0, y + dir * t * 6];
+  const claw = (near) => {
+    if (side) {
+      const s = side, dy = near ? 0 : -2, tone = near ? 2 : 1;
+      limb(p, s * 4, y + 1 + dy, s * 9, y + 2 + dy, 1.2, C, tone);
+      blob(p, s * 12, y + 1.5 + dy, 3.4, 2.2, C, near ? 0 : -0.3);
+      p.poly([[s * 14, y + 0.5 + dy - snap], [s * 17.5, y + dy - snap], [s * 14.5, y + 1.6 + dy]], C[0]);
+      p.poly([[s * 14, y + 2 + dy], [s * 17, y + 2.6 + dy + snap], [s * 14.5, y + 3 + dy]], C[0]);
+      p.line(s * 14.2, y + 0.8 + dy - snap, s * 16.5, y + 0.6 + dy - snap, C[3]);
+      return;
+    }
+    for (const a of [-1, 1]) {
+      const cy = back ? y - 7 : y + 6;
+      limb(p, a * 3, y + dir * 2, a * 7, cy - dir * 1, 1.2, C, back ? 1 : 2);
+      blob(p, a * 9, cy, 2.6, 3.2, C, back ? -0.3 : 0);
+      p.poly([[a * 8.4, cy + dir * 2], [a * (7.6 + snap), cy + dir * 5.5], [a * 9.4, cy + dir * 2.6]], C[0]);
+      p.poly([[a * 10, cy + dir * 2], [a * (11 - snap * 0.2), cy + dir * 5], [a * 9.2, cy + dir * 2.4]], C[0]);
+    }
+  };
+  // antennae: long and thin, flicking back over the shell
+  const flick = wave(phase, 1) * 1.5;
+  for (const a of side ? [1] : [-1, 1]) {
+    if (side) p.polyline([[side * 8, y - 1], [side * 6, y - 8], [-side * 2, y - 12 + flick], [-side * 9, y - 11 + flick]], C[3]);
+    else { const h = at(0.9); p.polyline([[a, h[1]], [a * 5, h[1] - dir * 6], [a * 11, h[1] - dir * 12 + flick]], back ? C[1] : C[3]); }
+  }
+  if (back || side) claw(false);
+  // walking legs: three thin pairs under the carapace
+  for (let n = 0; n < 3; n++) for (const a of [-1, 1]) {
+    if (side) { const lx = side * (n * 2 - 1); p.polyline([[lx, y + 1], [lx + side * 1.5, y + 3], [lx + side * 2, 0]], a > 0 ? C[1] : C[2]); }
+    else p.polyline([[a * 3, y + dir * (1 + n * 1.4)], [a * 6.5, y + dir * (n * 1.4) + 1], [a * 7.5, 0]], C[1]);
+  }
+  // the tail: a fan of five plates, then four shrinking segments
+  const fanAt = at(-1.3), segs = [-1.05, -0.8, -0.55, -0.3];
+  if (side) {
+    const [fx] = fanAt;
+    p.poly([[fx + side * 2, y], [fx - side * 3, y - 4], [fx - side * 4.5, y], [fx - side * 3, y + 4]], C[1]);
+    p.polyline([[fx - side * 3, y - 4], [fx - side * 4.5, y], [fx - side * 3, y + 4]], C[0]);
+    p.line(fx + side, y, fx - side * 3.5, y, C[3]);
+  } else {
+    const [, fy] = fanAt;
+    for (let i = -2; i <= 2; i++) p.poly([[i * 0.6, fy + dir], [i * 2.3 - 1, fy - dir * (3.6 - Math.abs(i) * 0.5)], [i * 2.3 + 1, fy - dir * (3.6 - Math.abs(i) * 0.5)]], C[i % 2 ? 2 : 3]);
+    p.polyline([[-5.6, fy - dir * 2.4], [0, fy - dir * 3.8], [5.6, fy - dir * 2.4]], C[0]);
+  }
+  for (const [k, t] of segs.entries()) {
+    const [sx, sy] = at(t);
+    if (side) blob(p, sx, sy - 0.3, 2.3, 2.5 + k * 0.25, C);
+    else blob(p, sx, sy, 2.6 + k * 0.4, 2.1, C, 0.15);
+  }
+  // the carapace, a seam down its middle, the rostrum pointing ahead
+  const [cx, cy] = at(0.3);
+  if (side) {
+    blob(p, cx, cy - 0.5, 5.4, 3.4, C, 0.05);
+    p.line(cx - side * 4, cy - 1, cx + side * 3, cy - 1, C[3]);
+    p.tri(side * 8, y - 2, side * 8, y + 0.5, side * 11, y - 1, C[2]);
+    p.rect(side * 7.5 - 0.5, y - 3, 1, 1, dark); p.px(side * 7.5, y - 3.5, C[4]);
+  } else {
+    blob(p, cx, cy, 4.2, 4.2, C, 0.05);
+    p.line(cx, cy - 3, cx, cy + 3, C[back ? 1 : 3]);
+    if (!back) {
+      const [hx, hy] = at(0.9);
+      p.tri(hx - 1, hy - 0.5, hx + 1, hy - 0.5, hx, hy + 2, C[3]);
+      for (const a of [-1, 1]) { p.rect(hx + a * 2 - 0.5, hy - 1, 1, 1, dark); p.px(hx + a * 2, hy - 1.5, C[4]); }
+    }
+  }
+  if (side) claw(true); else if (!back) claw(true);
+}
+
+/** A pufferfish, puffed up round: spines all over, a pale belly, big worried eyes, little fins sculling. */
+function pufferfish(p, C, side, back, phase) {
+  const puff = wave(phase, 1), r = 7.5 + puff * 0.6, y = -11 + Math.round(wave(phase, 1, 0.25)), dark = c$("#1d1826");
+  const fin = Math.round(wave(phase, 3) * 1.5);
+  if (side) p.poly([[-side * (r - 1), y], [-side * (r + 4), y - 3 + fin], [-side * (r + 3), y], [-side * (r + 4), y + 3 - fin]], C[1]);
+  // spines first, so the body's rim crops their roots
+  for (let k = 0; k < 18; k++) {
+    const a = k / 18 * Math.PI * 2 + 0.1, l = r + 2.2 + puff * 0.4;
+    p.line(Math.cos(a) * (r - 1), y + Math.sin(a) * (r - 1), Math.cos(a) * l, y + Math.sin(a) * l, k % 2 ? C[0] : C[1]);
+  }
+  blob(p, 0, y, r, r, C, 0.05);
+  p.ellipse(side * 1, y + r * 0.45, r * 0.75, r * 0.42, CREAM[4], 0.9);
+  for (const [dx, dy] of [[-3, -4], [1, -5], [4, -3], [-5, -1], [-1, -2]]) if (!side || dx * side < 2) p.px(dx + side, y + dy, C[1]);
+  if (back) { p.line(-1, y - r + 1, 1, y - r + 1, C[4]); return; }
+  // pectoral fins
+  for (const a of side ? [side] : [-1, 1]) p.poly([[a * (side ? 2 : r - 1), y + 1], [a * (side ? 4 : r + 3), y - 1 + fin], [a * (side ? 4.5 : r + 3), y + 3 - fin]], GOLD[3], 0.85);
+  for (const a of side ? [side] : [-1, 1]) {
+    const ex = side ? side * 3.5 : a * 3.2, ey = y - 2;
+    p.ellipse(ex, ey, 2, 2, CREAM[4]); p.rect(ex - (side ? 0 : a > 0 ? 0 : 1) + side * 0.5 - 0.5, ey - 0.5, 1.5, 1.5, dark); p.px(ex - 0.5, ey - 1, c$("#ffffff"));
+  }
+  const mx = side ? side * (r - 0.5) : 0, my = y + (side ? 1 : 2.5);
+  p.ellipse(mx, my, 1.2, 1, RED[2]); p.px(mx, my, RED[0]);
+}
+
+/** A moon jellyfish: a see-through bell with a frilled rim and four pale rings inside, frilly mouth arms and
+ *  fine trailing tentacles; the bell squeezes and relaxes as it swims. */
+function jellyfish(p, C, phase) {
+  const pulse = wave(phase, 1), y = -16 + Math.round(pulse * 1.5), rx = 9.5 - pulse * 0.8, ry = 7 + pulse * 0.6;
+  for (let i = 0; i < 7; i++) {
+    const x = (i - 3) * rx / 3.4, sw = wave(phase, 1, i / 7) * 2;
+    p.polyline([[x, y + 3], [x + sw * 0.5, y + 8], [x - sw * 0.4, y + 12], [x + sw, y + 16]], C[3], 0.7);
+  }
+  for (const a of [-1, 1]) {
+    const sw = wave(phase, 1, a * 0.2) * 1.5;
+    p.beam(a * 1.5, y + 3, a * 2.5 + sw, y + 14, 1.6, C[4], 0.75);
+    p.polyline([[a * 2.5, y + 4], [a * 3.5 + sw, y + 9], [a * 2 + sw, y + 13]], C[2], 0.8);
+  }
+  const edge = 1 - 1.15 / Math.max(1.5, ry * (p.k ?? 1));
+  p.ellipse(0, y, rx, ry, (d, a) => (d > edge ? C[1] : lit(C, d, a, 0.2)));
+  p.ellipse(0, y + ry * 0.55, rx * 0.95, ry * 0.32, C[1]);
+  for (let x = -rx + 1; x <= rx - 1; x += 2.2) p.ellipse(x, y + ry * 0.62, 1.1, 0.9, C[3], 0.9);
+  for (const [dx, dy] of [[-2.6, -1.4], [2.6, -1.4], [-2.6, 1.6], [2.6, 1.6]]) p.arc(dx, y + dy, 1.5, 0.8, 0, 6.28, C[4], 0.85);
+  p.ellipse(-rx * 0.4, y - ry * 0.5, 2.4, 1.3, c$("#ffffff"), 0.7);
+  p.glow?.(0, y, 14, GLOW.violet, 0.25);
+}
+
+/** A tom turkey, displaying: a full fan of banded tail feathers behind a round bronze body, drooping wings,
+ *  a chest beard, and a pale blue head with a red wattle and snood that wobble as he gobbles. */
+function turkey(p, C, side, back, phase, wind, step) {
+  const y = -9, gob = Math.round(wave(phase, 2) * 1), fan = wind * 0.06, dark = c$("#1d1826");
+  const F = [WOOD[0], WOOD[1], WOOD[2], WOOD[3], CREAM[3]];
+  const BODY = [c$("#2a1c1e"), c$("#4a3030"), c$("#6e4836"), c$("#93683e"), c$("#c69a52")];
+  const HEAD = c$("#a9c6e6"), HEADL = c$("#dfeeff");
+  const tailFan = (cx, cy, r, plain) => {
+    const n = 11, a0 = -Math.PI + 0.15 + fan, a1 = -0.15 - fan;
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (a1 - a0) * (i + 0.5) / n, h = (a1 - a0) / n * 0.62;
+      p.poly([[cx, cy], [cx + Math.cos(a - h) * r, cy + Math.sin(a - h) * r], [cx + Math.cos(a) * (r + 1), cy + Math.sin(a) * (r + 1)], [cx + Math.cos(a + h) * r, cy + Math.sin(a + h) * r]], F[i % 2 ? 1 : 2]);
+      p.line(cx + Math.cos(a) * 3, cy + Math.sin(a) * 3, cx + Math.cos(a) * (r - 1), cy + Math.sin(a) * (r - 1), F[0]);
+    }
+    if (!plain) {
+      p.arc(cx, cy, r - 0.5, 1.4, a0 - 0.05, a1 + 0.05, F[4]);
+      p.arc(cx, cy, r - 2.5, 1.2, a0, a1, dark);
+      p.arc(cx, cy, r - 5.5, 1, a0, a1, F[3]);
+    } else p.arc(cx, cy, r - 1, 1, a0, a1, F[1]);
+  };
+  const legs = () => {
+    for (const a of side ? [-1, 1] : [-1, 1]) {
+      const lx = side ? a * 1.5 : a * 2.5, sh = a > 0 ? step : -step;
+      p.line(lx, y + 4, lx + sh * 0.5, -1, RED[3]); p.line(lx - 1 + sh * 0.5, 0, lx + 1.5 + sh * 0.5, 0, RED[3]);
+    }
+  };
+  const head = (hx, hy) => {
+    p.ellipse(hx, hy, 2.2, 2.4, HEAD); p.px(hx - 1, hy - 1.5, HEADL);
+    const s = side || 1;
+    if (side) {
+      p.tri(hx + s * 1.5, hy - 0.5, hx + s * 1.5, hy + 0.8, hx + s * 3.3, hy + 0.3, GOLD[3]);
+      p.line(hx + s * 1.2, hy - 1.5, hx + s * 3 + gob * s * 0.5, hy + 2.5, RED[2]);
+      p.ellipse(hx + s * 0.6, hy + 2.6 + gob * 0.5, 1.3, 1.8, RED[2]); p.px(hx + s * 0.6, hy + 3.2, RED[1]);
+      p.px(hx + s * 0.6, hy - 0.6, dark);
+    } else {
+      p.tri(hx - 0.8, hy + 0.5, hx + 0.8, hy + 0.5, hx, hy + 2, GOLD[3]);
+      p.line(hx + 0.5, hy - 1, hx + 1 + gob * 0.5, hy + 4, RED[2]);
+      p.ellipse(hx - 0.5, hy + 3 + gob * 0.5, 1.4, 1.8, RED[2]); p.px(hx - 0.5, hy + 3.6, RED[1]);
+      for (const a of [-1, 1]) p.px(hx + a * 1.2, hy - 0.6, dark);
+    }
+  };
+  if (side) {
+    const s = side;
+    // the fan seen edge-on: a tall banded oval behind the body
+    p.ellipse(-s * 4.5, y - 5, 3.2, 10, F[1]); p.ellipse(-s * 5.2, y - 5, 1.8, 9, F[2]);
+    p.ellipse(-s * 4.5, y - 14.2, 2.6, 1.2, F[4]); p.line(-s * 6, y - 12.5, -s * 3, y - 12.5, dark);
+    legs();
+    blob(p, s * 0.5, y, 7, 5.5, BODY);
+    p.ellipse(-s * 1, y + 1.5, 4.5, 2.6, BODY[1]); for (let i = 0; i < 3; i++) p.line(-s * (3 - i * 2), y + 0.5 + i, -s * (1 - i * 2), y + 2.5, CREAM[3]);
+    for (const [dx, dy] of [[2, -2], [4, 0], [0, -3]]) p.px(s * dx, y + dy, BODY[4]);
+    p.line(s * 5, y + 1, s * 5.5, y + 4, dark);
+    limb(p, s * 4.5, y - 3, s * 6.5, y - 10, 1, [dark, HEAD, HEAD, HEADL, HEADL]);
+    head(s * 6.5, y - 11 + gob);
+    return;
+  }
+  tailFan(0, y - 2, 14, back);
+  legs();
+  if (back) {
+    blob(p, 0, y, 7, 5.8, BODY, -0.2);
+    p.ellipse(0, y - 6.5, 1.8, 2, HEAD);
+    return;
+  }
+  // drooping wings at the sides, barred in white
+  for (const a of [-1, 1]) {
+    p.ellipse(a * 6, y + 1.5, 2.6, 4, BODY[1]);
+    for (let i = 0; i < 3; i++) p.line(a * 5, y + 1 + i * 1.5, a * 7, y + 1.5 + i * 1.5, CREAM[3]);
+  }
+  blob(p, 0, y, 6.6, 6, BODY, 0.05);
+  for (const [dx, dy] of [[-3, -2], [3, -2], [-1, 1], [2, 2], [-3, 2], [0, -3]]) p.px(dx, y + dy, BODY[4]);
+  p.line(0, y + 1, 0, y + 4, dark); p.px(-0.5, y + 4, dark);
+  p.line(0, y - 4, 0, y - 8, HEAD); p.line(1, y - 4, 1, y - 7, HEAD);
+  head(0, y - 10 + gob);
+}
+
 /** Draw one creature, feet at (0, 0). spec: { family, palette }, C its ramp, the rest its pose this frame. */
 export function drawCreature(p, spec, id, C, { phase, state, facing, tails }) {
   const side = facing === "left" ? -1 : facing === "right" ? 1 : 0, back = facing === "up", wind = wave(phase);
@@ -828,6 +1021,10 @@ export function drawCreature(p, spec, id, C, { phase, state, facing, tails }) {
   const bite = state === "eat" ? Math.round(5 * Math.max(0, wave(phase, 2))) : 0;
   const f = spec.family;
   if (bite > 3 && !back) { p.px(side * 10, -2, GOLD[3]); p.px(side * 10 + 2, -1, LEAF[4]); }
+  if (id === "lobster") return lobster(p, C, side, back, phase, step);
+  if (id === "pufferfish") return pufferfish(p, C, side, back, phase);
+  if (id === "jellyfish") return jellyfish(p, C, phase);
+  if (id === "turkey") return turkey(p, C, side, back, phase, wind, step);
   if (f === "slime") slime(p, id, C, side, back, wind, beat);
   else if (["folk", "bone", "golem", "treant", "demon", "mummy", "wizard"].includes(f)) humanoid(p, id, f, C, side, back, step, beat, phase, wind);
   else if (f === "ghost" || f === "elemental") ghost(p, id, f, C, side, back, phase, wind, beat);

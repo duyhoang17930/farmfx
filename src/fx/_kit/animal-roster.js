@@ -28,8 +28,8 @@ fish amber 0.9 koi-fish
 fish pink 0.86 salmon
 fish blue 1.1 tuna
 fish amber 0.7 pufferfish
-jelly ghost 0.84 jellyfish
+jelly pink 1 jellyfish
 octopus red 0.81 octopus
-crab dark 0.93 lobster
+crab red 1.35 lobster
 `);
 export const animalSprite=id=>worldCreature(id,"animal",species[id]);
