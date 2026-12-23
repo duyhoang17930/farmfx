@@ -12,6 +12,7 @@ function cane(b, x, y, h, bend, F) {
 }
 
 export const { meta, draw } = crop({
+  rimmed: false,
   name: "Sugarcane",
   desc: "Three jointed violet cane stalks with long, arching blades. Harvest lifts a bundle of cut cane.",
   tags: ["sugar", "grass"], produce: stalk, tall: true, method: "cut", sparkleAt: [4, -28],

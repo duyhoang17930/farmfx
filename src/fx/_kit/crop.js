@@ -13,6 +13,7 @@ const SHINE = hex("#fff3be");
 export function crop({
   name, desc, tags, palette = LEAF, produce, wood = SOIL, drawPlant, drawHarvest,
   sparkleAt, method = "pick", orchard = false, tall = false, sproutLeaves,
+  rimmed = true, // thin stalks (grain, cane) go without: a rim would fill the gaps between them into one dark mass
 }) {
   const size = orchard ? [48, 64] : [32, tall ? 64 : 48];
   const origin = [size[0] / 2, size[1] - 8];
@@ -65,6 +66,8 @@ export function crop({
         const stretch = 1 + (picking ? 0 : -0.04 * tug);
         drawPlant(brush(q, growth * stretch, lean + (picking ? 0 : tug * 0.045)), { C, F, W, ripe: stemRipe });
       }
+      // a 1 px rim in a deep shade of whatever it borders, so the plant stands off the soil and the grass round it
+      if (rimmed && growth >= 0.25) store.outline(rim);
       store.draw(p, 0, -Math.round(uproot * 3), fade);
     }
 
@@ -87,6 +90,11 @@ export function crop({
   }
   return { meta, draw };
 }
+
+const rim = (x, y, n) => {
+  const k = 0.34, c = n >>> 0;
+  return ((0xff << 24) | (Math.round(((c >> 16) & 255) * k) << 16) | (Math.round(((c >> 8) & 255) * k) << 8) | Math.round((c & 255) * k)) >>> 0;
+};
 
 function plot(p, S, seed, hole) {
   p.shade(-8, -12, 8, 4, (x, y) => {

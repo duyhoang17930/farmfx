@@ -10,6 +10,7 @@ function spike(b, x, y, F) {
 }
 
 export const { meta, draw } = crop({
+  rimmed: false,
   name: "Wheat",
   desc: "An upright golden stand with broad grain ears and fine awns. A small sheaf hops out at harvest.",
   tags: ["grain", "cereal"], method: "cut", sparkleAt: [4, -24],

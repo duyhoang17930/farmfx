@@ -9,6 +9,7 @@ function panicle(b, x, y, F) {
 }
 
 export const { meta, draw } = crop({
+  rimmed: false,
   name: "Sorghum",
   desc: "Two thick canes with waxy blades bear dense, upright clusters of copper-red grain.",
   tags: ["grain", "cereal"], method: "cut", tall: true, sparkleAt: [5, -26],

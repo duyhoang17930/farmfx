@@ -12,6 +12,7 @@ function flower(b, x, y, F) {
 }
 
 export const { meta, draw } = crop({
+  rimmed: false,
   name: "Rapeseed",
   desc: "An open spray of butter-yellow flowers gives way to a handful of dark canola seeds.",
   tags: ["canola", "oilseed", "flower"], method: "cut", sparkleAt: [7, -21],

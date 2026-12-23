@@ -9,6 +9,7 @@ function head(b, x, y, dir, F) {
 }
 
 export const { meta, draw } = crop({
+  rimmed: false,
   name: "Barley",
   desc: "Slim, angled barley heads carry long whiskered awns above a loose fan of blades.",
   tags: ["grain", "cereal"], method: "cut", sparkleAt: [6, -23],

@@ -13,12 +13,12 @@ export const { meta, draw } = crop({
   name: "Cabbages",
   desc: "Blue-green wrapper leaves cradle a pale cabbage head with overlapping, curled folds.",
   tags: ["cabbage", "brassica", "vegetable"], method: "cut", sparkleAt: [5, -8],
-  palette: ["#253d38", "#355b4e", "#4c7963", "#679779", "#94ba88"],
-  produce: ["#345447", "#547459", "#7d9d6c", "#a7bd79", "#d8db9a"],
+  palette: ["#213d33", "#2f6250", "#47896a", "#6caf83", "#a6d49c"],
+  produce: ["#3e6a40", "#6e9c52", "#a3c871", "#cfe596", "#f2f7cc"],
   drawPlant(b, { C, F, ripe }) {
     for (const [x, y, w] of [[-9, -5, 3], [8, -4, 3], [5, -10, 2.9], [-6, -10, 3], [0, -12, 3.3]]) b.leaf(0, -2, x, y, w, C, x > 0);
     b.bush(0, -5, 9, 5.5, C, 12, 11);
-    if (ripe > 0) head(b, 0, -5, ripe * 1.2, F);
+    if (ripe > 0) head(b, 0, -5, ripe * 1.35, F);
     b.leaf(-1, -2, -7, 0, 2.1, C);
     b.leaf(1, -2, 7, 0, 2.1, C, true);
   },
