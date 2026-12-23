@@ -124,12 +124,33 @@ export function weaponSprite(id){
         p.poly([at(-2,-1.5),at(2,-1.5),at(2,1.5),at(-2,1.5)],WOOD[1]);p.poly([at(3,-1),at(7,0),at(3,1)],C[3]);
       }
     }else if(kind==="bow"){
-      const r=id==="longbow"?17:13, y=-16;
-      p.arc(0,y,r,3,-1.3,1.3,C[1]);p.arc(0,y,r-1,1.8,-1.3,1.3,C[4]);
-      p.line(r*0.27,y-r*0.96,r*0.27,y+r*0.96,CREAM[3]);
-      p.line(r-4,y+1,r,y+1,WOOD[3]);
-      if(id==="crossbow"){shaft(p,-13,y+3,12,y-1,WOOD);p.line(-10,y+1,17,y-3,C[3]);}
-      if(id==="magic-bow"){p.px(r-3,y,C[4]);p.glow(r-2,y,5,C[3],0.3);}
+      // laid on the diagonal like an inventory icon: limbs bending back from a wrapped grip, recurved tips,
+      // the string straight between the nocks
+      const at=(s,o)=>[S2*s*R0-S2*o,-16-S2*s*R0-S2*o];
+      const long=id==="longbow", R0=long?18:15, B=long?6:6, cross=id==="crossbow";if(long)C=WOOD;
+      const off=s=>B*(1-s*s)-(long?0:2.6*Math.max(0,Math.abs(s)-0.72)/0.28);
+      if(cross){
+        // a crossbow: a stock along the diagonal, the prod square across its nose, a bolt laid in the groove
+        p.beam(-13,-3,7,-23,5,WOOD[0]);p.beam(-13,-3,7,-23,3.4,WOOD[2]);p.line(-13,-4,6,-23,WOOD[4]);
+        p.beam(-13,-3,-9,-7,5.4,WOOD[1]);
+        p.line(-4,-9,-6,-5,STEEL[1]);p.line(-3,-10,-5,-6,STEEL[3]);
+        const c=[5,-21],nx=S2,ny=S2,pts=[];
+        for(let i=0;i<=8;i++){const s=i/4-1;pts.push([c[0]+nx*s*12+S2*(1-s*s)*3,c[1]+ny*s*12-S2*(1-s*s)*3]);}
+        for(let i=1;i<pts.length;i++){p.beam(...pts[i-1],...pts[i],3.4,C[0]);}
+        for(let i=1;i<pts.length;i++){p.beam(...pts[i-1],...pts[i],2,C[2]);}
+        p.line(...pts[0],-2,-14,CREAM[3]);p.line(...pts[8],-2,-14,CREAM[3]);
+        p.line(-3,-13,12,-28,STEEL[3]);p.poly([[11,-29],[14,-30],[13,-27]],STEEL[4]);p.px(-3,-13,RED[3]);
+        return;
+      }
+      const pts=[];for(let i=0;i<=12;i++){const s=i/6-1;pts.push(at(s,off(s)));}
+      p.line(...at(-1,off(-1)),...at(1,off(1)),CREAM[2]);
+      for(let i=1;i<pts.length;i++){const s=(i-6)/6;p.beam(...pts[i-1],...pts[i],4.4-Math.abs(s)*1.8,C[0]);}
+      for(let i=1;i<pts.length;i++){const s=(i-6)/6;p.beam(...pts[i-1],...pts[i],2.8-Math.abs(s)*1.2,C[2]);}
+      for(let i=1;i<pts.length;i++)if(Math.abs(i-6)>1)p.line(pts[i-1][0]-0.7,pts[i-1][1]-0.7,pts[i][0]-0.7,pts[i][1]-0.7,C[4]);
+      const g=at(0,off(0));p.beam(g[0]-2,g[1]+2,g[0]+2,g[1]-2,4,WOOD[0]);p.beam(g[0]-1.6,g[1]+1.6,g[0]+1.6,g[1]-1.6,2.6,id==="magic-bow"?VIOLET[1]:RED[1]);
+      for(const k of[-1,0,1])p.px(g[0]+k,g[1]-k,CREAM[3]);
+      for(const s of[-1,1])p.px(...at(s,off(s)),C[4]);
+      if(id==="magic-bow"){p.circle(g[0]-1.5,g[1]-1.5,1.6,C[4]);p.glow(g[0],g[1],6,C[3],0.35);for(const s of[-1,1])p.glow(...at(s,off(s)),4,C[4],0.3);}
     }else if(kind==="shield"){
       plate(p,[[-13,-24],[0,-30],[13,-24],[12,-12],[7,-6],[0,-1],[-7,-6],[-12,-12]],C);
       p.polyline([[-12,-23],[0,-29],[11,-24]],C[4]);
@@ -157,9 +178,14 @@ export function weaponSprite(id){
       p.line(-11,0,-11,-7,id==="arrow"?CREAM[3]:C[3]);p.line(-11,0,-4,2,id==="arrow"?CREAM[4]:C[4]);
       if(id==="explosive-arrow"){p.ellipse(11,-21,3.4,2.7,C[1]);p.px(13,-23,GOLD[4]);}
     }else{
-      p.poly([[-14,-24],[-4,-21],[4,-14],[15,-11],[13,-5],[1,-8],[-10,-15]],WOOD[1]);
-      p.polyline([[-13,-23],[-4,-19],[4,-13],[14,-10]],WOOD[4]);
-      round(p,-11,-20,2,2,GOLD);round(p,11,-9,2,2,GOLD);
+      // a boomerang: two broad arms meeting at a rounded elbow, painted bands near the tips
+      const arms=[[[-1,-25],[-7,-15],[-13,-5]],[[-1,-25],[7,-21],[15,-15]]];
+      for(const A of arms)for(let i=1;i<A.length;i++)p.beam(...A[i-1],...A[i],5.6,WOOD[0]);
+      for(const A of arms)for(let i=1;i<A.length;i++)p.beam(...A[i-1],...A[i],4,WOOD[2]);
+      p.circle(-1,-25,3,WOOD[2]);
+      p.polyline([[-12,-6],[-6.5,-16],[-1.5,-27],[7,-23],[14,-17]],WOOD[4]);
+      p.polyline([[-11,-3.5],[-5.5,-13],[-0.5,-22],[6.5,-18.5],[14,-13]],WOOD[1]);
+      for(const [x,y,dx,dy] of [[-10,-10,2,1],[-9,-12,2,1],[10,-19,1,2],[12,-18,1,2]])p.line(x-dx,y-dy,x+dx,y+dy,(x+y)%2?RED[3]:CREAM[4]);
     }
   });
 }
