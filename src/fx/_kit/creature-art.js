@@ -94,6 +94,12 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
   // at rest the body breathes: the chest rises and settles half a step over the loop
   const breath = step || beat ? 0 : wind * 0.7;
   const W = 7 * big, top = -21 * big + step - 2 * beat + breath, hy = top - (golem ? -1.5 : demon ? 3.5 : treant ? 1 : 5.5), hx = side * 2;
+  // the dark wizard stands in a slowly turning circle of runes
+  if (id === "dark-wizard") {
+    p.ellipse(0, -1, 15, 4.2, VIOLET[2]); p.ellipse(0, -1, 13.5, 3.4, c$("#241a30")); p.ellipse(0, -1, 9, 2.2, c$("#2e2240"));
+    for (let i = 0; i < 8; i++) { const a = (i / 8 + phase * 0.25) * Math.PI * 2, x = Math.cos(a) * 13.8, y = -1 + Math.sin(a) * 3.7; p.px(x, y, i % 2 ? GLOW.violet : VIOLET[4]); }
+    p.glow?.(0, -2, 14, GLOW.violet, 0.3);
+  }
   // a cape or a robe hangs behind everything
   if (king && !mummy && !golem) flowingCape(p, W, top, back, phase);
   // a treant stands on roots that spread over the ground
@@ -180,6 +186,18 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
   if (treant) for (let r = 0; r < 4; r++) p.line(-W + 2 + r * 3, top + 2, -W + 3 + r * 3, tb - 2, WOOD[r & 1 ? 1 : 3]);
   if (golem) {
     p.polyline([[-W + 2, top + 3], [-1, top + 6], [1, top + 9], [-2, tb - 2]], lava ? GLOW.gold : body[0]);
+    if (lava) { // molten veins running through the whole body, embers lifting off it
+      for (const L of [[[W - 2, top + 3], [W - 4, top + 7], [W - 2.5, tb - 3]], [[-W + 1, tb - 5], [-W + 4, tb - 7], [-2, tb - 4]], [[2, top + 1], [4, top + 3]]]) p.polyline(L, GLOW.gold);
+      for (let i = 0; i < 4; i++) { const k = (phase * 1.5 + i / 4) % 1; p.px((i - 1.5) * 6 + Math.sin(k * 7 + i) * 1.5, top - 4 - k * 14, k < 0.5 ? GLOW.gold : RED[3]); }
+      p.glow?.(0, top + 8, 18, GLOW.red, 0.18);
+    }
+    if (!lava && !crystal && !ice) { // a carved rune on the chest, glowing, and a creeper of ivy over the shoulder
+      const c = c$("#8ff0d0");
+      p.polyline([[-3.5, top + 5], [0, top + 1.5], [3.5, top + 5], [0, top + 8.5], [-3.5, top + 5]], c); p.px(0, top + 5, c); p.line(0, top + 8.5, 0, top + 12, c); p.line(-2, top + 10.5, 2, top + 10.5, c);
+      p.glow?.(0, top + 5, 8, c, 0.35 + 0.15 * wind);
+      p.polyline([[-W + 1, top], [-W + 2, top + 4], [-W + 1, top + 8], [-W + 2.5, top + 12]], LEAF[2]);
+      for (const y of [top + 3, top + 7, top + 11]) p.px(-W + 3, y, LEAF[3]);
+    }
     if (lava || crystal) { const c = lava ? GLOW.gold : GLOW.ice; p.poly([[0, top + 4], [2.5, top + 6.5], [0, top + 9], [-2.5, top + 6.5]], c); p.glow?.(0, top + 6.5, 9, c, 0.45); }
   }
   if (knight) { p.line(-W + 1, top + 5, W - 1, top + 5, STEEL[4]); p.rect(-1, top + 1, 2, 10, STEEL[1]); }
@@ -217,6 +235,7 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
     }
     if (golem) { // a boulder of a shoulder over the arm, a crack across it
       blob(p, sx + a * 0.5, top + 1, 5, 4.4, armC, 0.1);
+      if (ice) p.ellipse(sx + a * 0.5, top - 2.2, 4, 1.4, CREAM[4]);
       p.polyline([[sx + a * 1.5, top - 2], [sx + a * 0.3, top + 0.5], [sx + a * 1.8, top + 2.5]], armC[0]);
     }
     else if (treant) { for (const d of [-1, 0, 1]) p.line(hx2, hy2, hx2 + a * 2 + d * 2, hy2 + 3, WOOD[2]); blob(p, hx2 + a * 2, hy2 - 1, 2.2, 1.8, id.includes("corrupted") ? VIOLET : LEAF); }
@@ -248,6 +267,10 @@ function humanoid(p, id, f, C, side, back, step, beat, phase = 0, wind = 0) {
     panel(p, [[hx - 4.5, hy + 4], [hx - 5, hy - 2], [hx - 4, t2 + 1], [hx - 2, t2], [hx, t2 + 0.8], [hx + 3, t2], [hx + 4.5, t2 + 2], [hx + 5, hy - 2], [hx + 4.8, hy + 2], [hx + 4.5, hy + 4]], body, hx - 5, hx + 5, 2);
     p.polyline([[hx - 3, t2 + 1], [hx - 1.5, hy - 2.5], [hx - 2.5, hy - 1]], body[0]);
     if (!back) p.line(hx - 4 + side, hy - 1.5, hx + 4 + side, hy - 1.5, body[0]); // a heavy brow
+    if (ice) { // a cap of snow on the crown and a beard of icicles under the jaw
+      p.ellipse(hx, t2 + 0.8, 4.2, 1.4, CREAM[4]);
+      if (!back) for (const k of [-3, -1.5, 0, 1.5, 3]) p.tri(hx + side + k - 0.8, hy + 3.5, hx + side + k + 0.8, hy + 3.5, hx + side + k, hy + 6 + (Math.abs(k) < 1 ? 2.5 : Math.abs(k) < 2 ? 1.5 : 0), WATER[4]);
+    }
     if (!back) eyes(p, hx, hy, side, body, lava ? GLOW.gold : crystal || ice ? GLOW.ice : id === "dark-knight" ? GLOW.red : GLOW.gold, 2.5);
   } else if (treant) {
     // no head of its own: a crown of foliage over the trunk and shoulders, the face carved into the bark below it
