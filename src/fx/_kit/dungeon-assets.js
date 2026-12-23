@@ -104,7 +104,14 @@ export function dungeonAsset(id){
         box(p,-15,0,9,23,4,C);for(let i=0;i<3;i++){const x=-8+t*27;if(burst>0.09)p.line(x-3,-12+i*3,x+5,-12+i*3,C[4],burst);}
       }else if(id==="falling-rock-trap")round(p,1,-28+burst*18,8,7,C);
       else if(id==="swinging-blade-trap"){
-        post(p,0,0,33,C);const x=u*16;p.line(0,-31,x,-9-Math.abs(x)/4,C[3]);p.arc(x,-9-Math.abs(x)/4,7,3,0.1,3,C[4]);
+        // a gallows frame with a pendulum swinging a broad crescent blade through the corridor
+        for(const x of[-15,15])post(p,x,-4,30,C);p.beam(-16,-33,16,-33,3,WOOD[1]);p.line(-16,-34,16,-34,WOOD[3]);
+        const a=u*0.9,L=18,bx=Math.sin(a)*L,by=-33+Math.cos(a)*L;
+        p.line(0,-33,bx,by,C[1]);p.line(1,-33,bx+1,by,C[3]);p.circle(0,-33,1.6,STEEL[3]);
+        const pts=[],inner=[];for(let i=0;i<=8;i++){const q=a-1.2+i*0.3;pts.push([bx+Math.sin(q)*12,by-4+Math.cos(q)*9]);inner.unshift([bx+Math.sin(q)*6,by-4+Math.cos(q)*3.5]);}
+        p.poly([...pts,...inner],C[0]);
+        p.poly([...pts.map(([x,y])=>[x+(bx-x)*0.1,y+(by-4-y)*0.1]),...inner],C[2]);
+        p.polyline(pts,C[4]);p.circle(bx,by,1.8,C[1]);
       }else if(id==="poison-trap"){
         for(let i=0;i<5;i++){
           const x=i*6-12;
@@ -134,24 +141,68 @@ export function dungeonAsset(id){
         if(!isCircle)box(p,-12,-4,24,13,5,C);
         if(isCircle||active)rune(p,0,isCircle?-5:-18,C);
       }
-      if(id==="sacrifice-altar"){p.line(-12,-11,11,-11,RED[2]);p.circle(0,-22,4,RED[3]);}
+      if(/altar/.test(id)){
+        // a slab across the block, a carved panel on its face, a candle burning at each end; the sacrifice altar
+        // draped in red with a bowl and a ritual knife on it
+        const blood=id==="sacrifice-altar";
+        p.rect(-14,-19,28,3,C[0]);p.rect(-13,-19,26,2,C[3]);p.line(-13,-19,12,-19,C[4]);
+        p.rect(-7,-13,14,7,C[1]);p.rect(-6,-12,12,5,C[0]);rune(p,0,-9.5,blood?RED:C);
+        if(blood){p.poly([[-9,-19],[9,-19],[8,-8],[5,-10],[2,-8],[-2,-10],[-5,-8],[-8,-10]],RED[1]);p.line(-9,-19,9,-19,RED[3]);
+          p.ellipse(-3,-21,3,1.4,STEEL[1]);p.ellipse(-3,-21.5,2,0.8,RED[2]);p.line(3,-21,8,-22,STEEL[4]);p.rect(1,-22,2,2,WOOD[1]);
+          if(active)p.glow(0,-14,14,RED[3],0.25+0.1*u);}
+        for(const x of[-11,11]){p.rect(x-1,-25,3,6,CREAM[3]);p.px(x-1,-25,CREAM[4]);
+          if(active){const f=Math.sin((phase*3+x)*TAU)*0.6;p.poly([[x-1,-26],[x+2,-26],[x+0.5+f,-30]],GOLD[3]);p.px(x,-27,CREAM[4]);p.glow(x,-27,5,GOLD[3],0.3);}}
+      }
       if(active)for(let i=0;i<4;i++)twinkle(p,(rand(i,2,o.seed)-.5)*30,-8-((phase+i/4)%1)*23,1.9,C[3],C[4]);
     }else if(kind==="light"){
-      if(id==="dungeon-brazier"){for(const x of [-7,7])post(p,x,0,12,C);}
-      else post(p,0,0,22,C);
-      const y=id==="dungeon-brazier"?-12:-20;
-      p.ellipse(0,y,10,5,C[3]);hot(p,-8,y-9,17,10,phase,active);if(active)vapor(p,0,y-10,phase,o.seed,CREAM,3);
+      if(id==="dungeon-torch"){
+        // a standing iron torch: a tripod foot, a twisted shaft, a basket cup holding a pitch-wrapped head and a
+        // tall flickering flame
+        for(const d of[-1,0,1])p.line(0,-6,d*6,0,C[1]);p.ellipse(0,-1,6,1.6,C[0]);
+        p.beam(0,-4,0,-22,2.4,C[0]);for(let y=-20;y<-5;y+=3)p.px(0,y,C[3]);p.line(-1,-21,-1,-5,C[2]);
+        p.poly([[-5,-28],[5,-28],[2,-22],[-2,-22]],C[0]);for(const x of[-3,0,3])p.line(x,-28,x*0.5,-22,C[3]);p.line(-5,-28,5,-28,C[4]);
+        p.ellipse(0,-29,3.5,1.8,WOOD[0]);
+        if(active){
+          const fl=Math.sin(phase*TAU*3)*1.2,fl2=Math.sin(phase*TAU*5+1);
+          p.poly([[-4.5,-29],[4.5,-29],[3,-35],[fl,-43],[-3,-35]],RED[2]);
+          p.poly([[-3,-29.5],[3,-29.5],[2,-34],[fl*0.7+fl2*0.5,-40],[-2,-34]],GOLD[3]);
+          p.poly([[-1.5,-30],[1.5,-30],[0.5,-34.5],[-0.5,-34.5]],CREAM[4]);
+          p.glow(0,-34,16,GOLD[3],0.35+0.08*fl2);
+          for(let i=0;i<2;i++){const k=(phase*2+i/2)%1;p.px(fl+Math.sin(k*9+i)*1.5,-42-k*4,GOLD[4]);}
+        }
+      }else{
+        for(const x of [-7,7])post(p,x,0,12,C);
+        const y=-12;
+        p.ellipse(0,y,10,5,C[3]);hot(p,-8,y-9,17,10,phase,active);if(active)vapor(p,0,y-10,phase,o.seed,CREAM,3);
+      }
     }else if(kind==="remains"){
       if(id==="cobweb"){
         for(let i=0;i<6;i++){const a=i*TAU/6;p.line(0,-19,Math.cos(a)*20,-19+Math.sin(a)*17,CREAM[2]);}
         for(const d of [6,12,18])p.arc(0,-19,d,1,0,TAU,CREAM[2]);
       }else{
-        for(let i=0;i<4;i++){const x=i*6-10;p.line(x,-2,x+6,-10,CREAM[3]);p.px(x,-2,CREAM[4]);}
-        round(p,1,-9,8,7,CREAM);p.rect(-3,-12,3,3,STEEL[0]);p.rect(3,-12,3,3,STEEL[0]);
+        // an adventurer who did not make it: a ribcage, crossed long bones, a skull with its jaw dropped, a rusted sword
+        const B=CREAM,ink=STEEL[0];
+                p.beam(-14,-1,10,-5,1.4,STEEL[1]);p.line(-14,-2,9,-6,WOOD[3]);p.rect(6,-7,2,4,WOOD[1]);p.line(5,-8,9,-4,GOLD[1]);
+        for(const [x0,y0,x1,y1] of[[-13,-6,-1,0],[-13,0,-1,-6]]){p.beam(x0,y0,x1,y1,1.6,B[3]);for(const [x,y] of[[x0,y0],[x1,y1]]){p.circle(x,y,1.3,B[4]);}}
+        for(let i=0;i<4;i++){const y=-9+i*2;p.arc(9,y,5-i*0.5,1,-0.2,Math.PI+0.2,B[i%2?2:3]);}
+        p.line(9,-14,9,-2,B[1]);p.line(9,-14,9,-3,B[3]);
+        round(p,-4,-10,5.5,5,B);p.rect(-7,-11,2,2,ink);p.rect(-3,-11,2,2,ink);p.px(-5,-8,ink);
+        p.rect(-7,-6,6,2,B[2]);for(const x of[-6,-4,-2])p.px(x,-6,ink);
+        p.px(-6,-13,B[4]);
       }
     }else{
       const w=id.includes("boss")?18:13;
-      if(id.includes("barrel")){round(p,0,-10,12,13,C);p.ellipse(0,-20,11,4,C[3]);p.line(-9,-8,9,-8,C[1]);}
+      if(id.includes("barrel")){
+        // bellied staves, two iron hoops, a lid of boards with a bung
+        const half=y=>8+3*Math.sin(Math.PI*(-y)/24);
+        const L=[],R=[];for(let y=0;y>=-24;y-=2){L.push([-half(y),y]);R.unshift([half(y),y]);}
+        p.poly([...L,...R],C[0]);
+        p.poly([...L.map(([x,y])=>[x+1,y]),...R.map(([x,y])=>[x-1,y])],C[2]);
+        for(const k of[-0.6,-0.2,0.2,0.6])p.polyline(L.map(([x,y])=>[-x*k,y]),k<0?C[3]:C[1]);
+        p.polyline(L.slice(1,-1).map(([x,y])=>[x+2,y]),C[4]);
+        for(const y of[-4,-19]){const h=half(y);p.rect(-h-0.5,y-1,h*2+1,2,STEEL[1]);p.line(-h,y-1,h,y-1,STEEL[3]);}
+        p.ellipse(0,-24,8,2.6,C[1]);p.ellipse(0,-24,7,1.9,C[3]);p.line(-6,-24,6,-24,C[2]);p.circle(3,-24.5,1,C[0]);
+      }
       else if(id==="dungeon-chest")chest(p,"silver-chest",STEEL,phase,o);
       else if(id==="boss-chest")chest(p,"golden-chest",GOLD,phase,o);
       else {box(p,-w,0,w*2,15,4,C);p.poly([[-w,-15],[w,-15],[w+3,o.open?-25:-19],[-w+3,o.open?-25:-19]],C[2]);
