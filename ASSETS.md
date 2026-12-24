@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1763 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1779 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (200)
+## Combat (208)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1397,8 +1397,10 @@
 | blazing fist | [`combat/blazing-fist`](src/fx/combat/blazing-fist.js) | — |
 | blinding light | [`combat/blinding-light`](src/fx/combat/blinding-light.js) | — |
 | blossom swap | [`combat/blossom-swap`](src/fx/combat/blossom-swap.js) | — |
+| bodiless spirit | [`combat/bodiless-spirit`](src/fx/combat/bodiless-spirit.js) | — |
 | bomb explosion | [`combat/bomb-explosion`](src/fx/combat/bomb-explosion.js) | — |
 | bone burner | [`combat/bone-burner`](src/fx/combat/bone-burner.js) | — |
+| bone construct | [`combat/bone-construct`](src/fx/combat/bone-construct.js) | — |
 | bone crushing chains | [`combat/bone-crushing-chains`](src/fx/combat/bone-crushing-chains.js) | — |
 | boss warning | [`combat/boss-warning`](src/fx/combat/boss-warning.js) | — |
 | bow shot | [`combat/bow-shot`](src/fx/combat/bow-shot.js) | — |
@@ -1501,6 +1503,7 @@
 | mind prison | [`combat/mind-prison`](src/fx/combat/mind-prison.js) | — |
 | mind wall | [`combat/mind-wall`](src/fx/combat/mind-wall.js) | — |
 | myriad grudges | [`combat/myriad-grudges`](src/fx/combat/myriad-grudges.js) | — |
+| netherworld gate | [`combat/netherworld-gate`](src/fx/combat/netherworld-gate.js) | — |
 | nightfall | [`combat/nightfall`](src/fx/combat/nightfall.js) | — |
 | nine palace fire | [`combat/nine-palace-fire`](src/fx/combat/nine-palace-fire.js) | — |
 | parry | [`combat/parry`](src/fx/combat/parry.js) | — |
@@ -1511,6 +1514,7 @@
 | poison cloud | [`combat/poison-cloud`](src/fx/combat/poison-cloud.js) | — |
 | poison hit | [`combat/poison-hit`](src/fx/combat/poison-hit.js) | — |
 | purifying light | [`combat/purifying-light`](src/fx/combat/purifying-light.js) | — |
+| raise undead | [`combat/raise-undead`](src/fx/combat/raise-undead.js) | — |
 | ranged hit | [`combat/ranged-hit`](src/fx/combat/ranged-hit.js) | — |
 | regeneration aura | [`combat/regeneration-aura`](src/fx/combat/regeneration-aura.js) | — |
 | rending curse | [`combat/rending-curse`](src/fx/combat/rending-curse.js) | — |
@@ -1534,11 +1538,13 @@
 | sinkhole | [`combat/sinkhole`](src/fx/combat/sinkhole.js) | — |
 | soaring wings | [`combat/soaring-wings`](src/fx/combat/soaring-wings.js) | — |
 | soul breaker | [`combat/soul-breaker`](src/fx/combat/soul-breaker.js) | — |
+| soul calling | [`combat/soul-calling`](src/fx/combat/soul-calling.js) | — |
 | soul drain | [`combat/soul-drain`](src/fx/combat/soul-drain.js) | — |
 | soul puppeteer | [`combat/soul-puppeteer`](src/fx/combat/soul-puppeteer.js) | — |
 | soul spider | [`combat/soul-spider`](src/fx/combat/soul-spider.js) | — |
 | spear thrust | [`combat/spear-thrust`](src/fx/combat/spear-thrust.js) | — |
 | speed aura | [`combat/speed-aura`](src/fx/combat/speed-aura.js) | — |
+| spirit convergence | [`combat/spirit-convergence`](src/fx/combat/spirit-convergence.js) | — |
 | stone shield | [`combat/stone-shield`](src/fx/combat/stone-shield.js) | — |
 | strength aura | [`combat/strength-aura`](src/fx/combat/strength-aura.js) | — |
 | stun stars | [`combat/stun-stars`](src/fx/combat/stun-stars.js) | — |
@@ -1561,6 +1567,8 @@
 | tornado | [`combat/tornado`](src/fx/combat/tornado.js) | — |
 | twin shadow nails | [`combat/twin-shadow-nails`](src/fx/combat/twin-shadow-nails.js) | — |
 | umbral field | [`combat/umbral-field`](src/fx/combat/umbral-field.js) | — |
+| undead assassin | [`combat/undead-assassin`](src/fx/combat/undead-assassin.js) | — |
+| undead realm | [`combat/undead-realm`](src/fx/combat/undead-realm.js) | — |
 | underworld curse | [`combat/underworld-curse`](src/fx/combat/underworld-curse.js) | — |
 | vine growth | [`combat/vine-growth`](src/fx/combat/vine-growth.js) | — |
 | vine snare | [`combat/vine-snare`](src/fx/combat/vine-snare.js) | — |
@@ -1582,7 +1590,7 @@
 | wounding curse | [`combat/wounding-curse`](src/fx/combat/wounding-curse.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (197)
+## Skills (205)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1599,7 +1607,9 @@
 | blazing fist | [`skills/active/blazing-fist`](src/fx/skills/active/blazing-fist.js) | — |
 | blinding light | [`skills/active/blinding-light`](src/fx/skills/active/blinding-light.js) | — |
 | blossom swap | [`skills/active/blossom-swap`](src/fx/skills/active/blossom-swap.js) | — |
+| bodiless spirit | [`skills/active/bodiless-spirit`](src/fx/skills/active/bodiless-spirit.js) | — |
 | bone burner | [`skills/active/bone-burner`](src/fx/skills/active/bone-burner.js) | — |
+| bone construct | [`skills/active/bone-construct`](src/fx/skills/active/bone-construct.js) | — |
 | bone crushing chains | [`skills/active/bone-crushing-chains`](src/fx/skills/active/bone-crushing-chains.js) | — |
 | bubble trap | [`skills/active/bubble-trap`](src/fx/skills/active/bubble-trap.js) | — |
 | calming ripple | [`skills/active/calming-ripple`](src/fx/skills/active/calming-ripple.js) | — |
@@ -1671,6 +1681,7 @@
 | mind prison | [`skills/active/mind-prison`](src/fx/skills/active/mind-prison.js) | — |
 | mind wall | [`skills/active/mind-wall`](src/fx/skills/active/mind-wall.js) | — |
 | myriad grudges | [`skills/active/myriad-grudges`](src/fx/skills/active/myriad-grudges.js) | — |
+| netherworld gate | [`skills/active/netherworld-gate`](src/fx/skills/active/netherworld-gate.js) | — |
 | nightfall | [`skills/active/nightfall`](src/fx/skills/active/nightfall.js) | — |
 | nine palace fire | [`skills/active/nine-palace-fire`](src/fx/skills/active/nine-palace-fire.js) | — |
 | petrify | [`skills/active/petrify`](src/fx/skills/active/petrify.js) | — |
@@ -1678,6 +1689,7 @@
 | phoenix strike | [`skills/active/phoenix-strike`](src/fx/skills/active/phoenix-strike.js) | — |
 | piercing icicle | [`skills/active/piercing-icicle`](src/fx/skills/active/piercing-icicle.js) | — |
 | purifying light | [`skills/active/purifying-light`](src/fx/skills/active/purifying-light.js) | — |
+| raise undead | [`skills/active/raise-undead`](src/fx/skills/active/raise-undead.js) | — |
 | rending curse | [`skills/active/rending-curse`](src/fx/skills/active/rending-curse.js) | — |
 | rending gale | [`skills/active/rending-gale`](src/fx/skills/active/rending-gale.js) | — |
 | repelling wave | [`skills/active/repelling-wave`](src/fx/skills/active/repelling-wave.js) | — |
@@ -1695,9 +1707,11 @@
 | sinkhole | [`skills/active/sinkhole`](src/fx/skills/active/sinkhole.js) | — |
 | soaring wings | [`skills/active/soaring-wings`](src/fx/skills/active/soaring-wings.js) | — |
 | soul breaker | [`skills/active/soul-breaker`](src/fx/skills/active/soul-breaker.js) | — |
+| soul calling | [`skills/active/soul-calling`](src/fx/skills/active/soul-calling.js) | — |
 | soul drain | [`skills/active/soul-drain`](src/fx/skills/active/soul-drain.js) | — |
 | soul puppeteer | [`skills/active/soul-puppeteer`](src/fx/skills/active/soul-puppeteer.js) | — |
 | soul spider | [`skills/active/soul-spider`](src/fx/skills/active/soul-spider.js) | — |
+| spirit convergence | [`skills/active/spirit-convergence`](src/fx/skills/active/spirit-convergence.js) | — |
 | stone shield | [`skills/active/stone-shield`](src/fx/skills/active/stone-shield.js) | — |
 | swift mending | [`skills/active/swift-mending`](src/fx/skills/active/swift-mending.js) | — |
 | swift wind | [`skills/active/swift-wind`](src/fx/skills/active/swift-wind.js) | — |
@@ -1715,6 +1729,8 @@
 | tornado | [`skills/active/tornado`](src/fx/skills/active/tornado.js) | — |
 | twin shadow nails | [`skills/active/twin-shadow-nails`](src/fx/skills/active/twin-shadow-nails.js) | — |
 | umbral field | [`skills/active/umbral-field`](src/fx/skills/active/umbral-field.js) | — |
+| undead assassin | [`skills/active/undead-assassin`](src/fx/skills/active/undead-assassin.js) | — |
+| undead realm | [`skills/active/undead-realm`](src/fx/skills/active/undead-realm.js) | — |
 | underworld curse | [`skills/active/underworld-curse`](src/fx/skills/active/underworld-curse.js) | — |
 | vine growth | [`skills/active/vine-growth`](src/fx/skills/active/vine-growth.js) | — |
 | vine snare | [`skills/active/vine-snare`](src/fx/skills/active/vine-snare.js) | — |

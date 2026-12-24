@@ -81,4 +81,12 @@ export const SPELL_GLYPHS_2 = {
   "myriad-grudges"(p, C) { wisp(p, 1, -5, 0.62, C, 0.9, 0.4); wisp(p, -5, 3, 0.62, C, -0.5, 0.9); wisp(p, 5, 4, 0.62, ramp(["#280c1c", "#701c34", "#c03444", "#f47c60", "#ffe4c0"]), 0.4, 0.9); },
   "rotting-curse"(p, C) { shape(p, soft([[-7, 8], [-8, 0], [-4, -6], [4, -7], [8, 0], [7, 8]], 1), (X, Y) => (sin(X * 1.3) + sin(Y * 1.1 + X) > 0.9 ? C[1] : X < -2 ? C[3] : C[2]), C[0]); p.circle(2, 1, 3, C[0]); for (const [x, y] of [[-7, -8], [7, -9], [0, -9]]) { p.rect(x, y, 2, 2, C[4]); p.px(x - 1, y - 1, WHITE); } },
   "underworld-curse"(p, C) { shape(p, [[-5, -9], [5, -9], [5, 9], [-5, 9]], (X) => (X < -2 ? GOLD[4] : GOLD[3]), GOLD[0]); p.line(0, -7, 0, 7, C[1]); for (const y of [-5, -1, 4]) p.line(-3, y, 3, y - 1, C[1]); lick(p, -7, 8, 9, C); lick(p, 7, 8, 9, C); },
+  "raise-undead"(p, C) { shape(p, soft([[-10, 9], [-6, 4], [0, 3], [6, 4], [10, 9]], 1), WOOD[2], WOOD[0]); hand(p, 0, 5, 0.5, BONE, { grip: 0.25, arm: 3 }); p.line(-8, 1, -8, -4, C[4]); p.line(8, 0, 8, -5, C[4]); },
+  "bone-construct"(p, C) { for (const s of [-1, 1]) { tube(p, [[s * -6, 6], [s * 6, -6]], 1.3, BONE, { tone: 3 }); for (const e of [-1, 1]) for (const q of [0, 2]) p.circle(s * 6 * e + (q ? 1.6 * e * s : 0), -6 * e + (q ? 0 : -1.6 * e), 1.7, BONE[4]); } skull(p, 0, -1, 0.62, BONE, 0, C[3]); },
+  "undead-realm"(p, C) { dome(p, C, 6, 10); shape(p, [[-4, 6], [-4, -1], [-2, -4], [2, -4], [4, -1], [4, 6]], (X) => (X < 0 ? STONE[4] : STONE[2]), STONE[0]); p.beam(0, -2, 0, 3, 1.4, STONE[1]); p.beam(-2, 0, 2, 0, 1.4, STONE[1]); },
+  "soul-calling"(p, C) { p.arc(0, -8, 2, 1, PI, TAU, GOLD[3]); p.poly([[-6, -4], [0, -8], [6, -4]], GOLD[3]); shape(p, [[-5, -4], [5, -4], [4, 6], [-4, 6]], C[1], GOLD[1]); lick(p, 0, 4, 7, C); p.rect(-5, 6, 10, 2, GOLD[2]); },
+  "bodiless-spirit"(p, C) { wraith(p, 0, -3, 0.98, C, 0.15, { dx: 0.1, dy: 1, tail: 12 }); },
+  "undead-assassin"(p, C) { shape(p, soft([[-8, 9], [-7, -2], [-3, -9], [3, -9], [7, -2], [8, 9]], 1), INK, C[2]); skull(p, 0, -1, 0.56, BONE, 0, C[3]); crescent(p, 1, 2, 9, 3, 0.1, 1.5, C); crescent(p, -1, 2, 9, 3, PI - 1.5, PI - 0.1, C); },
+  "netherworld-gate"(p, C) { arch(p, 0, 9, 8, 17, [STONE[0], STONE[1], STONE[2], STONE[3], STONE[4]], C[2]); swirl(p, -1, 3, 3.6, C); skull(p, 0, -7, 0.42, BONE); },
+  "spirit-convergence"(p, C) { for (const x of [-6, 0, 6]) lick(p, x, -2, 9, C); skull(p, 0, 0, 0.86, C, 0.2); },
 };

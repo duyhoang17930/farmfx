@@ -14,6 +14,7 @@ import { PLANT } from "./spells/plant.js";
 import { GRACE } from "./spells/grace.js";
 import { SHADOW } from "./spells/shadow.js";
 import { CURSE } from "./spells/curse.js";
+import { UNDEAD } from "./spells/undead.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -71,6 +72,9 @@ export const SCHOOLS = [
     ["Evil Spider", [["Soul Spider", "Tà Chu Chi Hãm - Hồn Chu"], ["Far Reaching Curse", "Tà Chu Chi Hãm - Thiên Nhai"], ["Soul Breaker", "Tà Chu Chi Hãm - Diệt Hồn"]]],
     ["Ghostly Torment", [["Rending Curse", "Quỷ Hình - Xa Liệt"], ["Husk Curse", "Quỷ Hình - Bác Bì"], ["Thousand Cuts Curse", "Quỷ Hình - Lăng Trì"]]],
     ["Grudge", [["Myriad Grudges", "Chú Oán - Vạn Niệm Oán"], ["Rotting Curse", "Chú Oán - Hủ Lạn Nguyền Rủa"], ["Underworld Curse", "Chú Oán - Minh Chú"]]]]],
+  ["undead", "undead", UNDEAD, [
+    ["Undead", [["Raise Undead", "Vong Linh Sinh Thành"], ["Bone Construct", "Nhục Thể Cấu Tạo"], ["Undead Realm", "Vong Linh Không Gian"], ["Soul Calling", "Chiêu Hồn Thuật"], ["Bodiless Spirit", "Vô Thể Chi Linh"], ["Undead Assassin", "Vong Linh Sát Thủ"]]],
+    ["Realm of the Dead", [["Netherworld Gate", "Vong Giới - Minh Giới Vong Linh"]], 3], ["Calamity of the Dead", [["Spirit Convergence", "Vong Tai - Tụ Linh Vu Thuật"]], 3]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */
