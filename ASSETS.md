@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1671 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1695 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (154)
+## Combat (166)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1389,10 +1389,12 @@
 | arrow rain | [`combat/arrow-rain`](src/fx/combat/arrow-rain.js) | — |
 | axe cleave | [`combat/axe-cleave`](src/fx/combat/axe-cleave.js) | — |
 | ball lightning | [`combat/ball-lightning`](src/fx/combat/ball-lightning.js) | — |
+| binding vines | [`combat/binding-vines`](src/fx/combat/binding-vines.js) | — |
 | black hole | [`combat/black-hole`](src/fx/combat/black-hole.js) | — |
 | blade flurry | [`combat/blade-flurry`](src/fx/combat/blade-flurry.js) | — |
 | blazing fist | [`combat/blazing-fist`](src/fx/combat/blazing-fist.js) | — |
 | blinding light | [`combat/blinding-light`](src/fx/combat/blinding-light.js) | — |
+| blossom swap | [`combat/blossom-swap`](src/fx/combat/blossom-swap.js) | — |
 | bomb explosion | [`combat/bomb-explosion`](src/fx/combat/bomb-explosion.js) | — |
 | bone burner | [`combat/bone-burner`](src/fx/combat/bone-burner.js) | — |
 | bone crushing chains | [`combat/bone-crushing-chains`](src/fx/combat/bone-crushing-chains.js) | — |
@@ -1428,6 +1430,8 @@
 | flame pillar | [`combat/flame-pillar`](src/fx/combat/flame-pillar.js) | — |
 | flame rain | [`combat/flame-rain`](src/fx/combat/flame-rain.js) | — |
 | flash step | [`combat/flash-step`](src/fx/combat/flash-step.js) | — |
+| forest bloom | [`combat/forest-bloom`](src/fx/combat/forest-bloom.js) | — |
+| forest prison | [`combat/forest-prison`](src/fx/combat/forest-prison.js) | — |
 | frost field | [`combat/frost-field`](src/fx/combat/frost-field.js) | — |
 | frozen | [`combat/frozen`](src/fx/combat/frozen.js) | — |
 | frozen seal | [`combat/frozen-seal`](src/fx/combat/frozen-seal.js) | — |
@@ -1452,6 +1456,7 @@
 | holy sanctuary | [`combat/holy-sanctuary`](src/fx/combat/holy-sanctuary.js) | — |
 | holy shield | [`combat/holy-shield`](src/fx/combat/holy-shield.js) | — |
 | holy swords | [`combat/holy-swords`](src/fx/combat/holy-swords.js) | — |
+| hunting vine | [`combat/hunting-vine`](src/fx/combat/hunting-vine.js) | — |
 | ice arrow impact | [`combat/ice-arrow-impact`](src/fx/combat/ice-arrow-impact.js) | — |
 | ice ball | [`combat/ice-ball`](src/fx/combat/ice-ball.js) | — |
 | ice chains | [`combat/ice-chains`](src/fx/combat/ice-chains.js) | — |
@@ -1493,6 +1498,7 @@
 | repelling wave | [`combat/repelling-wave`](src/fx/combat/repelling-wave.js) | — |
 | rock projectile | [`combat/rock-projectile`](src/fx/combat/rock-projectile.js) | — |
 | rock thorns | [`combat/rock-thorns`](src/fx/combat/rock-thorns.js) | — |
+| root cage | [`combat/root-cage`](src/fx/combat/root-cage.js) | — |
 | searing flame | [`combat/searing-flame`](src/fx/combat/searing-flame.js) | — |
 | shadow claws | [`combat/shadow-claws`](src/fx/combat/shadow-claws.js) | — |
 | shield block | [`combat/shield-block`](src/fx/combat/shield-block.js) | — |
@@ -1523,6 +1529,7 @@
 | tidal wave | [`combat/tidal-wave`](src/fx/combat/tidal-wave.js) | — |
 | time stop | [`combat/time-stop`](src/fx/combat/time-stop.js) | — |
 | tornado | [`combat/tornado`](src/fx/combat/tornado.js) | — |
+| vine growth | [`combat/vine-growth`](src/fx/combat/vine-growth.js) | — |
 | vine snare | [`combat/vine-snare`](src/fx/combat/vine-snare.js) | — |
 | wall of light | [`combat/wall-of-light`](src/fx/combat/wall-of-light.js) | — |
 | war cry | [`combat/war-cry`](src/fx/combat/war-cry.js) | — |
@@ -1532,11 +1539,16 @@
 | water geyser | [`combat/water-geyser`](src/fx/combat/water-geyser.js) | — |
 | water guard | [`combat/water-guard`](src/fx/combat/water-guard.js) | — |
 | whirlpool | [`combat/whirlpool`](src/fx/combat/whirlpool.js) | — |
+| wild growth | [`combat/wild-growth`](src/fx/combat/wild-growth.js) | — |
 | wind blade | [`combat/wind-blade`](src/fx/combat/wind-blade.js) | — |
 | wind net | [`combat/wind-net`](src/fx/combat/wind-net.js) | — |
+| wood impalement | [`combat/wood-impalement`](src/fx/combat/wood-impalement.js) | — |
+| wooden execution | [`combat/wooden-execution`](src/fx/combat/wooden-execution.js) | — |
+| wooden grasp | [`combat/wooden-grasp`](src/fx/combat/wooden-grasp.js) | — |
+| world overgrowth | [`combat/world-overgrowth`](src/fx/combat/world-overgrowth.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (151)
+## Skills (163)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1545,10 +1557,12 @@
 | armor of light | [`skills/active/armor-of-light`](src/fx/skills/active/armor-of-light.js) | — |
 | arrow rain | [`skills/active/arrow-rain`](src/fx/skills/active/arrow-rain.js) | — |
 | ball lightning | [`skills/active/ball-lightning`](src/fx/skills/active/ball-lightning.js) | — |
+| binding vines | [`skills/active/binding-vines`](src/fx/skills/active/binding-vines.js) | — |
 | black hole | [`skills/active/black-hole`](src/fx/skills/active/black-hole.js) | — |
 | blade flurry | [`skills/active/blade-flurry`](src/fx/skills/active/blade-flurry.js) | — |
 | blazing fist | [`skills/active/blazing-fist`](src/fx/skills/active/blazing-fist.js) | — |
 | blinding light | [`skills/active/blinding-light`](src/fx/skills/active/blinding-light.js) | — |
+| blossom swap | [`skills/active/blossom-swap`](src/fx/skills/active/blossom-swap.js) | — |
 | bone burner | [`skills/active/bone-burner`](src/fx/skills/active/bone-burner.js) | — |
 | bone crushing chains | [`skills/active/bone-crushing-chains`](src/fx/skills/active/bone-crushing-chains.js) | — |
 | bubble trap | [`skills/active/bubble-trap`](src/fx/skills/active/bubble-trap.js) | — |
@@ -1571,6 +1585,8 @@
 | flame pillar | [`skills/active/flame-pillar`](src/fx/skills/active/flame-pillar.js) | — |
 | flame rain | [`skills/active/flame-rain`](src/fx/skills/active/flame-rain.js) | — |
 | flash step | [`skills/active/flash-step`](src/fx/skills/active/flash-step.js) | — |
+| forest bloom | [`skills/active/forest-bloom`](src/fx/skills/active/forest-bloom.js) | — |
+| forest prison | [`skills/active/forest-prison`](src/fx/skills/active/forest-prison.js) | — |
 | frost field | [`skills/active/frost-field`](src/fx/skills/active/frost-field.js) | — |
 | frozen seal | [`skills/active/frozen-seal`](src/fx/skills/active/frozen-seal.js) | — |
 | great stone wall | [`skills/active/great-stone-wall`](src/fx/skills/active/great-stone-wall.js) | — |
@@ -1589,6 +1605,7 @@
 | holy sanctuary | [`skills/active/holy-sanctuary`](src/fx/skills/active/holy-sanctuary.js) | — |
 | holy shield | [`skills/active/holy-shield`](src/fx/skills/active/holy-shield.js) | — |
 | holy swords | [`skills/active/holy-swords`](src/fx/skills/active/holy-swords.js) | — |
+| hunting vine | [`skills/active/hunting-vine`](src/fx/skills/active/hunting-vine.js) | — |
 | ice chains | [`skills/active/ice-chains`](src/fx/skills/active/ice-chains.js) | — |
 | ice coffin | [`skills/active/ice-coffin`](src/fx/skills/active/ice-coffin.js) | — |
 | ice shell | [`skills/active/ice-shell`](src/fx/skills/active/ice-shell.js) | — |
@@ -1611,6 +1628,7 @@
 | rending gale | [`skills/active/rending-gale`](src/fx/skills/active/rending-gale.js) | — |
 | repelling wave | [`skills/active/repelling-wave`](src/fx/skills/active/repelling-wave.js) | — |
 | rock thorns | [`skills/active/rock-thorns`](src/fx/skills/active/rock-thorns.js) | — |
+| root cage | [`skills/active/root-cage`](src/fx/skills/active/root-cage.js) | — |
 | searing flame | [`skills/active/searing-flame`](src/fx/skills/active/searing-flame.js) | — |
 | shadow claws | [`skills/active/shadow-claws`](src/fx/skills/active/shadow-claws.js) | — |
 | shuriken throw | [`skills/active/shuriken-throw`](src/fx/skills/active/shuriken-throw.js) | — |
@@ -1631,6 +1649,7 @@
 | tidal wave | [`skills/active/tidal-wave`](src/fx/skills/active/tidal-wave.js) | — |
 | time stop | [`skills/active/time-stop`](src/fx/skills/active/time-stop.js) | — |
 | tornado | [`skills/active/tornado`](src/fx/skills/active/tornado.js) | — |
+| vine growth | [`skills/active/vine-growth`](src/fx/skills/active/vine-growth.js) | — |
 | vine snare | [`skills/active/vine-snare`](src/fx/skills/active/vine-snare.js) | — |
 | wall of light | [`skills/active/wall-of-light`](src/fx/skills/active/wall-of-light.js) | — |
 | war cry | [`skills/active/war-cry`](src/fx/skills/active/war-cry.js) | — |
@@ -1640,8 +1659,13 @@
 | water geyser | [`skills/active/water-geyser`](src/fx/skills/active/water-geyser.js) | — |
 | water guard | [`skills/active/water-guard`](src/fx/skills/active/water-guard.js) | — |
 | whirlpool | [`skills/active/whirlpool`](src/fx/skills/active/whirlpool.js) | — |
+| wild growth | [`skills/active/wild-growth`](src/fx/skills/active/wild-growth.js) | — |
 | wind blade | [`skills/active/wind-blade`](src/fx/skills/active/wind-blade.js) | — |
 | wind net | [`skills/active/wind-net`](src/fx/skills/active/wind-net.js) | — |
+| wood impalement | [`skills/active/wood-impalement`](src/fx/skills/active/wood-impalement.js) | — |
+| wooden execution | [`skills/active/wooden-execution`](src/fx/skills/active/wooden-execution.js) | — |
+| wooden grasp | [`skills/active/wooden-grasp`](src/fx/skills/active/wooden-grasp.js) | — |
+| world overgrowth | [`skills/active/world-overgrowth`](src/fx/skills/active/world-overgrowth.js) | — |
 | yaksha thunder | [`skills/active/yaksha-thunder`](src/fx/skills/active/yaksha-thunder.js) | — |
 | archery | [`skills/combat/archery`](src/fx/skills/combat/archery.js) | — |
 | attack speed | [`skills/combat/attack-speed`](src/fx/skills/combat/attack-speed.js) | — |

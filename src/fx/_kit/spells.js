@@ -10,6 +10,7 @@ import { QUANG } from "./spells/quang.js";
 import { THO } from "./spells/tho.js";
 import { THUY } from "./spells/thuy.js";
 import { PSYCHIC } from "./spells/psychic.js";
+import { PLANT } from "./spells/plant.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -46,6 +47,11 @@ export const SCHOOLS = [
     ["Chain of Hearts", [["Terror", "Tâm Linh Chi Liên - Khủng Cụ"], ["Agitation", "Tâm Linh Chi Liên - Táo Động"], ["Fearless", "Tâm Linh Chi Liên - Vô Úy"]]],
     ["Soul Road", [["Soul Puppeteer", "Hồn Lộ - Nhiếp Phách Khống Tâm"], ["Mind Prison", "Hồn Lộ - Tâm Hỗn Tù Trận"], ["Mind Crushing Movement", "Hồn Lộ - Nghiền Tâm Tấu Chương"]]],
     ["Phantasm", [["Hallucination", "Huyễn Tượng - Tâm Linh Huyễn Giác"], ["Phantom Lurkers", "Huyễn Tượng - Tiềm Huyễn Ma Ảnh"], ["Eternal Dream", "Huyễn Tượng - Vĩnh Hằng Huyễn Tưởng"]]]]],
+  ["plant", "nature", PLANT, [
+    ["Demon Vine", [["Vine Growth", "Ma Đằng - Sinh Trưởng"], ["Hunting Vine", "Ma Đằng - Truy Tập"], ["Binding Vines", "Ma Đằng - Trói Buộc"]]],
+    ["Grove of Earth", [["Forest Prison", "Khôn Chi Lâm - Tù Lao"], ["Wild Growth", "Khôn Chi Lâm - Điên Trường"], ["Forest Bloom", "Khôn Chi Lâm - Trán Phóng"]]],
+    ["Ghost Wood Hand", [["Wooden Grasp", "Quỷ Mộc Thủ - Ác Sát"], ["Root Cage", "Quỷ Mộc Thủ - Cấm Cố"], ["Wooden Execution", "Quỷ Mộc Thủ - Xử Hình"]]],
+    ["Hundred Flowers", [["World Overgrowth", "Bách Hoa Trán Phóng - Vạn Vật Điên Trường"], ["Wood Impalement", "Bách Hoa Trán Phóng - Mộc Hình Xuyên Thứ"], ["Blossom Swap", "Bách Hoa Trán Phóng - Di Hoa Tiếp Mộc"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */
