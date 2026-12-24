@@ -363,6 +363,13 @@ Tap an exhibit to see its name.
 shoreline. Natural assets include named shape and harvest state variants.
 The moving loot target, building ghost and hit detection are driven by game state in the demo.
 
+## small maps
+
+`npm run maps` fills a couple of hundred small maps with the library: farms, streets, rooms, the coast, the wilds, dungeon rooms, a
+lair for every boss, and a battlefield for every branch of spells. They go to `records/maps`, with an `index.html` to browse
+them. `node tools/maps.mjs --list` names them, `node tools/maps.mjs home-farm harbor` draws just those. The maps are laid out in
+`tools/maps/`, each in a few lines.
+
 ## archipelago overview map
 
 ![The whole library on one archipelago map](docs/preview/archipelago-map.png)
