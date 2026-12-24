@@ -21,6 +21,7 @@ import { SUMMON } from "./spells/summon.js";
 import { SPACE } from "./spells/space.js";
 import { SOUND } from "./spells/sound.js";
 import { CHAOS } from "./spells/chaos.js";
+import { TIME } from "./spells/time.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -102,6 +103,11 @@ export const SCHOOLS = [
     ["Change of Order", [["Bent Trajectory", "Thứ Tự Chi Biến - Quỹ Thiết"], ["Traceless Blade", "Vô Ngân Nhận"], ["Imprint Seal", "Thác Ấn Chi Chương"]]],
     ["Chaos", [["Chaos Vortex", "Hỗn Độn Tuyền Qua"], ["Chaos Twist", "Hỗn Độn Nữu Chuyển"], ["Chaos Cleave", "Hỗn Độn Liệt Trảm"], ["Eye of Imitation", "Thác Ấn Chi Nhãn"]]],
     ["Broken Order", [["Chaos Gate", "Hỗn Độn Chi Môn"], ["Chaos Rift", "Hỗn Độn Liệt Ngân"]]]]],
+  ["time", "time", TIME, [
+    ["Flow of Time", [["Time Haste", "Thời Lưu - Gia Tốc"], ["Time Slow", "Thời Lưu - Trì Hoãn"], ["Time Freeze", "Thời Lưu - Đình Chỉ"]]],
+    ["Turning Back", [["Rewind", "Nghịch Lưu - Hồi Tố"], ["Mending Hours", "Nghịch Lưu - Phục Nguyên"], ["Time Loop", "Nghịch Lưu - Luân Hồi"]]],
+    ["Hourglass", [["Sands of Time", "Sa Lậu - Tuế Nguyệt Chi Sa"], ["Hourglass Prison", "Sa Lậu - Thời Ngục"], ["Withering Age", "Sa Lậu - Khô Vinh"]]],
+    ["Ruler of Hours", [["Future Sight", "Thời Chủ - Dự Kiến"], ["Tolling Clock Tower", "Thời Chủ - Chung Lâu"], ["Chrono Collapse", "Thời Chủ - Thời Quang Băng Hoại"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */

@@ -169,7 +169,7 @@ square badges, passive ones round badges.
 ### Spell schools
 
 `_kit/spells.js` lists the spells of the schools: seven elements with three branches of three spells, then psychic, plant,
-healing, blessing, shadow, curse, undead, poison, demon, summoning, space, sound and chaos, whose branches vary in length.
+healing, blessing, shadow, curse, undead, poison, demon, summoning, space, sound, chaos and time, whose branches vary in length.
 The painters are in `_kit/spells/<school>.js` (`grace.js` has both healing and blessing), in the format of the skills above.
 They share `_kit/spells/kit.js` (thick lightning, bodies of fire, chains, panes, wings, magic circles, a person's outline)
 and `_kit/spells/figures.js` (great hands, vines, portals, rifts, medals, notes).

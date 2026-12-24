@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1879 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1903 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (258)
+## Combat (270)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1419,6 +1419,7 @@
 | chaos vortex | [`combat/chaos-vortex`](src/fx/combat/chaos-vortex.js) | — |
 | chasing lightning | [`combat/chasing-lightning`](src/fx/combat/chasing-lightning.js) | — |
 | chilling curse | [`combat/chilling-curse`](src/fx/combat/chilling-curse.js) | — |
+| chrono collapse | [`combat/chrono-collapse`](src/fx/combat/chrono-collapse.js) | — |
 | contract summoning | [`combat/contract-summoning`](src/fx/combat/contract-summoning.js) | — |
 | critical hit | [`combat/critical-hit`](src/fx/combat/critical-hit.js) | — |
 | critical number | [`combat/critical-number`](src/fx/combat/critical-number.js) | — |
@@ -1462,6 +1463,7 @@
 | frost field | [`combat/frost-field`](src/fx/combat/frost-field.js) | — |
 | frozen | [`combat/frozen`](src/fx/combat/frozen.js) | — |
 | frozen seal | [`combat/frozen-seal`](src/fx/combat/frozen-seal.js) | — |
+| future sight | [`combat/future-sight`](src/fx/combat/future-sight.js) | — |
 | giants tread | [`combat/giants-tread`](src/fx/combat/giants-tread.js) | — |
 | gravity well | [`combat/gravity-well`](src/fx/combat/gravity-well.js) | — |
 | great stone wall | [`combat/great-stone-wall`](src/fx/combat/great-stone-wall.js) | — |
@@ -1487,6 +1489,7 @@
 | holy sanctuary | [`combat/holy-sanctuary`](src/fx/combat/holy-sanctuary.js) | — |
 | holy shield | [`combat/holy-shield`](src/fx/combat/holy-shield.js) | — |
 | holy swords | [`combat/holy-swords`](src/fx/combat/holy-swords.js) | — |
+| hourglass prison | [`combat/hourglass-prison`](src/fx/combat/hourglass-prison.js) | — |
 | hunting vine | [`combat/hunting-vine`](src/fx/combat/hunting-vine.js) | — |
 | husk curse | [`combat/husk-curse`](src/fx/combat/husk-curse.js) | — |
 | hymn of renewal | [`combat/hymn-of-renewal`](src/fx/combat/hymn-of-renewal.js) | — |
@@ -1520,6 +1523,7 @@
 | medal of spirit | [`combat/medal-of-spirit`](src/fx/combat/medal-of-spirit.js) | — |
 | melancholy | [`combat/melancholy`](src/fx/combat/melancholy.js) | — |
 | melee hit | [`combat/melee-hit`](src/fx/combat/melee-hit.js) | — |
+| mending hours | [`combat/mending-hours`](src/fx/combat/mending-hours.js) | — |
 | meteor strike | [`combat/meteor-strike`](src/fx/combat/meteor-strike.js) | — |
 | mind cannon | [`combat/mind-cannon`](src/fx/combat/mind-cannon.js) | — |
 | mind crushing movement | [`combat/mind-crushing-movement`](src/fx/combat/mind-crushing-movement.js) | — |
@@ -1546,10 +1550,12 @@
 | rending gale | [`combat/rending-gale`](src/fx/combat/rending-gale.js) | — |
 | repelling wave | [`combat/repelling-wave`](src/fx/combat/repelling-wave.js) | — |
 | repulsion | [`combat/repulsion`](src/fx/combat/repulsion.js) | — |
+| rewind | [`combat/rewind`](src/fx/combat/rewind.js) | — |
 | rock projectile | [`combat/rock-projectile`](src/fx/combat/rock-projectile.js) | — |
 | rock thorns | [`combat/rock-thorns`](src/fx/combat/rock-thorns.js) | — |
 | root cage | [`combat/root-cage`](src/fx/combat/root-cage.js) | — |
 | rotting curse | [`combat/rotting-curse`](src/fx/combat/rotting-curse.js) | — |
+| sands of time | [`combat/sands-of-time`](src/fx/combat/sands-of-time.js) | — |
 | searing flame | [`combat/searing-flame`](src/fx/combat/searing-flame.js) | — |
 | severing requiem | [`combat/severing-requiem`](src/fx/combat/severing-requiem.js) | — |
 | shadow claws | [`combat/shadow-claws`](src/fx/combat/shadow-claws.js) | — |
@@ -1602,8 +1608,13 @@
 | thunder python | [`combat/thunder-python`](src/fx/combat/thunder-python.js) | — |
 | thunder storm | [`combat/thunder-storm`](src/fx/combat/thunder-storm.js) | — |
 | tidal wave | [`combat/tidal-wave`](src/fx/combat/tidal-wave.js) | — |
+| time freeze | [`combat/time-freeze`](src/fx/combat/time-freeze.js) | — |
+| time haste | [`combat/time-haste`](src/fx/combat/time-haste.js) | — |
 | time lag | [`combat/time-lag`](src/fx/combat/time-lag.js) | — |
+| time loop | [`combat/time-loop`](src/fx/combat/time-loop.js) | — |
+| time slow | [`combat/time-slow`](src/fx/combat/time-slow.js) | — |
 | time stop | [`combat/time-stop`](src/fx/combat/time-stop.js) | — |
+| tolling clock tower | [`combat/tolling-clock-tower`](src/fx/combat/tolling-clock-tower.js) | — |
 | tornado | [`combat/tornado`](src/fx/combat/tornado.js) | — |
 | toxic breath | [`combat/toxic-breath`](src/fx/combat/toxic-breath.js) | — |
 | toxin detonation | [`combat/toxin-detonation`](src/fx/combat/toxin-detonation.js) | — |
@@ -1633,6 +1644,7 @@
 | wild growth | [`combat/wild-growth`](src/fx/combat/wild-growth.js) | — |
 | wind blade | [`combat/wind-blade`](src/fx/combat/wind-blade.js) | — |
 | wind net | [`combat/wind-net`](src/fx/combat/wind-net.js) | — |
+| withering age | [`combat/withering-age`](src/fx/combat/withering-age.js) | — |
 | wood impalement | [`combat/wood-impalement`](src/fx/combat/wood-impalement.js) | — |
 | wooden execution | [`combat/wooden-execution`](src/fx/combat/wooden-execution.js) | — |
 | wooden grasp | [`combat/wooden-grasp`](src/fx/combat/wooden-grasp.js) | — |
@@ -1640,7 +1652,7 @@
 | wounding curse | [`combat/wounding-curse`](src/fx/combat/wounding-curse.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (255)
+## Skills (267)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1674,6 +1686,7 @@
 | chaos vortex | [`skills/active/chaos-vortex`](src/fx/skills/active/chaos-vortex.js) | — |
 | chasing lightning | [`skills/active/chasing-lightning`](src/fx/skills/active/chasing-lightning.js) | — |
 | chilling curse | [`skills/active/chilling-curse`](src/fx/skills/active/chilling-curse.js) | — |
+| chrono collapse | [`skills/active/chrono-collapse`](src/fx/skills/active/chrono-collapse.js) | — |
 | contract summoning | [`skills/active/contract-summoning`](src/fx/skills/active/contract-summoning.js) | — |
 | crushing dread | [`skills/active/crushing-dread`](src/fx/skills/active/crushing-dread.js) | — |
 | dark judgment | [`skills/active/dark-judgment`](src/fx/skills/active/dark-judgment.js) | — |
@@ -1708,6 +1721,7 @@
 | forest prison | [`skills/active/forest-prison`](src/fx/skills/active/forest-prison.js) | — |
 | frost field | [`skills/active/frost-field`](src/fx/skills/active/frost-field.js) | — |
 | frozen seal | [`skills/active/frozen-seal`](src/fx/skills/active/frozen-seal.js) | — |
+| future sight | [`skills/active/future-sight`](src/fx/skills/active/future-sight.js) | — |
 | giants tread | [`skills/active/giants-tread`](src/fx/skills/active/giants-tread.js) | — |
 | gravity well | [`skills/active/gravity-well`](src/fx/skills/active/gravity-well.js) | — |
 | great stone wall | [`skills/active/great-stone-wall`](src/fx/skills/active/great-stone-wall.js) | — |
@@ -1728,6 +1742,7 @@
 | holy sanctuary | [`skills/active/holy-sanctuary`](src/fx/skills/active/holy-sanctuary.js) | — |
 | holy shield | [`skills/active/holy-shield`](src/fx/skills/active/holy-shield.js) | — |
 | holy swords | [`skills/active/holy-swords`](src/fx/skills/active/holy-swords.js) | — |
+| hourglass prison | [`skills/active/hourglass-prison`](src/fx/skills/active/hourglass-prison.js) | — |
 | hunting vine | [`skills/active/hunting-vine`](src/fx/skills/active/hunting-vine.js) | — |
 | husk curse | [`skills/active/husk-curse`](src/fx/skills/active/husk-curse.js) | — |
 | hymn of renewal | [`skills/active/hymn-of-renewal`](src/fx/skills/active/hymn-of-renewal.js) | — |
@@ -1748,6 +1763,7 @@
 | medal of might | [`skills/active/medal-of-might`](src/fx/skills/active/medal-of-might.js) | — |
 | medal of spirit | [`skills/active/medal-of-spirit`](src/fx/skills/active/medal-of-spirit.js) | — |
 | melancholy | [`skills/active/melancholy`](src/fx/skills/active/melancholy.js) | — |
+| mending hours | [`skills/active/mending-hours`](src/fx/skills/active/mending-hours.js) | — |
 | meteor strike | [`skills/active/meteor-strike`](src/fx/skills/active/meteor-strike.js) | — |
 | mind cannon | [`skills/active/mind-cannon`](src/fx/skills/active/mind-cannon.js) | — |
 | mind crushing movement | [`skills/active/mind-crushing-movement`](src/fx/skills/active/mind-crushing-movement.js) | — |
@@ -1769,9 +1785,11 @@
 | rending gale | [`skills/active/rending-gale`](src/fx/skills/active/rending-gale.js) | — |
 | repelling wave | [`skills/active/repelling-wave`](src/fx/skills/active/repelling-wave.js) | — |
 | repulsion | [`skills/active/repulsion`](src/fx/skills/active/repulsion.js) | — |
+| rewind | [`skills/active/rewind`](src/fx/skills/active/rewind.js) | — |
 | rock thorns | [`skills/active/rock-thorns`](src/fx/skills/active/rock-thorns.js) | — |
 | root cage | [`skills/active/root-cage`](src/fx/skills/active/root-cage.js) | — |
 | rotting curse | [`skills/active/rotting-curse`](src/fx/skills/active/rotting-curse.js) | — |
+| sands of time | [`skills/active/sands-of-time`](src/fx/skills/active/sands-of-time.js) | — |
 | searing flame | [`skills/active/searing-flame`](src/fx/skills/active/searing-flame.js) | — |
 | severing requiem | [`skills/active/severing-requiem`](src/fx/skills/active/severing-requiem.js) | — |
 | shadow claws | [`skills/active/shadow-claws`](src/fx/skills/active/shadow-claws.js) | — |
@@ -1814,8 +1832,13 @@
 | thunder python | [`skills/active/thunder-python`](src/fx/skills/active/thunder-python.js) | — |
 | thunder storm | [`skills/active/thunder-storm`](src/fx/skills/active/thunder-storm.js) | — |
 | tidal wave | [`skills/active/tidal-wave`](src/fx/skills/active/tidal-wave.js) | — |
+| time freeze | [`skills/active/time-freeze`](src/fx/skills/active/time-freeze.js) | — |
+| time haste | [`skills/active/time-haste`](src/fx/skills/active/time-haste.js) | — |
 | time lag | [`skills/active/time-lag`](src/fx/skills/active/time-lag.js) | — |
+| time loop | [`skills/active/time-loop`](src/fx/skills/active/time-loop.js) | — |
+| time slow | [`skills/active/time-slow`](src/fx/skills/active/time-slow.js) | — |
 | time stop | [`skills/active/time-stop`](src/fx/skills/active/time-stop.js) | — |
+| tolling clock tower | [`skills/active/tolling-clock-tower`](src/fx/skills/active/tolling-clock-tower.js) | — |
 | tornado | [`skills/active/tornado`](src/fx/skills/active/tornado.js) | — |
 | toxic breath | [`skills/active/toxic-breath`](src/fx/skills/active/toxic-breath.js) | — |
 | toxin detonation | [`skills/active/toxin-detonation`](src/fx/skills/active/toxin-detonation.js) | — |
@@ -1845,6 +1868,7 @@
 | wild growth | [`skills/active/wild-growth`](src/fx/skills/active/wild-growth.js) | — |
 | wind blade | [`skills/active/wind-blade`](src/fx/skills/active/wind-blade.js) | — |
 | wind net | [`skills/active/wind-net`](src/fx/skills/active/wind-net.js) | — |
+| withering age | [`skills/active/withering-age`](src/fx/skills/active/withering-age.js) | — |
 | wood impalement | [`skills/active/wood-impalement`](src/fx/skills/active/wood-impalement.js) | — |
 | wooden execution | [`skills/active/wooden-execution`](src/fx/skills/active/wooden-execution.js) | — |
 | wooden grasp | [`skills/active/wooden-grasp`](src/fx/skills/active/wooden-grasp.js) | — |

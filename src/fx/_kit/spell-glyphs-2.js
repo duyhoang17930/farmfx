@@ -6,6 +6,8 @@ import { ball, gem, glint, shape, soft, tube, WHITE } from "./forge.js";
 import { arrowR, dome, eye, lick, man, pane } from "./spell-glyphs.js";
 import { crescent, drip, heartShape, plus, ringOn, spike, star, swirl } from "./skill-glyphs.js";
 import { beast, BONE, drake, flower, hand, LEAF, medal, note, PINK, skull, spider, WOOD, wraith } from "./spells/figures.js";
+import { dial } from "./spells/builds.js";
+import { gear, hourglass } from "./spells/time.js";
 import { abs, chain, cos, INK, PI, petal, sin, STONE, TAU } from "./spells/kit.js";
 
 const ACID = ramp(["#1c2c24", "#3c6430", "#70a838", "#b8e44c", "#fbffc0"]), PLUM = ramp(["#1c0e28", "#4c1c58", "#982c88", "#f060a8", "#ffd8e8"]), TEAL = ramp(["#0c2430", "#145058", "#20a090", "#70f0b8", "#f0ffe8"]), FIRE = ramp(["#6a1c24", "#c83c28", "#f88830", "#ffd458", "#fffbe0"]), NIGHT = ramp(["#07050c", "#1c1430", "#3a2a60", "#6a50a0", "#b8a0ec"]);
@@ -138,4 +140,17 @@ export const SPELL_GLYPHS_2 = {
   "eye-of-imitation"(p) { for (let i = 0; i < 5; i++) { const a = PI + (i + 0.5) * PI / 5; p.beam(cos(a) * 7, sin(a) * 5, cos(a) * 10, sin(a) * 9, 1.6, PLUM[3]); } eye(p, 0, 1, 7, CREAM, PLUM); p.arc(0, 1, 4, 1.6, 0, PI, TEAL[3]); },
   "chaos-gate"(p) { gate(p, -5, 0, 4.6, 9, PLUM); gate(p, 5, 0, 4.6, 9, TEAL); p.rect(-1, -1, 2, 2, WHITE); },
   "chaos-rift"(p) { rip(p, PLUM); for (const [s, Q, y] of [[-1, PLUM, -3], [1, TEAL, 3]]) { for (let i = 0; i < 3; i++) tube(p, [[s * 9, y - 3 + i * 3], [s * 3.6, y - 3 + i * 3]], 1.2, Q, { tone: 3 }); } },
+  // time
+  "time-haste"(p, C) { dial(p, 2, 0, 8, C, { hour: 0.62, minute: 0.12 }); for (const y of [-4, 0, 4]) p.line(y ? -9 : -11, y, y ? -6 : -7, y, C[4]); },
+  "time-slow"(p, C) { p.beam(0, -9, 4, 4, 1.6, C[3]); p.rect(-5, -11, 11, 2, C[4]); ball(p, 5, 6, 4.4, 4.4, C, { bias: 0.2 }); for (const [x, y] of [[-2, 7], [-5, 6], [-8, 4]]) p.rect(x, y, 2, 1, C[2]); },
+  "time-freeze"(p, C) { dial(p, 0, 0, 9, C, { hour: 0.83, minute: 0, face: C }); p.polyline([[-5, -6], [-1, -1], [-3, 2], [3, 7]], WHITE); p.polyline([[-1, -1], [5, -4]], WHITE); },
+  "rewind"(p, C) { for (let i = 0; i < 22; i++) { const a = -1.9 + i * 0.22; p.circle(cos(a) * 7.4, sin(a) * 7.4, 1.5, C[i < 7 ? 4 : i < 14 ? 3 : 2]); } p.poly([[-9, -7], [0, -12], [0, -3]], C[4]); p.beam(0, 0, 0, -4, 1.4, C[4]); p.beam(0, 0, -3, 1, 1.4, C[4]); },
+  "mending-hours"(p, C) { heartShape(p, 0, 0, 1.4, C); p.polyline([[0, -4], [-2, -1], [2, 2], [0, 7]], C[0]); for (const [x, y] of [[-1, -2], [0, 1], [1, 4]]) p.line(x - 2, y, x + 1, y, WHITE); },
+  "time-loop"(p, C) { for (const e of [0.9, 0]) for (let i = 25; i >= 0; i--) { const a = -0.4 + i * 0.215; p.circle(cos(a) * 7.4, sin(a) * 7, 2.3 - i * 0.05 + e, e ? C[0] : C[i % 3 ? 2 : 4]); } shape(p, [[4, -9], [10, -7], [11, -1], [6, 0], [3, -3]], C[3], C[0]); p.px(8, -5, WHITE); },
+  "sands-of-time"(p, C) { hourglass(p, -2, -3, 0.24, 0.9, 0.5, C, { run: false }); p.poly([[2, 5], [6, 3], [11, 9], [-4, 9]], C[3]); for (const [x, y] of [[6, 0], [8, 1], [9, 4]]) p.px(x, y, C[4]); },
+  "hourglass-prison"(p, C) { hourglass(p, 0, -1, 0.32, 0, 0.55, C, { run: false }); },
+  "withering-age"(p, C) { p.beam(0, 9, 0, 0, 2.6, C[2]); for (const [x, y] of [[-6, -6], [6, -7], [0, -9]]) p.beam(0, 1, x, y, 1.6, C[2]); for (const [x, y] of [[-7, -6], [-4, -8], [0, -9], [-7, -3]]) p.circle(x, y, 2.4, LEAF[y < -7 ? 3 : 2]); for (const [x, y, k] of [[7, -8, 4], [6, 1, 3], [9, 5, 3]]) p.rect(x, y, 2, 2, C[k]); p.rect(-6, 9, 13, 1, C[3]); },
+  "future-sight"(p, C) { eye(p, 0, 0, 8, C); p.beam(0, 0, 0, -3, 1, C[0]); p.beam(0, 0, 2, 1, 1, C[0]); for (const x of [-6, 0, 6]) p.line(x, -9, x * 1.3, -11, C[4]); },
+  "tolling-clock-tower"(p, C) { shape(p, [[-5, 10], [-4, -4], [4, -4], [5, 10]], (X) => (X < -1 ? C[3] : C[2]), C[0]); shape(p, [[-6, -4], [0, -11], [6, -4]], C[1], C[0]); dial(p, 0, 1, 3.6, C, { hour: 0.25, minute: 0 }); p.rect(-1, 6, 3, 4, C[0]); for (const s of [-1, 1]) for (const q of [8, 10.6]) p.arc(0, -2, q, 1, s > 0 ? -0.5 : PI - 0.5, s > 0 ? 0.5 : PI + 0.5, C[4]); },
+  "chrono-collapse"(p, C) { gear(p, -3, -3, 7, 8, 0.05, C, { spokes: 4 }); gear(p, 5, 5, 5.4, 7, 0.02, C, { spokes: 4 }); star(p, 6, -7, 4, 1.6, 4, 0, C); },
 };
