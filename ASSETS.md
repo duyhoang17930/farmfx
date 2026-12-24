@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1430 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1486 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1363,54 +1363,74 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (51)
+## Combat (79)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
+| arcane barrage | [`combat/arcane-barrage`](src/fx/combat/arcane-barrage.js) | — |
 | arrow impact | [`combat/arrow-impact`](src/fx/combat/arrow-impact.js) | — |
 | arrow projectile | [`combat/arrow-projectile`](src/fx/combat/arrow-projectile.js) | — |
+| arrow rain | [`combat/arrow-rain`](src/fx/combat/arrow-rain.js) | — |
 | axe cleave | [`combat/axe-cleave`](src/fx/combat/axe-cleave.js) | — |
+| ball lightning | [`combat/ball-lightning`](src/fx/combat/ball-lightning.js) | — |
+| black hole | [`combat/black-hole`](src/fx/combat/black-hole.js) | — |
+| blade flurry | [`combat/blade-flurry`](src/fx/combat/blade-flurry.js) | — |
 | bomb explosion | [`combat/bomb-explosion`](src/fx/combat/bomb-explosion.js) | — |
 | boss warning | [`combat/boss-warning`](src/fx/combat/boss-warning.js) | — |
 | bow shot | [`combat/bow-shot`](src/fx/combat/bow-shot.js) | — |
+| bubble trap | [`combat/bubble-trap`](src/fx/combat/bubble-trap.js) | — |
 | burning | [`combat/burning`](src/fx/combat/burning.js) | — |
 | chain lightning | [`combat/chain-lightning`](src/fx/combat/chain-lightning.js) | — |
 | critical hit | [`combat/critical-hit`](src/fx/combat/critical-hit.js) | — |
 | critical number | [`combat/critical-number`](src/fx/combat/critical-number.js) | — |
 | damage number | [`combat/damage-number`](src/fx/combat/damage-number.js) | — |
+| dash strike | [`combat/dash-strike`](src/fx/combat/dash-strike.js) | — |
+| earth shield | [`combat/earth-shield`](src/fx/combat/earth-shield.js) | — |
 | enemy death | [`combat/enemy-death`](src/fx/combat/enemy-death.js) | — |
 | enemy hit | [`combat/enemy-hit`](src/fx/combat/enemy-hit.js) | — |
 | fire arrow impact | [`combat/fire-arrow-impact`](src/fx/combat/fire-arrow-impact.js) | — |
+| fire breath | [`combat/fire-breath`](src/fx/combat/fire-breath.js) | — |
 | fireball | [`combat/fireball`](src/fx/combat/fireball.js) | — |
 | fireball impact | [`combat/fireball-impact`](src/fx/combat/fireball-impact.js) | — |
+| flame pillar | [`combat/flame-pillar`](src/fx/combat/flame-pillar.js) | — |
 | frozen | [`combat/frozen`](src/fx/combat/frozen.js) | — |
 | ground crack | [`combat/ground-crack`](src/fx/combat/ground-crack.js) | — |
 | ground slam | [`combat/ground-slam`](src/fx/combat/ground-slam.js) | — |
 | Ground telegraph | [`combat/ground-telegraph`](src/fx/combat/ground-telegraph.js) | — |
+| hail storm | [`combat/hail-storm`](src/fx/combat/hail-storm.js) | — |
 | healing aura | [`combat/healing-aura`](src/fx/combat/healing-aura.js) | — |
 | heavy slash | [`combat/heavy-slash`](src/fx/combat/heavy-slash.js) | — |
+| holy beam | [`combat/holy-beam`](src/fx/combat/holy-beam.js) | — |
+| holy swords | [`combat/holy-swords`](src/fx/combat/holy-swords.js) | — |
 | ice arrow impact | [`combat/ice-arrow-impact`](src/fx/combat/ice-arrow-impact.js) | — |
 | ice ball | [`combat/ice-ball`](src/fx/combat/ice-ball.js) | — |
 | ice explosion | [`combat/ice-explosion`](src/fx/combat/ice-explosion.js) | — |
 | ice shard | [`combat/ice-shard`](src/fx/combat/ice-shard.js) | — |
+| ice spikes | [`combat/ice-spikes`](src/fx/combat/ice-spikes.js) | — |
 | invulnerability | [`combat/invulnerability`](src/fx/combat/invulnerability.js) | — |
 | knockback | [`combat/knockback`](src/fx/combat/knockback.js) | — |
 | large explosion | [`combat/large-explosion`](src/fx/combat/large-explosion.js) | — |
+| leaf storm | [`combat/leaf-storm`](src/fx/combat/leaf-storm.js) | — |
 | lightning bolt | [`combat/lightning-bolt`](src/fx/combat/lightning-bolt.js) | — |
 | magic circle | [`combat/magic-circle`](src/fx/combat/magic-circle.js) | — |
 | magic explosion | [`combat/magic-explosion`](src/fx/combat/magic-explosion.js) | — |
 | magic missile | [`combat/magic-missile`](src/fx/combat/magic-missile.js) | — |
 | magic shield | [`combat/magic-shield`](src/fx/combat/magic-shield.js) | — |
 | melee hit | [`combat/melee-hit`](src/fx/combat/melee-hit.js) | — |
+| meteor strike | [`combat/meteor-strike`](src/fx/combat/meteor-strike.js) | — |
 | parry | [`combat/parry`](src/fx/combat/parry.js) | — |
+| phoenix strike | [`combat/phoenix-strike`](src/fx/combat/phoenix-strike.js) | — |
 | poison cloud | [`combat/poison-cloud`](src/fx/combat/poison-cloud.js) | — |
 | poison hit | [`combat/poison-hit`](src/fx/combat/poison-hit.js) | — |
 | ranged hit | [`combat/ranged-hit`](src/fx/combat/ranged-hit.js) | — |
 | regeneration aura | [`combat/regeneration-aura`](src/fx/combat/regeneration-aura.js) | — |
 | rock projectile | [`combat/rock-projectile`](src/fx/combat/rock-projectile.js) | — |
+| shadow claws | [`combat/shadow-claws`](src/fx/combat/shadow-claws.js) | — |
 | shield block | [`combat/shield-block`](src/fx/combat/shield-block.js) | — |
 | shield break | [`combat/shield-break`](src/fx/combat/shield-break.js) | — |
 | shockwave | [`combat/shockwave`](src/fx/combat/shockwave.js) | — |
+| shuriken throw | [`combat/shuriken-throw`](src/fx/combat/shuriken-throw.js) | — |
+| soul drain | [`combat/soul-drain`](src/fx/combat/soul-drain.js) | — |
 | spear thrust | [`combat/spear-thrust`](src/fx/combat/spear-thrust.js) | — |
 | speed aura | [`combat/speed-aura`](src/fx/combat/speed-aura.js) | — |
 | strength aura | [`combat/strength-aura`](src/fx/combat/strength-aura.js) | — |
@@ -1418,11 +1438,47 @@
 | sword double slash | [`combat/sword-double-slash`](src/fx/combat/sword-double-slash.js) | — |
 | sword slash | [`combat/sword-slash`](src/fx/combat/sword-slash.js) | — |
 | sword spin | [`combat/sword-spin`](src/fx/combat/sword-spin.js) | — |
+| thunder storm | [`combat/thunder-storm`](src/fx/combat/thunder-storm.js) | — |
+| tidal wave | [`combat/tidal-wave`](src/fx/combat/tidal-wave.js) | — |
+| time stop | [`combat/time-stop`](src/fx/combat/time-stop.js) | — |
+| tornado | [`combat/tornado`](src/fx/combat/tornado.js) | — |
+| vine snare | [`combat/vine-snare`](src/fx/combat/vine-snare.js) | — |
+| war cry | [`combat/war-cry`](src/fx/combat/war-cry.js) | — |
+| water geyser | [`combat/water-geyser`](src/fx/combat/water-geyser.js) | — |
+| wind blade | [`combat/wind-blade`](src/fx/combat/wind-blade.js) | — |
 
-## Skills (48)
+## Skills (76)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
+| arcane barrage | [`skills/active/arcane-barrage`](src/fx/skills/active/arcane-barrage.js) | — |
+| arrow rain | [`skills/active/arrow-rain`](src/fx/skills/active/arrow-rain.js) | — |
+| ball lightning | [`skills/active/ball-lightning`](src/fx/skills/active/ball-lightning.js) | — |
+| black hole | [`skills/active/black-hole`](src/fx/skills/active/black-hole.js) | — |
+| blade flurry | [`skills/active/blade-flurry`](src/fx/skills/active/blade-flurry.js) | — |
+| bubble trap | [`skills/active/bubble-trap`](src/fx/skills/active/bubble-trap.js) | — |
+| dash strike | [`skills/active/dash-strike`](src/fx/skills/active/dash-strike.js) | — |
+| earth shield | [`skills/active/earth-shield`](src/fx/skills/active/earth-shield.js) | — |
+| fire breath | [`skills/active/fire-breath`](src/fx/skills/active/fire-breath.js) | — |
+| flame pillar | [`skills/active/flame-pillar`](src/fx/skills/active/flame-pillar.js) | — |
+| hail storm | [`skills/active/hail-storm`](src/fx/skills/active/hail-storm.js) | — |
+| holy beam | [`skills/active/holy-beam`](src/fx/skills/active/holy-beam.js) | — |
+| holy swords | [`skills/active/holy-swords`](src/fx/skills/active/holy-swords.js) | — |
+| ice spikes | [`skills/active/ice-spikes`](src/fx/skills/active/ice-spikes.js) | — |
+| leaf storm | [`skills/active/leaf-storm`](src/fx/skills/active/leaf-storm.js) | — |
+| meteor strike | [`skills/active/meteor-strike`](src/fx/skills/active/meteor-strike.js) | — |
+| phoenix strike | [`skills/active/phoenix-strike`](src/fx/skills/active/phoenix-strike.js) | — |
+| shadow claws | [`skills/active/shadow-claws`](src/fx/skills/active/shadow-claws.js) | — |
+| shuriken throw | [`skills/active/shuriken-throw`](src/fx/skills/active/shuriken-throw.js) | — |
+| soul drain | [`skills/active/soul-drain`](src/fx/skills/active/soul-drain.js) | — |
+| thunder storm | [`skills/active/thunder-storm`](src/fx/skills/active/thunder-storm.js) | — |
+| tidal wave | [`skills/active/tidal-wave`](src/fx/skills/active/tidal-wave.js) | — |
+| time stop | [`skills/active/time-stop`](src/fx/skills/active/time-stop.js) | — |
+| tornado | [`skills/active/tornado`](src/fx/skills/active/tornado.js) | — |
+| vine snare | [`skills/active/vine-snare`](src/fx/skills/active/vine-snare.js) | — |
+| war cry | [`skills/active/war-cry`](src/fx/skills/active/war-cry.js) | — |
+| water geyser | [`skills/active/water-geyser`](src/fx/skills/active/water-geyser.js) | — |
+| wind blade | [`skills/active/wind-blade`](src/fx/skills/active/wind-blade.js) | — |
 | archery | [`skills/combat/archery`](src/fx/skills/combat/archery.js) | — |
 | attack speed | [`skills/combat/attack-speed`](src/fx/skills/combat/attack-speed.js) | — |
 | critical strike | [`skills/combat/critical-strike`](src/fx/skills/combat/critical-strike.js) | — |

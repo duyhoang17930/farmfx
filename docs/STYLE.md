@@ -155,3 +155,13 @@ parts are laid out a little large and drawn through `Scaled(p, .9)` to sit besid
 
 `dungeon-floor`, `cracked-floor` and `dungeon-wall` lay their stones in world pixels: pass `tileX` and `tileY`. On a wall,
 `edges` names the sides that join more wall: leave out `N` for a coping on top, and `S` for a shadow at the foot.
+
+## Skills
+
+`_kit/skill-art.js` holds the cast skills, one entry each: element, length, canvas, when it lands (`hit`, a share of the
+length, which becomes the `contact` and `damage` events), and a painter. `back` draws what belongs behind the actor. All
+of them share one ground plane (circles squashed by .45) and an actor about 30 px tall; anything aimed goes right, so
+mirror it with `flip`. `ELEMENTS` has a ramp per element, which the skill and its badge both use.
+
+Every cast skill has a badge under `skills/active/` with the same name, drawn in `_kit/skill-glyphs.js`. Cast skills get
+square badges, passive ones round badges.

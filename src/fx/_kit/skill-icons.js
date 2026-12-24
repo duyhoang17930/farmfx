@@ -1,5 +1,8 @@
+import { mix } from "../../core/index.js";
 import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD } from "./art.js";
 import { icon } from "./farm-ui.js";
+import { ELEMENTS, SKILLS } from "./skill-art.js";
+import { GLYPHS } from "./skill-glyphs.js";
 
 const families={
  gathering:[LEAF,{"woodcutting":"wood","mining":"@pickaxe","foraging":"berry","gathering-speed":"speed-potion","double-drop":"stone",
@@ -41,10 +44,24 @@ export function skillAsset(path){
     p.polyline([[-10,-6],[-8,-9],[0,-12],[7,-9]],C[o.unlocked?4:2]);
     p.arc(0,0,9,1,0.1,4.7,C[3]);
     if(o.unlocked){
-      if(emblem.startsWith("@"))glyphs[emblem.slice(1)](p);else icon(p,emblem,0,0,0);
+      if(GLYPHS[id])GLYPHS[id](p,C);else if(emblem.startsWith("@"))glyphs[emblem.slice(1)](p);else icon(p,emblem,0,0,0);
       if(/double|mass|speed|cheaper|passive|yield/.test(id))p.px(7,-6,GOLD[4]);
     }else{
       p.arc(0,-1,4,1.4,Math.PI,Math.PI*2,C[3]);p.rect(-4,-1,9,6,C[2]);p.px(0,2,C[4]);
     }
+  });
+}
+
+/** The badge of a skill you cast (combat/<id>): a square one, where the passive skills have round ones. */
+export function activeSkill(id){
+  const {el,desc}=SKILLS[id];
+  return asset({name:id.replaceAll("-"," "),desc:`The badge of a cast skill. ${desc}`,size:[32,32],origin:[16,16],duration:1,fps:1,palette:ELEMENTS[el],bg:"dark",
+    tags:["skill","active",el,id],options:{unlocked:true}},(p,_t,C,o)=>{
+    const L=o.unlocked,plate=(r,cut,c)=>p.poly([[-r+cut,-r],[r-cut,-r],[r,-r+cut],[r,r-cut],[r-cut,r],[-r+cut,r],[-r,r-cut],[-r,-r+cut]],c);
+    plate(14,3,C[0]);plate(13,2.6,C[L?3:1]);plate(12,2.2,C[L?2:1]);plate(11,1.8,C[0]);
+    p.line(-10,-13,10,-13,C[L?4:2]);p.line(-13,-10,-13,9,C[L?4:2]);
+    p.shade(-10,-10,10,10,(x,y)=>{const d=Math.hypot(x+2,y+3);return d<7?mix(C[0],C[1],.75):d<11?mix(C[0],C[1],.4):C[0];});
+    if(L)GLYPHS[id](p,C);
+    else{p.arc(0,-1,4,1.4,Math.PI,Math.PI*2,C[3]);p.rect(-4,-1,9,6,C[2]);p.px(0,2,C[4]);}
   });
 }

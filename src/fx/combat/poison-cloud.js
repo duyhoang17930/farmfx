@@ -1,6 +1,3 @@
-import * as recipe from "../_kit/pixel-recipes/nature/poison-cloud.js";
+import { skillEffect } from "../_kit/skill-art.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, name: "poison cloud",
-  tags: [...recipe.meta.tags, "combat", "poison-cloud"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw, drawBack } = skillEffect("poison-cloud");
