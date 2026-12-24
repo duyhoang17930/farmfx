@@ -1,6 +1,6 @@
 # Catalog
 
-1521 effects in 30 categories. Every one is a file in
+1647 effects in 30 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## characters
@@ -1433,6 +1433,7 @@ animated combat hits, spells, projectiles and status effects.
 | effect | id | | size | what it does |
 |---|---|---|---|---|
 | arcane barrage | `combat/arcane-barrage` | one-shot 1.5s | 176×128 | Seven bolts fan out over the caster, curve and converge on a target to the right. |
+| armor of light | `combat/armor-of-light` | one-shot 2.4s | 136×136 | Scales of light swirl in and lock on the body plate by plate, breast, shoulders and helm, until a halo opens behind it. Tier 3 light, Staff of Falling Light. |
 | arrow impact | `combat/arrow-impact` | one-shot 0.5s | 136×80 | The everyday hit: a sharp, lopsided cross flare with one long ray along the blow round a white diamond core, then a cone of sparks and hot chips that fall and bounce. |
 | arrow projectile | `combat/arrow-projectile` | loop 0.6s | 112×32 | An arrow in flight: a steel broadhead catching the light, a wooden shaft, fletching fluttering in the wind, streaks of air peeling off its head and swirling off its feathers. |
 | arrow rain | `combat/arrow-rain` | one-shot 1.9s | 176×168 | A volley comes down over a circle of ground; the arrows stand in it, then go. |
@@ -1440,77 +1441,139 @@ animated combat hits, spells, projectiles and status effects.
 | ball lightning | `combat/ball-lightning` | loop 0.8s | 96×72 | A crackling sphere of lightning in flight to the right. |
 | black hole | `combat/black-hole` | one-shot 2.2s | 136×120 | A hole opens in the air, drags everything round it in, then collapses. |
 | blade flurry | `combat/blade-flurry` | one-shot 1.2s | 120×104 | Nine fast cuts from every side, then one heavy one. |
+| blazing fist | `combat/blazing-fist` | one-shot 1.4s | 312×144 | A giant fist of flame forms at the caster's shoulder and drives across to the right. Tier 2 fire, Fierce Fist. |
+| blinding light | `combat/blinding-light` | one-shot 2s | 96×104 | An eye of light bursts before the target's face; a hot white band stays across its eyes and stars reel round its head. Tier 1 light, Radiance. |
 | bomb explosion | `combat/bomb-explosion` | one-shot 5.2s | 300×240 | An explosive barrel shudders, its lid bulging and spitting flame, then blows: a fireball column, staves and the lid flying, burning fuel splashed over the floor. |
+| bone burner | `combat/bone-burner` | one-shot 1.9s | 104×112 | Fire sinks into the target until its very bones glow through. Tier 1 fire, Burning Will. |
+| bone crushing chains | `combat/bone-crushing-chains` | one-shot 2s | 144×128 | A coil of heavy frozen chain winds up round the target, squeezes twice and grinds it to splinters. Tier 2 ice, Ice Lock. |
 | boss warning | `combat/boss-warning` | one-shot 1.4s | 84×104 | A bold ! springs up off the hero's head, stretching as it shoots up and squashing as it lands; surprise ticks flick out, it wobbles, then pops away. |
 | bow shot | `combat/bow-shot` | one-shot 1.9s | 300×74 | He raises the bow, draws to his cheek, holds his breath and looses: the string snaps forward, the arrow crosses the floor and thuds home. |
 | bubble trap | `combat/bubble-trap` | one-shot 2.2s | 96×104 | A bubble closes round the target, lifts and wobbles, then pops into drops. |
 | burning | `combat/burning` | loop 1.2s | 72×80 | Burning over time: small flames lick from four hot spots, trailing sparks and thin smoke; every 0.6 s they flare, the body flashes white then orange, scorch marks spread. |
 | chain lightning | `combat/chain-lightning` | one-shot 1.8s | 248×104 | A bolt leaps from the caster's hand through three targets in turn; each flashes, sparks and grounds itself to the floor while the arcs between them flicker, then the chain snaps. |
+| chasing lightning | `combat/chasing-lightning` | one-shot 1.5s | 232×128 | A spark hunts its prey: it doubles back from point to point, leaving its path hanging in the air, and catches up. Tier 1 lightning, Lightning Seal. |
 | critical hit | `combat/critical-hit` | one-shot 0.9s | 216×136 | A critical hit: a jagged starburst slams in white and overshoots, a ring breaks into flying arcs, sparks streak off, shards tumble to the floor under a big flare. |
 | critical number | `combat/critical-number` | one-shot 1.5s | 152×120 | CRIT 128! slams in huge and white over a jagged starburst with a hard shake and speed lines, cools to fire, holds with a shine, then pops into sparks. |
 | damage number | `combat/damage-number` | one-shot 1.05s | 76×68 | A red -27 punches out of a hit spark, white for a frame, arcs up, lands with a squash and a little hop, then fades as it lifts away. |
 | dash strike | `combat/dash-strike` | one-shot 0.9s | 184×80 | A streak to the right, a held breath, then the cut opens along the whole path. |
+| dazzling flash | `combat/dazzling-flash` | one-shot 1.1s | 208×160 | Light is drawn into one point, winks out for a heartbeat, then flares in a great many-pointed star. Tier 1 light, Radiance. |
+| deep freeze | `combat/deep-freeze` | one-shot 2s | 104×104 | Frost creeps in under the target and shuts it in a block of clear ice, which holds, cracks and shatters. Tier 1 ice, Creeping Ice. |
+| dragon twister | `combat/dragon-twister` | one-shot 2s | 152×176 | Wind spins up into a column and a dragon of air climbs round it, dragging the target up with it. Tier 2 wind, Wind Coil. |
+| drifting shadow | `combat/drifting-shadow` | loop 1.6s | 128×80 | After-images sway out to both sides and slip back, so nobody can tell which one is real. Tier 1 wind, Wind Track. |
+| earth dragon spikes | `combat/earth-dragon-spikes` | one-shot 2.1s | 296×152 | Something huge moves under the ground: its spine breaks the surface to the right, taller and taller, and ends in a dragon's jaws. Tier 3 earth, Eye of the Rock Demon. |
+| earth glide | `combat/earth-glide` | one-shot 1.5s | 232×88 | The ground lifts under the caster in a slab and rides a swell of earth off to the right. Tier 1 earth, Earth Wave. |
 | earth shield | `combat/earth-shield` | loop 2.4s | 88×80 | Boulders circle the caster, passing behind and in front. |
 | enemy death | `combat/enemy-death` | one-shot 3.4s | 176×100 | The character crackles with light, flashes white, then peels away from the head down: each pixel flares white-hot and streams off on the wind as a cooling mote of light. |
 | enemy hit | `combat/enemy-hit` | one-shot 0.5s | 80×64 | The character takes damage: a white frame, then their own colors flushed red and blinking white, cooling off, while comic hit lines jab in at them. |
+| falling ice coffin | `combat/falling-ice-coffin` | one-shot 2.1s | 184×256 | A giant coffin of ice forms overhead, tips, and comes down on its foot with all its weight. Tier 3 ice, Frozen Coffin. |
 | fire arrow impact | `combat/fire-arrow-impact` | one-shot 1.2s | 112×104 | A fire arrow strikes: a flash, a small burst and flames that burn down where it stuck. |
 | fire breath | `combat/fire-breath` | one-shot 1.4s | 172×112 | A cone of flame poured out to the right from the caster's mouth. |
+| fire fissure | `combat/fire-fissure` | one-shot 1.7s | 208×128 | A blow on the ground splits it open to the right, and fire jets out of the crack. Tier 2 fire, Fierce Fist. |
 | fireball | `combat/fireball` | loop 1.2s | 136×56 | A fireball flying right: a churning white-hot head with a corona of flame, a long torn tail of flame puffs cooling into smoke, embers shed behind. |
 | fireball impact | `combat/fireball-impact` | one-shot 5.4s | 300×240 | A ground blast: a white flash and shock rings, fire that cools into a rolling smoke column, sparks, burning brands that land and keep burning, tumbling rocks and a glowing scorch. |
+| flame burst | `combat/flame-burst` | one-shot 1.4s | 232×136 | A seed of fire streaks to the right, swells, and blows up in rings of flame. Tier 1 fire, Burning Will. |
 | flame pillar | `combat/flame-pillar` | one-shot 1.6s | 112×152 | A ring lights on the ground, then a pillar of fire roars up out of it. |
+| flame rain | `combat/flame-rain` | one-shot 2s | 256×232 | Fire pours down over the battlefield like rain, splashing where each drop lands. Tier 3 fire, Heavenfire Funeral. |
+| flash step | `combat/flash-step` | one-shot 0.7s | 192×88 | The caster is gone in a blink: an after-image, a streak of wind, and a landing far to the right. Tier 1 wind, Wind Track. |
+| frost field | `combat/frost-field` | one-shot 2.2s | 208×120 | Ice races out across the ground from the caster's feet, crystals pushing up behind its edge. Tier 1 ice, Creeping Ice. |
 | frozen | `combat/frozen` | loop 2s | 72×64 | Chilled to the bone: frost ferns creep over the body, icicles hang from chin and hands and drip, breath steams, snow settles, a shiver every second, frost spreads underfoot. |
+| frozen seal | `combat/frozen-seal` | one-shot 2.8s | 208×216 | Four steles rise at the corners of a great circle, a coffin freezes in the middle, and a seal of light is pressed down on it. Tier 3 ice, Frozen Coffin. |
+| great stone wall | `combat/great-stone-wall` | one-shot 2.2s | 200×144 | A mountain screen: slab after slab of rock heaves out of the ground into one giant wall. Tier 2 earth, Rock Barrier. |
+| great wave | `combat/great-wave` | one-shot 2s | 368×144 | The sea stands up: a towering breaker with claws of foam and two more behind it sweep to the right and crash. Tier 2 water, Raging Waves. |
+| gripping mire | `combat/gripping-mire` | one-shot 2.2s | 136×96 | The ground turns to mire; hands of mud climb out of it and hold on to the target's legs. Tier 1 earth, Earth Wave. |
 | ground crack | `combat/ground-crack` | one-shot 3.4s | 272×150 | The floor cracks with light and heaves, a faceted stone spike rams up with two side shards in a burst of chips, grit and dust; rubble rains, then it splits and crumbles. |
 | ground slam | `combat/ground-slam` | one-shot 3.2s | 288×208 | Something lands hard: the floor flashes and cracks, two crescent shock waves race out along it, a dust wave and a tall dust cloud rise, rocks erupt, bounce and settle. |
 | Ground telegraph | `combat/ground-telegraph` | one-shot 1.1s | 128×80 | A circle, a lane or a cone that fills toward the attack cue on the ground plane. |
+| guardian wings | `combat/guardian-wings` | loop 1.6s | 120×112 | The wings fold forward round the body and turn blows aside, a slow wind circling them. Tier 3 wind, Wings of Wind. |
 | hail storm | `combat/hail-storm` | one-shot 2s | 152×160 | Lumps of ice hammer a circle of ground and burst where they land. |
 | healing aura | `combat/healing-aura` | one-shot 2.9s | 256×136 | A seed of green light sinks into the floor and a soft ring rolls out from it; the floor glows where it passes and plus signs sprout and float up. |
+| heaven bolt | `combat/heaven-bolt` | one-shot 1.5s | 144×208 | A seal burns on the ground, then the whole sky comes down on it in one colossal bolt. Tier 2 lightning, Thunderclap. |
+| heavenly sand | `combat/heavenly-sand` | loop 2.4s | 160×136 | Sand and rock stream round the caster in a high shell, plates of stone turning in it and the demon's eye keeping watch. Tier 3 earth, Eye of the Rock Demon. |
+| heavenly water dome | `combat/heavenly-water-dome` | loop 2.4s | 240×176 | Water springs from a crown high overhead and falls all round in one vast dome, a lotus of foam turning at its top. Tier 3 water, Curtain of Heaven. |
+| heavenly waterfall | `combat/heavenly-waterfall` | one-shot 2.2s | 184×240 | The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. Tier 3 water, Curtain of Heaven. |
 | heavy slash | `combat/heavy-slash` | one-shot 1.9s | 208×116 | A glint over the head, then a thick ember arc accelerates over the top into the floor: a white slam, glowing cracks, dust rolling both ways, grit and rising embers. |
+| hellfire meteor | `combat/hellfire-meteor` | one-shot 2.4s | 240×264 | A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. Tier 3 fire, Heavenfire Funeral. |
 | holy beam | `combat/holy-beam` | one-shot 1.6s | 120×160 | A shaft of light comes down on the target and flares on the ground. |
+| holy rampart | `combat/holy-rampart` | one-shot 2.6s | 232×168 | A cathedral front of light rises out of the ground: towers, pointed arches and a rose window that blazes when it is whole. Tier 3 light, Staff of Falling Light. |
+| holy sanctuary | `combat/holy-sanctuary` | loop 2.4s | 208×144 | A sacred circle lies on the ground inside a ring of slender light pillars; within it nothing evil can stand. Tier 2 light, Light's Blessing. |
+| holy shield | `combat/holy-shield` | loop 2s | 104×104 | A tall shield of light with a golden cross hangs in front of the caster. Faces right. Tier 2 light, Light's Blessing. |
 | holy swords | `combat/holy-swords` | one-shot 2s | 136×168 | Five swords of light drop round the target, stand in the ground and dissolve. |
 | ice arrow impact | `combat/ice-arrow-impact` | one-shot 1.2s | 112×96 | An ice arrow strikes: a star of frost, crystals round the point and flying chips. |
 | ice ball | `combat/ice-ball` | loop 3s | 100×108 | A sphere of water floats and wobbles: a current circles inside it, the floor shows upside down through it, it shines, light gathers on the floor under it, and drips fall and plink. |
+| ice chains | `combat/ice-chains` | one-shot 2s | 152×112 | Four chains of ice leap out of rune points on the ground, wrap the target and pull tight. Tier 2 ice, Ice Lock. |
+| ice coffin | `combat/ice-coffin` | one-shot 2.6s | 136×152 | A coffin rises behind the target, its lid slides shut over it, and chains lock it in the cold. Tier 3 ice, Frozen Coffin. |
 | ice explosion | `combat/ice-explosion` | one-shot 3.4s | 288×192 | Frost spirals into a spinning snowflake, then a wave blooms three rings of ice crystals round the caster; snow drifts, frost creeps, and the ice melts back into the floor. |
 | ice shard | `combat/ice-shard` | loop 0.8s | 176×64 | A faceted ice spear flying right: a light pulse runs through its core, rings of cold air shear off the tip, frost peels off into a wake and crystals shed behind it. |
+| ice shell | `combat/ice-shell` | one-shot 2s | 120×128 | Plates of ice fly in and close over the target one by one, a coat it cannot move in. Tier 1 ice, Creeping Ice. |
 | ice spikes | `combat/ice-spikes` | one-shot 1.7s | 180×100 | Crystals break out of the ground one after another in a line to the right. |
 | invulnerability | `combat/invulnerability` | loop 2.4s | 88×84 | A bubble of gold light round the character: a bright rim and a thin gold film, meridians turning like a slow globe, a sheen sweeping across and sparkles winking on it. |
 | knockback | `combat/knockback` | one-shot 1.6s | 176×80 | A character lands hard: the floor dents and cracks under their feet, two rings of dust roll out along the floor one after the other, and pebbles hop away. |
 | large explosion | `combat/large-explosion` | one-shot 7.2s | 360×300 | A huge ground blast in three beats: a white dome, a rolling fireball that climbs into a mushrooming smoke column, heavy rocks, and fires left burning. |
 | leaf storm | `combat/leaf-storm` | one-shot 1.7s | 168×128 | Leaves spin up round the caster and fly out in a cutting ring. |
+| light arrow | `combat/light-arrow` | one-shot 1.3s | 264×104 | A bow of light bends in the caster's hands and looses one shining arrow far to the right. Tier 3 light, Staff of Falling Light. |
 | lightning bolt | `combat/lightning-bolt` | one-shot 3s | 240×264 | A targeted strike: a sigil charges on the floor, the scene darkens, a thick bolt slams into it, arcs race out along the cracks it splits, the channel crumbles to a scorch. |
+| lightning dance | `combat/lightning-dance` | one-shot 1.8s | 216×160 | Streams of lightning dance across the field, each strike chasing the last from edge to edge. Tier 2 lightning, Thunderclap. |
+| lightning fury | `combat/lightning-fury` | one-shot 1.2s | 232×104 | Power gathers in the palm, then one furious straight discharge tears across to the right. Tier 1 lightning, Lightning Seal. |
 | magic circle | `combat/magic-circle` | loop 4s | 136×100 | A rune circle turns on the floor in perspective: a carousel of runes lit by chasing light, a turning square, ticks, motes rising off it. |
 | magic explosion | `combat/magic-explosion` | one-shot 1.8s | 208×150 | Energy rushes into a point and blows out in a white flash and rings, flinging glowing runes that flare and pop into sparks one after another. |
 | magic missile | `combat/magic-missile` | one-shot 1.9s | 208×112 | Motes gather into an arcane orb at a hand `height` px above the floor (the origin); it weaves to its target trailing a twisting ribbon and bursts into a star of light. |
 | magic shield | `combat/magic-shield` | loop 2.4s | 184×104 | A glassy dome of hex plates over the hero: plates glint, tracers from the right slam into it, a ripple and cracks of light race across, sparks glance off. |
 | melee hit | `combat/melee-hit` | one-shot 0.9s | 128×88 | A heavy, soft thud: a white-hot lumpy blob cools to cream in a warm pool of light, inked wedges jab out and snap back, a squashed ring of dust puffs swells and drifts, clods drop. |
 | meteor strike | `combat/meteor-strike` | one-shot 1.7s | 168×192 | A burning boulder falls out of the sky, bursts on the ground and leaves glowing cracks. |
+| nine palace fire | `combat/nine-palace-fire` | one-shot 2s | 184×144 | Nine squares of the magic square light up in its order on the ground, then all erupt at once. Tier 2 fire, Fierce Fist. |
 | parry | `combat/parry` | one-shot 1s | 200×112 | Two blades clash: their edges flash in an X, a white four-point star rings out, a ring breaks into arcs and a fan of gold sparks sprays up and rains down. |
+| petrify | `combat/petrify` | one-shot 2.3s | 128×152 | The rock demon's eye opens overhead and stares; stone climbs the target from the feet until it is a statue. Tier 3 earth, Eye of the Rock Demon. |
 | phoenix strike | `combat/phoenix-strike` | one-shot 1.5s | 216×128 | A firebird sweeps in from the left, trailing flame, and bursts on its target. |
+| piercing icicle | `combat/piercing-icicle` | one-shot 1.4s | 264×96 | A lance of ice grows at the caster's side, flies to the right and runs its target through. Tier 2 ice, Ice Lock. |
 | poison cloud | `combat/poison-cloud` | loop 3s | 144×110 | A bank of poison gas that churns over a circle of ground, bubbles rising through it. |
 | poison hit | `combat/poison-hit` | one-shot 2.8s | 184×116 | A gob of acid bursts into a crown and spatters; it eats a glowing, smoking pit into the floor and boils down into it, spitting bright beads, pale steam curling off. |
+| purifying light | `combat/purifying-light` | one-shot 2s | 112×128 | A lily of light opens underfoot; the dark clinging to the body is drawn up, breaks and turns to sparks. Tier 1 light, Radiance. |
 | ranged hit | `combat/ranged-hit` | one-shot 1.1s | 232×84 | A tracer streaks down onto the floor, glances off with a white-hot star and skips away at an angle, leaving a glowing skid while sparks skitter along the ground. |
 | regeneration aura | `combat/regeneration-aura` | one-shot 3.3s | 124×120 | A sprout pushes up and unfurls, a bud swells and opens round a glowing golden heart in a flare of healing light; its petals lift away one by one as motes. |
+| rending gale | `combat/rending-gale` | one-shot 1.4s | 200×152 | Blades of wind tear through the target from every side, and the wounds open after they have passed. Tier 2 wind, Wind Coil. |
+| repelling wave | `combat/repelling-wave` | one-shot 1.5s | 216×128 | A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. Tier 2 water, Raging Waves. |
 | rock projectile | `combat/rock-projectile` | one-shot 2.3s | 264×120 | A spinning boulder arcs right shedding dust and pebbles, smashes into the floor in a white flash and bursts into tumbling chunks, gravel and rolling dust. |
+| rock thorns | `combat/rock-thorns` | one-shot 2s | 136×104 | A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. Tier 2 earth, Rock Barrier. |
+| searing flame | `combat/searing-flame` | one-shot 1.6s | 192×104 | A gout of fire is thrown to the right and clings to its target, burning on. Tier 1 fire, Burning Will. |
 | shadow claws | `combat/shadow-claws` | one-shot 0.95s | 120×104 | Three claws of shadow rake down across the target, then back. |
 | shield block | `combat/shield-block` | one-shot 1.1s | 148×104 | A blow is caught on a half-dome of energy in front of the character: its diamond lattice flashes, a ripple runs over it, sparks glance off, then it blinks out cell by cell. |
 | shield break | `combat/shield-break` | one-shot 1.3s | 120×112 | A raised magic shield cracks across, flashes and flies apart in shards. |
 | shockwave | `combat/shockwave` | one-shot 1.4s | 176×112 | The ground jumps in a ring that runs outward, throwing up slabs, stones and dust. |
 | shuriken throw | `combat/shuriken-throw` | one-shot 0.95s | 172×102 | Three throwing stars fan out to the right and bite where they land. |
+| sinkhole | `combat/sinkhole` | one-shot 2.2s | 184×120 | The ground cracks into slabs, tips inward and drops away into a pit, then closes over. Tier 1 earth, Earth Wave. |
+| soaring wings | `combat/soaring-wings` | loop 1.2s | 200×128 | Great wings of wind beat at the flyer's back while the air streams down below. Draw the flyer lifted a little. Tier 3 wind, Wings of Wind. |
 | soul drain | `combat/soul-drain` | one-shot 1.9s | 152×96 | Wisps are torn out of a target on the right and flow back into the caster. |
 | spear thrust | `combat/spear-thrust` | one-shot 0.75s | 196×76 | A piercing stab: a bundle of streaks shoots out from the hand to a point, a long four-point star flares at the tip with a pierce ring, sparks and speed lines. |
 | speed aura | `combat/speed-aura` | loop 1s | 96×72 | Wind wraps a quick runner: streaks behind, bands round the body and kicked up dust. Faces right. |
+| stone shield | `combat/stone-shield` | loop 2s | 96×88 | A round shield of fitted stone hangs in front of the caster, its rune glowing, chips drifting about it. Faces right. Tier 2 earth, Rock Barrier. |
 | strength aura | `combat/strength-aura` | loop 1.2s | 80×80 | Seething: the body judders on every heartbeat, an anger mark throbs at the temple, eyes burn, steam jets off the head, stress lines flash out and the floor cracks hot underfoot. |
 | stun stars | `combat/stun-stars` | loop 2s | 60×64 | Seeing stars: three spinning stars and two little birds circle the head on a tilted ring, ducking behind it and sweeping round in front, trailing glitter. |
+| swift wind | `combat/swift-wind` | loop 0.8s | 120×72 | A track of wind runs under a sprinter's feet, winged gusts at the ankles. Faces right. Tier 1 wind, Wind Track. |
 | sword double slash | `combat/sword-double-slash` | one-shot 0.8s | 164×108 | A down cut, then an up cut that crosses it: the moment the X closes both strokes flash white, the crossing bursts with light and sparks, and a dotted X lingers. |
 | sword slash | `combat/sword-slash` | one-shot 0.75s | 136×104 | A tilted crescent whips round in two frames, cools from white to deep blue as it trails off, glints at the tip and throws sparks. |
 | sword spin | `combat/sword-spin` | one-shot 0.8s | 208×104 | The blade whirls once round the waist on a tilted plane, behind the body and back in front; the closed ring flares white, dissolves into a dotted trace and throws sparks. |
+| thousand petal blaze | `combat/thousand-petal-blaze` | one-shot 2.4s | 216×184 | A lotus of fire opens petal by petal, blazes, and scatters a thousand burning petals. Tier 3 fire, Heavenfire Funeral. |
+| thousand wind spikes | `combat/thousand-wind-spikes` | one-shot 2s | 320×152 | Wings open behind the caster and every feather becomes an awl of wind, pouring to the right in a storm. Tier 3 wind, Wings of Wind. |
+| thunder arm | `combat/thunder-arm` | loop 1.6s | 120×112 | Violet lightning condenses into a great arm at the caster's side, its fist opening and closing. Tier 3 lightning, Violet Thunder. |
+| thunder burst | `combat/thunder-burst` | one-shot 1.6s | 224×160 | Charge is sucked in to a point, then bursts out in a dome of violet lightning. Tier 3 lightning, Violet Thunder. |
+| thunder judgment | `combat/thunder-judgment` | one-shot 1.8s | 192×232 | Judgement: a hammer made of thunder forms over the target and is brought down. Tier 3 lightning, Violet Thunder. |
+| thunder python | `combat/thunder-python` | one-shot 1.3s | 232×112 | A python of lightning slithers through the air to the right and bites its target. Tier 1 lightning, Lightning Seal. |
 | thunder storm | `combat/thunder-storm` | one-shot 1.9s | 144×164 | A black cloud gathers overhead and throws down four bolts, one after another. |
 | tidal wave | `combat/tidal-wave` | one-shot 1.7s | 224×104 | A wave rears up, curls over and rolls across to the right. |
 | time stop | `combat/time-stop` | one-shot 2.4s | 144×104 | A clock face opens on the ground, its hands race, slam to twelve and everything holds. |
 | tornado | `combat/tornado` | loop 1.2s | 112×124 | A whirlwind, wide at the top, that carries leaves and dust round with it. |
 | vine snare | `combat/vine-snare` | one-shot 2s | 104×96 | Thorned vines burst up round the target, coil shut and drag it down. |
+| wall of light | `combat/wall-of-light` | one-shot 2.4s | 184×144 | An unseen brush paints a mural on the air: a frame, a sun over hills and two cranes, and the picture hardens into a wall of light. Tier 2 light, Light's Blessing. |
 | war cry | `combat/war-cry` | one-shot 1.5s | 144×112 | A shout goes out in rings, dust lifts off the ground and strength rises. |
+| water curtain | `combat/water-curtain` | loop 2s | 192×120 | A wide curtain of water falls out of the air in front of the caster and shields everyone behind it. Tier 3 water, Curtain of Heaven. |
+| water cycle | `combat/water-cycle` | loop 1.8s | 120×96 | Two streams of water chase each other round the body on crossed orbits, never stopping. Tier 1 water, Water Ward. |
+| water dispel | `combat/water-dispel` | one-shot 1.8s | 168×96 | A lens of water stands before the caster; three shots from the right sink into its ripples and come to nothing. Tier 1 water, Water Ward. |
 | water geyser | `combat/water-geyser` | one-shot 1.6s | 120×144 | The ground wells up and a jet of water shoots skyward, raining back down. |
+| water guard | `combat/water-guard` | loop 2s | 88×96 | A skin of water closes round the body, light sliding over it and drops running down. Tier 1 water, Water Ward. |
+| whirlpool | `combat/whirlpool` | one-shot 2.2s | 200×128 | A whirlpool opens in the ground, spiral arms of foam dragging everything down into its eye. Tier 2 water, Raging Waves. |
 | wind blade | `combat/wind-blade` | loop 0.6s | 112×72 | A crescent of cutting air in flight to the right. |
+| wind net | `combat/wind-net` | one-shot 2.2s | 144×128 | Threads of wind weave a net overhead; it drops, closes round the target and draws tight. Tier 2 wind, Wind Coil. |
+| yaksha thunder | `combat/yaksha-thunder` | one-shot 1.6s | 152×168 | A yaksha's mask blazes in the air over the target and stabs down with a trident of lightning. Tier 2 lightning, Thunderclap. |
 
 ## skills
 
@@ -1519,33 +1582,96 @@ skill icons grouped by progression branch.
 | effect | id | | size | what it does |
 |---|---|---|---|---|
 | arcane barrage | `skills/active/arcane-barrage` | loop 1s | 32×32 | The badge of a cast skill. Seven bolts fan out over the caster, curve and converge on a target to the right. |
+| armor of light | `skills/active/armor-of-light` | loop 1s | 32×32 | The badge of a cast skill. Scales of light swirl in and lock on the body plate by plate, breast, shoulders and helm, until a halo opens behind it. |
 | arrow rain | `skills/active/arrow-rain` | loop 1s | 32×32 | The badge of a cast skill. A volley comes down over a circle of ground; the arrows stand in it, then go. |
 | ball lightning | `skills/active/ball-lightning` | loop 1s | 32×32 | The badge of a cast skill. A crackling sphere of lightning in flight to the right. |
 | black hole | `skills/active/black-hole` | loop 1s | 32×32 | The badge of a cast skill. A hole opens in the air, drags everything round it in, then collapses. |
 | blade flurry | `skills/active/blade-flurry` | loop 1s | 32×32 | The badge of a cast skill. Nine fast cuts from every side, then one heavy one. |
+| blazing fist | `skills/active/blazing-fist` | loop 1s | 32×32 | The badge of a cast skill. A giant fist of flame forms at the caster's shoulder and drives across to the right. |
+| blinding light | `skills/active/blinding-light` | loop 1s | 32×32 | The badge of a cast skill. An eye of light bursts before the target's face; a hot white band stays across its eyes and stars reel round its head. |
+| bone burner | `skills/active/bone-burner` | loop 1s | 32×32 | The badge of a cast skill. Fire sinks into the target until its very bones glow through. |
+| bone crushing chains | `skills/active/bone-crushing-chains` | loop 1s | 32×32 | The badge of a cast skill. A coil of heavy frozen chain winds up round the target, squeezes twice and grinds it to splinters. |
 | bubble trap | `skills/active/bubble-trap` | loop 1s | 32×32 | The badge of a cast skill. A bubble closes round the target, lifts and wobbles, then pops into drops. |
+| chasing lightning | `skills/active/chasing-lightning` | loop 1s | 32×32 | The badge of a cast skill. A spark hunts its prey: it doubles back from point to point, leaving its path hanging in the air, and catches up. |
 | dash strike | `skills/active/dash-strike` | loop 1s | 32×32 | The badge of a cast skill. A streak to the right, a held breath, then the cut opens along the whole path. |
+| dazzling flash | `skills/active/dazzling-flash` | loop 1s | 32×32 | The badge of a cast skill. Light is drawn into one point, winks out for a heartbeat, then flares in a great many-pointed star. |
+| deep freeze | `skills/active/deep-freeze` | loop 1s | 32×32 | The badge of a cast skill. Frost creeps in under the target and shuts it in a block of clear ice, which holds, cracks and shatters. |
+| dragon twister | `skills/active/dragon-twister` | loop 1s | 32×32 | The badge of a cast skill. Wind spins up into a column and a dragon of air climbs round it, dragging the target up with it. |
+| drifting shadow | `skills/active/drifting-shadow` | loop 1s | 32×32 | The badge of a cast skill. After-images sway out to both sides and slip back, so nobody can tell which one is real. |
+| earth dragon spikes | `skills/active/earth-dragon-spikes` | loop 1s | 32×32 | The badge of a cast skill. Something huge moves under the ground: its spine breaks the surface to the right, taller and taller, and ends in a dragon's jaws. |
+| earth glide | `skills/active/earth-glide` | loop 1s | 32×32 | The badge of a cast skill. The ground lifts under the caster in a slab and rides a swell of earth off to the right. |
 | earth shield | `skills/active/earth-shield` | loop 1s | 32×32 | The badge of a cast skill. Boulders circle the caster, passing behind and in front. |
+| falling ice coffin | `skills/active/falling-ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A giant coffin of ice forms overhead, tips, and comes down on its foot with all its weight. |
 | fire breath | `skills/active/fire-breath` | loop 1s | 32×32 | The badge of a cast skill. A cone of flame poured out to the right from the caster's mouth. |
+| fire fissure | `skills/active/fire-fissure` | loop 1s | 32×32 | The badge of a cast skill. A blow on the ground splits it open to the right, and fire jets out of the crack. |
+| flame burst | `skills/active/flame-burst` | loop 1s | 32×32 | The badge of a cast skill. A seed of fire streaks to the right, swells, and blows up in rings of flame. |
 | flame pillar | `skills/active/flame-pillar` | loop 1s | 32×32 | The badge of a cast skill. A ring lights on the ground, then a pillar of fire roars up out of it. |
+| flame rain | `skills/active/flame-rain` | loop 1s | 32×32 | The badge of a cast skill. Fire pours down over the battlefield like rain, splashing where each drop lands. |
+| flash step | `skills/active/flash-step` | loop 1s | 32×32 | The badge of a cast skill. The caster is gone in a blink: an after-image, a streak of wind, and a landing far to the right. |
+| frost field | `skills/active/frost-field` | loop 1s | 32×32 | The badge of a cast skill. Ice races out across the ground from the caster's feet, crystals pushing up behind its edge. |
+| frozen seal | `skills/active/frozen-seal` | loop 1s | 32×32 | The badge of a cast skill. Four steles rise at the corners of a great circle, a coffin freezes in the middle, and a seal of light is pressed down on it. |
+| great stone wall | `skills/active/great-stone-wall` | loop 1s | 32×32 | The badge of a cast skill. A mountain screen: slab after slab of rock heaves out of the ground into one giant wall. |
+| great wave | `skills/active/great-wave` | loop 1s | 32×32 | The badge of a cast skill. The sea stands up: a towering breaker with claws of foam and two more behind it sweep to the right and crash. |
+| gripping mire | `skills/active/gripping-mire` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to mire; hands of mud climb out of it and hold on to the target's legs. |
+| guardian wings | `skills/active/guardian-wings` | loop 1s | 32×32 | The badge of a cast skill. The wings fold forward round the body and turn blows aside, a slow wind circling them. |
 | hail storm | `skills/active/hail-storm` | loop 1s | 32×32 | The badge of a cast skill. Lumps of ice hammer a circle of ground and burst where they land. |
+| heaven bolt | `skills/active/heaven-bolt` | loop 1s | 32×32 | The badge of a cast skill. A seal burns on the ground, then the whole sky comes down on it in one colossal bolt. |
+| heavenly sand | `skills/active/heavenly-sand` | loop 1s | 32×32 | The badge of a cast skill. Sand and rock stream round the caster in a high shell, plates of stone turning in it and the demon's eye keeping watch. |
+| heavenly water dome | `skills/active/heavenly-water-dome` | loop 1s | 32×32 | The badge of a cast skill. Water springs from a crown high overhead and falls all round in one vast dome, a lotus of foam turning at its top. |
+| heavenly waterfall | `skills/active/heavenly-waterfall` | loop 1s | 32×32 | The badge of a cast skill. The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. |
+| hellfire meteor | `skills/active/hellfire-meteor` | loop 1s | 32×32 | The badge of a cast skill. A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. |
 | holy beam | `skills/active/holy-beam` | loop 1s | 32×32 | The badge of a cast skill. A shaft of light comes down on the target and flares on the ground. |
+| holy rampart | `skills/active/holy-rampart` | loop 1s | 32×32 | The badge of a cast skill. A cathedral front of light rises out of the ground: towers, pointed arches and a rose window that blazes when it is whole. |
+| holy sanctuary | `skills/active/holy-sanctuary` | loop 1s | 32×32 | The badge of a cast skill. A sacred circle lies on the ground inside a ring of slender light pillars; within it nothing evil can stand. |
+| holy shield | `skills/active/holy-shield` | loop 1s | 32×32 | The badge of a cast skill. A tall shield of light with a golden cross hangs in front of the caster. Faces right. |
 | holy swords | `skills/active/holy-swords` | loop 1s | 32×32 | The badge of a cast skill. Five swords of light drop round the target, stand in the ground and dissolve. |
+| ice chains | `skills/active/ice-chains` | loop 1s | 32×32 | The badge of a cast skill. Four chains of ice leap out of rune points on the ground, wrap the target and pull tight. |
+| ice coffin | `skills/active/ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A coffin rises behind the target, its lid slides shut over it, and chains lock it in the cold. |
+| ice shell | `skills/active/ice-shell` | loop 1s | 32×32 | The badge of a cast skill. Plates of ice fly in and close over the target one by one, a coat it cannot move in. |
 | ice spikes | `skills/active/ice-spikes` | loop 1s | 32×32 | The badge of a cast skill. Crystals break out of the ground one after another in a line to the right. |
 | leaf storm | `skills/active/leaf-storm` | loop 1s | 32×32 | The badge of a cast skill. Leaves spin up round the caster and fly out in a cutting ring. |
+| light arrow | `skills/active/light-arrow` | loop 1s | 32×32 | The badge of a cast skill. A bow of light bends in the caster's hands and looses one shining arrow far to the right. |
+| lightning dance | `skills/active/lightning-dance` | loop 1s | 32×32 | The badge of a cast skill. Streams of lightning dance across the field, each strike chasing the last from edge to edge. |
+| lightning fury | `skills/active/lightning-fury` | loop 1s | 32×32 | The badge of a cast skill. Power gathers in the palm, then one furious straight discharge tears across to the right. |
 | meteor strike | `skills/active/meteor-strike` | loop 1s | 32×32 | The badge of a cast skill. A burning boulder falls out of the sky, bursts on the ground and leaves glowing cracks. |
+| nine palace fire | `skills/active/nine-palace-fire` | loop 1s | 32×32 | The badge of a cast skill. Nine squares of the magic square light up in its order on the ground, then all erupt at once. |
+| petrify | `skills/active/petrify` | loop 1s | 32×32 | The badge of a cast skill. The rock demon's eye opens overhead and stares; stone climbs the target from the feet until it is a statue. |
 | phoenix strike | `skills/active/phoenix-strike` | loop 1s | 32×32 | The badge of a cast skill. A firebird sweeps in from the left, trailing flame, and bursts on its target. |
+| piercing icicle | `skills/active/piercing-icicle` | loop 1s | 32×32 | The badge of a cast skill. A lance of ice grows at the caster's side, flies to the right and runs its target through. |
+| purifying light | `skills/active/purifying-light` | loop 1s | 32×32 | The badge of a cast skill. A lily of light opens underfoot; the dark clinging to the body is drawn up, breaks and turns to sparks. |
+| rending gale | `skills/active/rending-gale` | loop 1s | 32×32 | The badge of a cast skill. Blades of wind tear through the target from every side, and the wounds open after they have passed. |
+| repelling wave | `skills/active/repelling-wave` | loop 1s | 32×32 | The badge of a cast skill. A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. |
+| rock thorns | `skills/active/rock-thorns` | loop 1s | 32×32 | The badge of a cast skill. A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. |
+| searing flame | `skills/active/searing-flame` | loop 1s | 32×32 | The badge of a cast skill. A gout of fire is thrown to the right and clings to its target, burning on. |
 | shadow claws | `skills/active/shadow-claws` | loop 1s | 32×32 | The badge of a cast skill. Three claws of shadow rake down across the target, then back. |
 | shuriken throw | `skills/active/shuriken-throw` | loop 1s | 32×32 | The badge of a cast skill. Three throwing stars fan out to the right and bite where they land. |
+| sinkhole | `skills/active/sinkhole` | loop 1s | 32×32 | The badge of a cast skill. The ground cracks into slabs, tips inward and drops away into a pit, then closes over. |
+| soaring wings | `skills/active/soaring-wings` | loop 1s | 32×32 | The badge of a cast skill. Great wings of wind beat at the flyer's back while the air streams down below. Draw the flyer lifted a little. |
 | soul drain | `skills/active/soul-drain` | loop 1s | 32×32 | The badge of a cast skill. Wisps are torn out of a target on the right and flow back into the caster. |
+| stone shield | `skills/active/stone-shield` | loop 1s | 32×32 | The badge of a cast skill. A round shield of fitted stone hangs in front of the caster, its rune glowing, chips drifting about it. Faces right. |
+| swift wind | `skills/active/swift-wind` | loop 1s | 32×32 | The badge of a cast skill. A track of wind runs under a sprinter's feet, winged gusts at the ankles. Faces right. |
+| thousand petal blaze | `skills/active/thousand-petal-blaze` | loop 1s | 32×32 | The badge of a cast skill. A lotus of fire opens petal by petal, blazes, and scatters a thousand burning petals. |
+| thousand wind spikes | `skills/active/thousand-wind-spikes` | loop 1s | 32×32 | The badge of a cast skill. Wings open behind the caster and every feather becomes an awl of wind, pouring to the right in a storm. |
+| thunder arm | `skills/active/thunder-arm` | loop 1s | 32×32 | The badge of a cast skill. Violet lightning condenses into a great arm at the caster's side, its fist opening and closing. |
+| thunder burst | `skills/active/thunder-burst` | loop 1s | 32×32 | The badge of a cast skill. Charge is sucked in to a point, then bursts out in a dome of violet lightning. |
+| thunder judgment | `skills/active/thunder-judgment` | loop 1s | 32×32 | The badge of a cast skill. Judgement: a hammer made of thunder forms over the target and is brought down. |
+| thunder python | `skills/active/thunder-python` | loop 1s | 32×32 | The badge of a cast skill. A python of lightning slithers through the air to the right and bites its target. |
 | thunder storm | `skills/active/thunder-storm` | loop 1s | 32×32 | The badge of a cast skill. A black cloud gathers overhead and throws down four bolts, one after another. |
 | tidal wave | `skills/active/tidal-wave` | loop 1s | 32×32 | The badge of a cast skill. A wave rears up, curls over and rolls across to the right. |
 | time stop | `skills/active/time-stop` | loop 1s | 32×32 | The badge of a cast skill. A clock face opens on the ground, its hands race, slam to twelve and everything holds. |
 | tornado | `skills/active/tornado` | loop 1s | 32×32 | The badge of a cast skill. A whirlwind, wide at the top, that carries leaves and dust round with it. |
 | vine snare | `skills/active/vine-snare` | loop 1s | 32×32 | The badge of a cast skill. Thorned vines burst up round the target, coil shut and drag it down. |
+| wall of light | `skills/active/wall-of-light` | loop 1s | 32×32 | The badge of a cast skill. An unseen brush paints a mural on the air: a frame, a sun over hills and two cranes, and the picture hardens into a wall of light. |
 | war cry | `skills/active/war-cry` | loop 1s | 32×32 | The badge of a cast skill. A shout goes out in rings, dust lifts off the ground and strength rises. |
+| water curtain | `skills/active/water-curtain` | loop 1s | 32×32 | The badge of a cast skill. A wide curtain of water falls out of the air in front of the caster and shields everyone behind it. |
+| water cycle | `skills/active/water-cycle` | loop 1s | 32×32 | The badge of a cast skill. Two streams of water chase each other round the body on crossed orbits, never stopping. |
+| water dispel | `skills/active/water-dispel` | loop 1s | 32×32 | The badge of a cast skill. A lens of water stands before the caster; three shots from the right sink into its ripples and come to nothing. |
 | water geyser | `skills/active/water-geyser` | loop 1s | 32×32 | The badge of a cast skill. The ground wells up and a jet of water shoots skyward, raining back down. |
+| water guard | `skills/active/water-guard` | loop 1s | 32×32 | The badge of a cast skill. A skin of water closes round the body, light sliding over it and drops running down. |
+| whirlpool | `skills/active/whirlpool` | loop 1s | 32×32 | The badge of a cast skill. A whirlpool opens in the ground, spiral arms of foam dragging everything down into its eye. |
 | wind blade | `skills/active/wind-blade` | loop 1s | 32×32 | The badge of a cast skill. A crescent of cutting air in flight to the right. |
+| wind net | `skills/active/wind-net` | loop 1s | 32×32 | The badge of a cast skill. Threads of wind weave a net overhead; it drops, closes round the target and draws tight. |
+| yaksha thunder | `skills/active/yaksha-thunder` | loop 1s | 32×32 | The badge of a cast skill. A yaksha's mask blazes in the air over the target and stabs down with a trident of lightning. |
 | archery | `skills/combat/archery` | loop 1s | 32×32 | An inventory-scale emblem for the archery skill. |
 | attack speed | `skills/combat/attack-speed` | loop 1s | 32×32 | An inventory-scale emblem for the attack speed skill. |
 | critical strike | `skills/combat/critical-strike` | loop 1s | 32×32 | An inventory-scale emblem for the critical strike skill. |

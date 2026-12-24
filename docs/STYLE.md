@@ -166,6 +166,21 @@ mirror it with `flip`. `ELEMENTS` has a ramp per element, which the skill and it
 Every cast skill has a badge under `skills/active/` with the same name, drawn in `_kit/skill-glyphs.js`. Cast skills get
 square badges, passive ones round badges.
 
+### Spell schools
+
+`_kit/spells.js` lists the spells of the element schools: seven elements, three branches each, three spells to a branch.
+The painters are in `_kit/spells/<element>.js`, in the format of the skills above, and share `_kit/spells/kit.js` (thick
+lightning, bodies of fire, chains, panes, wings, magic circles, a person's outline). `_kit/spell-glyphs.js` has their
+badges. Rules:
+
+- A branch has its own ramp (`pal`) within its element, and its own kind of shape. Its tier sets the size: a first
+  branch spell covers one target, a third branch one fills the canvas. The badge shows the tier as one to three pips.
+- One big shape says what the spell is; embers, drops and dust stay smaller and darker. White belongs to the moment of
+  impact, and `hitStar` is a jagged star, never a disc.
+- A spell ends by breaking up: a hole opens from the middle, pieces fall, puffs go one at a time. No even fade.
+- `aim` says how to place it: `self` at the caster, `target` at the target's feet, `area` at the middle of the field,
+  `aimed` at the caster, going right.
+
 ## Enemies
 
 `_kit/enemy-art.js` draws each enemy for its own silhouette with the solid shapes of `_kit/forge.js`, laid out facing right

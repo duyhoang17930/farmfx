@@ -1256,6 +1256,7 @@ import * as dungeons_spike_trap from "./dungeons/spike-trap.js";
 import * as dungeons_swinging_blade_trap from "./dungeons/swinging-blade-trap.js";
 import * as dungeons_wall_button from "./dungeons/wall-button.js";
 import * as combat_arcane_barrage from "./combat/arcane-barrage.js";
+import * as combat_armor_of_light from "./combat/armor-of-light.js";
 import * as combat_arrow_impact from "./combat/arrow-impact.js";
 import * as combat_arrow_projectile from "./combat/arrow-projectile.js";
 import * as combat_arrow_rain from "./combat/arrow-rain.js";
@@ -1263,105 +1264,230 @@ import * as combat_axe_cleave from "./combat/axe-cleave.js";
 import * as combat_ball_lightning from "./combat/ball-lightning.js";
 import * as combat_black_hole from "./combat/black-hole.js";
 import * as combat_blade_flurry from "./combat/blade-flurry.js";
+import * as combat_blazing_fist from "./combat/blazing-fist.js";
+import * as combat_blinding_light from "./combat/blinding-light.js";
 import * as combat_bomb_explosion from "./combat/bomb-explosion.js";
+import * as combat_bone_burner from "./combat/bone-burner.js";
+import * as combat_bone_crushing_chains from "./combat/bone-crushing-chains.js";
 import * as combat_boss_warning from "./combat/boss-warning.js";
 import * as combat_bow_shot from "./combat/bow-shot.js";
 import * as combat_bubble_trap from "./combat/bubble-trap.js";
 import * as combat_burning from "./combat/burning.js";
 import * as combat_chain_lightning from "./combat/chain-lightning.js";
+import * as combat_chasing_lightning from "./combat/chasing-lightning.js";
 import * as combat_critical_hit from "./combat/critical-hit.js";
 import * as combat_critical_number from "./combat/critical-number.js";
 import * as combat_damage_number from "./combat/damage-number.js";
 import * as combat_dash_strike from "./combat/dash-strike.js";
+import * as combat_dazzling_flash from "./combat/dazzling-flash.js";
+import * as combat_deep_freeze from "./combat/deep-freeze.js";
+import * as combat_dragon_twister from "./combat/dragon-twister.js";
+import * as combat_drifting_shadow from "./combat/drifting-shadow.js";
+import * as combat_earth_dragon_spikes from "./combat/earth-dragon-spikes.js";
+import * as combat_earth_glide from "./combat/earth-glide.js";
 import * as combat_earth_shield from "./combat/earth-shield.js";
 import * as combat_enemy_death from "./combat/enemy-death.js";
 import * as combat_enemy_hit from "./combat/enemy-hit.js";
+import * as combat_falling_ice_coffin from "./combat/falling-ice-coffin.js";
 import * as combat_fire_arrow_impact from "./combat/fire-arrow-impact.js";
 import * as combat_fire_breath from "./combat/fire-breath.js";
+import * as combat_fire_fissure from "./combat/fire-fissure.js";
 import * as combat_fireball from "./combat/fireball.js";
 import * as combat_fireball_impact from "./combat/fireball-impact.js";
+import * as combat_flame_burst from "./combat/flame-burst.js";
 import * as combat_flame_pillar from "./combat/flame-pillar.js";
+import * as combat_flame_rain from "./combat/flame-rain.js";
+import * as combat_flash_step from "./combat/flash-step.js";
+import * as combat_frost_field from "./combat/frost-field.js";
 import * as combat_frozen from "./combat/frozen.js";
+import * as combat_frozen_seal from "./combat/frozen-seal.js";
+import * as combat_great_stone_wall from "./combat/great-stone-wall.js";
+import * as combat_great_wave from "./combat/great-wave.js";
+import * as combat_gripping_mire from "./combat/gripping-mire.js";
 import * as combat_ground_crack from "./combat/ground-crack.js";
 import * as combat_ground_slam from "./combat/ground-slam.js";
 import * as combat_ground_telegraph from "./combat/ground-telegraph.js";
+import * as combat_guardian_wings from "./combat/guardian-wings.js";
 import * as combat_hail_storm from "./combat/hail-storm.js";
 import * as combat_healing_aura from "./combat/healing-aura.js";
+import * as combat_heaven_bolt from "./combat/heaven-bolt.js";
+import * as combat_heavenly_sand from "./combat/heavenly-sand.js";
+import * as combat_heavenly_water_dome from "./combat/heavenly-water-dome.js";
+import * as combat_heavenly_waterfall from "./combat/heavenly-waterfall.js";
 import * as combat_heavy_slash from "./combat/heavy-slash.js";
+import * as combat_hellfire_meteor from "./combat/hellfire-meteor.js";
 import * as combat_holy_beam from "./combat/holy-beam.js";
+import * as combat_holy_rampart from "./combat/holy-rampart.js";
+import * as combat_holy_sanctuary from "./combat/holy-sanctuary.js";
+import * as combat_holy_shield from "./combat/holy-shield.js";
 import * as combat_holy_swords from "./combat/holy-swords.js";
 import * as combat_ice_arrow_impact from "./combat/ice-arrow-impact.js";
 import * as combat_ice_ball from "./combat/ice-ball.js";
+import * as combat_ice_chains from "./combat/ice-chains.js";
+import * as combat_ice_coffin from "./combat/ice-coffin.js";
 import * as combat_ice_explosion from "./combat/ice-explosion.js";
 import * as combat_ice_shard from "./combat/ice-shard.js";
+import * as combat_ice_shell from "./combat/ice-shell.js";
 import * as combat_ice_spikes from "./combat/ice-spikes.js";
 import * as combat_invulnerability from "./combat/invulnerability.js";
 import * as combat_knockback from "./combat/knockback.js";
 import * as combat_large_explosion from "./combat/large-explosion.js";
 import * as combat_leaf_storm from "./combat/leaf-storm.js";
+import * as combat_light_arrow from "./combat/light-arrow.js";
 import * as combat_lightning_bolt from "./combat/lightning-bolt.js";
+import * as combat_lightning_dance from "./combat/lightning-dance.js";
+import * as combat_lightning_fury from "./combat/lightning-fury.js";
 import * as combat_magic_circle from "./combat/magic-circle.js";
 import * as combat_magic_explosion from "./combat/magic-explosion.js";
 import * as combat_magic_missile from "./combat/magic-missile.js";
 import * as combat_magic_shield from "./combat/magic-shield.js";
 import * as combat_melee_hit from "./combat/melee-hit.js";
 import * as combat_meteor_strike from "./combat/meteor-strike.js";
+import * as combat_nine_palace_fire from "./combat/nine-palace-fire.js";
 import * as combat_parry from "./combat/parry.js";
+import * as combat_petrify from "./combat/petrify.js";
 import * as combat_phoenix_strike from "./combat/phoenix-strike.js";
+import * as combat_piercing_icicle from "./combat/piercing-icicle.js";
 import * as combat_poison_cloud from "./combat/poison-cloud.js";
 import * as combat_poison_hit from "./combat/poison-hit.js";
+import * as combat_purifying_light from "./combat/purifying-light.js";
 import * as combat_ranged_hit from "./combat/ranged-hit.js";
 import * as combat_regeneration_aura from "./combat/regeneration-aura.js";
+import * as combat_rending_gale from "./combat/rending-gale.js";
+import * as combat_repelling_wave from "./combat/repelling-wave.js";
 import * as combat_rock_projectile from "./combat/rock-projectile.js";
+import * as combat_rock_thorns from "./combat/rock-thorns.js";
+import * as combat_searing_flame from "./combat/searing-flame.js";
 import * as combat_shadow_claws from "./combat/shadow-claws.js";
 import * as combat_shield_block from "./combat/shield-block.js";
 import * as combat_shield_break from "./combat/shield-break.js";
 import * as combat_shockwave from "./combat/shockwave.js";
 import * as combat_shuriken_throw from "./combat/shuriken-throw.js";
+import * as combat_sinkhole from "./combat/sinkhole.js";
+import * as combat_soaring_wings from "./combat/soaring-wings.js";
 import * as combat_soul_drain from "./combat/soul-drain.js";
 import * as combat_spear_thrust from "./combat/spear-thrust.js";
 import * as combat_speed_aura from "./combat/speed-aura.js";
+import * as combat_stone_shield from "./combat/stone-shield.js";
 import * as combat_strength_aura from "./combat/strength-aura.js";
 import * as combat_stun_stars from "./combat/stun-stars.js";
+import * as combat_swift_wind from "./combat/swift-wind.js";
 import * as combat_sword_double_slash from "./combat/sword-double-slash.js";
 import * as combat_sword_slash from "./combat/sword-slash.js";
 import * as combat_sword_spin from "./combat/sword-spin.js";
+import * as combat_thousand_petal_blaze from "./combat/thousand-petal-blaze.js";
+import * as combat_thousand_wind_spikes from "./combat/thousand-wind-spikes.js";
+import * as combat_thunder_arm from "./combat/thunder-arm.js";
+import * as combat_thunder_burst from "./combat/thunder-burst.js";
+import * as combat_thunder_judgment from "./combat/thunder-judgment.js";
+import * as combat_thunder_python from "./combat/thunder-python.js";
 import * as combat_thunder_storm from "./combat/thunder-storm.js";
 import * as combat_tidal_wave from "./combat/tidal-wave.js";
 import * as combat_time_stop from "./combat/time-stop.js";
 import * as combat_tornado from "./combat/tornado.js";
 import * as combat_vine_snare from "./combat/vine-snare.js";
+import * as combat_wall_of_light from "./combat/wall-of-light.js";
 import * as combat_war_cry from "./combat/war-cry.js";
+import * as combat_water_curtain from "./combat/water-curtain.js";
+import * as combat_water_cycle from "./combat/water-cycle.js";
+import * as combat_water_dispel from "./combat/water-dispel.js";
 import * as combat_water_geyser from "./combat/water-geyser.js";
+import * as combat_water_guard from "./combat/water-guard.js";
+import * as combat_whirlpool from "./combat/whirlpool.js";
 import * as combat_wind_blade from "./combat/wind-blade.js";
+import * as combat_wind_net from "./combat/wind-net.js";
+import * as combat_yaksha_thunder from "./combat/yaksha-thunder.js";
 import * as skills_active_arcane_barrage from "./skills/active/arcane-barrage.js";
+import * as skills_active_armor_of_light from "./skills/active/armor-of-light.js";
 import * as skills_active_arrow_rain from "./skills/active/arrow-rain.js";
 import * as skills_active_ball_lightning from "./skills/active/ball-lightning.js";
 import * as skills_active_black_hole from "./skills/active/black-hole.js";
 import * as skills_active_blade_flurry from "./skills/active/blade-flurry.js";
+import * as skills_active_blazing_fist from "./skills/active/blazing-fist.js";
+import * as skills_active_blinding_light from "./skills/active/blinding-light.js";
+import * as skills_active_bone_burner from "./skills/active/bone-burner.js";
+import * as skills_active_bone_crushing_chains from "./skills/active/bone-crushing-chains.js";
 import * as skills_active_bubble_trap from "./skills/active/bubble-trap.js";
+import * as skills_active_chasing_lightning from "./skills/active/chasing-lightning.js";
 import * as skills_active_dash_strike from "./skills/active/dash-strike.js";
+import * as skills_active_dazzling_flash from "./skills/active/dazzling-flash.js";
+import * as skills_active_deep_freeze from "./skills/active/deep-freeze.js";
+import * as skills_active_dragon_twister from "./skills/active/dragon-twister.js";
+import * as skills_active_drifting_shadow from "./skills/active/drifting-shadow.js";
+import * as skills_active_earth_dragon_spikes from "./skills/active/earth-dragon-spikes.js";
+import * as skills_active_earth_glide from "./skills/active/earth-glide.js";
 import * as skills_active_earth_shield from "./skills/active/earth-shield.js";
+import * as skills_active_falling_ice_coffin from "./skills/active/falling-ice-coffin.js";
 import * as skills_active_fire_breath from "./skills/active/fire-breath.js";
+import * as skills_active_fire_fissure from "./skills/active/fire-fissure.js";
+import * as skills_active_flame_burst from "./skills/active/flame-burst.js";
 import * as skills_active_flame_pillar from "./skills/active/flame-pillar.js";
+import * as skills_active_flame_rain from "./skills/active/flame-rain.js";
+import * as skills_active_flash_step from "./skills/active/flash-step.js";
+import * as skills_active_frost_field from "./skills/active/frost-field.js";
+import * as skills_active_frozen_seal from "./skills/active/frozen-seal.js";
+import * as skills_active_great_stone_wall from "./skills/active/great-stone-wall.js";
+import * as skills_active_great_wave from "./skills/active/great-wave.js";
+import * as skills_active_gripping_mire from "./skills/active/gripping-mire.js";
+import * as skills_active_guardian_wings from "./skills/active/guardian-wings.js";
 import * as skills_active_hail_storm from "./skills/active/hail-storm.js";
+import * as skills_active_heaven_bolt from "./skills/active/heaven-bolt.js";
+import * as skills_active_heavenly_sand from "./skills/active/heavenly-sand.js";
+import * as skills_active_heavenly_water_dome from "./skills/active/heavenly-water-dome.js";
+import * as skills_active_heavenly_waterfall from "./skills/active/heavenly-waterfall.js";
+import * as skills_active_hellfire_meteor from "./skills/active/hellfire-meteor.js";
 import * as skills_active_holy_beam from "./skills/active/holy-beam.js";
+import * as skills_active_holy_rampart from "./skills/active/holy-rampart.js";
+import * as skills_active_holy_sanctuary from "./skills/active/holy-sanctuary.js";
+import * as skills_active_holy_shield from "./skills/active/holy-shield.js";
 import * as skills_active_holy_swords from "./skills/active/holy-swords.js";
+import * as skills_active_ice_chains from "./skills/active/ice-chains.js";
+import * as skills_active_ice_coffin from "./skills/active/ice-coffin.js";
+import * as skills_active_ice_shell from "./skills/active/ice-shell.js";
 import * as skills_active_ice_spikes from "./skills/active/ice-spikes.js";
 import * as skills_active_leaf_storm from "./skills/active/leaf-storm.js";
+import * as skills_active_light_arrow from "./skills/active/light-arrow.js";
+import * as skills_active_lightning_dance from "./skills/active/lightning-dance.js";
+import * as skills_active_lightning_fury from "./skills/active/lightning-fury.js";
 import * as skills_active_meteor_strike from "./skills/active/meteor-strike.js";
+import * as skills_active_nine_palace_fire from "./skills/active/nine-palace-fire.js";
+import * as skills_active_petrify from "./skills/active/petrify.js";
 import * as skills_active_phoenix_strike from "./skills/active/phoenix-strike.js";
+import * as skills_active_piercing_icicle from "./skills/active/piercing-icicle.js";
+import * as skills_active_purifying_light from "./skills/active/purifying-light.js";
+import * as skills_active_rending_gale from "./skills/active/rending-gale.js";
+import * as skills_active_repelling_wave from "./skills/active/repelling-wave.js";
+import * as skills_active_rock_thorns from "./skills/active/rock-thorns.js";
+import * as skills_active_searing_flame from "./skills/active/searing-flame.js";
 import * as skills_active_shadow_claws from "./skills/active/shadow-claws.js";
 import * as skills_active_shuriken_throw from "./skills/active/shuriken-throw.js";
+import * as skills_active_sinkhole from "./skills/active/sinkhole.js";
+import * as skills_active_soaring_wings from "./skills/active/soaring-wings.js";
 import * as skills_active_soul_drain from "./skills/active/soul-drain.js";
+import * as skills_active_stone_shield from "./skills/active/stone-shield.js";
+import * as skills_active_swift_wind from "./skills/active/swift-wind.js";
+import * as skills_active_thousand_petal_blaze from "./skills/active/thousand-petal-blaze.js";
+import * as skills_active_thousand_wind_spikes from "./skills/active/thousand-wind-spikes.js";
+import * as skills_active_thunder_arm from "./skills/active/thunder-arm.js";
+import * as skills_active_thunder_burst from "./skills/active/thunder-burst.js";
+import * as skills_active_thunder_judgment from "./skills/active/thunder-judgment.js";
+import * as skills_active_thunder_python from "./skills/active/thunder-python.js";
 import * as skills_active_thunder_storm from "./skills/active/thunder-storm.js";
 import * as skills_active_tidal_wave from "./skills/active/tidal-wave.js";
 import * as skills_active_time_stop from "./skills/active/time-stop.js";
 import * as skills_active_tornado from "./skills/active/tornado.js";
 import * as skills_active_vine_snare from "./skills/active/vine-snare.js";
+import * as skills_active_wall_of_light from "./skills/active/wall-of-light.js";
 import * as skills_active_war_cry from "./skills/active/war-cry.js";
+import * as skills_active_water_curtain from "./skills/active/water-curtain.js";
+import * as skills_active_water_cycle from "./skills/active/water-cycle.js";
+import * as skills_active_water_dispel from "./skills/active/water-dispel.js";
 import * as skills_active_water_geyser from "./skills/active/water-geyser.js";
+import * as skills_active_water_guard from "./skills/active/water-guard.js";
+import * as skills_active_whirlpool from "./skills/active/whirlpool.js";
 import * as skills_active_wind_blade from "./skills/active/wind-blade.js";
+import * as skills_active_wind_net from "./skills/active/wind-net.js";
+import * as skills_active_yaksha_thunder from "./skills/active/yaksha-thunder.js";
 import * as skills_combat_archery from "./skills/combat/archery.js";
 import * as skills_combat_attack_speed from "./skills/combat/attack-speed.js";
 import * as skills_combat_critical_strike from "./skills/combat/critical-strike.js";
@@ -2781,6 +2907,7 @@ export const effects = {
   "dungeons/swinging-blade-trap": dungeons_swinging_blade_trap,
   "dungeons/wall-button": dungeons_wall_button,
   "combat/arcane-barrage": combat_arcane_barrage,
+  "combat/armor-of-light": combat_armor_of_light,
   "combat/arrow-impact": combat_arrow_impact,
   "combat/arrow-projectile": combat_arrow_projectile,
   "combat/arrow-rain": combat_arrow_rain,
@@ -2788,105 +2915,230 @@ export const effects = {
   "combat/ball-lightning": combat_ball_lightning,
   "combat/black-hole": combat_black_hole,
   "combat/blade-flurry": combat_blade_flurry,
+  "combat/blazing-fist": combat_blazing_fist,
+  "combat/blinding-light": combat_blinding_light,
   "combat/bomb-explosion": combat_bomb_explosion,
+  "combat/bone-burner": combat_bone_burner,
+  "combat/bone-crushing-chains": combat_bone_crushing_chains,
   "combat/boss-warning": combat_boss_warning,
   "combat/bow-shot": combat_bow_shot,
   "combat/bubble-trap": combat_bubble_trap,
   "combat/burning": combat_burning,
   "combat/chain-lightning": combat_chain_lightning,
+  "combat/chasing-lightning": combat_chasing_lightning,
   "combat/critical-hit": combat_critical_hit,
   "combat/critical-number": combat_critical_number,
   "combat/damage-number": combat_damage_number,
   "combat/dash-strike": combat_dash_strike,
+  "combat/dazzling-flash": combat_dazzling_flash,
+  "combat/deep-freeze": combat_deep_freeze,
+  "combat/dragon-twister": combat_dragon_twister,
+  "combat/drifting-shadow": combat_drifting_shadow,
+  "combat/earth-dragon-spikes": combat_earth_dragon_spikes,
+  "combat/earth-glide": combat_earth_glide,
   "combat/earth-shield": combat_earth_shield,
   "combat/enemy-death": combat_enemy_death,
   "combat/enemy-hit": combat_enemy_hit,
+  "combat/falling-ice-coffin": combat_falling_ice_coffin,
   "combat/fire-arrow-impact": combat_fire_arrow_impact,
   "combat/fire-breath": combat_fire_breath,
+  "combat/fire-fissure": combat_fire_fissure,
   "combat/fireball": combat_fireball,
   "combat/fireball-impact": combat_fireball_impact,
+  "combat/flame-burst": combat_flame_burst,
   "combat/flame-pillar": combat_flame_pillar,
+  "combat/flame-rain": combat_flame_rain,
+  "combat/flash-step": combat_flash_step,
+  "combat/frost-field": combat_frost_field,
   "combat/frozen": combat_frozen,
+  "combat/frozen-seal": combat_frozen_seal,
+  "combat/great-stone-wall": combat_great_stone_wall,
+  "combat/great-wave": combat_great_wave,
+  "combat/gripping-mire": combat_gripping_mire,
   "combat/ground-crack": combat_ground_crack,
   "combat/ground-slam": combat_ground_slam,
   "combat/ground-telegraph": combat_ground_telegraph,
+  "combat/guardian-wings": combat_guardian_wings,
   "combat/hail-storm": combat_hail_storm,
   "combat/healing-aura": combat_healing_aura,
+  "combat/heaven-bolt": combat_heaven_bolt,
+  "combat/heavenly-sand": combat_heavenly_sand,
+  "combat/heavenly-water-dome": combat_heavenly_water_dome,
+  "combat/heavenly-waterfall": combat_heavenly_waterfall,
   "combat/heavy-slash": combat_heavy_slash,
+  "combat/hellfire-meteor": combat_hellfire_meteor,
   "combat/holy-beam": combat_holy_beam,
+  "combat/holy-rampart": combat_holy_rampart,
+  "combat/holy-sanctuary": combat_holy_sanctuary,
+  "combat/holy-shield": combat_holy_shield,
   "combat/holy-swords": combat_holy_swords,
   "combat/ice-arrow-impact": combat_ice_arrow_impact,
   "combat/ice-ball": combat_ice_ball,
+  "combat/ice-chains": combat_ice_chains,
+  "combat/ice-coffin": combat_ice_coffin,
   "combat/ice-explosion": combat_ice_explosion,
   "combat/ice-shard": combat_ice_shard,
+  "combat/ice-shell": combat_ice_shell,
   "combat/ice-spikes": combat_ice_spikes,
   "combat/invulnerability": combat_invulnerability,
   "combat/knockback": combat_knockback,
   "combat/large-explosion": combat_large_explosion,
   "combat/leaf-storm": combat_leaf_storm,
+  "combat/light-arrow": combat_light_arrow,
   "combat/lightning-bolt": combat_lightning_bolt,
+  "combat/lightning-dance": combat_lightning_dance,
+  "combat/lightning-fury": combat_lightning_fury,
   "combat/magic-circle": combat_magic_circle,
   "combat/magic-explosion": combat_magic_explosion,
   "combat/magic-missile": combat_magic_missile,
   "combat/magic-shield": combat_magic_shield,
   "combat/melee-hit": combat_melee_hit,
   "combat/meteor-strike": combat_meteor_strike,
+  "combat/nine-palace-fire": combat_nine_palace_fire,
   "combat/parry": combat_parry,
+  "combat/petrify": combat_petrify,
   "combat/phoenix-strike": combat_phoenix_strike,
+  "combat/piercing-icicle": combat_piercing_icicle,
   "combat/poison-cloud": combat_poison_cloud,
   "combat/poison-hit": combat_poison_hit,
+  "combat/purifying-light": combat_purifying_light,
   "combat/ranged-hit": combat_ranged_hit,
   "combat/regeneration-aura": combat_regeneration_aura,
+  "combat/rending-gale": combat_rending_gale,
+  "combat/repelling-wave": combat_repelling_wave,
   "combat/rock-projectile": combat_rock_projectile,
+  "combat/rock-thorns": combat_rock_thorns,
+  "combat/searing-flame": combat_searing_flame,
   "combat/shadow-claws": combat_shadow_claws,
   "combat/shield-block": combat_shield_block,
   "combat/shield-break": combat_shield_break,
   "combat/shockwave": combat_shockwave,
   "combat/shuriken-throw": combat_shuriken_throw,
+  "combat/sinkhole": combat_sinkhole,
+  "combat/soaring-wings": combat_soaring_wings,
   "combat/soul-drain": combat_soul_drain,
   "combat/spear-thrust": combat_spear_thrust,
   "combat/speed-aura": combat_speed_aura,
+  "combat/stone-shield": combat_stone_shield,
   "combat/strength-aura": combat_strength_aura,
   "combat/stun-stars": combat_stun_stars,
+  "combat/swift-wind": combat_swift_wind,
   "combat/sword-double-slash": combat_sword_double_slash,
   "combat/sword-slash": combat_sword_slash,
   "combat/sword-spin": combat_sword_spin,
+  "combat/thousand-petal-blaze": combat_thousand_petal_blaze,
+  "combat/thousand-wind-spikes": combat_thousand_wind_spikes,
+  "combat/thunder-arm": combat_thunder_arm,
+  "combat/thunder-burst": combat_thunder_burst,
+  "combat/thunder-judgment": combat_thunder_judgment,
+  "combat/thunder-python": combat_thunder_python,
   "combat/thunder-storm": combat_thunder_storm,
   "combat/tidal-wave": combat_tidal_wave,
   "combat/time-stop": combat_time_stop,
   "combat/tornado": combat_tornado,
   "combat/vine-snare": combat_vine_snare,
+  "combat/wall-of-light": combat_wall_of_light,
   "combat/war-cry": combat_war_cry,
+  "combat/water-curtain": combat_water_curtain,
+  "combat/water-cycle": combat_water_cycle,
+  "combat/water-dispel": combat_water_dispel,
   "combat/water-geyser": combat_water_geyser,
+  "combat/water-guard": combat_water_guard,
+  "combat/whirlpool": combat_whirlpool,
   "combat/wind-blade": combat_wind_blade,
+  "combat/wind-net": combat_wind_net,
+  "combat/yaksha-thunder": combat_yaksha_thunder,
   "skills/active/arcane-barrage": skills_active_arcane_barrage,
+  "skills/active/armor-of-light": skills_active_armor_of_light,
   "skills/active/arrow-rain": skills_active_arrow_rain,
   "skills/active/ball-lightning": skills_active_ball_lightning,
   "skills/active/black-hole": skills_active_black_hole,
   "skills/active/blade-flurry": skills_active_blade_flurry,
+  "skills/active/blazing-fist": skills_active_blazing_fist,
+  "skills/active/blinding-light": skills_active_blinding_light,
+  "skills/active/bone-burner": skills_active_bone_burner,
+  "skills/active/bone-crushing-chains": skills_active_bone_crushing_chains,
   "skills/active/bubble-trap": skills_active_bubble_trap,
+  "skills/active/chasing-lightning": skills_active_chasing_lightning,
   "skills/active/dash-strike": skills_active_dash_strike,
+  "skills/active/dazzling-flash": skills_active_dazzling_flash,
+  "skills/active/deep-freeze": skills_active_deep_freeze,
+  "skills/active/dragon-twister": skills_active_dragon_twister,
+  "skills/active/drifting-shadow": skills_active_drifting_shadow,
+  "skills/active/earth-dragon-spikes": skills_active_earth_dragon_spikes,
+  "skills/active/earth-glide": skills_active_earth_glide,
   "skills/active/earth-shield": skills_active_earth_shield,
+  "skills/active/falling-ice-coffin": skills_active_falling_ice_coffin,
   "skills/active/fire-breath": skills_active_fire_breath,
+  "skills/active/fire-fissure": skills_active_fire_fissure,
+  "skills/active/flame-burst": skills_active_flame_burst,
   "skills/active/flame-pillar": skills_active_flame_pillar,
+  "skills/active/flame-rain": skills_active_flame_rain,
+  "skills/active/flash-step": skills_active_flash_step,
+  "skills/active/frost-field": skills_active_frost_field,
+  "skills/active/frozen-seal": skills_active_frozen_seal,
+  "skills/active/great-stone-wall": skills_active_great_stone_wall,
+  "skills/active/great-wave": skills_active_great_wave,
+  "skills/active/gripping-mire": skills_active_gripping_mire,
+  "skills/active/guardian-wings": skills_active_guardian_wings,
   "skills/active/hail-storm": skills_active_hail_storm,
+  "skills/active/heaven-bolt": skills_active_heaven_bolt,
+  "skills/active/heavenly-sand": skills_active_heavenly_sand,
+  "skills/active/heavenly-water-dome": skills_active_heavenly_water_dome,
+  "skills/active/heavenly-waterfall": skills_active_heavenly_waterfall,
+  "skills/active/hellfire-meteor": skills_active_hellfire_meteor,
   "skills/active/holy-beam": skills_active_holy_beam,
+  "skills/active/holy-rampart": skills_active_holy_rampart,
+  "skills/active/holy-sanctuary": skills_active_holy_sanctuary,
+  "skills/active/holy-shield": skills_active_holy_shield,
   "skills/active/holy-swords": skills_active_holy_swords,
+  "skills/active/ice-chains": skills_active_ice_chains,
+  "skills/active/ice-coffin": skills_active_ice_coffin,
+  "skills/active/ice-shell": skills_active_ice_shell,
   "skills/active/ice-spikes": skills_active_ice_spikes,
   "skills/active/leaf-storm": skills_active_leaf_storm,
+  "skills/active/light-arrow": skills_active_light_arrow,
+  "skills/active/lightning-dance": skills_active_lightning_dance,
+  "skills/active/lightning-fury": skills_active_lightning_fury,
   "skills/active/meteor-strike": skills_active_meteor_strike,
+  "skills/active/nine-palace-fire": skills_active_nine_palace_fire,
+  "skills/active/petrify": skills_active_petrify,
   "skills/active/phoenix-strike": skills_active_phoenix_strike,
+  "skills/active/piercing-icicle": skills_active_piercing_icicle,
+  "skills/active/purifying-light": skills_active_purifying_light,
+  "skills/active/rending-gale": skills_active_rending_gale,
+  "skills/active/repelling-wave": skills_active_repelling_wave,
+  "skills/active/rock-thorns": skills_active_rock_thorns,
+  "skills/active/searing-flame": skills_active_searing_flame,
   "skills/active/shadow-claws": skills_active_shadow_claws,
   "skills/active/shuriken-throw": skills_active_shuriken_throw,
+  "skills/active/sinkhole": skills_active_sinkhole,
+  "skills/active/soaring-wings": skills_active_soaring_wings,
   "skills/active/soul-drain": skills_active_soul_drain,
+  "skills/active/stone-shield": skills_active_stone_shield,
+  "skills/active/swift-wind": skills_active_swift_wind,
+  "skills/active/thousand-petal-blaze": skills_active_thousand_petal_blaze,
+  "skills/active/thousand-wind-spikes": skills_active_thousand_wind_spikes,
+  "skills/active/thunder-arm": skills_active_thunder_arm,
+  "skills/active/thunder-burst": skills_active_thunder_burst,
+  "skills/active/thunder-judgment": skills_active_thunder_judgment,
+  "skills/active/thunder-python": skills_active_thunder_python,
   "skills/active/thunder-storm": skills_active_thunder_storm,
   "skills/active/tidal-wave": skills_active_tidal_wave,
   "skills/active/time-stop": skills_active_time_stop,
   "skills/active/tornado": skills_active_tornado,
   "skills/active/vine-snare": skills_active_vine_snare,
+  "skills/active/wall-of-light": skills_active_wall_of_light,
   "skills/active/war-cry": skills_active_war_cry,
+  "skills/active/water-curtain": skills_active_water_curtain,
+  "skills/active/water-cycle": skills_active_water_cycle,
+  "skills/active/water-dispel": skills_active_water_dispel,
   "skills/active/water-geyser": skills_active_water_geyser,
+  "skills/active/water-guard": skills_active_water_guard,
+  "skills/active/whirlpool": skills_active_whirlpool,
   "skills/active/wind-blade": skills_active_wind_blade,
+  "skills/active/wind-net": skills_active_wind_net,
+  "skills/active/yaksha-thunder": skills_active_yaksha_thunder,
   "skills/combat/archery": skills_combat_archery,
   "skills/combat/attack-speed": skills_combat_attack_speed,
   "skills/combat/critical-strike": skills_combat_critical_strike,
