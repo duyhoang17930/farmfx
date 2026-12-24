@@ -1266,6 +1266,7 @@ import * as combat_axe_cleave from "./combat/axe-cleave.js";
 import * as combat_ball_lightning from "./combat/ball-lightning.js";
 import * as combat_beast_tide from "./combat/beast-tide.js";
 import * as combat_beast_tombs from "./combat/beast-tombs.js";
+import * as combat_bent_trajectory from "./combat/bent-trajectory.js";
 import * as combat_bewitching_song from "./combat/bewitching-song.js";
 import * as combat_binding_vines from "./combat/binding-vines.js";
 import * as combat_black_hole from "./combat/black-hole.js";
@@ -1285,6 +1286,11 @@ import * as combat_bubble_trap from "./combat/bubble-trap.js";
 import * as combat_burning from "./combat/burning.js";
 import * as combat_calming_ripple from "./combat/calming-ripple.js";
 import * as combat_chain_lightning from "./combat/chain-lightning.js";
+import * as combat_chaos_cleave from "./combat/chaos-cleave.js";
+import * as combat_chaos_gate from "./combat/chaos-gate.js";
+import * as combat_chaos_rift from "./combat/chaos-rift.js";
+import * as combat_chaos_twist from "./combat/chaos-twist.js";
+import * as combat_chaos_vortex from "./combat/chaos-vortex.js";
 import * as combat_chasing_lightning from "./combat/chasing-lightning.js";
 import * as combat_chilling_curse from "./combat/chilling-curse.js";
 import * as combat_contract_summoning from "./combat/contract-summoning.js";
@@ -1311,6 +1317,7 @@ import * as combat_echo_sounding from "./combat/echo-sounding.js";
 import * as combat_enemy_death from "./combat/enemy-death.js";
 import * as combat_enemy_hit from "./combat/enemy-hit.js";
 import * as combat_eternal_dream from "./combat/eternal-dream.js";
+import * as combat_eye_of_imitation from "./combat/eye-of-imitation.js";
 import * as combat_falling_ice_coffin from "./combat/falling-ice-coffin.js";
 import * as combat_far_reaching_curse from "./combat/far-reaching-curse.js";
 import * as combat_fearless from "./combat/fearless.js";
@@ -1365,6 +1372,7 @@ import * as combat_ice_explosion from "./combat/ice-explosion.js";
 import * as combat_ice_shard from "./combat/ice-shard.js";
 import * as combat_ice_shell from "./combat/ice-shell.js";
 import * as combat_ice_spikes from "./combat/ice-spikes.js";
+import * as combat_imprint_seal from "./combat/imprint-seal.js";
 import * as combat_instant_shift from "./combat/instant-shift.js";
 import * as combat_invulnerability from "./combat/invulnerability.js";
 import * as combat_jamming_wave from "./combat/jamming-wave.js";
@@ -1473,6 +1481,7 @@ import * as combat_time_stop from "./combat/time-stop.js";
 import * as combat_tornado from "./combat/tornado.js";
 import * as combat_toxic_breath from "./combat/toxic-breath.js";
 import * as combat_toxin_detonation from "./combat/toxin-detonation.js";
+import * as combat_traceless_blade from "./combat/traceless-blade.js";
 import * as combat_twin_shadow_nails from "./combat/twin-shadow-nails.js";
 import * as combat_umbral_field from "./combat/umbral-field.js";
 import * as combat_undead_assassin from "./combat/undead-assassin.js";
@@ -1512,6 +1521,7 @@ import * as skills_active_arrow_rain from "./skills/active/arrow-rain.js";
 import * as skills_active_ball_lightning from "./skills/active/ball-lightning.js";
 import * as skills_active_beast_tide from "./skills/active/beast-tide.js";
 import * as skills_active_beast_tombs from "./skills/active/beast-tombs.js";
+import * as skills_active_bent_trajectory from "./skills/active/bent-trajectory.js";
 import * as skills_active_bewitching_song from "./skills/active/bewitching-song.js";
 import * as skills_active_binding_vines from "./skills/active/binding-vines.js";
 import * as skills_active_black_hole from "./skills/active/black-hole.js";
@@ -1526,6 +1536,11 @@ import * as skills_active_bone_construct from "./skills/active/bone-construct.js
 import * as skills_active_bone_crushing_chains from "./skills/active/bone-crushing-chains.js";
 import * as skills_active_bubble_trap from "./skills/active/bubble-trap.js";
 import * as skills_active_calming_ripple from "./skills/active/calming-ripple.js";
+import * as skills_active_chaos_cleave from "./skills/active/chaos-cleave.js";
+import * as skills_active_chaos_gate from "./skills/active/chaos-gate.js";
+import * as skills_active_chaos_rift from "./skills/active/chaos-rift.js";
+import * as skills_active_chaos_twist from "./skills/active/chaos-twist.js";
+import * as skills_active_chaos_vortex from "./skills/active/chaos-vortex.js";
 import * as skills_active_chasing_lightning from "./skills/active/chasing-lightning.js";
 import * as skills_active_chilling_curse from "./skills/active/chilling-curse.js";
 import * as skills_active_contract_summoning from "./skills/active/contract-summoning.js";
@@ -1547,6 +1562,7 @@ import * as skills_active_earth_glide from "./skills/active/earth-glide.js";
 import * as skills_active_earth_shield from "./skills/active/earth-shield.js";
 import * as skills_active_echo_sounding from "./skills/active/echo-sounding.js";
 import * as skills_active_eternal_dream from "./skills/active/eternal-dream.js";
+import * as skills_active_eye_of_imitation from "./skills/active/eye-of-imitation.js";
 import * as skills_active_falling_ice_coffin from "./skills/active/falling-ice-coffin.js";
 import * as skills_active_far_reaching_curse from "./skills/active/far-reaching-curse.js";
 import * as skills_active_fearless from "./skills/active/fearless.js";
@@ -1588,6 +1604,7 @@ import * as skills_active_ice_chains from "./skills/active/ice-chains.js";
 import * as skills_active_ice_coffin from "./skills/active/ice-coffin.js";
 import * as skills_active_ice_shell from "./skills/active/ice-shell.js";
 import * as skills_active_ice_spikes from "./skills/active/ice-spikes.js";
+import * as skills_active_imprint_seal from "./skills/active/imprint-seal.js";
 import * as skills_active_instant_shift from "./skills/active/instant-shift.js";
 import * as skills_active_jamming_wave from "./skills/active/jamming-wave.js";
 import * as skills_active_leaf_storm from "./skills/active/leaf-storm.js";
@@ -1671,6 +1688,7 @@ import * as skills_active_time_stop from "./skills/active/time-stop.js";
 import * as skills_active_tornado from "./skills/active/tornado.js";
 import * as skills_active_toxic_breath from "./skills/active/toxic-breath.js";
 import * as skills_active_toxin_detonation from "./skills/active/toxin-detonation.js";
+import * as skills_active_traceless_blade from "./skills/active/traceless-blade.js";
 import * as skills_active_twin_shadow_nails from "./skills/active/twin-shadow-nails.js";
 import * as skills_active_umbral_field from "./skills/active/umbral-field.js";
 import * as skills_active_undead_assassin from "./skills/active/undead-assassin.js";
@@ -3131,6 +3149,7 @@ export const effects = {
   "combat/ball-lightning": combat_ball_lightning,
   "combat/beast-tide": combat_beast_tide,
   "combat/beast-tombs": combat_beast_tombs,
+  "combat/bent-trajectory": combat_bent_trajectory,
   "combat/bewitching-song": combat_bewitching_song,
   "combat/binding-vines": combat_binding_vines,
   "combat/black-hole": combat_black_hole,
@@ -3150,6 +3169,11 @@ export const effects = {
   "combat/burning": combat_burning,
   "combat/calming-ripple": combat_calming_ripple,
   "combat/chain-lightning": combat_chain_lightning,
+  "combat/chaos-cleave": combat_chaos_cleave,
+  "combat/chaos-gate": combat_chaos_gate,
+  "combat/chaos-rift": combat_chaos_rift,
+  "combat/chaos-twist": combat_chaos_twist,
+  "combat/chaos-vortex": combat_chaos_vortex,
   "combat/chasing-lightning": combat_chasing_lightning,
   "combat/chilling-curse": combat_chilling_curse,
   "combat/contract-summoning": combat_contract_summoning,
@@ -3176,6 +3200,7 @@ export const effects = {
   "combat/enemy-death": combat_enemy_death,
   "combat/enemy-hit": combat_enemy_hit,
   "combat/eternal-dream": combat_eternal_dream,
+  "combat/eye-of-imitation": combat_eye_of_imitation,
   "combat/falling-ice-coffin": combat_falling_ice_coffin,
   "combat/far-reaching-curse": combat_far_reaching_curse,
   "combat/fearless": combat_fearless,
@@ -3230,6 +3255,7 @@ export const effects = {
   "combat/ice-shard": combat_ice_shard,
   "combat/ice-shell": combat_ice_shell,
   "combat/ice-spikes": combat_ice_spikes,
+  "combat/imprint-seal": combat_imprint_seal,
   "combat/instant-shift": combat_instant_shift,
   "combat/invulnerability": combat_invulnerability,
   "combat/jamming-wave": combat_jamming_wave,
@@ -3338,6 +3364,7 @@ export const effects = {
   "combat/tornado": combat_tornado,
   "combat/toxic-breath": combat_toxic_breath,
   "combat/toxin-detonation": combat_toxin_detonation,
+  "combat/traceless-blade": combat_traceless_blade,
   "combat/twin-shadow-nails": combat_twin_shadow_nails,
   "combat/umbral-field": combat_umbral_field,
   "combat/undead-assassin": combat_undead_assassin,
@@ -3377,6 +3404,7 @@ export const effects = {
   "skills/active/ball-lightning": skills_active_ball_lightning,
   "skills/active/beast-tide": skills_active_beast_tide,
   "skills/active/beast-tombs": skills_active_beast_tombs,
+  "skills/active/bent-trajectory": skills_active_bent_trajectory,
   "skills/active/bewitching-song": skills_active_bewitching_song,
   "skills/active/binding-vines": skills_active_binding_vines,
   "skills/active/black-hole": skills_active_black_hole,
@@ -3391,6 +3419,11 @@ export const effects = {
   "skills/active/bone-crushing-chains": skills_active_bone_crushing_chains,
   "skills/active/bubble-trap": skills_active_bubble_trap,
   "skills/active/calming-ripple": skills_active_calming_ripple,
+  "skills/active/chaos-cleave": skills_active_chaos_cleave,
+  "skills/active/chaos-gate": skills_active_chaos_gate,
+  "skills/active/chaos-rift": skills_active_chaos_rift,
+  "skills/active/chaos-twist": skills_active_chaos_twist,
+  "skills/active/chaos-vortex": skills_active_chaos_vortex,
   "skills/active/chasing-lightning": skills_active_chasing_lightning,
   "skills/active/chilling-curse": skills_active_chilling_curse,
   "skills/active/contract-summoning": skills_active_contract_summoning,
@@ -3412,6 +3445,7 @@ export const effects = {
   "skills/active/earth-shield": skills_active_earth_shield,
   "skills/active/echo-sounding": skills_active_echo_sounding,
   "skills/active/eternal-dream": skills_active_eternal_dream,
+  "skills/active/eye-of-imitation": skills_active_eye_of_imitation,
   "skills/active/falling-ice-coffin": skills_active_falling_ice_coffin,
   "skills/active/far-reaching-curse": skills_active_far_reaching_curse,
   "skills/active/fearless": skills_active_fearless,
@@ -3453,6 +3487,7 @@ export const effects = {
   "skills/active/ice-coffin": skills_active_ice_coffin,
   "skills/active/ice-shell": skills_active_ice_shell,
   "skills/active/ice-spikes": skills_active_ice_spikes,
+  "skills/active/imprint-seal": skills_active_imprint_seal,
   "skills/active/instant-shift": skills_active_instant_shift,
   "skills/active/jamming-wave": skills_active_jamming_wave,
   "skills/active/leaf-storm": skills_active_leaf_storm,
@@ -3536,6 +3571,7 @@ export const effects = {
   "skills/active/tornado": skills_active_tornado,
   "skills/active/toxic-breath": skills_active_toxic_breath,
   "skills/active/toxin-detonation": skills_active_toxin_detonation,
+  "skills/active/traceless-blade": skills_active_traceless_blade,
   "skills/active/twin-shadow-nails": skills_active_twin_shadow_nails,
   "skills/active/umbral-field": skills_active_umbral_field,
   "skills/active/undead-assassin": skills_active_undead_assassin,

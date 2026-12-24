@@ -20,6 +20,7 @@ import { POISON } from "./spells/poison.js";
 import { SUMMON } from "./spells/summon.js";
 import { SPACE } from "./spells/space.js";
 import { SOUND } from "./spells/sound.js";
+import { CHAOS } from "./spells/chaos.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -97,6 +98,10 @@ export const SCHOOLS = [
     ["Killing Music", [["Sonic String", "Sát Nhạc - Huyền"], ["Sonic Blast", "Sát Nhạc - Bạo"]]],
     ["Sound String", [["Piercing Note", "Âm Huyền - Sát"], ["Jamming Wave", "Âm Huyền - Nhiễu"], ["Echo Sounding", "Âm Huyền - Thám"], ["Sound Bow", "Âm Sát - Cung"]]],
     ["Song of Souls", [["Severing Requiem", "Hồn Khúc - Đoạn Táng Khúc"], ["Bewitching Song", "Hồn Khúc - Lộng Hồn Khúc"], ["Soothing Song", "Hồn Khúc - An Hồn Khúc"]]]]],
+  ["chaos", "chaos", CHAOS, [
+    ["Change of Order", [["Bent Trajectory", "Thứ Tự Chi Biến - Quỹ Thiết"], ["Traceless Blade", "Vô Ngân Nhận"], ["Imprint Seal", "Thác Ấn Chi Chương"]]],
+    ["Chaos", [["Chaos Vortex", "Hỗn Độn Tuyền Qua"], ["Chaos Twist", "Hỗn Độn Nữu Chuyển"], ["Chaos Cleave", "Hỗn Độn Liệt Trảm"], ["Eye of Imitation", "Thác Ấn Chi Nhãn"]]],
+    ["Broken Order", [["Chaos Gate", "Hỗn Độn Chi Môn"], ["Chaos Rift", "Hỗn Độn Liệt Ngân"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */

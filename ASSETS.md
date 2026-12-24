@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1861 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1879 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (249)
+## Combat (258)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1392,6 +1392,7 @@
 | ball lightning | [`combat/ball-lightning`](src/fx/combat/ball-lightning.js) | — |
 | beast tide | [`combat/beast-tide`](src/fx/combat/beast-tide.js) | — |
 | beast tombs | [`combat/beast-tombs`](src/fx/combat/beast-tombs.js) | — |
+| bent trajectory | [`combat/bent-trajectory`](src/fx/combat/bent-trajectory.js) | — |
 | bewitching song | [`combat/bewitching-song`](src/fx/combat/bewitching-song.js) | — |
 | binding vines | [`combat/binding-vines`](src/fx/combat/binding-vines.js) | — |
 | black hole | [`combat/black-hole`](src/fx/combat/black-hole.js) | — |
@@ -1411,6 +1412,11 @@
 | burning | [`combat/burning`](src/fx/combat/burning.js) | — |
 | calming ripple | [`combat/calming-ripple`](src/fx/combat/calming-ripple.js) | — |
 | chain lightning | [`combat/chain-lightning`](src/fx/combat/chain-lightning.js) | — |
+| chaos cleave | [`combat/chaos-cleave`](src/fx/combat/chaos-cleave.js) | — |
+| chaos gate | [`combat/chaos-gate`](src/fx/combat/chaos-gate.js) | — |
+| chaos rift | [`combat/chaos-rift`](src/fx/combat/chaos-rift.js) | — |
+| chaos twist | [`combat/chaos-twist`](src/fx/combat/chaos-twist.js) | — |
+| chaos vortex | [`combat/chaos-vortex`](src/fx/combat/chaos-vortex.js) | — |
 | chasing lightning | [`combat/chasing-lightning`](src/fx/combat/chasing-lightning.js) | — |
 | chilling curse | [`combat/chilling-curse`](src/fx/combat/chilling-curse.js) | — |
 | contract summoning | [`combat/contract-summoning`](src/fx/combat/contract-summoning.js) | — |
@@ -1437,6 +1443,7 @@
 | enemy death | [`combat/enemy-death`](src/fx/combat/enemy-death.js) | — |
 | enemy hit | [`combat/enemy-hit`](src/fx/combat/enemy-hit.js) | — |
 | eternal dream | [`combat/eternal-dream`](src/fx/combat/eternal-dream.js) | — |
+| eye of imitation | [`combat/eye-of-imitation`](src/fx/combat/eye-of-imitation.js) | — |
 | falling ice coffin | [`combat/falling-ice-coffin`](src/fx/combat/falling-ice-coffin.js) | — |
 | far reaching curse | [`combat/far-reaching-curse`](src/fx/combat/far-reaching-curse.js) | — |
 | fearless | [`combat/fearless`](src/fx/combat/fearless.js) | — |
@@ -1491,6 +1498,7 @@
 | ice shard | [`combat/ice-shard`](src/fx/combat/ice-shard.js) | — |
 | ice shell | [`combat/ice-shell`](src/fx/combat/ice-shell.js) | — |
 | ice spikes | [`combat/ice-spikes`](src/fx/combat/ice-spikes.js) | — |
+| imprint seal | [`combat/imprint-seal`](src/fx/combat/imprint-seal.js) | — |
 | instant shift | [`combat/instant-shift`](src/fx/combat/instant-shift.js) | — |
 | invulnerability | [`combat/invulnerability`](src/fx/combat/invulnerability.js) | — |
 | jamming wave | [`combat/jamming-wave`](src/fx/combat/jamming-wave.js) | — |
@@ -1599,6 +1607,7 @@
 | tornado | [`combat/tornado`](src/fx/combat/tornado.js) | — |
 | toxic breath | [`combat/toxic-breath`](src/fx/combat/toxic-breath.js) | — |
 | toxin detonation | [`combat/toxin-detonation`](src/fx/combat/toxin-detonation.js) | — |
+| traceless blade | [`combat/traceless-blade`](src/fx/combat/traceless-blade.js) | — |
 | twin shadow nails | [`combat/twin-shadow-nails`](src/fx/combat/twin-shadow-nails.js) | — |
 | umbral field | [`combat/umbral-field`](src/fx/combat/umbral-field.js) | — |
 | undead assassin | [`combat/undead-assassin`](src/fx/combat/undead-assassin.js) | — |
@@ -1631,7 +1640,7 @@
 | wounding curse | [`combat/wounding-curse`](src/fx/combat/wounding-curse.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (246)
+## Skills (255)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1643,6 +1652,7 @@
 | ball lightning | [`skills/active/ball-lightning`](src/fx/skills/active/ball-lightning.js) | — |
 | beast tide | [`skills/active/beast-tide`](src/fx/skills/active/beast-tide.js) | — |
 | beast tombs | [`skills/active/beast-tombs`](src/fx/skills/active/beast-tombs.js) | — |
+| bent trajectory | [`skills/active/bent-trajectory`](src/fx/skills/active/bent-trajectory.js) | — |
 | bewitching song | [`skills/active/bewitching-song`](src/fx/skills/active/bewitching-song.js) | — |
 | binding vines | [`skills/active/binding-vines`](src/fx/skills/active/binding-vines.js) | — |
 | black hole | [`skills/active/black-hole`](src/fx/skills/active/black-hole.js) | — |
@@ -1657,6 +1667,11 @@
 | bone crushing chains | [`skills/active/bone-crushing-chains`](src/fx/skills/active/bone-crushing-chains.js) | — |
 | bubble trap | [`skills/active/bubble-trap`](src/fx/skills/active/bubble-trap.js) | — |
 | calming ripple | [`skills/active/calming-ripple`](src/fx/skills/active/calming-ripple.js) | — |
+| chaos cleave | [`skills/active/chaos-cleave`](src/fx/skills/active/chaos-cleave.js) | — |
+| chaos gate | [`skills/active/chaos-gate`](src/fx/skills/active/chaos-gate.js) | — |
+| chaos rift | [`skills/active/chaos-rift`](src/fx/skills/active/chaos-rift.js) | — |
+| chaos twist | [`skills/active/chaos-twist`](src/fx/skills/active/chaos-twist.js) | — |
+| chaos vortex | [`skills/active/chaos-vortex`](src/fx/skills/active/chaos-vortex.js) | — |
 | chasing lightning | [`skills/active/chasing-lightning`](src/fx/skills/active/chasing-lightning.js) | — |
 | chilling curse | [`skills/active/chilling-curse`](src/fx/skills/active/chilling-curse.js) | — |
 | contract summoning | [`skills/active/contract-summoning`](src/fx/skills/active/contract-summoning.js) | — |
@@ -1678,6 +1693,7 @@
 | earth shield | [`skills/active/earth-shield`](src/fx/skills/active/earth-shield.js) | — |
 | echo sounding | [`skills/active/echo-sounding`](src/fx/skills/active/echo-sounding.js) | — |
 | eternal dream | [`skills/active/eternal-dream`](src/fx/skills/active/eternal-dream.js) | — |
+| eye of imitation | [`skills/active/eye-of-imitation`](src/fx/skills/active/eye-of-imitation.js) | — |
 | falling ice coffin | [`skills/active/falling-ice-coffin`](src/fx/skills/active/falling-ice-coffin.js) | — |
 | far reaching curse | [`skills/active/far-reaching-curse`](src/fx/skills/active/far-reaching-curse.js) | — |
 | fearless | [`skills/active/fearless`](src/fx/skills/active/fearless.js) | — |
@@ -1719,6 +1735,7 @@
 | ice coffin | [`skills/active/ice-coffin`](src/fx/skills/active/ice-coffin.js) | — |
 | ice shell | [`skills/active/ice-shell`](src/fx/skills/active/ice-shell.js) | — |
 | ice spikes | [`skills/active/ice-spikes`](src/fx/skills/active/ice-spikes.js) | — |
+| imprint seal | [`skills/active/imprint-seal`](src/fx/skills/active/imprint-seal.js) | — |
 | instant shift | [`skills/active/instant-shift`](src/fx/skills/active/instant-shift.js) | — |
 | jamming wave | [`skills/active/jamming-wave`](src/fx/skills/active/jamming-wave.js) | — |
 | leaf storm | [`skills/active/leaf-storm`](src/fx/skills/active/leaf-storm.js) | — |
@@ -1802,6 +1819,7 @@
 | tornado | [`skills/active/tornado`](src/fx/skills/active/tornado.js) | — |
 | toxic breath | [`skills/active/toxic-breath`](src/fx/skills/active/toxic-breath.js) | — |
 | toxin detonation | [`skills/active/toxin-detonation`](src/fx/skills/active/toxin-detonation.js) | — |
+| traceless blade | [`skills/active/traceless-blade`](src/fx/skills/active/traceless-blade.js) | — |
 | twin shadow nails | [`skills/active/twin-shadow-nails`](src/fx/skills/active/twin-shadow-nails.js) | — |
 | umbral field | [`skills/active/umbral-field`](src/fx/skills/active/umbral-field.js) | — |
 | undead assassin | [`skills/active/undead-assassin`](src/fx/skills/active/undead-assassin.js) | — |
