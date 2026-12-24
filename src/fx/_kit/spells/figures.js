@@ -1,23 +1,13 @@
 // Things that turn up in many spells: skulls, wraiths, great hands, vines, beasts, dragons, portals, rifts, medals,
 // notes, wavering rings, wire boxes. Each is drawn at scale s for a hero 30 px tall and faces right; the rig passes a
 // mirrored painter for the other side.
+export { beast, BONE, dead, drake, drakeMouth, skull, spider, wraith } from "./creatures.js";
 import { abs, ball, cloud, cos, ease, floor, INK, lerp, max, min, noise2, petal, PI, ramp, rand, round, shape, sin, soft, TAU, tube, veil, WHITE } from "./kit.js";
 
-export const BONE = ramp(["#4a3a4a", "#937f7c", "#cbb99c", "#efe2bd", "#fffbe6"]), WOOD = ramp(["#2e1f26", "#5a3a30", "#86583c", "#b48350", "#e0b878"]), LEAF = ramp(["#1f3d2c", "#357039", "#5da53f", "#a5d84f", "#f0ffa0"]), GOLD = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]);
+export const WOOD = ramp(["#2e1f26", "#5a3a30", "#86583c", "#b48350", "#e0b878"]), LEAF = ramp(["#1f3d2c", "#357039", "#5da53f", "#a5d84f", "#f0ffa0"]), GOLD = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]);
 /** The same painter seen in a mirror at x = 0. */
 export const turned = (p, on, fn) => { if (!on) return fn(p); const f = p.fx; p.fx = -f; fn(p); p.fx = f; };
 
-export function skull(p, x, y, s, C, jaw = 0, glow = 0) {
-  const P = (L) => L.map(([a, b]) => [x + a * s, y + b * s]); if (jaw > 0.15) shape(p, P([[-5.6, 1], [5.6, 1], [4.6, 6 + jaw * 4], [-4.6, 6 + jaw * 4]]), C[0], C[0]); for (const e of [-1, 1]) p.beam(x + e * 5.2 * s, y + s, x + e * 4.3 * s, y + (6 + jaw * 4) * s, max(1, 1.5 * s), C[2]); shape(p, P([[-5, 4.6 + jaw * 4], [5, 4.6 + jaw * 4], [3.6, 8.6 + jaw * 4], [-3.6, 8.6 + jaw * 4]]), (a) => (a < x ? C[3] : C[2]), C[0]);
-  shape(p, soft(P([[-8, -3], [-5, -9], [5, -9], [8, -3], [6.6, 3], [4.4, 3.6], [4, 6], [-4, 6], [-4.4, 3.6], [-6.6, 3]]), 1), (a, b) => { const q = (a - x) * 0.6 + b - y; return q < -5 * s ? C[4] : q < 2.4 * s ? C[3] : C[2]; }, C[0]);
-  for (const e of [-1, 1]) { p.ellipse(x + e * 3.3 * s, y - 0.8 * s, 2.3 * s, 2.5 * s, C[0]); if (glow) p.circle(x + e * 3.1 * s, y - 0.6 * s, max(1, 1.1 * s), glow); } p.tri(x - 1.1 * s, y + 3 * s, x + 1.1 * s, y + 3 * s, x, y + 1 * s, C[0]); for (let i = -1; i <= 1; i++) p.line(x + i * 2 * s, y + 4.2 * s, x + i * 2 * s, y + 5.4 * s, C[1]);
-}
-/** A ghost: hooded head, hollow eyes, a body that streams away behind it. ph runs its waver; dir is where it came from. */
-export function wraith(p, x, y, s, C, ph, { dx = -1, dy = 0.4, arms = true, eyes = INK, tail = 26 } = {}) {
-  if (s < 0.15) return; const w = (u) => 2.6 * s * sin(u * 7 - ph * TAU) * u, B = []; for (let i = 0; i <= 7; i++) { const u = i / 7; B.push([x + dx * tail * s * u + dy * w(u), y + dy * tail * s * u + w(u) * abs(dx) + 1.5 * s]); }
-  tube(p, B, (v) => (5.4 * (1 - v) ** 0.8 + 0.4) * s, C, { tone: 2, band: (d, l, v) => (v > 0.45 && sin(d * 0.9 + l * 3) > 0.75 ? C[1] : 0) }); if (arms) for (const e of [-1, 1]) tube(p, soft([[x + dx * 4 * s, y + 4 * s], [x + (e * 5 - dx * 1) * s, y + (7 + e) * s], [x + (e * 6 - dx * 4) * s, y + (5 + e * 2) * s]], 1, false), (v) => (1.8 - v) * s, C, { tone: 3 });
-  ball(p, x, y, 5.6 * s, 5.8 * s, C, { bias: 0.25 }); const q = dx < -0.3 ? 1 : dx > 0.3 ? -1 : 0; for (const e of [-1, 1]) p.ellipse(x + (e * 2.1 + q) * s, y - 0.6 * s, max(0.8, 1.2 * s), max(1, 1.7 * s), eyes); p.ellipse(x + q * s, y + 2.9 * s, max(0.7, 1 * s), max(0.7, 1.3 * s), eyes);
-}
 /** A great hand growing from the wrist at (x, y), pointing along a (0 is up); grip 0 open .. 1 fist. */
 export function hand(p, x, y, s, C, { a = 0, grip = 0, arm = 14, tone = 2, ink = C[0], claw = 0, side = 1 } = {}) {
   const at = (m, n) => [x + (side * m * cos(a) - n * sin(a)) * s, y + (side * m * sin(a) + n * cos(a)) * s]; if (arm) tube(p, [at(0, arm), at(0, 0)], (v) => (6 - 1.4 * v) * s, C, { tone, ink });
@@ -34,19 +24,6 @@ export function vine(p, f, k, w, C = LEAF, { thorns = 0, leaves = 0, bloom = 0, 
 }
 export const PINK = ramp(["#6a2450", "#b84078", "#f078a0", "#ffb8c0", "#fff4e8"]);
 export function flower(p, x, y, r, C, turn = 0, n = 5, heart = GOLD) { if (r < 1) return p.px(x, y, C[3]); for (let i = 0; i < n; i++) petal(p, x, y, turn + i * TAU / n, r * 1.3, r * 0.5, C, 3); p.circle(x, y, max(1, r * 0.36), heart[3]); }
-/** A beast in a gallop, about 34 px long at s = 1. ph is its stride. */
-export function beast(p, x, y, s, C, ph, { eye = WHITE, mane = false } = {}) {
-  const b = 1.6 * sin(ph * TAU) * s, at = (m, n) => [x + m * s, y + n * s - b], leg = (hx, hy, o, back, t) => { const q = sin((ph + o) * TAU), r = cos((ph + o) * TAU); tube(p, soft([at(hx, hy), at(hx + (back ? -3 : 2) + q * 3, hy + 6), at(hx + q * 8, hy + 12 - max(0, r) * 4)], 1, false), (v) => (2.6 - 1.3 * v) * s, C, { tone: t }); };
-  leg(-9, -12, 0.5, true, 1); leg(8, -12, 0.62, false, 1); tube(p, soft([at(-12, -14), at(-19, -17), at(-25, -13 + 3 * sin(ph * TAU + 1))], 1, false), (v) => (2.4 - 1.6 * v) * s, C); tube(p, soft([at(-11, -13), at(0, -13), at(10, -15)], 1, false), (v) => (4.6 + 1.6 * v) * s, C); tube(p, [at(10, -16), at(16, -21)], (v) => (5 - v) * s, C, { tone: 2 });
-  if (mane) for (let i = 0; i < 4; i++) { const [m, n] = at(4 + i * 3.4, -19 - i * 1.6); p.poly([[m, n + 3 * s], [m + 3 * s, n + 2 * s], [m - 4 * s, n - 4 * s]], C[4]); } shape(p, [at(12, -23), at(11.4, -30), at(15.6, -26.4), at(20, -25), at(22.4, -22.4), at(28.4, -21.4), at(29, -18.8), at(27, -17.4), at(20, -15.6), at(13, -16)], (X, Y) => (Y < y - 22 * s - b ? C[4] : C[3]), C[0]); p.line(...at(22, -18), ...at(27, -18.6), C[0]); const e = at(18.4, -23); p.rect(round(e[0]), round(e[1]), max(1, round(1.8 * s)), max(1, round(1.4 * s)), eye);
-  leg(-10, -11, 0, true, 2); leg(9, -11, 0.12, false, 3);
-}
-/** A dragon on the wing, about 60 px long at s = 1. ph is its wingbeat. */
-export function drake(p, x, y, s, C, ph, { eye = GOLD[4] } = {}) {
-  const f = sin(ph * TAU), at = (m, n) => [x + m * s, y + n * s - f * 1.6 * s], wing = (dx, t, k) => { const u = -20 * f * k - 6, W = [at(6 + dx, -3), at(2 + dx, u * 0.8 - 4), at(-6 + dx, u * 1.25 - 5), at(-24 + dx, u * 0.9 + 3), at(-17 + dx, u * 0.45 + 3), at(-15 + dx, u * 0.3 + 7), at(-8 + dx, u * 0.15 + 5), at(-5 + dx, 2)]; shape(p, W, (X, Y) => ((X - x) * 0.4 + (Y - y) < -7 * s ? C[t + 1] : C[t]), C[0]); p.line(...W[1], ...W[4], C[max(0, t - 1)]); p.line(...W[1], ...W[6], C[max(0, t - 1)]); p.polyline(W.slice(0, 4), C[min(4, t + 2)]); };
-  wing(5, 1, 0.9); tube(p, soft([at(-6, 1), at(-18, 4), at(-30, 1 + 2 * f), at(-38, 5 + 3 * f)], 1, false), (v) => (4 - 3.4 * v) * s, C); shape(p, [at(-37, 4 + 3 * f), at(-43, 0 + 3 * f), at(-45, 7 + 3 * f), at(-40, 8 + 3 * f)], C[3], C[0]); tube(p, soft([at(-8, 1), at(2, 2), at(11, -2), at(19, -8)], 1, false), (v) => (5.6 - 2.6 * v) * s, C); for (const m of [-2, 5]) tube(p, [at(m, 5), at(m - 3, 10)], 1.3 * s, C, { tone: 1 });
-  shape(p, [at(16, -12), at(9, -18), at(18, -15), at(24, -13), at(32, -9), at(31, -6), at(22, -5), at(17, -6)], (X, Y) => (Y < y - 10 * s ? C[4] : C[3]), C[0]); const e = at(21.6, -11); p.rect(round(e[0]), round(e[1]), max(1, round(1.6 * s)), max(1, round(1.4 * s)), eye); wing(0, 2, 1);
-}
 /** An upright gate: a bright turning rim round a dark throat. */
 export function portal(p, x, y, rx, ry, C, t, { arms = 3, deep = C[0], stars = true, spin = 1 } = {}) {
   if (rx < 2) return; p.each(x - rx - 2, y - ry - 2, x + rx + 2, y + ry + 2, (X, Y, sx, sy) => { const u = (X - x) / rx, v = (Y - y) / ry, d = Math.sqrt(u * u + v * v), a = Math.atan2(v, u), e = 1 + 0.05 * sin(a * 7 + t * TAU * 2 * spin); if (d > e) return; if (d > e - 0.09) return p.put(sx, sy, C[4]); if (d > e - 0.2) return p.put(sx, sy, C[3]); const s = sin(arms * a + 9 * d - t * TAU * 3 * spin); if (d > 0.62) return p.put(sx, sy, s > 0.2 ? C[2] : C[1]); if (s > 0.72 && d > 0.25) return p.put(sx, sy, C[1]); p.put(sx, sy, stars && rand(floor(X), floor(Y), 9) > 0.975 ? C[4] : deep); }); p.glow(x, y, max(rx, ry) * 1.4, C[2], 0.35);

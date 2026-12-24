@@ -54,8 +54,13 @@ export function sigil(p, x, y, r, C, turn, k = 1, n = 6, skip = 2) {
   p.glow(x, y, r * 0.9, C[2], 0.22 * k);
 }
 /** The shape of a person about the hero's size, feet at (0, 0): for frost, stone and after-images. */
-export const person = (x, y) => (x / 6.6) ** 2 + ((y + 24) / 6.4) ** 2 < 1 || (abs(x) < 7.4 && y > -18.5 && y < -9 && abs(x) < 7.4 - max(0, -16 - y)) || (abs(x) < 5 && y >= -10 && y < 0 && (abs(x) > 0.7 || y < -6));
-export function ghost(p, x, y, fn) { p.each(x - 8, y - 32, x + 8, y + 1, (X, Y, sx, sy) => { if (!person(X - x, Y - y)) return; const q = fn(X - x, Y - y); if (q) q[1] >= 6 ? p.put(sx, sy, q[0]) : p.blendPx(sx, sy, q[0], q[1] / 6); }); }
+const MAN = (() => {
+  const seg2 = (x, y, a, b, c, d, r) => { const u = max(0, min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2))); return hypot(x - a - (c - a) * u, y - b - (d - b) * u) < r; }, m = new Uint8Array(22 * 36);
+  for (let j = 0; j < 36; j++) for (let i = 0; i < 22; i++) { const x = i - 10.5, y = j - 34.5, a = abs(x); m[j * 22 + i] = +((x / 6.5) ** 2 + ((y + 24) / 6) ** 2 < 1 || within([[-7, -24], [-7.6, -29], [-4, -30.6], [-3, -33], [0, -31], [4, -32.6], [4.4, -30], [7.6, -28.6], [6.6, -23]], x, y) || (y > -19 && y < -9 && a < 4.4 + (y > -11.4 ? (y + 11.4) * 0.5 : 0)) || [-1, 1].some((e) => seg2(x, y, e * 4.6, -16.4, e * 7.4, -12, 1.9) || seg2(x, y, e * 7.4, -12, e * 7.2, -8.2, 1.6) || seg2(x, y, e * 2.7, -9, e * 3, -2, 1.9) || seg2(x, y, e * 3, -1, e * 4.6, -0.9, 1.2))); }
+  return m;
+})();
+export const person = (x, y) => { const i = floor(x + 11), j = floor(y + 35); return i >= 0 && i < 22 && j >= 0 && j < 36 && !!MAN[j * 22 + i]; };
+export function ghost(p, x, y, fn) { p.each(x - 10, y - 34, x + 10, y + 1, (X, Y, sx, sy) => { if (!person(X - x, Y - y)) return; const q = fn(X - x, Y - y); if (q) q[1] >= 6 ? p.put(sx, sy, q[0]) : p.blendPx(sx, sy, q[0], q[1] / 6); }); }
 /** A chain along a path; k shows the first part of it. */
 export function chain(p, pts, C, k = 1) {
   const seg2 = []; let L = 0; for (let i = 1; i < pts.length; i++) { const l = hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg2.push([L, l, pts[i - 1], pts[i]]); L += l; }

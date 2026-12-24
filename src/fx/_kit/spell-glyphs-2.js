@@ -5,8 +5,7 @@ import { CREAM, GOLD, STEEL } from "./art.js";
 import { ball, gem, glint, shape, soft, tube, WHITE } from "./forge.js";
 import { arrowR, dome, eye, lick, man, pane } from "./spell-glyphs.js";
 import { crescent, drip, heartShape, plus, ringOn, spike, star, swirl } from "./skill-glyphs.js";
-import { spider } from "./spells/curse.js";
-import { beast, BONE, drake, flower, hand, LEAF, medal, note, PINK, skull, WOOD, wraith } from "./spells/figures.js";
+import { beast, BONE, drake, flower, hand, LEAF, medal, note, PINK, skull, spider, WOOD, wraith } from "./spells/figures.js";
 import { abs, chain, cos, INK, PI, petal, sin, STONE, TAU } from "./spells/kit.js";
 
 const ACID = ramp(["#1c2c24", "#3c6430", "#70a838", "#b8e44c", "#fbffc0"]), PLUM = ramp(["#1c0e28", "#4c1c58", "#982c88", "#f060a8", "#ffd8e8"]), TEAL = ramp(["#0c2430", "#145058", "#20a090", "#70f0b8", "#f0ffe8"]), FIRE = ramp(["#6a1c24", "#c83c28", "#f88830", "#ffd458", "#fffbe0"]), NIGHT = ramp(["#07050c", "#1c1430", "#3a2a60", "#6a50a0", "#b8a0ec"]);
@@ -105,7 +104,7 @@ export const SPELL_GLYPHS_2 = {
   "contract-summoning"(p, C) { pane(p, -6, -7, 7, 7, CREAM); p.rect(-4, -5, 9, 10, CREAM[3]); p.ellipse(0.5, 2, 2.8, 2.2, C[1]); for (const [x, y] of [[-3, -1], [-1, -3], [2, -3], [4, -1]]) p.circle(x, y, 1.2, C[1]); for (const y of [-8, 8]) tube(p, [[-8, y], [8, y]], 1.6, C, { tone: 3 }); },
   "beast-tide"(p, C) { for (const [x, y, Q] of [[2, -1, [C[0], C[1], C[2], C[3], C[4]]], [-2, 9, C]]) beast(p, x - 1, y, 0.36, Q, 0.1); for (const y of [-7, -3, 4]) p.line(-10, y, -7, y, C[4]); },
   "spirit-tower"(p, C) { for (const [y, w, Q] of [[9, 6, FIRE], [3, 5, LEAF], [-3, 4, GOLD]]) { p.rect(-w + 1, y - 4, w * 2 - 2, 4, C[4]); p.rect(-1, y - 3, 2, 3, C[0]); p.poly([[-w - 2, y - 3], [-w + 1, y - 6], [w - 1, y - 6], [w + 2, y - 3]], Q[3]); } p.line(0, -9, 0, -11, GOLD[4]); },
-  "valley-of-dragons"(p, C) { p.poly([[-10, 9], [-6, 1], [-3, 5], [0, 9]], C[1]); p.poly([[0, 9], [5, 2], [10, 9]], C[2]); drake(p, 1, -1, 0.32, C, 0.7); },
+  "valley-of-dragons"(p, C) { p.poly([[-10, 9], [-6, 1], [-3, 5], [0, 9]], C[1]); p.poly([[0, 9], [5, 2], [10, 9]], C[2]); drake(p, 1, 2, 0.24, C, 0.1); },
   "beast-tombs"(p, C) { shape(p, soft([[-10, 9], [-6, 3], [0, 1], [6, 3], [10, 9]], 1), WOOD[1], WOOD[0]); p.circle(0, 8, 2.6, C[3]); for (const s of [-1, 1]) tube(p, soft([[s * 3, -4], [s * 8, -5], [s * 8, -10]], 1, false), (v) => 1.8 - 1.4 * v, BONE, { tone: 3 }); skull(p, 0, -2, 0.58, BONE, 0, C[3]); },
   "void-claw"(p, C) { hand(p, -2, 6, 0.6, C, { grip: 0.35, arm: 3, a: 0.4, claw: 1 }); },
   "repulsion"(p, C) { chevs(p, C, true); ball(p, 0, 0, 3.6, 3.6, C, { bias: 0.4 }); },

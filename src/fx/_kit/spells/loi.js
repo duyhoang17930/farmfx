@@ -1,4 +1,5 @@
 // Lôi, lightning. Lôi Ấn strikes blue, Phích Lịch gold out of the sky, Tịch Lôi Tử Quang violet.
+import { pythonHead } from "./giants.js";
 import { ball, beat, bolt, chips, cloud, cos, cracks, dust, ease, EARTH, floor, floorRing, gather, glint, hex, hitStar, hold, hypot, INK, K, lerp, max, min, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, soft, sparks, stain, STONE, TAU, tube, WHITE } from "./kit.js";
 
 const GOLD = ["#5a3a2a", "#c07a28", "#f8c038", "#ffec80", "#ffffff"], TU = ["#2c1a54", "#5e30b0", "#9c5cf0", "#d4a8ff", "#ffffff"], CLOUD = ramp(["#23263f", "#3c4468", "#5d6a90", "#8fa0c4", "#c9d6ec"]);
@@ -12,7 +13,7 @@ export const LOI = {
       if (L > 3) { const pts = []; for (let i = 0; i <= n; i++) pts.push(at(head - L * (1 - i / n))); for (let i = 2; i < n; i += 4) { const [x, y] = pts[i], b = beat(t, 1.3, 18) + i; bolt(p, x, y, x - 4 + 8 * rand(b, 1, 2), y + (i % 8 < 4 ? -15 : 15), C, b, { w: 1, jag: 3, fork: 0 }); }
         tube(p, pts, (v) => 1 + 4.4 * min(1, v * 1.6), C, { tone: 2, band: (d, l, v) => (floor(d) % 7 < 2 ? C[4] : l > 0.5 ? C[3] : 0) });
         const [x, y] = at(head), bite = u > 0.75 ? 1 : 0.45; p.glow(x, y, 26, C[2], 0.5);
-        for (const s of [-1, 1]) shape(p, [[x - 6, y + s * 5.6], [x + 5, y + s * (3 + 4 * bite)], [x + 15, y + s * (2 + 6 * bite)], [x + 14, y + s * 2 * bite], [x + 2, y]], s < 0 ? C[3] : C[2], C[0]); shape(p, [[x + 11, y - 5 * bite - 1], [x + 13.5, y - 5 * bite - 1], [x + 12, y + 1]], WHITE, 0); p.rect(round(x + 2), round(y - 5), 3, 2, WHITE); p.px(x + 4, y - 4, INK); for (const s of [-1, 1]) p.line(x - 5, y + s * 5, x - 13, y + s * 10, C[4]); }
+        pythonHead(p, x, y, 1.05, C, bite, WHITE); for (const s of [-1, 1]) p.line(x - 5, y + s * 5, x - 13, y + s * 10, C[4]); }
       if (hit > 0) { stain(p, 128, 0, 18 * (1 - hit), INK, 0.33); boom(p, 128, -4, hit, 40, C, o); if (hit < 0.6) for (let i = 0; i < 4; i++) { const b = beat(t, 1.3, 14) + i * 7, a = rand(b, 1, 4) * TAU; bolt(p, 128, -16, 128 + cos(a) * 28, -16 + sin(a) * 20, C, b, { w: 1.4 * (1 - hit), jag: 5 }); } }
     } },
   "chasing-lightning": { d: 1.5, size: [232, 128], origin: [32, 90], hit: 0.62, aim: "aimed", desc: "A spark hunts its prey: it doubles back from point to point, leaving its path hanging in the air, and catches up.",
