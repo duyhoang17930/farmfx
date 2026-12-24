@@ -1,3 +1,3 @@
-import { skillEffect } from "../_kit/skill-art.js";
+import { blast } from "../_kit/blasts.js";
 
-export const { meta, draw } = skillEffect("tidal-wave");
+export const { meta, draw } = blast("tidal-wave");

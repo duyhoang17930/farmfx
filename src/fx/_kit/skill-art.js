@@ -140,6 +140,11 @@ export const SKILLS = {
       for (let i = 0; i < 12; i++) { const v = seg(t, 0.3 + i * 0.03, 0.62 + i * 0.03); if (v > 0 && v < 1) p.rect(Math.round((rand(i, 1, o.seed) - 0.5) * 44 + 5 * sin(v * 9 + i)), Math.round(-14 - 96 * v), v < 0.5 ? 2 : 1, v < 0.5 ? 2 : 1, C[v < 0.6 ? 4 : 2]); }
     } },
   // how the breath looks, and the burst of the phoenix, are in blasts.js: they need the tongues of spells/kit.js
+  // drawn in blasts.js; the badges read these
+  "hail-storm": { el: "ice", desc: "A cold cloud gathers and lumps of ice hammer the ground beneath it, bursting, sticking and frosting it over." },
+  "tidal-wave": { el: "water", desc: "A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks." },
+  "water-geyser": { el: "water", desc: "The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray." },
+  "holy-beam": { el: "holy", desc: "A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground." },
   "fire-breath": { el: "fire", d: 1.4, size: [172, 112], origin: [28, 80], hit: 0.3, desc: "A cone of flame poured out to the right from the caster's mouth." },
   "phoenix-strike": { el: "fire", d: 1.5, size: [216, 128], origin: [118, 98], hit: 0.56, desc: "A firebird sweeps in from the left, trailing flame, and bursts on its target.",
     paint(p, t, C, o) {
@@ -163,17 +168,6 @@ export const SKILLS = {
       for (let i = 0; i < 9; i++) { const a = 0.04 + i * 0.045, u = seg(t, a, a + 0.26); chips(p, 12 + i * 13.5, 2, u, 4, 16, C, i + 3, 20, 2); if (u > 0 && u < 0.4) p.glow(12 + i * 13.5, -10, 18, C[3], 0.5); }
       for (let i = 0; i < 5; i++) { const v = seg(t, 0.48 + i * 0.05, 0.62 + i * 0.05); if (v > 0 && v < 1) glint(p, 24 + i * 24, -14 - i * 3, sin(PI * v) > 0.6 ? 2 : 1, C[4]); }
     } },
-  "hail-storm": { el: "ice", d: 2, size: [152, 160], origin: [74, 126], hit: 0.22, desc: "Lumps of ice hammer a circle of ground and burst where they land.",
-    paint(p, t, C, o) {
-      const a = hold(t, 0, 0.12, 0.78, 0.97); stain(p, 0, 0, 48 * a, C[1], 0.3); if (a > 0.05) floorRing(p, 0, 0, 48 * a, C, 0.5, K);
-      const H = Array.from({ length: 17 }, (_, i) => { const q = i * 2.4, r = 42 * Math.sqrt(rand(i, 1, o.seed)); return [cos(q) * r, sin(q) * r * K, i * 0.04, 3 + 2.6 * rand(i, 2, o.seed)]; }).sort((q, r) => q[1] - r[1]);
-      for (const [x, y, t0, s] of H) {
-        const u = seg(t, t0, t0 + 0.16), h = seg(t, t0 + 0.16, t0 + 0.36);
-        if (u > 0 && u < 1) { const z = 98 * (1 - u); stain(p, x, y, 2 + 4 * u, INK, 0.3); p.line(x + z * 0.18, y - z - 16, x + z * 0.18, y - z - 5, C[3]); nugget(p, x + z * 0.18, y - z, s, C, t * 20 + s); }
-        if (h > 0 && h < 1) { floorRing(p, x, y, 11 * ease.outCubic(h), C, 1 - h, K); hitStar(p, x, y - 2, 9, seg(h, 0, 0.45), C, 6); chips(p, x, y, h, 5, 13, C, s, 14, 1.9); }
-      }
-    } },
-  // ---- storm
   "thunder-storm": { el: "storm", d: 1.9, size: [144, 164], origin: [72, 132], hit: 0.24, desc: "A black cloud gathers overhead and throws down four bolts, one after another.",
     paint(p, t, C, o) {
       const k = hold(t, 0, 0.16, 0.8, 0.97), B = [[-26, 4, 0.22], [24, -8, 0.36], [2, 9, 0.5], [-4, -4, 0.66]], fl = max(...B.map((b) => (t >= b[2] && t < b[2] + 0.05 ? 1 : 0)));
@@ -211,25 +205,6 @@ export const SKILLS = {
       p.glow(8, -15, 24, C[3], 0.35);
     } },
   // ---- water
-  "tidal-wave": { el: "water", d: 1.7, size: [224, 104], origin: [122, 80], hit: 0.5, desc: "A wave rears up, curls over and rolls across to the right.",
-    paint(p, t, C, o) {
-      const k = hold(t, 0, 0.3, 0.7, 0.96), x = lerp(-54, 46, ease.inOutQuad(seg(t, 0.05, 0.9))), h = 50 * k; if (h < 2) return;
-      stain(p, x - 16, 3, 50 * k, C[1], 0.45, 0.22);
-      const B = [[x - 46 * k, 4], [x - 32, -h * 0.26], [x - 16, -h * 0.72], [x - 2, -h], [x + 12, -h * 0.98], [x + 21, -h * 0.76], [x + 23, -h * 0.52], [x + 15, -h * 0.66], [x + 7, -h * 0.6], [x + 5, -h * 0.32], [x + 12, -h * 0.08], [x + 24 * k, 4]];
-      shape(p, soft(B, 2), (X, Y) => { const v = -Y / h, q = (X - x) / 34 + v * 0.4, s = sin(q * 7 - v * 5 - t * 22); return X > x + 4 - v * 3 && v < 0.62 ? (s > 0.4 ? C[2] : C[1]) : v > 0.88 ? C[4] : s > 0.86 ? C[4] : s > 0.2 ? C[3] : C[2]; }, C[0]);
-      cloud(p, flames([[x + 21, -h * 0.55, 5], [x + 23, -h * 0.72, 5.5], [x + 14, -h * 0.94, 5], [x + 3, -h, 4], [x + 26, 1, 6], [x + 18, 2, 5], [x + 33, 3, 4]].map(([a, b, r], i) => [a + wave(t, 6, i / 7), b, r * k])), [C[1], C[2], C[3], C[4], WHITE], 1);
-      for (let i = 0; i < 16; i++) { const v = (t * 3 + i / 16) % 1; drop(p, x + 18 + 26 * v + 5 * rand(i, 1, o.seed), -h * (0.6 + 0.4 * rand(i, 2, o.seed)) - 14 * v + 48 * v * v * k, 2.3 * (1 - v) * k, C); }
-      for (let i = 0; i < 6; i++) p.line(x - 60 + i * 9, 5 + (i % 3), x - 54 + i * 9, 5 + (i % 3), C[3]);
-    } },
-  "water-geyser": { el: "water", d: 1.6, size: [120, 144], origin: [60, 112], hit: 0.24, desc: "The ground wells up and a jet of water shoots skyward, raining back down.",
-    paint(p, t, C, o) {
-      const k = hold(t, 0.18, 0.32, 0.6, 0.86), pool = hold(t, 0, 0.2, 0.78, 0.97);
-      stain(p, 0, 0, 25 * pool, C[1], 0.7); for (let i = 0; i < 3; i++) { const u = (t * 3 + i / 3) % 1; floorRing(p, 0, 0, (5 + 24 * u) * pool, C, 0.7 * (1 - u) + 0.05, K); }
-      if (t < 0.2) for (let i = 0; i < 6; i++) p.circle(cos(i * 2.4) * 10, sin(i * 2.4) * 4 - 2, 3 * abs(sin(t * 20 + i)), C[i % 2 ? 3 : 4]);
-      const H = 80 * k; column(p, 0, 0, H, (v) => 9 - 3 * sin(PI * v) + wave(t, 7, v * 2) * 0.9, (q, v, Y) => { const s = noise2(q * 3, Y / 15 + t * 24, o.seed); return abs(q) > 0.84 ? 0 : s > 0.3 ? 4 : q < -0.25 || s > 0 ? 3 : q > 0.5 ? 1 : 2; }, C);
-      if (k > 0.05) { cloud(p, flames([[0, -H, 10], [-9, -H + 3, 7.5], [9, -H + 3, 7.5], [-15, -H + 9, 5], [15, -H + 9, 5], [-4, -H - 6, 6], [5, -H - 5, 5]].map(([x, y, r], i) => [x + wave(t, 5, i / 7) * 1.5, y + wave(t, 6, i / 5) * 1.5, r * min(1, k * 1.1)])), C, 1); cloud(p, flames(Array.from({ length: 9 }, (_, i) => { const a = i * TAU / 9; return [cos(a) * 15, 1 + sin(a) * 6, 5 * k]; })), C, 1); }
-      for (let i = 0; i < 22; i++) { const a = 0.28 + i * 0.018, v = seg(t, a, a + 0.28); if (v <= 0 || v >= 1) continue; const s = i % 2 ? 1 : -1; drop(p, s * (6 + (14 + 24 * rand(i, 1, o.seed)) * v), -78 - 16 * 4 * v * (1 - v) * rand(i, 2, o.seed) + 80 * v * v, 2.6 * (1 - v * 0.6), C); }
-    } },
   "bubble-trap": { el: "water", d: 2.2, size: [96, 104], origin: [48, 78], hit: 0.18, desc: "A bubble closes round the target, lifts and wobbles, then pops into drops.",
     paint(p, t, C, o) {
       const g = ease.outBack(seg(t, 0.02, 0.18)), pop = seg(t, 0.8, 1), y = -18 - 5 * ease.inOutQuad(seg(t, 0.15, 0.4)), wob = wave(t, 5) * 1.2 * (1 - seg(t, 0.2, 0.7) * 0.6);
@@ -259,16 +234,6 @@ export const SKILLS = {
   "earth-shield": { el: "earth", d: 2.4, size: [88, 80], origin: [44, 62], loop: true, desc: "Boulders circle the caster, passing behind and in front.",
     back(p, t, C, o) { floorRing(p, 0, 0, 25, C, 0.5, K); motes(p, (t * 2) % 1, 8, 22, 14, C, o.seed); orbitRocks(p, t, C, false); }, paint(p, t, C) { orbitRocks(p, t, C, true); } },
   // ---- holy
-  "holy-beam": { el: "holy", d: 1.6, size: [120, 160], origin: [60, 130], hit: 0.26, desc: "A shaft of light comes down on the target and flares on the ground.",
-    paint(p, t, C, o) {
-      const pre = seg(t, 0, 0.22), k = hold(t, 0.22, 0.28, 0.6, 0.86), w = 15 * k + wave(t, 12) * 0.8 * k;
-      stain(p, 0, 0, 30 * hold(t, 0, 0.2, 0.7, 0.95), C[2], 0.32); floorRing(p, 0, 0, 30 * hold(t, 0, 0.2, 0.7, 0.95), C, 0.9, K);
-      for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + t * 2, r = 23 * hold(t, 0.02, 0.2, 0.7, 0.93); if (r > 4) glint(p, Math.round(cos(a) * r), Math.round(sin(a) * r * K), 1, C[3]); }
-      if (t < 0.24) p.rect(0, -116, 1, 116 * pre, C[4]);
-      if (w > 0.8) { column(p, 0, 0, 120, () => w * 1.45, (q, v, Y) => { const s = noise2(q * 4, Y / 40 + t * 9, o.seed); return abs(q) > 0.94 ? 2 : abs(q) > 0.7 ? (s > 0.1 ? 2 : -1) : abs(q) > 0.46 ? (s > 0 ? 3 : 2) : abs(q) > 0.3 ? 3 : 4; }, C); p.glowLine(0, -92, 0, 0, 28, C[2], 0.4 * k); }
-      floorRing(p, 0, 0, 16 + 34 * ease.outCubic(seg(t, 0.26, 0.6)), C, (1 - seg(t, 0.28, 0.6)) * (t > 0.26), K);
-      for (let i = 0; i < 16; i++) { const a = 0.26 + i * 0.03, v = seg(t, a, a + 0.24); if (v > 0 && v < 1) { const x = (rand(i, 1, o.seed) - 0.5) * 60, y = 6 - 70 * v - 10 * rand(i, 2, o.seed); if (i % 3) p.rect(Math.round(x), Math.round(y), 1, 3, C[4]); else glint(p, Math.round(x), Math.round(y), v < 0.6 ? 2 : 1, C[3]); } }
-    } },
   "holy-swords": { el: "holy", d: 2, size: [136, 168], origin: [68, 136], hit: 0.2, desc: "Five swords of light drop round the target, stand in the ground and dissolve.",
     paint(p, t, C, o) {
       const S = [[0, -13, 0.26], [-34, -5, 0.05], [33, -3, 0.12], [-19, 11, 0.19], [20, 12, 0.33]];

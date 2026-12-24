@@ -296,7 +296,7 @@ farmhouses, livestock shelters, workshops and market buildings.
 | Expanded farmhouse | `buildings/farmhouse-upgrade` | loop 3.2s | 80×64 | An upgraded two-storey farmhouse with a side wing, upper windows and a covered porch. |
 | fish farm | `buildings/fish-farm` | loop 3s | 96×112 | A top-down fish farm with a selectable door and interior lights. |
 | fishing hut | `buildings/fishing-hut` | loop 3s | 96×112 | A top-down fishing hut with a selectable door and interior lights. |
-| Greenhouse | `buildings/greenhouse` | loop 2s | 64×64 | A glasshouse with angled panes, dark metal ribs and warm light over its seedling benches. |
+| Greenhouse | `buildings/greenhouse` | loop 2s | 64×64 | A glasshouse on a brick footing, with pale bars, a pitched glass roof and seedling benches behind the panes. |
 | hunter hut | `buildings/hunter-hut` | loop 3s | 96×112 | A top-down hunter hut with a selectable door and interior lights. |
 | laboratory | `buildings/laboratory` | loop 3s | 96×112 | A top-down laboratory with a selectable door and interior lights. |
 | library | `buildings/library` | loop 3s | 96×112 | A top-down library with a selectable door and interior lights. |
@@ -1232,13 +1232,13 @@ hostile creatures with movement and reaction clips.
 | effect | id | | size | what it does |
 |---|---|---|---|---|
 | angry boar | `enemies/angry-boar` | loop 1.25s | 84×64 | A top-down angry boar with selectable animation states. |
-| bat | `enemies/bat` | loop 1.25s | 64×64 | A top-down bat with selectable animation states. |
-| blue slime | `enemies/blue-slime` | loop 1.25s | 64×64 | A top-down blue slime with selectable animation states. |
+| bat | `enemies/bat` | loop 1.25s | 84×64 | A top-down bat with selectable animation states. |
+| blue slime | `enemies/blue-slime` | loop 1.25s | 84×64 | A top-down blue slime with selectable animation states. |
 | carnivorous plant | `enemies/carnivorous-plant` | loop 1.25s | 84×64 | A top-down carnivorous plant with selectable animation states. |
 | cobra | `enemies/cobra` | loop 1.25s | 84×64 | A top-down cobra with selectable animation states. |
 | corrupted tree | `enemies/corrupted-tree` | loop 1.25s | 84×64 | A top-down corrupted tree with selectable animation states. |
 | crystal guardian | `enemies/crystal-guardian` | loop 1.25s | 84×64 | A top-down crystal guardian with selectable animation states. |
-| crystal slime | `enemies/crystal-slime` | loop 1.25s | 64×64 | A top-down crystal slime with selectable animation states. |
+| crystal slime | `enemies/crystal-slime` | loop 1.25s | 84×64 | A top-down crystal slime with selectable animation states. |
 | dark knight | `enemies/dark-knight` | loop 1.25s | 84×64 | A top-down dark knight with selectable animation states. |
 | dark spirit | `enemies/dark-spirit` | loop 1.25s | 64×64 | A top-down dark spirit with selectable animation states. |
 | demon | `enemies/demon` | loop 1.25s | 84×64 | A top-down demon with selectable animation states. |
@@ -1250,7 +1250,7 @@ hostile creatures with movement and reaction clips.
 | goblin archer | `enemies/goblin-archer` | loop 1.25s | 84×64 | A top-down goblin archer with selectable animation states. |
 | goblin shaman | `enemies/goblin-shaman` | loop 1.25s | 84×64 | A top-down goblin shaman with selectable animation states. |
 | goblin warrior | `enemies/goblin-warrior` | loop 1.25s | 84×64 | A top-down goblin warrior with selectable animation states. |
-| green slime | `enemies/green-slime` | loop 1.25s | 64×64 | A top-down green slime with selectable animation states. |
+| green slime | `enemies/green-slime` | loop 1.25s | 84×64 | A top-down green slime with selectable animation states. |
 | hell hound | `enemies/hell-hound` | loop 1.25s | 84×64 | A top-down hell hound with selectable animation states. |
 | ice elemental | `enemies/ice-elemental` | loop 1.25s | 84×64 | A top-down ice elemental with selectable animation states. |
 | ice golem | `enemies/ice-golem` | loop 1.25s | 84×64 | A top-down ice golem with selectable animation states. |
@@ -1259,12 +1259,12 @@ hostile creatures with movement and reaction clips.
 | mimic chest | `enemies/mimic-chest` | loop 1.25s | 84×64 | A top-down mimic chest with selectable animation states. |
 | mini dragon | `enemies/mini-dragon` | loop 1.25s | 84×64 | A top-down mini dragon with selectable animation states. |
 | mummy | `enemies/mummy` | loop 1.25s | 84×64 | A top-down mummy with selectable animation states. |
-| mushroom monster | `enemies/mushroom-monster` | loop 1.25s | 64×64 | A top-down mushroom monster with selectable animation states. |
+| mushroom monster | `enemies/mushroom-monster` | loop 1.25s | 84×64 | A top-down mushroom monster with selectable animation states. |
 | orc | `enemies/orc` | loop 1.25s | 84×64 | A top-down orc with selectable animation states. |
-| poison slime | `enemies/poison-slime` | loop 1.25s | 64×64 | A top-down poison slime with selectable animation states. |
+| poison slime | `enemies/poison-slime` | loop 1.25s | 84×64 | A top-down poison slime with selectable animation states. |
 | poison spider | `enemies/poison-spider` | loop 1.25s | 84×64 | A top-down poison spider with selectable animation states. |
-| red slime | `enemies/red-slime` | loop 1.25s | 64×64 | A top-down red slime with selectable animation states. |
-| sand worm | `enemies/sand-worm` | loop 1.25s | 64×64 | A top-down sand worm with selectable animation states. |
+| red slime | `enemies/red-slime` | loop 1.25s | 84×64 | A top-down red slime with selectable animation states. |
+| sand worm | `enemies/sand-worm` | loop 1.25s | 84×64 | A top-down sand worm with selectable animation states. |
 | scorpion | `enemies/scorpion` | loop 1.25s | 84×64 | A top-down scorpion with selectable animation states. |
 | skeleton | `enemies/skeleton` | loop 1.25s | 84×64 | A top-down skeleton with selectable animation states. |
 | skeleton archer | `enemies/skeleton-archer` | loop 1.25s | 84×64 | A top-down skeleton archer with selectable animation states. |
@@ -1274,7 +1274,7 @@ hostile creatures with movement and reaction clips.
 | spider | `enemies/spider` | loop 1.25s | 84×64 | A top-down spider with selectable animation states. |
 | stone golem | `enemies/stone-golem` | loop 1.25s | 84×64 | A top-down stone golem with selectable animation states. |
 | swamp monster | `enemies/swamp-monster` | loop 1.25s | 84×64 | A top-down swamp monster with selectable animation states. |
-| vampire bat | `enemies/vampire-bat` | loop 1.25s | 64×64 | A top-down vampire bat with selectable animation states. |
+| vampire bat | `enemies/vampire-bat` | loop 1.25s | 84×64 | A top-down vampire bat with selectable animation states. |
 | wolf | `enemies/wolf` | loop 1.25s | 84×64 | A top-down wolf with selectable animation states. |
 | zombie | `enemies/zombie` | loop 1.25s | 84×64 | A top-down zombie with selectable animation states. |
 
@@ -1524,9 +1524,9 @@ animated combat hits, spells, projectiles and status effects.
 | ground slam | `combat/ground-slam` | one-shot 1.6s | 208×128 | Something heavy comes down: the ground dents, slabs tip up round the dent, and stones and dust fly out. |
 | Ground telegraph | `combat/ground-telegraph` | one-shot 1.1s | 128×80 | A circle, a lane or a cone that fills toward the attack cue on the ground plane. |
 | guardian wings | `combat/guardian-wings` | loop 1.6s | 120×112 | The wings fold forward round the body and turn blows aside, a slow wind circling them. Tier 3 wind, Wings of Wind. |
-| hail storm | `combat/hail-storm` | one-shot 2s | 152×160 | Lumps of ice hammer a circle of ground and burst where they land. |
+| hail storm | `combat/hail-storm` | one-shot 2s | 168×176 | A cold cloud gathers and lumps of ice hammer the ground beneath it, bursting, sticking and frosting it over. |
 | hallucination | `combat/hallucination` | loop 2.2s | 128×120 | Eyes open and shut in the air round the target while a spiral turns under everything it thinks it sees. Tier 4 psychic, Phantasm. |
-| healing aura | `combat/healing-aura` | one-shot 2.9s | 256×136 | A seed of green light sinks into the floor and a soft ring rolls out from it; the floor glows where it passes and plus signs sprout and float up. |
+| healing aura | `combat/healing-aura` | one-shot 2s | 208×144 | A seed of light drops and opens into a lotus of green light; a warm ring rolls out and leaves, blossoms and crosses rise behind it. |
 | healing light | `combat/healing-light` | one-shot 2s | 96×144 | A soft shaft of green gold light comes down; crosses float up in it and wounds close. Tier 1 healing, Self Mending. |
 | healing spirit | `combat/healing-spirit` | loop 2s | 112×112 | A little winged spirit circles its friend, shaking healing dust from its wand. Tier 2 healing, Healing Spirits. |
 | heaven bolt | `combat/heaven-bolt` | one-shot 1.5s | 144×208 | A seal burns on the ground, then the whole sky comes down on it in one colossal bolt. Tier 2 lightning, Thunderclap. |
@@ -1535,7 +1535,7 @@ animated combat hits, spells, projectiles and status effects.
 | heavenly waterfall | `combat/heavenly-waterfall` | one-shot 2.2s | 184×240 | The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. Tier 3 water, Curtain of Heaven. |
 | heavy slash | `combat/heavy-slash` | one-shot 1.3s | 160×116 | A slow, heavy overhead cut that lands ahead of the fighter and splits the ground. |
 | hellfire meteor | `combat/hellfire-meteor` | one-shot 2.4s | 240×296 | A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. Tier 3 fire, Heavenfire Funeral. |
-| holy beam | `combat/holy-beam` | one-shot 1.6s | 120×160 | A shaft of light comes down on the target and flares on the ground. |
+| holy beam | `combat/holy-beam` | one-shot 1.6s | 136×184 | A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground. |
 | holy rampart | `combat/holy-rampart` | one-shot 2.6s | 248×200 | A cathedral front of light rises out of the ground: towers, pointed arches and a rose window that blazes when it is whole. Tier 3 light, Staff of Falling Light. |
 | holy sanctuary | `combat/holy-sanctuary` | loop 2.4s | 208×144 | A sacred circle lies on the ground inside a ring of slender light pillars; within it nothing evil can stand. Tier 2 light, Light's Blessing. |
 | holy shield | `combat/holy-shield` | loop 2s | 104×104 | A tall shield of light with a golden cross hangs in front of the caster. Faces right. Tier 2 light, Light's Blessing. |
@@ -1560,7 +1560,7 @@ animated combat hits, spells, projectiles and status effects.
 | large explosion | `combat/large-explosion` | one-shot 3.4s | 264×262 | A great blast: a sheet of fire, a ring that flattens the grass, and a column of smoke that opens into a cap. |
 | leaf storm | `combat/leaf-storm` | one-shot 1.7s | 168×128 | Leaves spin up round the caster and fly out in a cutting ring. |
 | light arrow | `combat/light-arrow` | one-shot 1.3s | 264×104 | A bow of light bends in the caster's hands and looses one shining arrow far to the right. Tier 3 light, Staff of Falling Light. |
-| lightning bolt | `combat/lightning-bolt` | one-shot 3s | 240×264 | A targeted strike: a sigil charges on the floor, the scene darkens, a thick bolt slams into it, arcs race out along the cracks it splits, the channel crumbles to a scorch. |
+| lightning bolt | `combat/lightning-bolt` | one-shot 1.8s | 200×248 | Sparks gather over a mark on the ground, then a thick forked bolt splits the air, blows the ground open and leaves it crackling. |
 | lightning dance | `combat/lightning-dance` | one-shot 1.8s | 216×160 | Streams of lightning dance across the field, each strike chasing the last from edge to edge. Tier 2 lightning, Thunderclap. |
 | lightning fury | `combat/lightning-fury` | one-shot 1.2s | 232×104 | Power gathers in the palm, then one furious straight discharge tears across to the right. Tier 1 lightning, Lightning Seal. |
 | living skin | `combat/living-skin` | one-shot 2.2s | 88×104 | Life runs up through the body in bright cells that join edge to edge until the skin is whole. Tier 1 healing, Self Mending. |
@@ -1614,7 +1614,7 @@ animated combat hits, spells, projectiles and status effects.
 | shadow nail | `combat/shadow-nail` | one-shot 1.9s | 128×208 | One great nail of shadow falls, runs the target's own shadow through and holds it there on chains. Tier 2 shadow, Giant Shadow Nail. |
 | shadow thorns | `combat/shadow-thorns` | one-shot 1.7s | 184×128 | The shadow at the target's feet bristles; black thorns burst up through it, ring inside ring. Tier 2 shadow, Giant Shadow Nail. |
 | shadow walk | `combat/shadow-walk` | one-shot 1.6s | 200×88 | The body drops into its own shadow, the shadow runs along the ground, and the body steps out of it far to the right. Tier 1 shadow, Shadow Escape. |
-| shapeshifting shadow | `combat/shapeshifting-shadow` | one-shot 3s | 176×192 | One shadow, five shapes: it runs as a wolf, flies as a dragon, reaches as a hand, stands as a man, falls as a blade. Tier 4 shadow, Corpse of Shadow. |
+| shapeshifting shadow | `combat/shapeshifting-shadow` | one-shot 3s | 176×200 | One shadow, five shapes: it runs as a wolf, flies as a dragon, reaches as a hand, stands as a man, falls as a blade. Tier 4 shadow, Corpse of Shadow. |
 | shield block | `combat/shield-block` | one-shot 1.1s | 148×104 | A blow is caught on a half-dome of energy in front of the character: its diamond lattice flashes, a ripple runs over it, sparks glance off, then it blinks out cell by cell. |
 | shield break | `combat/shield-break` | one-shot 1.3s | 120×112 | A raised magic shield cracks across, flashes and flies apart in shards. |
 | shockwave | `combat/shockwave` | one-shot 1.4s | 176×112 | The ground jumps in a ring that runs outward, throwing up slabs, stones and dust. |
@@ -1658,7 +1658,7 @@ animated combat hits, spells, projectiles and status effects.
 | thunder judgment | `combat/thunder-judgment` | one-shot 1.8s | 192×232 | Judgement: a hammer made of thunder forms over the target and is brought down. Tier 3 lightning, Violet Thunder. |
 | thunder python | `combat/thunder-python` | one-shot 1.3s | 232×112 | A python of lightning slithers through the air to the right and bites its target. Tier 1 lightning, Lightning Seal. |
 | thunder storm | `combat/thunder-storm` | one-shot 1.9s | 144×164 | A black cloud gathers overhead and throws down four bolts, one after another. |
-| tidal wave | `combat/tidal-wave` | one-shot 1.7s | 224×104 | A wave rears up, curls over and rolls across to the right. |
+| tidal wave | `combat/tidal-wave` | one-shot 1.7s | 256×112 | A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks. |
 | time freeze | `combat/time-freeze` | one-shot 3s | 264×240 | One tick, and the next does not come: stones, sparks and falling leaves hang where they were, until the hour breaks like glass. Tier 1 time, Flow of Time. |
 | time haste | `combat/time-haste` | loop 1.6s | 120×112 | The clock underfoot runs away with itself; its hands blur, and the caster's next few moments arrive early. Tier 1 time, Flow of Time. |
 | time lag | `combat/time-lag` | loop 3.6s | 152×144 | Inside the bubble stones hang in mid-fall, a dropped leaf takes a minute to land, and every step leaves its ghost. Tier 2 space, Rhythm of Space. |
@@ -1689,7 +1689,7 @@ animated combat hits, spells, projectiles and status effects.
 | water curtain | `combat/water-curtain` | loop 2s | 192×120 | A wide curtain of water falls out of the air in front of the caster and shields everyone behind it. Tier 3 water, Curtain of Heaven. |
 | water cycle | `combat/water-cycle` | loop 1.8s | 120×96 | Two streams of water chase each other round the body on crossed orbits, never stopping. Tier 1 water, Water Ward. |
 | water dispel | `combat/water-dispel` | one-shot 1.8s | 168×96 | A lens of water stands before the caster; three shots from the right sink into its ripples and come to nothing. Tier 1 water, Water Ward. |
-| water geyser | `combat/water-geyser` | one-shot 1.6s | 120×144 | The ground wells up and a jet of water shoots skyward, raining back down. |
+| water geyser | `combat/water-geyser` | one-shot 1.6s | 136×152 | The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray. |
 | water guard | `combat/water-guard` | loop 2s | 88×96 | A skin of water closes round the body, light sliding over it and drops running down. Tier 1 water, Water Ward. |
 | whirlpool | `combat/whirlpool` | one-shot 2.2s | 200×128 | A whirlpool opens in the ground, spiral arms of foam dragging everything down into its eye. Tier 2 water, Raging Waves. |
 | wild growth | `combat/wild-growth` | one-shot 2.4s | 208×120 | Everything grows at once: grass, fern, mushroom and flower burst outward from one footstep. Tier 2 plant, Grove of Earth. |
@@ -1781,7 +1781,7 @@ skill icons grouped by progression branch.
 | great wave | `skills/active/great-wave` | loop 1s | 32×32 | The badge of a cast skill. The sea stands up: a towering breaker with claws of foam and two more behind it sweep to the right and crash. |
 | gripping mire | `skills/active/gripping-mire` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to mire; hands of mud climb out of it and hold on to the target's legs. |
 | guardian wings | `skills/active/guardian-wings` | loop 1s | 32×32 | The badge of a cast skill. The wings fold forward round the body and turn blows aside, a slow wind circling them. |
-| hail storm | `skills/active/hail-storm` | loop 1s | 32×32 | The badge of a cast skill. Lumps of ice hammer a circle of ground and burst where they land. |
+| hail storm | `skills/active/hail-storm` | loop 1s | 32×32 | The badge of a cast skill. A cold cloud gathers and lumps of ice hammer the ground beneath it, bursting, sticking and frosting it over. |
 | hallucination | `skills/active/hallucination` | loop 1s | 32×32 | The badge of a cast skill. Eyes open and shut in the air round the target while a spiral turns under everything it thinks it sees. |
 | healing light | `skills/active/healing-light` | loop 1s | 32×32 | The badge of a cast skill. A soft shaft of green gold light comes down; crosses float up in it and wounds close. |
 | healing spirit | `skills/active/healing-spirit` | loop 1s | 32×32 | The badge of a cast skill. A little winged spirit circles its friend, shaking healing dust from its wand. |
@@ -1790,7 +1790,7 @@ skill icons grouped by progression branch.
 | heavenly water dome | `skills/active/heavenly-water-dome` | loop 1s | 32×32 | The badge of a cast skill. Water springs from a crown high overhead and falls all round in one vast dome, a lotus of foam turning at its top. |
 | heavenly waterfall | `skills/active/heavenly-waterfall` | loop 1s | 32×32 | The badge of a cast skill. The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. |
 | hellfire meteor | `skills/active/hellfire-meteor` | loop 1s | 32×32 | The badge of a cast skill. A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. |
-| holy beam | `skills/active/holy-beam` | loop 1s | 32×32 | The badge of a cast skill. A shaft of light comes down on the target and flares on the ground. |
+| holy beam | `skills/active/holy-beam` | loop 1s | 32×32 | The badge of a cast skill. A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground. |
 | holy rampart | `skills/active/holy-rampart` | loop 1s | 32×32 | The badge of a cast skill. A cathedral front of light rises out of the ground: towers, pointed arches and a rose window that blazes when it is whole. |
 | holy sanctuary | `skills/active/holy-sanctuary` | loop 1s | 32×32 | The badge of a cast skill. A sacred circle lies on the ground inside a ring of slender light pillars; within it nothing evil can stand. |
 | holy shield | `skills/active/holy-shield` | loop 1s | 32×32 | The badge of a cast skill. A tall shield of light with a golden cross hangs in front of the caster. Faces right. |
@@ -1884,7 +1884,7 @@ skill icons grouped by progression branch.
 | thunder judgment | `skills/active/thunder-judgment` | loop 1s | 32×32 | The badge of a cast skill. Judgement: a hammer made of thunder forms over the target and is brought down. |
 | thunder python | `skills/active/thunder-python` | loop 1s | 32×32 | The badge of a cast skill. A python of lightning slithers through the air to the right and bites its target. |
 | thunder storm | `skills/active/thunder-storm` | loop 1s | 32×32 | The badge of a cast skill. A black cloud gathers overhead and throws down four bolts, one after another. |
-| tidal wave | `skills/active/tidal-wave` | loop 1s | 32×32 | The badge of a cast skill. A wave rears up, curls over and rolls across to the right. |
+| tidal wave | `skills/active/tidal-wave` | loop 1s | 32×32 | The badge of a cast skill. A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks. |
 | time freeze | `skills/active/time-freeze` | loop 1s | 32×32 | The badge of a cast skill. One tick, and the next does not come: stones, sparks and falling leaves hang where they were, until the hour breaks like glass. |
 | time haste | `skills/active/time-haste` | loop 1s | 32×32 | The badge of a cast skill. The clock underfoot runs away with itself; its hands blur, and the caster's next few moments arrive early. |
 | time lag | `skills/active/time-lag` | loop 1s | 32×32 | The badge of a cast skill. Inside the bubble stones hang in mid-fall, a dropped leaf takes a minute to land, and every step leaves its ghost. |
@@ -1915,7 +1915,7 @@ skill icons grouped by progression branch.
 | water curtain | `skills/active/water-curtain` | loop 1s | 32×32 | The badge of a cast skill. A wide curtain of water falls out of the air in front of the caster and shields everyone behind it. |
 | water cycle | `skills/active/water-cycle` | loop 1s | 32×32 | The badge of a cast skill. Two streams of water chase each other round the body on crossed orbits, never stopping. |
 | water dispel | `skills/active/water-dispel` | loop 1s | 32×32 | The badge of a cast skill. A lens of water stands before the caster; three shots from the right sink into its ripples and come to nothing. |
-| water geyser | `skills/active/water-geyser` | loop 1s | 32×32 | The badge of a cast skill. The ground wells up and a jet of water shoots skyward, raining back down. |
+| water geyser | `skills/active/water-geyser` | loop 1s | 32×32 | The badge of a cast skill. The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray. |
 | water guard | `skills/active/water-guard` | loop 1s | 32×32 | The badge of a cast skill. A skin of water closes round the body, light sliding over it and drops running down. |
 | whirlpool | `skills/active/whirlpool` | loop 1s | 32×32 | The badge of a cast skill. A whirlpool opens in the ground, spiral arms of foam dragging everything down into its eye. |
 | wild growth | `skills/active/wild-growth` | loop 1s | 32×32 | The badge of a cast skill. Everything grows at once: grass, fern, mushroom and flower burst outward from one footstep. |

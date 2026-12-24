@@ -1,8 +1,10 @@
 // Explosions, ground blows and hits drawn on the same ground plane as the skills: every circle on the floor is an
 // ellipse, every stone has its own place to land, fire is tongues, smoke is round-lit puffs, and all of it goes away by
 // shrinking. Same entry format as skill-art.js: t runs 0..1, the origin is the feet, aimed things go right.
-import { effectOf, ELEMENTS, SKILLS } from "./skill-art.js";
-import { abs, ball, burning, chips, cloud, cos, cracks, CREAM, drop, dust, ease, flameLick, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, spike, stain, STONE, TAU, tube } from "./spells/kit.js";
+import { effectOf, ELEMENTS, motes, SKILLS } from "./skill-art.js";
+import { breaker, foam, splash } from "./spells/thuy.js";
+import { noise2 } from "../../core/index.js";
+import { abs, ball, bolt, burning, chips, cloud, cos, cracks, CREAM, drop, dust, ease, flameLick, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, petal, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, spike, stain, STONE, TAU, tube } from "./spells/kit.js";
 
 const FIRE = ramp(ELEMENTS.fire), SMOKE = ramp(["#2c2531", "#4c414b", "#746669", "#a0918a", "#cdbfae"]), WOOD = ramp(["#2e1f26", "#5a3a30", "#86583c", "#b48350", "#e0b878"]), IRON = ramp(["#22222e", "#434758", "#6d7484", "#a2abb4", "#e0e8e4"]), SOIL = ramp(["#2f2429", "#553d35", "#7f5d44", "#aa8259", "#d6b482"]);
 
@@ -172,6 +174,89 @@ export const BLASTS = {
 function comb(x, y) { const S = 1.732, f = (a, b) => [((a % 1) + 1) % 1 - 0.5, ((b % S) + S) % S - S / 2], A = f(x, y), B = f(x + 0.5, y + S / 2), [a, b] = hypot(...A) < hypot(...B) ? A : B; return 0.5 - max(abs(a), abs(a) * 0.5 + abs(b) * 0.866); }
 /** Half of the ring a shield stands on, with motes of light running round it. */
 function ring(p, r, C, t, front) { for (let i = 0; i < 64; i++) { const a = i * TAU / 64, s = sin(a); if (s >= 0 !== front) continue; const b = a + TAU / 64, run = ((i / 64 * 3 - t) % 1 + 1) % 1; p.line(cos(a) * r, s * r * K, cos(b) * r, sin(b) * r * K, run > 0.78 ? C[4] : front ? C[3] : C[2]); if (run > 0.86) p.px(cos(a) * r, s * r * K - 1, C[4]); } }
+
+/** A shaft of light standing on (0, y): soft at the edges, a white core, bands of brightness sliding down inside it. */
+function shaft(p, y, h, w, t, C, { flare = 0.35, a = 1 } = {}) {
+  if (w < 0.8) return;
+  p.each(-w * 1.6, y - h, w * 1.6, y + w * 0.7, (x, Y, sx, sy) => {
+    const v = (y - Y) / h, W = w * (1 + flare * max(0, 1 - v * 5) ** 2 + 0.1 * v), q = abs(x) / W; if (q >= 1 || (Y > y && (x / W) ** 2 + ((Y - y) / (W * K)) ** 2 >= 1)) return;
+    const s = noise2(x / 3.2, Y / 46 + t * 7, 3), thin = v > 0.8 ? (1 - v) * 5 : 1;                       // it thins out toward the sky
+    const [c, o] = q < 0.34 ? [C[4], 6] : q < 0.58 ? [s > 0.1 ? C[4] : C[3], 6] : q < 0.8 ? [C[3], s > 0 ? 5 : 3] : [C[2], s > 0.15 ? 4 : 2];
+    const op = o * thin * a; op >= 5.6 ? p.put(sx, sy, c) : op > 0.5 && p.blendPx(sx, sy, c, op / 6);
+  });
+}
+
+Object.assign(BLASTS, {
+  "tidal-wave": { el: "water", d: 1.7, size: [256, 112], origin: [122, 84], hit: 0.5, desc: "A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks.", options: {},
+    paint(p, t, C, o) {
+      const x = lerp(-48, 38, ease.inOutQuad(seg(t, 0.04, 0.72))), k = ease.outCubic(seg(t, 0, 0.3)) * (1 - ease.inQuad(seg(t, 0.62, 0.86))), c = seg(t, 0.26, 0.6), h = seg(t, 0.5, 1);
+      stain(p, x - 8, 3, 54 * min(1, k * 2) * (1 - seg(t, 0.8, 0.98)), C[0], 0.5, 0.16);
+      if (k > 0.04) { breaker(p, x - 26, -5, 30 * k, c * 0.6, t + 0.4, [C[0], C[0], C[1], C[2], C[3]]); breaker(p, x, 0, 56 * k, c, t, C); }
+      if (h > 0) { foam(p, Array.from({ length: 13 }, (_, i) => [x + 40 + (i - 6) * 7 * (0.4 + h), 2 - 18 * sin(PI * min(1, h * 1.4)) * rand(i, 1, 2), 6.6 * sin(PI * min(1, h * 0.92 + 0.08)) ** 0.7 * (0.5 + 0.6 * rand(i, 2, 2)) * max(0, 1 - (h / (0.6 + 0.4 * rand(i, 5, 2))) ** 2)])); splash(p, x + 36, -6, seg(h, 0, 0.7), 14, 44, 32, C, o.seed); floorRing(p, x + 36, 2, 44 * ease.outCubic(seg(h, 0, 0.8)), C, 1 - seg(h, 0.05, 0.85), 0.34); }
+      splash(p, x - 18, -12, (t * 3) % 1, 5, 26 * k, 16 * k, C, 5);
+    } },
+  "water-geyser": { el: "water", d: 1.6, size: [136, 152], origin: [68, 118], hit: 0.24, desc: "The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray.", options: {},
+    paint(p, t, C, o) {
+      const k = hold(t, 0.16, 0.3, 0.6, 0.84), q = hold(t, 0, 0.2, 0.8, 0.97), H = 84 * k;
+      stain(p, 0, 0, 30 * q, C[1], 0.75); for (let i = 0; i < 3; i++) { const u = (t * 3 + i / 3) % 1; floorRing(p, 0, 0, (8 + 26 * u) * q, C, 0.8 * (1 - u), K); }
+      if (t < 0.22) foam(p, Array.from({ length: 6 }, (_, i) => [cos(i * 2.4) * 9, sin(i * 2.4) * 4 - 3 * seg(t, 0, 0.2), 4.4 * abs(sin(t * 16 + i))]));
+      if (H > 4) {
+        // the falling ropes behind, the jet, then those in front
+        const rope = (i) => { const a = i * TAU / 9 + 0.3, r = (20 + 14 * rand(i, 1, 4)) * k, f = 0.5 + 0.5 * rand(i, 2, 4), P = Array.from({ length: 9 }, (_, j) => { const v = j / 8 * f; return [cos(a) * r * v ** 0.75, -H - 9 * sin(PI * min(1, v * 1.9)) + (H * 0.8) * v ** 2 + sin(a) * 9 * v]; }); tube(p, P, (v) => (3.4 * (1 - v) ** 0.6 + 0.6) * min(1, k * 1.2), C, { tone: sin(a) < 0 ? 2 : 3, ink: C[sin(a) < 0 ? 1 : 2], band: (d, l) => { const q = ((d - t * 150 + i * 7) % 17 + 17) % 17; return l > 0.1 && q < 9 ? C[4] : l < -0.3 && q > 11 ? C[2] : 0; } }); const e = P[8]; drop(p, e[0], e[1] + 5 + 12 * ((t * 5 + i * 0.3) % 1), 2, C); };
+        for (let i = 0; i < 9; i++) if (sin(i * TAU / 9 + 0.3) < 0) rope(i);
+        const w = (v) => 7.5 * (1 - 0.35 * v) + 8 * max(0, 0.14 - v) * 7 + 0.8 * pulse(t, 6, v * 2);
+        p.each(-18, -H, 18, 6, (x, y, sx, sy) => { const v = max(0, -y / H), W = w(v), u = x / W; if (abs(u) >= 1 || (y > 0 && u * u + (y / (W * K)) ** 2 >= 1)) return; const s = noise2(x / 2.2, y / 16 + t * 26, 5), e = 1 - abs(u); p.put(sx, sy, e < 0.12 ? C[1] : s > 0.24 ? C[4] : u < -0.1 || s > -0.1 ? C[3] : u > 0.55 ? C[1] : C[2]); });
+        foam(p, [[0, -H - 4, 8], [-7, -H - 1, 6], [8, -H, 6], [2, -H - 9, 5]].map(([x, y, r], i) => [x + 1.4 * pulse(t, 5, i / 4), y + 1.6 * pulse(t, 6, i / 3), r * k]));
+        for (let i = 0; i < 9; i++) if (sin(i * TAU / 9 + 0.3) >= 0) rope(i);
+        foam(p, Array.from({ length: 11 }, (_, i) => { const a = i * TAU / 11; return [cos(a) * 16, 1 + sin(a) * 7, (4 + 1.4 * pulse(t, 7, i * 0.37)) * k]; }));
+      }
+      splash(p, 0, -4, seg(t, 0.18, 0.5), 12, 46, 40, C, o.seed); splash(p, 0, 0, seg(t, 0.76, 1), 10, 34, 18, C, 7);
+    } },
+  "holy-beam": { el: "holy", d: 1.6, size: [136, 184], origin: [68, 144], hit: 0.26, desc: "A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground.", options: {},
+    paint(p, t, C, o) {
+      const k = hold(t, 0.22, 0.28, 0.62, 0.86), g = hold(t, 0, 0.18, 0.74, 0.96), h = seg(t, 0.26, 1);
+      stain(p, 0, 0, 34 * g, C[1], 0.3); sigil(p, 0, 0, 34 * g, C, t * 1.4, 1, 8, 3);
+      if (t < 0.26) { const u = seg(t, 0, 0.22); p.beam(0, -136, 0, -136 * (1 - u), 1 + u, C[4]); p.glowLine(0, -136, 0, -136 * (1 - u), 8, C[3], 0.4); }
+      shaft(p, 1, 138, 17 * k * (1 + 0.04 * pulse(t, 9)), t, C); if (k > 0.05) p.glowLine(0, -100, 0, 0, 34 * k, C[2], 0.5);
+      hitStar(p, 0, -4, 46, seg(h, 0, 0.2), C, 10); for (const d of [0, 0.12]) floorRing(p, 0, 0, 20 + 42 * ease.outCubic(seg(h, d, d + 0.45)), C, h > d ? 1 - seg(h, d, d + 0.45) : 0, K);
+      for (let i = 0; i < 9; i++) { const v = seg(t, 0.26 + i * 0.045, 0.62 + i * 0.042); if (v <= 0 || v >= 1) continue; const a = i * 2.4 + v * 5, r = 15 + 13 * v; petal(p, cos(a) * r, -112 + 108 * v + sin(a) * 5, a + 1.2 + sin(v * 9), 7.5 * min(1, (1 - v) * 4), 2, C, 3); }
+      motes(p, seg(t, 0.28, 0.98), 14, 30, 70, C, o.seed, 1.8 * g);
+    } },
+  "hail-storm": { el: "ice", d: 2, size: [168, 176], origin: [84, 140], hit: 0.22, desc: "A cold cloud gathers and lumps of ice hammer the ground beneath it, bursting, sticking and frosting it over.", options: {},
+    paint(p, t, C, o) {
+      const a = hold(t, 0, 0.12, 0.8, 0.98), COLD = ramp(["#3a4a70", "#5c7098", "#8aa0c0", "#bccfe0", "#eef6fa"]);
+      stain(p, 0, 0, 54 * a, C[1], 0.34); p.each(-54, -25, 54, 25, (x, y, sx, sy) => { const d = hypot(x, y / K) / (54 * max(0.01, a) * min(1, t * 2.2)); if (d < 1 && noise2(x / 7, y / 4, 4) > d * 0.9 - 0.28) p.blendPx(sx, sy, noise2(x / 3, y / 2, 8) > 0.3 ? C[4] : C[3], 4 / 6); });
+      const H = Array.from({ length: 26 }, (_, i) => { const q = i * 2.4, r = 46 * Math.sqrt((i * 0.618) % 1); return [cos(q) * r, sin(q) * r * K, 0.06 + i * 0.024, 3 + 3.4 * rand(i, 2, o.seed), i]; }).sort((q, r) => q[1] - r[1]);
+      for (const [x, y, t0, s, i] of H) {
+        const u = seg(t, t0, t0 + 0.11), h = seg(t, t0 + 0.11, t0 + 0.3), z = 104 * (1 - u), X = x + z * 0.22;
+        if (u > 0 && u < 1) { stain(p, x, y, 3 + 4 * u, INK, 0.3); for (const [m, c] of [[1.6, C[2]], [0.7, C[4]]]) p.beam(X + 5, y - z - 22, X, y - z, m, c); nugget(p, X, y - z, s, C, t * 20 + i); }
+        if (h > 0) { const left = 1 - ease.inQuad(seg(t, 0.8, 0.96)); if (i % 2 && left > 0.1) for (const [d, l] of [[-0.4, 0.8], [0.35, 1], [0, 1.4]]) spike(p, x + d * 6, y + 1, s * 2.1 * l * left * ease.outBack(min(1, h * 5)), 2, d, C); if (h < 1) { floorRing(p, x, y, 15 * ease.outCubic(h), C, 1 - h, K); hitStar(p, x, y - 2, 13, seg(h, 0, 0.4), C, 6); chips(p, x, y, h, 6, 17, C, i, 18, 2.2); } }
+      }
+      const c = hold(t, 0, 0.14, 0.66, 0.84); if (c > 0.05) cloud(p, Array.from({ length: 15 }, (_, i) => [(i - 7) * 7.6 * (0.5 + 0.5 * c) + 2 * pulse(t, 1, i / 5), -116 - 7 * sin(PI * i / 14) + (i % 3) * 4, (7 + 5 * rand(i, 3, 5)) * c]), COLD);
+    } },
+  "lightning-bolt": { el: "storm", d: 1.8, size: [200, 248], origin: [100, 202], hit: 0.34, desc: "Sparks gather over a mark on the ground, then a thick forked bolt splits the air, blows the ground open and leaves it crackling.", options: {},
+    paint(p, t, C, o) {
+      const h = seg(t, 0.34, 1), n = Math.floor(t * 1.8 * 15), g = hold(t, 0, 0.2, 0.36, 0.5);
+      if (g > 0.05) { sigil(p, 0, 0, 30 * g, C, t * 5, 1, 6, 2); gather(p, 0, -8, seg(t, 0.03, 0.34), 16, 46, C); if (t > 0.18 && t < 0.34 && n % 2) bolt(p, -4, -194, 2, -70 - 60 * rand(n, 2, 2), C, n, { w: 1.2, jag: 8, fork: 1 }); }
+      if (h <= 0) return;
+      cracks(p, 0, 0, 44 * ease.outCubic(seg(h, 0, 0.08)) * (1 - seg(h, 0.8, 0.97)), 11, INK, 3); stain(p, 0, 1, 20 * (1 - seg(h, 0.7, 0.97)), INK, 0.5);
+      if (h < 0.34 && !(h > 0.1 && h < 0.14) && !(h > 0.22 && h < 0.25)) { const w = 8 * (1 - ease.inQuad(seg(h, 0.08, 0.34))) + 1; bolt(p, 10 * pulse(n, 0.21), -194, 0, 0, C, 7 + Math.floor(h / 0.12) * 3, { w, jag: 13, fork: 1.5 }); p.glow(0, -8, 90 * (1 - h), C[2], 0.7); }
+      hitStar(p, 0, -6, 54, seg(h, 0, 0.16), C, 11); rubble(p, seg(h, 0, 0.62), 11, 46, 40, 3.6, SOIL, o.seed, seg(h, 0.8, 0.96)); dust(p, 0, 2, seg(h, 0.02, 0.6), 46, SMOKE, 9, 6);
+      for (const d of [0, 0.08]) floorRing(p, 0, 0, 62 * ease.outCubic(seg(h, d, d + 0.34)), C, h > d ? 1 - seg(h, d, d + 0.34) : 0, K);
+      if (h < 0.78) for (let i = 0; i < 6; i++) if (rand(i, n, 4) > 0.45) { const a = i * TAU / 6 + n, r = (18 + 26 * rand(i, n, 6)) * (1 - h * 0.6); bolt(p, cos(a) * 8, sin(a) * 4, cos(a) * r, sin(a) * r * K - 3, C, n + i, { w: 1.2, jag: 4, fork: 0 }); }
+    } },
+  "healing-aura": { el: "heal", d: 2, size: [208, 144], origin: [104, 100], hit: 0.24, desc: "A seed of light drops and opens into a lotus of green light; a warm ring rolls out and leaves, blossoms and crosses rise behind it.", options: {},
+    paint(p, t, C, o) {
+      const h = seg(t, 0.2, 1), q = 1 - ease.inQuad(seg(t, 0.78, 0.97)), R = 84 * ease.outCubic(seg(h, 0, 0.42));
+      if (t < 0.22) { const u = ease.inQuad(t / 0.22); ball(p, 0, -58 * (1 - u) - 3, 3.4, 4.4, C, { bias: 0.4 }); p.glow(0, -58 * (1 - u), 20, C[3], 0.6); for (let i = 1; i < 5; i++) p.px(sin(i + t * 30) * 2, -58 * (1 - u) - 6 - i * 4, C[4]); return; }
+      stain(p, 0, 0, R * q, C[1], 0.34); stain(p, 0, 0, R * 0.62 * q, C[2], 0.3); sigil(p, 0, 0, 0.62 * R * q, C, t * 1.2, 1, 6, 1);
+      for (const d of [0, 0.1, 0.34]) floorRing(p, 0, 0, 88 * ease.outCubic(seg(h, d, d + 0.45)), C, h > d ? 1 - seg(h, d + 0.05, d + 0.5) : 0, K);
+      const b = ease.outBack(seg(h, 0.02, 0.2)) * q; shaft(p, -2, 72, 9 * hold(h, 0.02, 0.12, 0.4, 0.75), t * 0.6, C, { a: 0.75 });
+      if (b > 0.05) for (const [n, l, w, up, T] of [[10, 25, 5, 0.42, 1], [8, 18, 4.6, 0.7, 2], [6, 11, 4, 1, 3]]) for (const i of [...Array(n).keys()].sort((x, y) => sin(x * TAU / n) - sin(y * TAU / n))) { const a = i * TAU / n + T * 0.4, x = cos(a) * l * b, y = sin(a) * l * K * b - l * up * 0.55 * b; petal(p, cos(a) * 2, sin(a) * 1.4 - 1, Math.atan2(y, x), hypot(x, y), w * b * (0.55 + 0.45 * abs(cos(a))), C, T); }
+      p.glow(0, -8, 60, C[3], 0.45 * q);
+      for (let i = 0; i < 15; i++) { const a = i * 2.4, r = 18 + 60 * Math.sqrt((i * 0.618) % 1), v = seg(h, 0.06 + r / 340 + i * 0.012, 0.52 + r / 340 + i * 0.016); if (v <= 0 || v >= 1) continue; const x = cos(a) * r + 4 * sin(v * 6 + i), y = sin(a) * r * K - 38 * v, s = sin(PI * v); if (i % 3 === 0) { const e = round(1 + 2.4 * s); p.rect(round(x) - e - 1, round(y) - 2, e * 2 + 3, 5, C[1]); p.rect(round(x) - 2, round(y) - e - 1, 5, e * 2 + 3, C[1]); p.rect(round(x) - e, round(y) - 1, e * 2 + 1, 3, C[4]); p.rect(round(x) - 1, round(y) - e, 3, e * 2 + 1, C[4]); } else petal(p, x, y, v * 7 + i, 6 * s, 1.8 * s, C, i % 3 + 1); }
+    } },
+});
 
 /** The module of one blast: { meta, draw, drawBack }. */
 export const blast = (id) => effectOf(BLASTS[id], id.replaceAll("-", " "), [id]);

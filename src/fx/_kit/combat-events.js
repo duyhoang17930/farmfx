@@ -4,13 +4,13 @@ const hits = {
   "spear-thrust": 0.07, "bow-shot": 0.8,
   "arrow-impact": 0,
   "critical-hit": 0, "melee-hit": 0, "ranged-hit": 0.05,
-  "ice-explosion": 0.42, "lightning-bolt": 0.76,
+  "ice-explosion": 0.42, 
   "chain-lightning": 0.17, "magic-missile": 0.82,
 };
 
 const contactOnly = {
   "shield-block": 0, parry: 0, "enemy-hit": 0,
-  "enemy-death": 0.42, knockback: 0, "healing-aura": 0.3,
+  "enemy-death": 0.42, knockback: 0,
   "regeneration-aura": 1.05,
 };
 
