@@ -1421,20 +1421,28 @@ import * as emotes_sweat from "./emotes/sweat.js";
 import * as emotes_thinking from "./emotes/thinking.js";
 import * as emotes_thirsty from "./emotes/thirsty.js";
 import * as emotes_tired from "./emotes/tired.js";
+import * as particles_ash from "./particles/ash.js";
 import * as particles_coin from "./particles/coin.js";
 import * as particles_crystal_shard from "./particles/crystal-shard.js";
 import * as particles_dust from "./particles/dust.js";
+import * as particles_electric_arc from "./particles/electric-arc.js";
 import * as particles_ember from "./particles/ember.js";
 import * as particles_experience_orb from "./particles/experience-orb.js";
+import * as particles_feather from "./particles/feather.js";
 import * as particles_flame from "./particles/flame.js";
 import * as particles_glowing_pixel from "./particles/glowing-pixel.js";
 import * as particles_heart from "./particles/heart.js";
+import * as particles_holy_mote from "./particles/holy-mote.js";
+import * as particles_ice_shard from "./particles/ice-shard.js";
 import * as particles_leaf from "./particles/leaf.js";
 import * as particles_light_ray from "./particles/light-ray.js";
 import * as particles_magic_dust from "./particles/magic-dust.js";
 import * as particles_magic_orb from "./particles/magic-orb.js";
 import * as particles_metal_chip from "./particles/metal-chip.js";
+import * as particles_petal from "./particles/petal.js";
 import * as particles_poison_drop from "./particles/poison-drop.js";
+import * as particles_rune from "./particles/rune.js";
+import * as particles_shadow_wisp from "./particles/shadow-wisp.js";
 import * as particles_shockwave_ring from "./particles/shockwave-ring.js";
 import * as particles_smoke from "./particles/smoke.js";
 import * as particles_snowflake from "./particles/snowflake.js";
@@ -1445,14 +1453,18 @@ import * as particles_steam from "./particles/steam.js";
 import * as particles_stone_chip from "./particles/stone-chip.js";
 import * as particles_water_bubble from "./particles/water-bubble.js";
 import * as particles_water_drop from "./particles/water-drop.js";
+import * as particles_water_spray from "./particles/water-spray.js";
+import * as particles_wind_streak from "./particles/wind-streak.js";
 import * as particles_wood_chip from "./particles/wood-chip.js";
 import * as lighting_ambient_light from "./lighting/ambient-light.js";
 import * as lighting_building_shadow from "./lighting/building-shadow.js";
 import * as lighting_campfire_light from "./lighting/campfire-light.js";
+import * as lighting_canopy_light from "./lighting/canopy-light.js";
 import * as lighting_cave_darkness from "./lighting/cave-darkness.js";
 import * as lighting_character_shadow from "./lighting/character-shadow.js";
 import * as lighting_crystal_light from "./lighting/crystal-light.js";
 import * as lighting_dungeon_darkness from "./lighting/dungeon-darkness.js";
+import * as lighting_firefly_light from "./lighting/firefly-light.js";
 import * as lighting_furnace_light from "./lighting/furnace-light.js";
 import * as lighting_lantern_light from "./lighting/lantern-light.js";
 import * as lighting_lava_light from "./lighting/lava-light.js";
@@ -1460,12 +1472,15 @@ import * as lighting_light_flicker from "./lighting/light-flicker.js";
 import * as lighting_light_pulse from "./lighting/light-pulse.js";
 import * as lighting_light_shaft from "./lighting/light-shaft.js";
 import * as lighting_magic_light from "./lighting/magic-light.js";
+import * as lighting_moonlight from "./lighting/moonlight.js";
 import * as lighting_point_light from "./lighting/point-light.js";
 import * as lighting_radial_light from "./lighting/radial-light.js";
 import * as lighting_soft_shadow from "./lighting/soft-shadow.js";
+import * as lighting_spotlight from "./lighting/spotlight.js";
 import * as lighting_street_light from "./lighting/street-light.js";
 import * as lighting_torch_light from "./lighting/torch-light.js";
 import * as lighting_tree_shadow from "./lighting/tree-shadow.js";
+import * as lighting_water_caustics from "./lighting/water-caustics.js";
 import * as lighting_window_light from "./lighting/window-light.js";
 import * as transitions_biome_transition from "./transitions/biome-transition.js";
 import * as transitions_boss_defeated from "./transitions/boss-defeated.js";
@@ -2911,20 +2926,28 @@ export const effects = {
   "emotes/thinking": emotes_thinking,
   "emotes/thirsty": emotes_thirsty,
   "emotes/tired": emotes_tired,
+  "particles/ash": particles_ash,
   "particles/coin": particles_coin,
   "particles/crystal-shard": particles_crystal_shard,
   "particles/dust": particles_dust,
+  "particles/electric-arc": particles_electric_arc,
   "particles/ember": particles_ember,
   "particles/experience-orb": particles_experience_orb,
+  "particles/feather": particles_feather,
   "particles/flame": particles_flame,
   "particles/glowing-pixel": particles_glowing_pixel,
   "particles/heart": particles_heart,
+  "particles/holy-mote": particles_holy_mote,
+  "particles/ice-shard": particles_ice_shard,
   "particles/leaf": particles_leaf,
   "particles/light-ray": particles_light_ray,
   "particles/magic-dust": particles_magic_dust,
   "particles/magic-orb": particles_magic_orb,
   "particles/metal-chip": particles_metal_chip,
+  "particles/petal": particles_petal,
   "particles/poison-drop": particles_poison_drop,
+  "particles/rune": particles_rune,
+  "particles/shadow-wisp": particles_shadow_wisp,
   "particles/shockwave-ring": particles_shockwave_ring,
   "particles/smoke": particles_smoke,
   "particles/snowflake": particles_snowflake,
@@ -2935,14 +2958,18 @@ export const effects = {
   "particles/stone-chip": particles_stone_chip,
   "particles/water-bubble": particles_water_bubble,
   "particles/water-drop": particles_water_drop,
+  "particles/water-spray": particles_water_spray,
+  "particles/wind-streak": particles_wind_streak,
   "particles/wood-chip": particles_wood_chip,
   "lighting/ambient-light": lighting_ambient_light,
   "lighting/building-shadow": lighting_building_shadow,
   "lighting/campfire-light": lighting_campfire_light,
+  "lighting/canopy-light": lighting_canopy_light,
   "lighting/cave-darkness": lighting_cave_darkness,
   "lighting/character-shadow": lighting_character_shadow,
   "lighting/crystal-light": lighting_crystal_light,
   "lighting/dungeon-darkness": lighting_dungeon_darkness,
+  "lighting/firefly-light": lighting_firefly_light,
   "lighting/furnace-light": lighting_furnace_light,
   "lighting/lantern-light": lighting_lantern_light,
   "lighting/lava-light": lighting_lava_light,
@@ -2950,12 +2977,15 @@ export const effects = {
   "lighting/light-pulse": lighting_light_pulse,
   "lighting/light-shaft": lighting_light_shaft,
   "lighting/magic-light": lighting_magic_light,
+  "lighting/moonlight": lighting_moonlight,
   "lighting/point-light": lighting_point_light,
   "lighting/radial-light": lighting_radial_light,
   "lighting/soft-shadow": lighting_soft_shadow,
+  "lighting/spotlight": lighting_spotlight,
   "lighting/street-light": lighting_street_light,
   "lighting/torch-light": lighting_torch_light,
   "lighting/tree-shadow": lighting_tree_shadow,
+  "lighting/water-caustics": lighting_water_caustics,
   "lighting/window-light": lighting_window_light,
   "transitions/biome-transition": transitions_biome_transition,
   "transitions/boss-defeated": transitions_boss_defeated,

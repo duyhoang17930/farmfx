@@ -517,7 +517,7 @@ const glows = { "objects/campfire": "lighting/campfire-light", "objects/street-l
   "objects/torch": "lighting/torch-light", "objects/lamp": "lighting/lantern-light", "objects/brazier": "lighting/light-flicker",
   "machines/blast-furnace": "lighting/furnace-light", "biomes/volcanic/lava-waterfall": "lighting/lava-light",
   "trees/crystal-tree": "lighting/crystal-light", "exploration/magical-portal": "lighting/magic-light",
-  "objects/mist-beacon": "lighting/light-pulse", "dungeons/dungeon-torch": "lighting/point-light",
+  "objects/mist-beacon": "lighting/light-pulse", "dungeons/dungeon-torch": "lighting/torch-light",
   "buildings/tavern": "lighting/window-light", "biomes/crystal/glowing-flower": "lighting/radial-light",
 };
 // ambient-light, cave-darkness and dungeon-darkness tint a whole screen; on one spot they leave a hard dark box
@@ -762,7 +762,7 @@ for (const e of placed) {
   }
 }
 for (const e of placed) paint(frame, e.m, e.t, e.x, e.y, e.o);
-for (const e of placed) if (glows[e.id]) await overlay(glows[e.id], e.x, e.y - 4);
+for (const e of placed) if (glows[e.id]) await overlay(glows[e.id], e.x, e.y);
 for (const [anchor, fx, dx = 0, dy = 0, options] of moments) {
   const e = placed.find((p) => p.id === anchor);
   if (e) await overlay(fx, e.x + dx, e.y + dy, options);

@@ -1,6 +1,6 @@
 # Catalog
 
-1486 effects in 30 categories. Every one is a file in
+1501 effects in 30 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## characters
@@ -1619,20 +1619,28 @@ reusable particles with seeded motion.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
+| ash | `particles/ash` | loop 2s | 80×64 | A reusable seeded ash particle with adjustable count and scale. |
 | coin | `particles/coin` | loop 2s | 80×64 | A reusable seeded coin particle with adjustable count and scale. |
 | crystal shard | `particles/crystal-shard` | loop 2s | 80×64 | A reusable seeded crystal shard particle with adjustable count and scale. |
 | dust | `particles/dust` | loop 2s | 80×64 | A reusable seeded dust particle with adjustable count and scale. |
+| electric arc | `particles/electric-arc` | loop 2s | 80×64 | A reusable seeded electric arc particle with adjustable count and scale. |
 | ember | `particles/ember` | loop 2s | 80×64 | A reusable seeded ember particle with adjustable count and scale. |
 | experience orb | `particles/experience-orb` | loop 2s | 80×64 | A reusable seeded experience orb particle with adjustable count and scale. |
+| feather | `particles/feather` | loop 2s | 80×64 | A reusable seeded feather particle with adjustable count and scale. |
 | flame | `particles/flame` | loop 2s | 80×64 | A reusable seeded flame particle with adjustable count and scale. |
 | glowing pixel | `particles/glowing-pixel` | loop 2s | 80×64 | A reusable seeded glowing pixel particle with adjustable count and scale. |
 | heart | `particles/heart` | loop 2s | 80×64 | A reusable seeded heart particle with adjustable count and scale. |
+| holy mote | `particles/holy-mote` | loop 2s | 80×64 | A reusable seeded holy mote particle with adjustable count and scale. |
+| ice shard | `particles/ice-shard` | loop 2s | 80×64 | A reusable seeded ice shard particle with adjustable count and scale. |
 | leaf | `particles/leaf` | loop 2s | 80×64 | A reusable seeded leaf particle with adjustable count and scale. |
 | light ray | `particles/light-ray` | loop 2s | 80×64 | A reusable seeded light ray particle with adjustable count and scale. |
 | magic dust | `particles/magic-dust` | loop 2s | 80×64 | A reusable seeded magic dust particle with adjustable count and scale. |
 | magic orb | `particles/magic-orb` | loop 2s | 80×64 | A reusable seeded magic orb particle with adjustable count and scale. |
 | metal chip | `particles/metal-chip` | loop 2s | 80×64 | A reusable seeded metal chip particle with adjustable count and scale. |
+| petal | `particles/petal` | loop 2s | 80×64 | A reusable seeded petal particle with adjustable count and scale. |
 | poison drop | `particles/poison-drop` | loop 2s | 80×64 | A reusable seeded poison drop particle with adjustable count and scale. |
+| rune | `particles/rune` | loop 2s | 80×64 | A reusable seeded rune particle with adjustable count and scale. |
+| shadow wisp | `particles/shadow-wisp` | loop 2s | 80×64 | A reusable seeded shadow wisp particle with adjustable count and scale. |
 | shockwave ring | `particles/shockwave-ring` | loop 2s | 80×64 | A reusable seeded shockwave ring particle with adjustable count and scale. |
 | smoke | `particles/smoke` | loop 2s | 80×64 | A reusable seeded smoke particle with adjustable count and scale. |
 | snowflake | `particles/snowflake` | loop 2s | 80×64 | A reusable seeded snowflake particle with adjustable count and scale. |
@@ -1643,6 +1651,8 @@ reusable particles with seeded motion.
 | stone chip | `particles/stone-chip` | loop 2s | 80×64 | A reusable seeded stone chip particle with adjustable count and scale. |
 | water bubble | `particles/water-bubble` | loop 2s | 80×64 | A reusable seeded water bubble particle with adjustable count and scale. |
 | water drop | `particles/water-drop` | loop 2s | 80×64 | A reusable seeded water drop particle with adjustable count and scale. |
+| water spray | `particles/water-spray` | loop 2s | 80×64 | A reusable seeded water spray particle with adjustable count and scale. |
+| wind streak | `particles/wind-streak` | loop 2s | 80×64 | A reusable seeded wind streak particle with adjustable count and scale. |
 | wood chip | `particles/wood-chip` | loop 2s | 80×64 | A reusable seeded wood chip particle with adjustable count and scale. |
 
 ## lighting
@@ -1651,27 +1661,32 @@ configurable light sources, darkness and shadows.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
-| ambient light | `lighting/ambient-light` | loop 1s | 96×80 | A configurable ambient light layer with adjustable radius and intensity. |
-| building shadow | `lighting/building-shadow` | loop 1s | 96×80 | A configurable building shadow layer with adjustable radius and intensity. |
-| campfire light | `lighting/campfire-light` | loop 2.5s | 96×80 | A configurable campfire light layer with adjustable radius and intensity. |
-| cave darkness | `lighting/cave-darkness` | loop 1s | 96×80 | A configurable cave darkness layer with adjustable radius and intensity. |
-| character shadow | `lighting/character-shadow` | loop 1s | 96×80 | A configurable character shadow layer with adjustable radius and intensity. |
-| crystal light | `lighting/crystal-light` | loop 1s | 96×80 | A configurable crystal light layer with adjustable radius and intensity. |
-| dungeon darkness | `lighting/dungeon-darkness` | loop 1s | 96×80 | A configurable dungeon darkness layer with adjustable radius and intensity. |
-| furnace light | `lighting/furnace-light` | loop 2.5s | 96×80 | A configurable furnace light layer with adjustable radius and intensity. |
-| lantern light | `lighting/lantern-light` | loop 1s | 96×80 | A configurable lantern light layer with adjustable radius and intensity. |
-| lava light | `lighting/lava-light` | loop 2.5s | 96×80 | A configurable lava light layer with adjustable radius and intensity. |
-| light flicker | `lighting/light-flicker` | loop 2.5s | 96×80 | A configurable light flicker layer with adjustable radius and intensity. |
-| light pulse | `lighting/light-pulse` | loop 2.5s | 96×80 | A configurable light pulse layer with adjustable radius and intensity. |
+| ambient light | `lighting/ambient-light` | loop 1s | 96×80 | An even warm tint over everything: stretch it across the screen at dawn or dusk. |
+| building shadow | `lighting/building-shadow` | loop 1s | 128×80 | What a wall throws down and to the right, dark where it meets the ground. |
+| campfire light | `lighting/campfire-light` | loop 2.5s | 128×112 | A wide, restless pool round a fire on the ground, with sparks. |
+| canopy light | `lighting/canopy-light` | loop 2.5s | 128×112 | Sun through leaves: spots of light on the forest floor that shift as the branches move. |
+| cave darkness | `lighting/cave-darkness` | loop 1s | 96×80 | Dark that closes in raggedly round what little you can see. |
+| character shadow | `lighting/character-shadow` | loop 1s | 128×80 | The small oval under someone's feet. |
+| crystal light | `lighting/crystal-light` | loop 2.5s | 128×112 | Light split by facets: six cold beams, and slivers of colour on the ground. |
+| dungeon darkness | `lighting/dungeon-darkness` | loop 1s | 96×80 | Blackness with one clean circle of sight cut out of it, in steps. |
+| firefly light | `lighting/firefly-light` | loop 2.5s | 128×112 | A few green lights that wander, blink and spill a little glow on the grass. |
+| furnace light | `lighting/furnace-light` | loop 2.5s | 128×112 | Heat spilling out of an open mouth: a fan on the ground in front of it, breathing. |
+| lantern light | `lighting/lantern-light` | loop 2.5s | 128×112 | Steady light through a lantern's four panes: the frame's bars show as dark spokes on the ground. |
+| lava light | `lighting/lava-light` | loop 2.5s | 128×112 | Low light welling off molten rock in slow blotches, with sparks lifting out of it. |
+| light flicker | `lighting/light-flicker` | loop 2.5s | 128×112 | A failing light: it holds, stutters, almost dies and catches again. |
+| light pulse | `lighting/light-pulse` | loop 2.5s | 128×112 | A beacon's beat: a swell of light at the source and rings running out along the ground. |
 | Light shaft | `lighting/light-shaft` | loop 4s | 112×176 | Daylight falling through a ceiling hole: a widening banded beam, rays, a stepped pool on the floor and drifting dust. |
-| magic light | `lighting/magic-light` | loop 1s | 96×80 | A configurable magic light layer with adjustable radius and intensity. |
-| point light | `lighting/point-light` | loop 1s | 96×80 | A configurable point light layer with adjustable radius and intensity. |
-| radial light | `lighting/radial-light` | loop 1s | 96×80 | A configurable radial light layer with adjustable radius and intensity. |
-| soft shadow | `lighting/soft-shadow` | loop 1s | 96×80 | A configurable soft shadow layer with adjustable radius and intensity. |
-| street light | `lighting/street-light` | loop 1s | 96×80 | A configurable street light layer with adjustable radius and intensity. |
-| torch light | `lighting/torch-light` | loop 2.5s | 96×80 | A configurable torch light layer with adjustable radius and intensity. |
-| tree shadow | `lighting/tree-shadow` | loop 1s | 96×80 | A configurable tree shadow layer with adjustable radius and intensity. |
-| window light | `lighting/window-light` | loop 1s | 96×80 | A configurable window light layer with adjustable radius and intensity. |
+| magic light | `lighting/magic-light` | loop 2.5s | 128×112 | An arcane glow: a broken ring turning on the ground, a halo above it and motes circling both. |
+| moonlight | `lighting/moonlight` | loop 2.5s | 128×112 | Cold light slanting in from the top left onto open ground. |
+| point light | `lighting/point-light` | loop 1s | 128×112 | One small, tight light with a hard heart, to place by the handful. |
+| radial light | `lighting/radial-light` | loop 1s | 128×112 | A plain round light in five even steps: the one to tint for anything else. |
+| soft shadow | `lighting/soft-shadow` | loop 1s | 128×80 | A soft oval under an object standing on the ground. |
+| spotlight | `lighting/spotlight` | loop 1s | 128×112 | A hard-edged beam from the top left and the bright oval it cuts on the ground. |
+| street light | `lighting/street-light` | loop 1s | 128×112 | A lamp head and the cone it throws down to a round pool on the ground. |
+| torch light | `lighting/torch-light` | loop 2.5s | 128×112 | A tall halo that licks upward round a torch, and a small pool at its foot. |
+| tree shadow | `lighting/tree-shadow` | loop 1s | 128×80 | A crown's shadow, lobed like the leaves, with chinks of light in it. |
+| water caustics | `lighting/water-caustics` | loop 2.5s | 128×112 | The web of bright lines that sunlit water throws on what lies under it. |
+| window light | `lighting/window-light` | loop 2.5s | 128×112 | Sun through a window: four slanted panes on the floor, the cross of the frame between them, and dust. |
 
 ## transitions
 

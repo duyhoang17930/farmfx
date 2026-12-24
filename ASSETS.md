@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1486 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1501 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1558,24 +1558,32 @@
 | thirsty | [`emotes/thirsty`](src/fx/emotes/thirsty.js) | — |
 | tired | [`emotes/tired`](src/fx/emotes/tired.js) | — |
 
-## Particles (25)
+## Particles (35)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
+| ash | [`particles/ash`](src/fx/particles/ash.js) | — |
 | coin | [`particles/coin`](src/fx/particles/coin.js) | — |
 | crystal shard | [`particles/crystal-shard`](src/fx/particles/crystal-shard.js) | — |
 | dust | [`particles/dust`](src/fx/particles/dust.js) | — |
+| electric arc | [`particles/electric-arc`](src/fx/particles/electric-arc.js) | — |
 | ember | [`particles/ember`](src/fx/particles/ember.js) | — |
 | experience orb | [`particles/experience-orb`](src/fx/particles/experience-orb.js) | — |
+| feather | [`particles/feather`](src/fx/particles/feather.js) | — |
 | flame | [`particles/flame`](src/fx/particles/flame.js) | — |
 | glowing pixel | [`particles/glowing-pixel`](src/fx/particles/glowing-pixel.js) | — |
 | heart | [`particles/heart`](src/fx/particles/heart.js) | — |
+| holy mote | [`particles/holy-mote`](src/fx/particles/holy-mote.js) | — |
+| ice shard | [`particles/ice-shard`](src/fx/particles/ice-shard.js) | — |
 | leaf | [`particles/leaf`](src/fx/particles/leaf.js) | — |
 | light ray | [`particles/light-ray`](src/fx/particles/light-ray.js) | — |
 | magic dust | [`particles/magic-dust`](src/fx/particles/magic-dust.js) | — |
 | magic orb | [`particles/magic-orb`](src/fx/particles/magic-orb.js) | — |
 | metal chip | [`particles/metal-chip`](src/fx/particles/metal-chip.js) | — |
+| petal | [`particles/petal`](src/fx/particles/petal.js) | — |
 | poison drop | [`particles/poison-drop`](src/fx/particles/poison-drop.js) | — |
+| rune | [`particles/rune`](src/fx/particles/rune.js) | — |
+| shadow wisp | [`particles/shadow-wisp`](src/fx/particles/shadow-wisp.js) | — |
 | shockwave ring | [`particles/shockwave-ring`](src/fx/particles/shockwave-ring.js) | — |
 | smoke | [`particles/smoke`](src/fx/particles/smoke.js) | — |
 | snowflake | [`particles/snowflake`](src/fx/particles/snowflake.js) | — |
@@ -1586,19 +1594,23 @@
 | stone chip | [`particles/stone-chip`](src/fx/particles/stone-chip.js) | — |
 | water bubble | [`particles/water-bubble`](src/fx/particles/water-bubble.js) | — |
 | water drop | [`particles/water-drop`](src/fx/particles/water-drop.js) | — |
+| water spray | [`particles/water-spray`](src/fx/particles/water-spray.js) | — |
+| wind streak | [`particles/wind-streak`](src/fx/particles/wind-streak.js) | — |
 | wood chip | [`particles/wood-chip`](src/fx/particles/wood-chip.js) | — |
 
-## Lighting (21)
+## Lighting (26)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
 | ambient light | [`lighting/ambient-light`](src/fx/lighting/ambient-light.js) | — |
 | building shadow | [`lighting/building-shadow`](src/fx/lighting/building-shadow.js) | — |
 | campfire light | [`lighting/campfire-light`](src/fx/lighting/campfire-light.js) | — |
+| canopy light | [`lighting/canopy-light`](src/fx/lighting/canopy-light.js) | — |
 | cave darkness | [`lighting/cave-darkness`](src/fx/lighting/cave-darkness.js) | — |
 | character shadow | [`lighting/character-shadow`](src/fx/lighting/character-shadow.js) | — |
 | crystal light | [`lighting/crystal-light`](src/fx/lighting/crystal-light.js) | — |
 | dungeon darkness | [`lighting/dungeon-darkness`](src/fx/lighting/dungeon-darkness.js) | — |
+| firefly light | [`lighting/firefly-light`](src/fx/lighting/firefly-light.js) | — |
 | furnace light | [`lighting/furnace-light`](src/fx/lighting/furnace-light.js) | — |
 | lantern light | [`lighting/lantern-light`](src/fx/lighting/lantern-light.js) | — |
 | lava light | [`lighting/lava-light`](src/fx/lighting/lava-light.js) | — |
@@ -1606,12 +1618,15 @@
 | light pulse | [`lighting/light-pulse`](src/fx/lighting/light-pulse.js) | — |
 | Light shaft | [`lighting/light-shaft`](src/fx/lighting/light-shaft.js) | — |
 | magic light | [`lighting/magic-light`](src/fx/lighting/magic-light.js) | — |
+| moonlight | [`lighting/moonlight`](src/fx/lighting/moonlight.js) | — |
 | point light | [`lighting/point-light`](src/fx/lighting/point-light.js) | — |
 | radial light | [`lighting/radial-light`](src/fx/lighting/radial-light.js) | — |
 | soft shadow | [`lighting/soft-shadow`](src/fx/lighting/soft-shadow.js) | — |
+| spotlight | [`lighting/spotlight`](src/fx/lighting/spotlight.js) | — |
 | street light | [`lighting/street-light`](src/fx/lighting/street-light.js) | — |
 | torch light | [`lighting/torch-light`](src/fx/lighting/torch-light.js) | — |
 | tree shadow | [`lighting/tree-shadow`](src/fx/lighting/tree-shadow.js) | — |
+| water caustics | [`lighting/water-caustics`](src/fx/lighting/water-caustics.js) | — |
 | window light | [`lighting/window-light`](src/fx/lighting/window-light.js) | — |
 
 ## Transitions (19)

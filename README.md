@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/License-MIT-C08C46?style=flat-square" alt="License MIT">
 </p>
 
-**<!-- count -->1486<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
+**<!-- count -->1501<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
 code.** Crops that grow from seed to harvest, animals going about their day, tilled and watered soil, weather and
 seasons, and a farmer who hoes, waters, sows and harvests. Play them live, recolor them for another season, drop
 them into a browser game, or export sprite sheets for any engine.
@@ -68,8 +68,8 @@ system, with a library made for farms instead of fights..
 | **combat** | 79 | arcane barrage, arrow impact, arrow projectile, arrow rain, axe cleave, ball lightning… |
 | **skills** | 76 | arcane barrage, arrow rain, ball lightning, black hole, blade flurry, bubble trap… |
 | **emotes** | 25 | angry, annoyed, broken heart, celebration, confused, crying… |
-| **particles** | 25 | coin, crystal shard, dust, ember, experience orb, flame… |
-| **lighting** | 21 | ambient light, building shadow, campfire light, cave darkness, character shadow, crystal light… |
+| **particles** | 35 | ash, coin, crystal shard, dust, electric arc, ember… |
+| **lighting** | 26 | ambient light, building shadow, campfire light, canopy light, cave darkness, character shadow… |
 | **transitions** | 19 | biome transition, boss defeated, boss introduction, circle close, circle open, crossfade… |
 <!-- /catalog -->
 

@@ -135,10 +135,10 @@ function out(name, frame, W, H, bgKind, labels = []) {
     pd.px(x - Math.sign(dx), y, BONE_C[3]); if (!snapped) pd.px(x + dx + Math.sign(dx), y + dy, BONE_C[3]);
   }
   const scene = [
-    ["dungeons/dungeon-torch", 40, 44], ["dungeons/dungeon-torch", 280, 44], ["dungeons/cobweb", 14, 46], ["objects/golden-chest", 296, 100],
+    ["dungeons/dungeon-torch", 40, 78], ["dungeons/dungeon-torch", 280, 78], ["dungeons/cobweb", 14, 46], ["objects/golden-chest", 296, 112],
     ["dungeons/spike-trap", 56, 156], ["dungeons/skeleton-remains", 268, 166],
     ["bosses/skeleton-king", 184, 112, { state: "hurt" }, 0.55], ["enemies/skeleton", 262, 128, { state: "move", facing: "left" }],
-    ["enemies/bat", 98, 66, { state: "move" }], ["player/sword-attack", 168, 146, { facing: "up" }, 0.32],
+    ["enemies/bat", 104, 62, { state: "move" }], ["player/sword-attack", 168, 146, { facing: "up" }, 0.32],
   ].sort((a, b) => a[2] - b[2]);
   for (const [id, x, y, o, t] of scene) await put(frame, id, x, y, o, t);
   // the swing, its sparks, the hit
@@ -149,12 +149,12 @@ function out(name, frame, W, H, bgKind, labels = []) {
   await put(frame, "particles/stone-chip", 188, 84, { palette: ["#5a4a4a", "#a89a88", "#d8ccb6", "#f2ead8"] }, 0.18);
   // light: the shaft and the torches
   await put(frame, "lighting/light-shaft", 176, 124, { height: 120, pool: 30 }, 1.2);
-  for (const x of [40, 280]) await put(frame, "lighting/torch-light", x, 36, {}, 0.4);
+  for (const x of [40, 280]) await put(frame, "lighting/torch-light", x, 78, { lift: 33, radius: 20 }, 0.4);
   // chiaroscuro: step everything away from the light down into the dark, in three bands
   const near = (x, y) => {
     const v = Math.max(0, Math.min(1, (y - 4) / 120)), w = 6 + 24 * v, beam = y < 124 ? Math.abs(x - 176) / (w * 1.25) : 99;
     const pool = Math.hypot((x - 176) / 44, (y - 124) / 22);
-    const torch = Math.min(Math.hypot((x - 40) / 34, (y - 40) / 24), Math.hypot((x - 280) / 34, (y - 40) / 24));
+    const torch = Math.min(Math.hypot((x - 40) / 34, (y - 58) / 30), Math.hypot((x - 280) / 34, (y - 58) / 30));
     return Math.min(beam, pool, torch);
   };
   const dk = painterFor(frame), DARK = 0xff1a0e0e;

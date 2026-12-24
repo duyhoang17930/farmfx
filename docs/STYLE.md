@@ -165,3 +165,10 @@ mirror it with `flip`. `ELEMENTS` has a ramp per element, which the skill and it
 
 Every cast skill has a badge under `skills/active/` with the same name, drawn in `_kit/skill-glyphs.js`. Cast skills get
 square badges, passive ones round badges.
+
+## Light
+
+A light in `_kit/lighting-additions.js` is a halo round its source plus the pool it throws on the ground. Place it at the
+foot of the thing that shines; `lift` is how high the source sits above that. Added light comes in sixteenths, so steps
+are given as whole sixteenths and stay flat, with a one pixel checkered seam between them. Shadows are one mask each:
+their parts never stack into a darker patch.
