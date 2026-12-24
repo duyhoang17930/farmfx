@@ -1264,6 +1264,8 @@ import * as combat_arrow_projectile from "./combat/arrow-projectile.js";
 import * as combat_arrow_rain from "./combat/arrow-rain.js";
 import * as combat_axe_cleave from "./combat/axe-cleave.js";
 import * as combat_ball_lightning from "./combat/ball-lightning.js";
+import * as combat_beast_tide from "./combat/beast-tide.js";
+import * as combat_beast_tombs from "./combat/beast-tombs.js";
 import * as combat_binding_vines from "./combat/binding-vines.js";
 import * as combat_black_hole from "./combat/black-hole.js";
 import * as combat_black_maw from "./combat/black-maw.js";
@@ -1284,6 +1286,7 @@ import * as combat_calming_ripple from "./combat/calming-ripple.js";
 import * as combat_chain_lightning from "./combat/chain-lightning.js";
 import * as combat_chasing_lightning from "./combat/chasing-lightning.js";
 import * as combat_chilling_curse from "./combat/chilling-curse.js";
+import * as combat_contract_summoning from "./combat/contract-summoning.js";
 import * as combat_critical_hit from "./combat/critical-hit.js";
 import * as combat_critical_number from "./combat/critical-number.js";
 import * as combat_crushing_dread from "./combat/crushing-dread.js";
@@ -1297,6 +1300,7 @@ import * as combat_demon_form from "./combat/demon-form.js";
 import * as combat_demon_power from "./combat/demon-power.js";
 import * as combat_demonization from "./combat/demonization.js";
 import * as combat_devout_faith from "./combat/devout-faith.js";
+import * as combat_dimensional_summoning from "./combat/dimensional-summoning.js";
 import * as combat_dragon_twister from "./combat/dragon-twister.js";
 import * as combat_drifting_shadow from "./combat/drifting-shadow.js";
 import * as combat_earth_dragon_spikes from "./combat/earth-dragon-spikes.js";
@@ -1424,6 +1428,7 @@ import * as combat_soul_spider from "./combat/soul-spider.js";
 import * as combat_spear_thrust from "./combat/spear-thrust.js";
 import * as combat_speed_aura from "./combat/speed-aura.js";
 import * as combat_spirit_convergence from "./combat/spirit-convergence.js";
+import * as combat_spirit_tower from "./combat/spirit-tower.js";
 import * as combat_spreading_infection from "./combat/spreading-infection.js";
 import * as combat_stone_shield from "./combat/stone-shield.js";
 import * as combat_strength_aura from "./combat/strength-aura.js";
@@ -1452,6 +1457,7 @@ import * as combat_umbral_field from "./combat/umbral-field.js";
 import * as combat_undead_assassin from "./combat/undead-assassin.js";
 import * as combat_undead_realm from "./combat/undead-realm.js";
 import * as combat_underworld_curse from "./combat/underworld-curse.js";
+import * as combat_valley_of_dragons from "./combat/valley-of-dragons.js";
 import * as combat_venom_bomb from "./combat/venom-bomb.js";
 import * as combat_venom_fang from "./combat/venom-fang.js";
 import * as combat_venom_refining from "./combat/venom-refining.js";
@@ -1481,6 +1487,8 @@ import * as skills_active_arcane_barrage from "./skills/active/arcane-barrage.js
 import * as skills_active_armor_of_light from "./skills/active/armor-of-light.js";
 import * as skills_active_arrow_rain from "./skills/active/arrow-rain.js";
 import * as skills_active_ball_lightning from "./skills/active/ball-lightning.js";
+import * as skills_active_beast_tide from "./skills/active/beast-tide.js";
+import * as skills_active_beast_tombs from "./skills/active/beast-tombs.js";
 import * as skills_active_binding_vines from "./skills/active/binding-vines.js";
 import * as skills_active_black_hole from "./skills/active/black-hole.js";
 import * as skills_active_black_maw from "./skills/active/black-maw.js";
@@ -1496,6 +1504,7 @@ import * as skills_active_bubble_trap from "./skills/active/bubble-trap.js";
 import * as skills_active_calming_ripple from "./skills/active/calming-ripple.js";
 import * as skills_active_chasing_lightning from "./skills/active/chasing-lightning.js";
 import * as skills_active_chilling_curse from "./skills/active/chilling-curse.js";
+import * as skills_active_contract_summoning from "./skills/active/contract-summoning.js";
 import * as skills_active_crushing_dread from "./skills/active/crushing-dread.js";
 import * as skills_active_dark_judgment from "./skills/active/dark-judgment.js";
 import * as skills_active_dash_strike from "./skills/active/dash-strike.js";
@@ -1506,6 +1515,7 @@ import * as skills_active_demon_form from "./skills/active/demon-form.js";
 import * as skills_active_demon_power from "./skills/active/demon-power.js";
 import * as skills_active_demonization from "./skills/active/demonization.js";
 import * as skills_active_devout_faith from "./skills/active/devout-faith.js";
+import * as skills_active_dimensional_summoning from "./skills/active/dimensional-summoning.js";
 import * as skills_active_dragon_twister from "./skills/active/dragon-twister.js";
 import * as skills_active_drifting_shadow from "./skills/active/drifting-shadow.js";
 import * as skills_active_earth_dragon_spikes from "./skills/active/earth-dragon-spikes.js";
@@ -1598,6 +1608,7 @@ import * as skills_active_soul_drain from "./skills/active/soul-drain.js";
 import * as skills_active_soul_puppeteer from "./skills/active/soul-puppeteer.js";
 import * as skills_active_soul_spider from "./skills/active/soul-spider.js";
 import * as skills_active_spirit_convergence from "./skills/active/spirit-convergence.js";
+import * as skills_active_spirit_tower from "./skills/active/spirit-tower.js";
 import * as skills_active_spreading_infection from "./skills/active/spreading-infection.js";
 import * as skills_active_stone_shield from "./skills/active/stone-shield.js";
 import * as skills_active_swift_mending from "./skills/active/swift-mending.js";
@@ -1621,6 +1632,7 @@ import * as skills_active_umbral_field from "./skills/active/umbral-field.js";
 import * as skills_active_undead_assassin from "./skills/active/undead-assassin.js";
 import * as skills_active_undead_realm from "./skills/active/undead-realm.js";
 import * as skills_active_underworld_curse from "./skills/active/underworld-curse.js";
+import * as skills_active_valley_of_dragons from "./skills/active/valley-of-dragons.js";
 import * as skills_active_venom_bomb from "./skills/active/venom-bomb.js";
 import * as skills_active_venom_fang from "./skills/active/venom-fang.js";
 import * as skills_active_venom_refining from "./skills/active/venom-refining.js";
@@ -3071,6 +3083,8 @@ export const effects = {
   "combat/arrow-rain": combat_arrow_rain,
   "combat/axe-cleave": combat_axe_cleave,
   "combat/ball-lightning": combat_ball_lightning,
+  "combat/beast-tide": combat_beast_tide,
+  "combat/beast-tombs": combat_beast_tombs,
   "combat/binding-vines": combat_binding_vines,
   "combat/black-hole": combat_black_hole,
   "combat/black-maw": combat_black_maw,
@@ -3091,6 +3105,7 @@ export const effects = {
   "combat/chain-lightning": combat_chain_lightning,
   "combat/chasing-lightning": combat_chasing_lightning,
   "combat/chilling-curse": combat_chilling_curse,
+  "combat/contract-summoning": combat_contract_summoning,
   "combat/critical-hit": combat_critical_hit,
   "combat/critical-number": combat_critical_number,
   "combat/crushing-dread": combat_crushing_dread,
@@ -3104,6 +3119,7 @@ export const effects = {
   "combat/demon-power": combat_demon_power,
   "combat/demonization": combat_demonization,
   "combat/devout-faith": combat_devout_faith,
+  "combat/dimensional-summoning": combat_dimensional_summoning,
   "combat/dragon-twister": combat_dragon_twister,
   "combat/drifting-shadow": combat_drifting_shadow,
   "combat/earth-dragon-spikes": combat_earth_dragon_spikes,
@@ -3231,6 +3247,7 @@ export const effects = {
   "combat/spear-thrust": combat_spear_thrust,
   "combat/speed-aura": combat_speed_aura,
   "combat/spirit-convergence": combat_spirit_convergence,
+  "combat/spirit-tower": combat_spirit_tower,
   "combat/spreading-infection": combat_spreading_infection,
   "combat/stone-shield": combat_stone_shield,
   "combat/strength-aura": combat_strength_aura,
@@ -3259,6 +3276,7 @@ export const effects = {
   "combat/undead-assassin": combat_undead_assassin,
   "combat/undead-realm": combat_undead_realm,
   "combat/underworld-curse": combat_underworld_curse,
+  "combat/valley-of-dragons": combat_valley_of_dragons,
   "combat/venom-bomb": combat_venom_bomb,
   "combat/venom-fang": combat_venom_fang,
   "combat/venom-refining": combat_venom_refining,
@@ -3288,6 +3306,8 @@ export const effects = {
   "skills/active/armor-of-light": skills_active_armor_of_light,
   "skills/active/arrow-rain": skills_active_arrow_rain,
   "skills/active/ball-lightning": skills_active_ball_lightning,
+  "skills/active/beast-tide": skills_active_beast_tide,
+  "skills/active/beast-tombs": skills_active_beast_tombs,
   "skills/active/binding-vines": skills_active_binding_vines,
   "skills/active/black-hole": skills_active_black_hole,
   "skills/active/black-maw": skills_active_black_maw,
@@ -3303,6 +3323,7 @@ export const effects = {
   "skills/active/calming-ripple": skills_active_calming_ripple,
   "skills/active/chasing-lightning": skills_active_chasing_lightning,
   "skills/active/chilling-curse": skills_active_chilling_curse,
+  "skills/active/contract-summoning": skills_active_contract_summoning,
   "skills/active/crushing-dread": skills_active_crushing_dread,
   "skills/active/dark-judgment": skills_active_dark_judgment,
   "skills/active/dash-strike": skills_active_dash_strike,
@@ -3313,6 +3334,7 @@ export const effects = {
   "skills/active/demon-power": skills_active_demon_power,
   "skills/active/demonization": skills_active_demonization,
   "skills/active/devout-faith": skills_active_devout_faith,
+  "skills/active/dimensional-summoning": skills_active_dimensional_summoning,
   "skills/active/dragon-twister": skills_active_dragon_twister,
   "skills/active/drifting-shadow": skills_active_drifting_shadow,
   "skills/active/earth-dragon-spikes": skills_active_earth_dragon_spikes,
@@ -3405,6 +3427,7 @@ export const effects = {
   "skills/active/soul-puppeteer": skills_active_soul_puppeteer,
   "skills/active/soul-spider": skills_active_soul_spider,
   "skills/active/spirit-convergence": skills_active_spirit_convergence,
+  "skills/active/spirit-tower": skills_active_spirit_tower,
   "skills/active/spreading-infection": skills_active_spreading_infection,
   "skills/active/stone-shield": skills_active_stone_shield,
   "skills/active/swift-mending": skills_active_swift_mending,
@@ -3428,6 +3451,7 @@ export const effects = {
   "skills/active/undead-assassin": skills_active_undead_assassin,
   "skills/active/undead-realm": skills_active_undead_realm,
   "skills/active/underworld-curse": skills_active_underworld_curse,
+  "skills/active/valley-of-dragons": skills_active_valley_of_dragons,
   "skills/active/venom-bomb": skills_active_venom_bomb,
   "skills/active/venom-fang": skills_active_venom_fang,
   "skills/active/venom-refining": skills_active_venom_refining,

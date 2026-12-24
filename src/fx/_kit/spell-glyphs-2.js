@@ -101,4 +101,10 @@ export const SPELL_GLYPHS_2 = {
   "demon-power"(p, C) { for (const x of [-6, 0, 6]) lick(p, x, 7, x ? 12 : 16, C); shape(p, soft([[-3, 8], [-3, 2], [0, -3], [3, 2], [3, 8]], 1), INK, C[1]); },
   "demon-blood"(p, C) { drip(p, 0, 0, 1.25, C); p.poly([[-3, 1], [0, 3], [3, 1], [2, 5], [-2, 5]], C[0]); for (const s of [-1, 1]) p.line(s * 5, -3, s * 8, -8, BONE[4]); },
   "demon-form"(p, C) { for (const s of [-1, 1]) tube(p, soft([[s * 4, -4], [s * 9, -5], [s * 8, -10]], 1, false), (v) => 2.2 - 1.8 * v, BONE, { tone: 3 }); shape(p, soft([[-7, -5], [0, -7], [7, -5], [7, 2], [3, 9], [-3, 9], [-7, 2]], 1), (X) => (X < -2 ? C[3] : C[2]), C[0]); eyes(p, 0, -1, 1.2, C[4]); p.rect(-3, 4, 7, 3, INK); tooth(p, -2, 4, 1, 3); tooth(p, 2, 4, 1, 3); },
+  "dimensional-summoning"(p, C) { gate(p, -3, 0, 6.4, 9.4, C); p.poly([[2, -3], [10, 0], [2, 3]], C[4]); },
+  "contract-summoning"(p, C) { pane(p, -6, -7, 7, 7, CREAM); p.rect(-4, -5, 9, 10, CREAM[3]); p.ellipse(0.5, 2, 2.8, 2.2, C[1]); for (const [x, y] of [[-3, -1], [-1, -3], [2, -3], [4, -1]]) p.circle(x, y, 1.2, C[1]); for (const y of [-8, 8]) tube(p, [[-8, y], [8, y]], 1.6, C, { tone: 3 }); },
+  "beast-tide"(p, C) { for (const [x, y, Q] of [[2, -1, [C[0], C[1], C[2], C[3], C[4]]], [-2, 9, C]]) beast(p, x - 1, y, 0.36, Q, 0.1); for (const y of [-7, -3, 4]) p.line(-10, y, -7, y, C[4]); },
+  "spirit-tower"(p, C) { for (const [y, w, Q] of [[9, 6, FIRE], [3, 5, LEAF], [-3, 4, GOLD]]) { p.rect(-w + 1, y - 4, w * 2 - 2, 4, C[4]); p.rect(-1, y - 3, 2, 3, C[0]); p.poly([[-w - 2, y - 3], [-w + 1, y - 6], [w - 1, y - 6], [w + 2, y - 3]], Q[3]); } p.line(0, -9, 0, -11, GOLD[4]); },
+  "valley-of-dragons"(p, C) { p.poly([[-10, 9], [-6, 1], [-3, 5], [0, 9]], C[1]); p.poly([[0, 9], [5, 2], [10, 9]], C[2]); drake(p, 1, -1, 0.32, C, 0.7); },
+  "beast-tombs"(p, C) { shape(p, soft([[-10, 9], [-6, 3], [0, 1], [6, 3], [10, 9]], 1), WOOD[1], WOOD[0]); p.circle(0, 8, 2.6, C[3]); for (const s of [-1, 1]) tube(p, soft([[s * 3, -4], [s * 8, -5], [s * 8, -10]], 1, false), (v) => 1.8 - 1.4 * v, BONE, { tone: 3 }); skull(p, 0, -2, 0.58, BONE, 0, C[3]); },
 };

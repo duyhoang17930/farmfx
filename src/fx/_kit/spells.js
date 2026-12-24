@@ -17,6 +17,7 @@ import { DEMON } from "./spells/demon.js";
 import { CURSE } from "./spells/curse.js";
 import { UNDEAD } from "./spells/undead.js";
 import { POISON } from "./spells/poison.js";
+import { SUMMON } from "./spells/summon.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -83,6 +84,9 @@ export const SCHOOLS = [
     ["Venom Change", [["Venom Transformation", "Độc Biến - Độc Hóa"], ["Toxin Detonation", "Độc Biến - Độc Bạo"]]]]],
   ["demon", "demon", DEMON, [
     ["Demon", [["Demonization", "Ác Ma Hóa"], ["Demon Power", "Ác Ma Chi Lực"], ["Demon Blood", "Ác Ma Chi Huyết"], ["Demon Form", "Ác Ma Biến Thân"]], 3]]],
+  ["summoning", "summon", SUMMON, [
+    ["Summoning", [["Dimensional Summoning", "Thứ Nguyên Triệu Hoán"], ["Contract Summoning", "Khế Ước Triệu Hoán"]]], ["Beast Tide", [["Beast Tide", "Triệu Hoán Thú Triều"]]],
+    ["Ancient Gates", [["Spirit Tower", "Thiên Tộc Tinh Linh Tháp"], ["Valley of Dragons", "Vạn Long Cốc"], ["Beast Tombs", "Vong Quốc Thú Trủng"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */

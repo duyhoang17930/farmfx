@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1803 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1815 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (220)
+## Combat (226)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1390,6 +1390,8 @@
 | arrow rain | [`combat/arrow-rain`](src/fx/combat/arrow-rain.js) | — |
 | axe cleave | [`combat/axe-cleave`](src/fx/combat/axe-cleave.js) | — |
 | ball lightning | [`combat/ball-lightning`](src/fx/combat/ball-lightning.js) | — |
+| beast tide | [`combat/beast-tide`](src/fx/combat/beast-tide.js) | — |
+| beast tombs | [`combat/beast-tombs`](src/fx/combat/beast-tombs.js) | — |
 | binding vines | [`combat/binding-vines`](src/fx/combat/binding-vines.js) | — |
 | black hole | [`combat/black-hole`](src/fx/combat/black-hole.js) | — |
 | black maw | [`combat/black-maw`](src/fx/combat/black-maw.js) | — |
@@ -1410,6 +1412,7 @@
 | chain lightning | [`combat/chain-lightning`](src/fx/combat/chain-lightning.js) | — |
 | chasing lightning | [`combat/chasing-lightning`](src/fx/combat/chasing-lightning.js) | — |
 | chilling curse | [`combat/chilling-curse`](src/fx/combat/chilling-curse.js) | — |
+| contract summoning | [`combat/contract-summoning`](src/fx/combat/contract-summoning.js) | — |
 | critical hit | [`combat/critical-hit`](src/fx/combat/critical-hit.js) | — |
 | critical number | [`combat/critical-number`](src/fx/combat/critical-number.js) | — |
 | crushing dread | [`combat/crushing-dread`](src/fx/combat/crushing-dread.js) | — |
@@ -1423,6 +1426,7 @@
 | demon power | [`combat/demon-power`](src/fx/combat/demon-power.js) | — |
 | demonization | [`combat/demonization`](src/fx/combat/demonization.js) | — |
 | devout faith | [`combat/devout-faith`](src/fx/combat/devout-faith.js) | — |
+| dimensional summoning | [`combat/dimensional-summoning`](src/fx/combat/dimensional-summoning.js) | — |
 | dragon twister | [`combat/dragon-twister`](src/fx/combat/dragon-twister.js) | — |
 | drifting shadow | [`combat/drifting-shadow`](src/fx/combat/drifting-shadow.js) | — |
 | earth dragon spikes | [`combat/earth-dragon-spikes`](src/fx/combat/earth-dragon-spikes.js) | — |
@@ -1550,6 +1554,7 @@
 | spear thrust | [`combat/spear-thrust`](src/fx/combat/spear-thrust.js) | — |
 | speed aura | [`combat/speed-aura`](src/fx/combat/speed-aura.js) | — |
 | spirit convergence | [`combat/spirit-convergence`](src/fx/combat/spirit-convergence.js) | — |
+| spirit tower | [`combat/spirit-tower`](src/fx/combat/spirit-tower.js) | — |
 | spreading infection | [`combat/spreading-infection`](src/fx/combat/spreading-infection.js) | — |
 | stone shield | [`combat/stone-shield`](src/fx/combat/stone-shield.js) | — |
 | strength aura | [`combat/strength-aura`](src/fx/combat/strength-aura.js) | — |
@@ -1578,6 +1583,7 @@
 | undead assassin | [`combat/undead-assassin`](src/fx/combat/undead-assassin.js) | — |
 | undead realm | [`combat/undead-realm`](src/fx/combat/undead-realm.js) | — |
 | underworld curse | [`combat/underworld-curse`](src/fx/combat/underworld-curse.js) | — |
+| valley of dragons | [`combat/valley-of-dragons`](src/fx/combat/valley-of-dragons.js) | — |
 | venom bomb | [`combat/venom-bomb`](src/fx/combat/venom-bomb.js) | — |
 | venom fang | [`combat/venom-fang`](src/fx/combat/venom-fang.js) | — |
 | venom refining | [`combat/venom-refining`](src/fx/combat/venom-refining.js) | — |
@@ -1602,7 +1608,7 @@
 | wounding curse | [`combat/wounding-curse`](src/fx/combat/wounding-curse.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (217)
+## Skills (223)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1612,6 +1618,8 @@
 | armor of light | [`skills/active/armor-of-light`](src/fx/skills/active/armor-of-light.js) | — |
 | arrow rain | [`skills/active/arrow-rain`](src/fx/skills/active/arrow-rain.js) | — |
 | ball lightning | [`skills/active/ball-lightning`](src/fx/skills/active/ball-lightning.js) | — |
+| beast tide | [`skills/active/beast-tide`](src/fx/skills/active/beast-tide.js) | — |
+| beast tombs | [`skills/active/beast-tombs`](src/fx/skills/active/beast-tombs.js) | — |
 | binding vines | [`skills/active/binding-vines`](src/fx/skills/active/binding-vines.js) | — |
 | black hole | [`skills/active/black-hole`](src/fx/skills/active/black-hole.js) | — |
 | black maw | [`skills/active/black-maw`](src/fx/skills/active/black-maw.js) | — |
@@ -1627,6 +1635,7 @@
 | calming ripple | [`skills/active/calming-ripple`](src/fx/skills/active/calming-ripple.js) | — |
 | chasing lightning | [`skills/active/chasing-lightning`](src/fx/skills/active/chasing-lightning.js) | — |
 | chilling curse | [`skills/active/chilling-curse`](src/fx/skills/active/chilling-curse.js) | — |
+| contract summoning | [`skills/active/contract-summoning`](src/fx/skills/active/contract-summoning.js) | — |
 | crushing dread | [`skills/active/crushing-dread`](src/fx/skills/active/crushing-dread.js) | — |
 | dark judgment | [`skills/active/dark-judgment`](src/fx/skills/active/dark-judgment.js) | — |
 | dash strike | [`skills/active/dash-strike`](src/fx/skills/active/dash-strike.js) | — |
@@ -1637,6 +1646,7 @@
 | demon power | [`skills/active/demon-power`](src/fx/skills/active/demon-power.js) | — |
 | demonization | [`skills/active/demonization`](src/fx/skills/active/demonization.js) | — |
 | devout faith | [`skills/active/devout-faith`](src/fx/skills/active/devout-faith.js) | — |
+| dimensional summoning | [`skills/active/dimensional-summoning`](src/fx/skills/active/dimensional-summoning.js) | — |
 | dragon twister | [`skills/active/dragon-twister`](src/fx/skills/active/dragon-twister.js) | — |
 | drifting shadow | [`skills/active/drifting-shadow`](src/fx/skills/active/drifting-shadow.js) | — |
 | earth dragon spikes | [`skills/active/earth-dragon-spikes`](src/fx/skills/active/earth-dragon-spikes.js) | — |
@@ -1729,6 +1739,7 @@
 | soul puppeteer | [`skills/active/soul-puppeteer`](src/fx/skills/active/soul-puppeteer.js) | — |
 | soul spider | [`skills/active/soul-spider`](src/fx/skills/active/soul-spider.js) | — |
 | spirit convergence | [`skills/active/spirit-convergence`](src/fx/skills/active/spirit-convergence.js) | — |
+| spirit tower | [`skills/active/spirit-tower`](src/fx/skills/active/spirit-tower.js) | — |
 | spreading infection | [`skills/active/spreading-infection`](src/fx/skills/active/spreading-infection.js) | — |
 | stone shield | [`skills/active/stone-shield`](src/fx/skills/active/stone-shield.js) | — |
 | swift mending | [`skills/active/swift-mending`](src/fx/skills/active/swift-mending.js) | — |
@@ -1752,6 +1763,7 @@
 | undead assassin | [`skills/active/undead-assassin`](src/fx/skills/active/undead-assassin.js) | — |
 | undead realm | [`skills/active/undead-realm`](src/fx/skills/active/undead-realm.js) | — |
 | underworld curse | [`skills/active/underworld-curse`](src/fx/skills/active/underworld-curse.js) | — |
+| valley of dragons | [`skills/active/valley-of-dragons`](src/fx/skills/active/valley-of-dragons.js) | — |
 | venom bomb | [`skills/active/venom-bomb`](src/fx/skills/active/venom-bomb.js) | — |
 | venom fang | [`skills/active/venom-fang`](src/fx/skills/active/venom-fang.js) | — |
 | venom refining | [`skills/active/venom-refining`](src/fx/skills/active/venom-refining.js) | — |
