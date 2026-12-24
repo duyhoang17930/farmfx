@@ -1,0 +1,37 @@
+// The badges of the later schools: psychic, plant, healing, blessing, shadow, curse, undead, poison, demon, summoning,
+// space, sound, chaos. Same rule as spell-glyphs.js: one bold drawing about 16 px across, in the spell's own ramp C.
+import { ramp } from "../../core/index.js";
+import { CREAM, GOLD, STEEL } from "./art.js";
+import { ball, gem, glint, shape, soft, tube, WHITE } from "./forge.js";
+import { arrowR, dome, eye, lick, man, pane } from "./spell-glyphs.js";
+import { crescent, drip, heartShape, plus, ringOn, spike, star, swirl } from "./skill-glyphs.js";
+import { beast, BONE, drake, flower, hand, LEAF, medal, note, PINK, skull, WOOD, wraith } from "./spells/figures.js";
+import { abs, chain, cos, INK, PI, petal, sin, STONE, TAU } from "./spells/kit.js";
+
+const ACID = ramp(["#1c2c24", "#3c6430", "#70a838", "#b8e44c", "#fbffc0"]), PLUM = ramp(["#1c0e28", "#4c1c58", "#982c88", "#f060a8", "#ffd8e8"]), TEAL = ramp(["#0c2430", "#145058", "#20a090", "#70f0b8", "#f0ffe8"]), FIRE = ramp(["#6a1c24", "#c83c28", "#f88830", "#ffd458", "#fffbe0"]), NIGHT = ramp(["#07050c", "#1c1430", "#3a2a60", "#6a50a0", "#b8a0ec"]);
+const P = (x, y, s, L) => L.map(([a, b]) => [x + a * s, y + b * s]);
+const eyes = (p, x, y, s, c) => { for (const e of [-1, 1]) p.poly(P(x, y, s, [[e * 1, 0.6], [e * 4.6, -1.8], [e * 4, 1.2], [e * 2, 1.6]]), c); };
+const tooth = (p, x, y, w, h, C = CREAM) => p.poly([[x - w, y], [x + w, y], [x, y + h]], C[4]);
+const nail = (p, x, y, s, C) => { shape(p, P(x, y, s, [[0, 9], [-2, 5], [-2, -5], [2, -5], [2, 5]]), (X) => (X < x ? C[4] : C[2]), C[0]); shape(p, P(x, y, s, [[-4.6, -5], [-4, -8], [4, -8], [4.6, -5]]), (X) => (X < x ? C[4] : C[3]), C[0]); };
+const web = (p, r, C) => { for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + 0.2, b = a + TAU / 8; p.line(0, 0, cos(a) * r, sin(a) * r, C[2]); for (const q of [0.45, 0.85]) p.line(cos(a) * r * q, sin(a) * r * q, cos(b) * r * q, sin(b) * r * q, C[3]); } };
+const arch = (p, x, y, w, h, C, deep = INK) => { shape(p, soft([[x - w, y], [x - w, y - h * 0.6], [x, y - h], [x + w, y - h * 0.6], [x + w, y]], 1), C[3], C[0]); shape(p, soft([[x - w + 2.4, y], [x - w + 2.4, y - h * 0.55], [x, y - h + 3], [x + w - 2.4, y - h * 0.55], [x + w - 2.4, y]], 1), deep, C[1]); };
+const gate = (p, x, y, rx, ry, C) => { p.ellipse(x, y, rx, ry, (d, a) => (d > 0.8 ? C[4] : d > 0.62 ? C[3] : sin(a * 2 + d * 7) > 0.3 ? C[2] : C[0])); };
+const cube = (p, x, y, s, C) => { p.poly(P(x, y, s, [[-7, -3], [0, -7], [7, -3], [0, 1]]), C[4]); p.poly(P(x, y, s, [[-7, -3], [0, 1], [0, 9], [-7, 5]]), C[3]); p.poly(P(x, y, s, [[7, -3], [0, 1], [0, 9], [7, 5]]), C[2]); p.polyline(P(x, y, s, [[-7, -3], [0, 1], [7, -3]]), C[1]); p.line(x, y + s, x, y + 9 * s, C[1]); };
+const rip = (p, C) => { const L = [[-1, -10], [-4, -4], [-1, -1], [-5, 4], [0, 10], [3, 4], [1, 1], [5, -4]]; shape(p, L, INK, C[4]); p.px(0, -4, WHITE); p.px(0, 4, C[3]); };
+const chevs = (p, C, out) => { for (let i = 0; i < 4; i++) { const a = i * PI / 2 + PI / 4, r = out ? 9.6 : 4.4, d = out ? -1 : 1, at = (m, n) => [cos(a) * (r + d * m) - sin(a) * n, sin(a) * (r + d * m) + cos(a) * n]; p.poly([at(0, 0), at(5, -3.4), at(3.6, 0), at(5, 3.4)], C[4]); } };
+const wisp = (p, x, y, s, C, dx = -0.7, dy = 0.7) => wraith(p, x, y, s, C, 0.2, { dx, dy, tail: 15, arms: false });
+
+export const SPELL_GLYPHS_2 = {
+  "calming-ripple"(p, C) { for (const [y, r] of [[7, 9], [3, 6]]) ringOn(p, y, r, C); for (let i = 0; i < 5; i++) petal(p, 0, -1, PI + (i + 0.5) * PI / 5, 8.5, 2.2, C, 3); },
+  "mind-wall"(p, C) { for (const [x, y] of [[-6, -5], [0, -5], [6, -5], [-3, 0], [3, 0], [-6, 5], [0, 5], [6, 5]]) { p.poly(Array.from({ length: 6 }, (_, i) => [x + cos(i * PI / 3 + PI / 6) * 2.7, y + sin(i * PI / 3 + PI / 6) * 2.7]), C[x + y < -4 ? 4 : x + y < 4 ? 3 : 2]); } },
+  "melancholy"(p, C) { for (const [x, y, r] of [[-4, -3, 5], [4, -3, 5], [0, -6, 5]]) p.circle(x, y, r, C[0]); for (const [x, y, r] of [[-4, -3, 4], [4, -3, 4], [0, -6, 4]]) p.circle(x, y, r, C[3]); p.circle(-2, -7, 2.4, C[4]); for (const [x, y] of [[-5, 4], [0, 6], [5, 4]]) p.line(x, y, x - 1, y + 4, C[4]); },
+  "terror"(p, C) { shape(p, soft([[-8, 8], [-9, -2], [-7, -10], [-3, -6], [3, -6], [7, -10], [9, -2], [8, 8]], 1), C[1], C[3]); eyes(p, 0, -1, 1.4, WHITE); p.rect(-6, 3, 12, 5, INK); for (const x of [-4, 0, 4]) tooth(p, x, 3, 2, 4); },
+  "agitation"(p, C) { p.polyline([[-9, 2], [-5, -7], [-2, 4], [2, -8], [5, 5], [9, -3]], C[2]); p.polyline([[-9, 1], [-5, -8], [-2, 3], [2, -9], [5, 4], [9, -4]], C[4]); for (const [x, y] of [[-6, 7], [0, 8], [6, 8]]) p.circle(x, y, 1.4, C[3]); },
+  "fearless"(p, C) { for (const x of [-5, 0, 5]) lick(p, x, -1, 9, C); heartShape(p, 0, 3, 1.05, C); p.line(-4, 0, -1, 2, C[0]); p.line(4, 0, 1, 2, C[0]); },
+  "soul-puppeteer"(p, C) { hand(p, 0, -7, 0.44, C, { a: PI, grip: 0.4, arm: 4 }); for (const x of [-3, 0, 3]) p.line(x, 1, x * 0.6, 4, C[4]); man(p, 0, 9, C); },
+  "mind-prison"(p, C) { for (const a of [0, PI / 3, -PI / 3]) for (let i = 0; i < 30; i++) { const b = i * TAU / 30, x = cos(b) * 10, y = sin(b) * 3.6; p.rect(x * cos(a) - y * sin(a), x * sin(a) + y * cos(a), 2, 1, C[i < 15 ? 4 : 2]); } ball(p, 0, 0, 3, 3, C, { bias: 0.6 }); },
+  "mind-crushing-movement"(p, C) { for (let i = 0; i < 5; i++) { p.rect(-9 + i * 4, -9, 3, 13, C[4]); p.rect(-9 + i * 4, 2, 3, 2, C[2]); } for (const x of [-6, -2, 6]) p.rect(x - 1, -9, 2, 7, INK); star(p, 0, 6, 7, 3, 8, 0.2, C); },
+  "hallucination"(p, C) { swirl(p, 0, 0, 9, C); eye(p, 0, 0, 4.6, C, PINK); },
+  "phantom-lurkers"(p, C) { man(p, 0, 3, C); for (const s of [-1, 1]) { man(p, s * 6, 6, [INK, C[0], C[1], C[1], C[2]]); p.px(s * 6 - 1, -3, WHITE); p.px(s * 6 + 1, -3, WHITE); } },
+  "eternal-dream"(p, C) { dome(p, C, 5, 10); p.circle(-3, -1, 3, C[4]); p.circle(-1.6, -2, 2.6, C[0]); p.rect(3, 0, 4, 5, C[3]); p.tri(2, 0, 8, 0, 5, -4, C[4]); },
+};

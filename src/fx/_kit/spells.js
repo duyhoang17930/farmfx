@@ -1,4 +1,4 @@
-// The 63 spells of the seven elements: three branches each, three spells to a branch, growing from a jab to an ultimate.
+// The spells of the element schools: a school has branches, a branch a few spells, growing from a jab to an ultimate.
 // Every branch has its own look within its element. The painters live in spells/<element>.js; this file names them.
 import { ramp } from "../../core/index.js";
 import { ELEMENTS, effectOf } from "./skill-art.js";
@@ -9,8 +9,9 @@ import { PHONG } from "./spells/phong.js";
 import { QUANG } from "./spells/quang.js";
 import { THO } from "./spells/tho.js";
 import { THUY } from "./spells/thuy.js";
+import { PSYCHIC } from "./spells/psychic.js";
 
-/** [element, ramp, painters, [[branch, [[spell, the name and effect it was asked for by], ...]], ...]] */
+/** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
   ["lightning", "storm", LOI, [
     ["Lightning Seal", [["Thunder Python", "Lôi Ấn - Mãng Ngân"], ["Chasing Lightning", "Lôi Ấn - Cuồng Sách"], ["Lightning Fury", "Lôi Ấn - Nộ Kích"]]],
@@ -40,12 +41,17 @@ export const SCHOOLS = [
     ["Radiance", [["Purifying Light", "Quang Diệu - Tịnh Hóa"], ["Dazzling Flash", "Quang Diệu - Thiểm Thước"], ["Blinding Light", "Quang Diệu - Thất Minh"]]],
     ["Light's Blessing", [["Holy Shield", "Quang Hựu - Thánh Thuẫn"], ["Wall of Light", "Quang Hựu - Họa Bích"], ["Holy Sanctuary", "Quang Hựu - Thủ Hộ"]]],
     ["Staff of Falling Light", [["Light Arrow", "Quang Lạc Mạn Trượng - Quang Thỉ"], ["Holy Rampart", "Quang Lạc Mạn Trượng - Thánh Tường"], ["Armor of Light", "Quang Lạc Mạn Trượng - Quang Lân Thánh Y"]]]]],
+  ["psychic", "psychic", PSYCHIC, [
+    ["Spirit Ripple", [["Calming Ripple", "Linh Dạng - An Phủ"], ["Mind Wall", "Linh Dạng - Tâm Linh Chi Tường"], ["Melancholy", "Linh Dạng - Uất Muộn"]]],
+    ["Chain of Hearts", [["Terror", "Tâm Linh Chi Liên - Khủng Cụ"], ["Agitation", "Tâm Linh Chi Liên - Táo Động"], ["Fearless", "Tâm Linh Chi Liên - Vô Úy"]]],
+    ["Soul Road", [["Soul Puppeteer", "Hồn Lộ - Nhiếp Phách Khống Tâm"], ["Mind Prison", "Hồn Lộ - Tâm Hỗn Tù Trận"], ["Mind Crushing Movement", "Hồn Lộ - Nghiền Tâm Tấu Chương"]]],
+    ["Phantasm", [["Hallucination", "Huyễn Tượng - Tâm Linh Huyễn Giác"], ["Phantom Lurkers", "Huyễn Tượng - Tiềm Huyễn Ma Ảnh"], ["Eternal Dream", "Huyễn Tượng - Vĩnh Hằng Huyễn Tưởng"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
-/** id: { name, school, branch, vi: the name it was asked for by, tier 1..3, ...painter entry }. */
+/** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */
 export const SPELLS = {};
-for (const [school, el, painters, branches] of SCHOOLS) branches.forEach(([branch, spells], b) => spells.forEach(([name, vi]) => {
-  const id = slug(name); if (painters[id]) SPELLS[id] = { ...painters[id], el, name: name.toLowerCase(), school, branch, vi, tier: b + 1 };
+for (const [school, el, painters, branches] of SCHOOLS) branches.forEach(([branch, spells, tier], b) => spells.forEach(([name, vi]) => {
+  const id = slug(name); if (painters[id]) SPELLS[id] = { ...painters[id], el, name: name.toLowerCase(), school, branch, vi, tier: tier ?? b + 1 };
 }));
 export const spellRamp = (id) => ramp(SPELLS[id].pal ?? ELEMENTS[SPELLS[id].el]);
 /** The cast effect of a spell: combat/<id>. */

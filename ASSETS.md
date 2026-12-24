@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1647 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1671 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,10 +1377,11 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (142)
+## Combat (154)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
+| agitation | [`combat/agitation`](src/fx/combat/agitation.js) | — |
 | arcane barrage | [`combat/arcane-barrage`](src/fx/combat/arcane-barrage.js) | — |
 | armor of light | [`combat/armor-of-light`](src/fx/combat/armor-of-light.js) | — |
 | arrow impact | [`combat/arrow-impact`](src/fx/combat/arrow-impact.js) | — |
@@ -1399,6 +1400,7 @@
 | bow shot | [`combat/bow-shot`](src/fx/combat/bow-shot.js) | — |
 | bubble trap | [`combat/bubble-trap`](src/fx/combat/bubble-trap.js) | — |
 | burning | [`combat/burning`](src/fx/combat/burning.js) | — |
+| calming ripple | [`combat/calming-ripple`](src/fx/combat/calming-ripple.js) | — |
 | chain lightning | [`combat/chain-lightning`](src/fx/combat/chain-lightning.js) | — |
 | chasing lightning | [`combat/chasing-lightning`](src/fx/combat/chasing-lightning.js) | — |
 | critical hit | [`combat/critical-hit`](src/fx/combat/critical-hit.js) | — |
@@ -1414,7 +1416,9 @@
 | earth shield | [`combat/earth-shield`](src/fx/combat/earth-shield.js) | — |
 | enemy death | [`combat/enemy-death`](src/fx/combat/enemy-death.js) | — |
 | enemy hit | [`combat/enemy-hit`](src/fx/combat/enemy-hit.js) | — |
+| eternal dream | [`combat/eternal-dream`](src/fx/combat/eternal-dream.js) | — |
 | falling ice coffin | [`combat/falling-ice-coffin`](src/fx/combat/falling-ice-coffin.js) | — |
+| fearless | [`combat/fearless`](src/fx/combat/fearless.js) | — |
 | fire arrow impact | [`combat/fire-arrow-impact`](src/fx/combat/fire-arrow-impact.js) | — |
 | fire breath | [`combat/fire-breath`](src/fx/combat/fire-breath.js) | — |
 | fire fissure | [`combat/fire-fissure`](src/fx/combat/fire-fissure.js) | — |
@@ -1435,6 +1439,7 @@
 | Ground telegraph | [`combat/ground-telegraph`](src/fx/combat/ground-telegraph.js) | — |
 | guardian wings | [`combat/guardian-wings`](src/fx/combat/guardian-wings.js) | — |
 | hail storm | [`combat/hail-storm`](src/fx/combat/hail-storm.js) | — |
+| hallucination | [`combat/hallucination`](src/fx/combat/hallucination.js) | — |
 | healing aura | [`combat/healing-aura`](src/fx/combat/healing-aura.js) | — |
 | heaven bolt | [`combat/heaven-bolt`](src/fx/combat/heaven-bolt.js) | — |
 | heavenly sand | [`combat/heavenly-sand`](src/fx/combat/heavenly-sand.js) | — |
@@ -1467,11 +1472,16 @@
 | magic explosion | [`combat/magic-explosion`](src/fx/combat/magic-explosion.js) | — |
 | magic missile | [`combat/magic-missile`](src/fx/combat/magic-missile.js) | — |
 | magic shield | [`combat/magic-shield`](src/fx/combat/magic-shield.js) | — |
+| melancholy | [`combat/melancholy`](src/fx/combat/melancholy.js) | — |
 | melee hit | [`combat/melee-hit`](src/fx/combat/melee-hit.js) | — |
 | meteor strike | [`combat/meteor-strike`](src/fx/combat/meteor-strike.js) | — |
+| mind crushing movement | [`combat/mind-crushing-movement`](src/fx/combat/mind-crushing-movement.js) | — |
+| mind prison | [`combat/mind-prison`](src/fx/combat/mind-prison.js) | — |
+| mind wall | [`combat/mind-wall`](src/fx/combat/mind-wall.js) | — |
 | nine palace fire | [`combat/nine-palace-fire`](src/fx/combat/nine-palace-fire.js) | — |
 | parry | [`combat/parry`](src/fx/combat/parry.js) | — |
 | petrify | [`combat/petrify`](src/fx/combat/petrify.js) | — |
+| phantom lurkers | [`combat/phantom-lurkers`](src/fx/combat/phantom-lurkers.js) | — |
 | phoenix strike | [`combat/phoenix-strike`](src/fx/combat/phoenix-strike.js) | — |
 | piercing icicle | [`combat/piercing-icicle`](src/fx/combat/piercing-icicle.js) | — |
 | poison cloud | [`combat/poison-cloud`](src/fx/combat/poison-cloud.js) | — |
@@ -1492,6 +1502,7 @@
 | sinkhole | [`combat/sinkhole`](src/fx/combat/sinkhole.js) | — |
 | soaring wings | [`combat/soaring-wings`](src/fx/combat/soaring-wings.js) | — |
 | soul drain | [`combat/soul-drain`](src/fx/combat/soul-drain.js) | — |
+| soul puppeteer | [`combat/soul-puppeteer`](src/fx/combat/soul-puppeteer.js) | — |
 | spear thrust | [`combat/spear-thrust`](src/fx/combat/spear-thrust.js) | — |
 | speed aura | [`combat/speed-aura`](src/fx/combat/speed-aura.js) | — |
 | stone shield | [`combat/stone-shield`](src/fx/combat/stone-shield.js) | — |
@@ -1501,6 +1512,7 @@
 | sword double slash | [`combat/sword-double-slash`](src/fx/combat/sword-double-slash.js) | — |
 | sword slash | [`combat/sword-slash`](src/fx/combat/sword-slash.js) | — |
 | sword spin | [`combat/sword-spin`](src/fx/combat/sword-spin.js) | — |
+| terror | [`combat/terror`](src/fx/combat/terror.js) | — |
 | thousand petal blaze | [`combat/thousand-petal-blaze`](src/fx/combat/thousand-petal-blaze.js) | — |
 | thousand wind spikes | [`combat/thousand-wind-spikes`](src/fx/combat/thousand-wind-spikes.js) | — |
 | thunder arm | [`combat/thunder-arm`](src/fx/combat/thunder-arm.js) | — |
@@ -1524,10 +1536,11 @@
 | wind net | [`combat/wind-net`](src/fx/combat/wind-net.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (139)
+## Skills (151)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
+| agitation | [`skills/active/agitation`](src/fx/skills/active/agitation.js) | — |
 | arcane barrage | [`skills/active/arcane-barrage`](src/fx/skills/active/arcane-barrage.js) | — |
 | armor of light | [`skills/active/armor-of-light`](src/fx/skills/active/armor-of-light.js) | — |
 | arrow rain | [`skills/active/arrow-rain`](src/fx/skills/active/arrow-rain.js) | — |
@@ -1539,6 +1552,7 @@
 | bone burner | [`skills/active/bone-burner`](src/fx/skills/active/bone-burner.js) | — |
 | bone crushing chains | [`skills/active/bone-crushing-chains`](src/fx/skills/active/bone-crushing-chains.js) | — |
 | bubble trap | [`skills/active/bubble-trap`](src/fx/skills/active/bubble-trap.js) | — |
+| calming ripple | [`skills/active/calming-ripple`](src/fx/skills/active/calming-ripple.js) | — |
 | chasing lightning | [`skills/active/chasing-lightning`](src/fx/skills/active/chasing-lightning.js) | — |
 | dash strike | [`skills/active/dash-strike`](src/fx/skills/active/dash-strike.js) | — |
 | dazzling flash | [`skills/active/dazzling-flash`](src/fx/skills/active/dazzling-flash.js) | — |
@@ -1548,7 +1562,9 @@
 | earth dragon spikes | [`skills/active/earth-dragon-spikes`](src/fx/skills/active/earth-dragon-spikes.js) | — |
 | earth glide | [`skills/active/earth-glide`](src/fx/skills/active/earth-glide.js) | — |
 | earth shield | [`skills/active/earth-shield`](src/fx/skills/active/earth-shield.js) | — |
+| eternal dream | [`skills/active/eternal-dream`](src/fx/skills/active/eternal-dream.js) | — |
 | falling ice coffin | [`skills/active/falling-ice-coffin`](src/fx/skills/active/falling-ice-coffin.js) | — |
+| fearless | [`skills/active/fearless`](src/fx/skills/active/fearless.js) | — |
 | fire breath | [`skills/active/fire-breath`](src/fx/skills/active/fire-breath.js) | — |
 | fire fissure | [`skills/active/fire-fissure`](src/fx/skills/active/fire-fissure.js) | — |
 | flame burst | [`skills/active/flame-burst`](src/fx/skills/active/flame-burst.js) | — |
@@ -1562,6 +1578,7 @@
 | gripping mire | [`skills/active/gripping-mire`](src/fx/skills/active/gripping-mire.js) | — |
 | guardian wings | [`skills/active/guardian-wings`](src/fx/skills/active/guardian-wings.js) | — |
 | hail storm | [`skills/active/hail-storm`](src/fx/skills/active/hail-storm.js) | — |
+| hallucination | [`skills/active/hallucination`](src/fx/skills/active/hallucination.js) | — |
 | heaven bolt | [`skills/active/heaven-bolt`](src/fx/skills/active/heaven-bolt.js) | — |
 | heavenly sand | [`skills/active/heavenly-sand`](src/fx/skills/active/heavenly-sand.js) | — |
 | heavenly water dome | [`skills/active/heavenly-water-dome`](src/fx/skills/active/heavenly-water-dome.js) | — |
@@ -1580,9 +1597,14 @@
 | light arrow | [`skills/active/light-arrow`](src/fx/skills/active/light-arrow.js) | — |
 | lightning dance | [`skills/active/lightning-dance`](src/fx/skills/active/lightning-dance.js) | — |
 | lightning fury | [`skills/active/lightning-fury`](src/fx/skills/active/lightning-fury.js) | — |
+| melancholy | [`skills/active/melancholy`](src/fx/skills/active/melancholy.js) | — |
 | meteor strike | [`skills/active/meteor-strike`](src/fx/skills/active/meteor-strike.js) | — |
+| mind crushing movement | [`skills/active/mind-crushing-movement`](src/fx/skills/active/mind-crushing-movement.js) | — |
+| mind prison | [`skills/active/mind-prison`](src/fx/skills/active/mind-prison.js) | — |
+| mind wall | [`skills/active/mind-wall`](src/fx/skills/active/mind-wall.js) | — |
 | nine palace fire | [`skills/active/nine-palace-fire`](src/fx/skills/active/nine-palace-fire.js) | — |
 | petrify | [`skills/active/petrify`](src/fx/skills/active/petrify.js) | — |
+| phantom lurkers | [`skills/active/phantom-lurkers`](src/fx/skills/active/phantom-lurkers.js) | — |
 | phoenix strike | [`skills/active/phoenix-strike`](src/fx/skills/active/phoenix-strike.js) | — |
 | piercing icicle | [`skills/active/piercing-icicle`](src/fx/skills/active/piercing-icicle.js) | — |
 | purifying light | [`skills/active/purifying-light`](src/fx/skills/active/purifying-light.js) | — |
@@ -1595,8 +1617,10 @@
 | sinkhole | [`skills/active/sinkhole`](src/fx/skills/active/sinkhole.js) | — |
 | soaring wings | [`skills/active/soaring-wings`](src/fx/skills/active/soaring-wings.js) | — |
 | soul drain | [`skills/active/soul-drain`](src/fx/skills/active/soul-drain.js) | — |
+| soul puppeteer | [`skills/active/soul-puppeteer`](src/fx/skills/active/soul-puppeteer.js) | — |
 | stone shield | [`skills/active/stone-shield`](src/fx/skills/active/stone-shield.js) | — |
 | swift wind | [`skills/active/swift-wind`](src/fx/skills/active/swift-wind.js) | — |
+| terror | [`skills/active/terror`](src/fx/skills/active/terror.js) | — |
 | thousand petal blaze | [`skills/active/thousand-petal-blaze`](src/fx/skills/active/thousand-petal-blaze.js) | — |
 | thousand wind spikes | [`skills/active/thousand-wind-spikes`](src/fx/skills/active/thousand-wind-spikes.js) | — |
 | thunder arm | [`skills/active/thunder-arm`](src/fx/skills/active/thunder-arm.js) | — |

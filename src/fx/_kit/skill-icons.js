@@ -4,6 +4,7 @@ import { icon } from "./farm-ui.js";
 import { ELEMENTS, SKILLS } from "./skill-art.js";
 import { GLYPHS } from "./skill-glyphs.js";
 import { SPELL_GLYPHS } from "./spell-glyphs.js";
+import { SPELL_GLYPHS_2 } from "./spell-glyphs-2.js";
 import { SPELLS } from "./spells.js";
 
 const families={
@@ -56,8 +57,8 @@ export function skillAsset(path){
 
 /** The badge of a skill you cast (combat/<id>): a square one, where the passive skills have round ones. */
 export const activeSkill=(id)=>badge(id,{...SKILLS[id],pal:ELEMENTS[SKILLS[id].el]},GLYPHS[id]);
-/** The same badge for a spell of the element schools (spells.js), with one to three pips for its tier. */
-export const spellBadge=(id)=>badge(id,{...SPELLS[id],pal:SPELLS[id].pal??ELEMENTS[SPELLS[id].el]},SPELL_GLYPHS[id]);
+/** The same badge for a spell of the element schools (spells.js), with one to four pips for its tier. */
+export const spellBadge=(id)=>badge(id,{...SPELLS[id],pal:SPELLS[id].pal??ELEMENTS[SPELLS[id].el]},SPELL_GLYPHS[id]??SPELL_GLYPHS_2[id]);
 function badge(id,{el,desc,pal,tier,school},glyph){
   return asset({name:id.replaceAll("-"," "),desc:`The badge of a cast skill. ${desc}`,size:[32,32],origin:[16,16],duration:1,fps:1,palette:pal,bg:"dark",
     tags:["skill","active",school??el,id],options:{unlocked:true}},(p,_t,C,o)=>{
