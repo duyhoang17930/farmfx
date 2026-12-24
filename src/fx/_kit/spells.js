@@ -12,6 +12,7 @@ import { THUY } from "./spells/thuy.js";
 import { PSYCHIC } from "./spells/psychic.js";
 import { PLANT } from "./spells/plant.js";
 import { GRACE } from "./spells/grace.js";
+import { SHADOW } from "./spells/shadow.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -59,6 +60,11 @@ export const SCHOOLS = [
   ["blessing", "bless", GRACE, [
     ["Medals", [["Medal of Might", "Chúc Phúc - Cường Hóa Huy Chương"], ["Medal of Holy Song", "Chúc Phúc - Thánh Âm Huy Chương"], ["Medal of Spirit", "Chúc Phúc - Linh Lực Huy Chương"]]],
     ["Prayer", [["Devout Faith", "Chúc Phúc - Thành Kính Tín Niệm"]]], ["Hymn", [["Hymn of Renewal", "Chúc Phúc - Khúc Phục Nguyên"]]]]],
+  ["shadow", "shadow", SHADOW, [
+    ["Shadow Escape", [["Shadow Walk", "Độn Ảnh - Xuyên Toa"], ["Shadow Form", "Độn Ảnh - Hư Hóa"], ["Flying Shadow", "Độn Ảnh - Phi Ảnh"]]],
+    ["Giant Shadow Nail", [["Shadow Nail", "Cự Ảnh Đinh - Cấm Cố"], ["Twin Shadow Nails", "Cự Ảnh Đinh - Song Tử"], ["Shadow Thorns", "Cự Ảnh Đinh - Lê Thích"]]],
+    ["Rule of Night", [["Nightfall", "Tư Dạ Thống Trị - Hắc Ám Giáng Lâm"], ["Black Maw", "Tư Dạ Thống Trị - Hắc Ma Đàm"], ["Lost in Black Fog", "Tư Dạ Thống Trị - Mê Thất Hắc Vụ"]]],
+    ["Corpse of Shadow", [["Umbral Field", "Ảnh Chi Thi - Hư Ám Hình Trường"], ["Shapeshifting Shadow", "Ảnh Chi Thi - Thiên Biến Vạn Hóa"], ["Dark Judgment", "Ảnh Chi Thi - Hắc Ám Thẩm Phán"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */
