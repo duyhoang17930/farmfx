@@ -176,7 +176,7 @@ and `_kit/spells/figures.js` (great hands, vines, portals, rifts, medals, notes)
 Animals, people and buildings are built with `_kit/spells/sculpt.js`: list the parts back to front (`limb`, `mass`, `orb`,
 `flat`) and `sculpt` lights each as a volume, darkens the seams and outlines only the whole. Don't outline the parts one by
 one: that makes a jointed doll. Ready-made ones are in `creatures.js` (beasts, dragons, skulls, the dead), `giants.js`
-(demon, reaper, lich, horse, raven, serpent heads) and `builds.js` (gate, castle, clock tower, clock face).
+(demon, reaper, lich, horse, raven, serpent heads) and `builds.js` (gate, castle, cathedral, clock tower, clock face).
 `_kit/spell-glyphs.js` and `_kit/spell-glyphs-2.js` have their badges. Rules:
 
 - A branch has its own ramp (`pal`) within its element, and its own kind of shape. Its tier sets the size: a first

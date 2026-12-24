@@ -1,7 +1,7 @@
 // Buildings that a spell calls up: a pagoda of spirits, the gate of the netherworld, a castle in a dream, a rampart of
 // the void, a clock tower. Drawn with the sculpt.js rig: courses of stone, roofs with tiles, light in the windows.
 import { BONE, skull } from "./creatures.js";
-import { abs, ball, CREAM, floor, hex, max, min, PI, ramp, rand, round, sin, soft, STONE, TAU } from "./kit.js";
+import { abs, ball, CREAM, floor, hex, max, min, PI, ramp, rand, round, sin, soft, TAU } from "./kit.js";
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 
 const NIGHT = hex("#1a1426"), GOLD = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]), both = [-1, 1];
@@ -61,4 +61,19 @@ export function dial(p, x, y, r, G, { hour = 0, minute = 0, clip = 1e9, face = C
   if (r < 3) return; const at = (a, q) => [x + sin(a * TAU) * q, y - Math.cos(a * TAU) * q * squash], T = [orb(x, y, r, r * squash, G, { tone: 2 }), orb(x, y, r * 0.84, r * 0.84 * squash, face, { tone: 3, tex: (t, a, b) => (a * a + b * b > 0.86 ? face[1] : a + b < -0.7 ? face[4] : a + b > 0.8 ? face[2] : face[3]) })];
   for (let i = 0; i < 12; i++) T.push(limb([at(i / 12, r * 0.74), at(i / 12, r * (i % 3 ? 0.64 : 0.55))], max(0.5, r * (i % 3 ? 0.024 : 0.045)), [ink, ink, ink, ink, ink], { edge: 0 })); if (r > 26) for (let i = 0; i < 12; i++) T.push(orb(...at((i + 0.5) / 12, r * 0.92), r * 0.035, r * 0.035, G, { tone: 4 }));
   const hand = (a, l, w) => T.push(mass([at(a + 0.5, l * 0.24), at(a + 0.25, w * 0.6), at(a + 0.035, l * 0.62), at(a + 0.06, l * 0.7), at(a, l), at(a - 0.06, l * 0.7), at(a - 0.035, l * 0.62), at(a - 0.25, w * 0.6)], [ink, ink, G[1], G[1], G[2]], { w: 0, tone: 1 })); hand(hour, r * 0.5, r * 0.1); hand(minute, r * 0.76, r * 0.08); T.push(orb(x, y, max(1.4, r * 0.1), max(1.4, r * 0.1) * squash, G, { tone: 3 })); sculpt(p, T, ink, { clip });
+}
+
+/** A cathedral front, 224 wide and 140 tall: twin towers with spires, arcaded wings, a gabled nave. lit 0..1 fills its windows. */
+export function cathedral(p, x, foot, sunk, C, lit) {
+  const y = foot + sunk, M = (L) => L.map(([m, n]) => [x + m, y + n]), o = { clip: foot + 2 }, W = [C[0], C[1], C[2], C[3], C[4]], T = [], glass = lit > 0.5 ? [C[2], C[3], C[4]] : [C[0], C[1], C[1]], win = (m, n, w, h) => { T.push(mass(M(arch(m, n, w + 2.4, h + 3.4)), W, { tone: 3, w: 1.6 }), mass(M(arch(m, n, w, h)), W, { tone: 1, w: 0, tex: (t, X, Y) => { const u = X - x - m, v = Y - y - n; return abs(u) < 0.6 || floor(v + 200) % 9 === 0 ? C[0] : glass[u + v * 0.3 < -h * 0.18 ? 2 : u < 0 ? 1 : 0]; } })); };
+  for (const e of both) {
+    T.push(mass(M([[e * 28, 4], [e * 28, -46], [e * 92, -46], [e * 92, 4]]), W, { w: 3, tone: 2, tex: courses(x, y, 10, 6, 11) }), mass(M([[e * 26, -46], [e * 34, -58], [e * 92, -58], [e * 92, -46]]), W, { tone: 1, w: 3, tex: (t, X, Y) => (floor(Y - y + 300) % 4 === 0 || floor(X + (floor((Y - y + 300) / 4) % 2) * 3) % 6 === 0 ? max(0, t - 1) : t) }), mass(M([[e * 28, -44], [e * 28, -48], [e * 92, -48], [e * 92, -44]]), W, { tone: 3, w: 1 }));
+    for (const m of [42, 66]) win(e * m, -4, 6.4, 32); for (const m of [54, 79]) T.push(mass(M([[e * m - 4.4, 4], [e * m - 3.4, -30], [e * m, -38], [e * m + 3.4, -30], [e * m + 4.4, 4]]), W, { w: 2.4, tone: 3 }), mass(M([[e * m - 3, -46], [e * m, -62], [e * m + 3, -46]]), W, { w: 1.6, tone: 3 }));
+    T.push(mass(M([[e * 88, 4], [e * 89, -84], [e * 111, -84], [e * 112, 4]]), W, { w: 6, tone: 2, tex: courses(x, y, 9, 6, 13) })); for (const n of [-84, -42, 0]) T.push(mass(M([[e * 86, n + 2], [e * 86, n - 2.4], [e * 114, n - 2.4], [e * 114, n + 2]]), W, { tone: 3, w: 1.4 }));
+    win(e * 100, -48, 5, 28); win(e * 100, -8, 5, 26); for (const m of [88, 112]) T.push(mass(M([[e * m - 2.4, -84], [e * m, -98], [e * m + 2.4, -84]]), W, { w: 1.4, tone: 3 })); T.push(mass(M([[e * 100 - 12, -86], [e * 100 - 5, -106], [e * 100, -126], [e * 100 + 5, -106], [e * 100 + 12, -86]]), W, { w: 6, tone: 1, tex: (t, X, Y) => (floor(Y - y + 300) % 5 === 0 ? max(0, t - 1) : t) }), limb(M([[e * 100, -124], [e * 100, -136]]), 0.9, GOLD, { tone: 3 }), limb(M([[e * 100 - 3.4, -131.5], [e * 100 + 3.4, -131.5]]), 0.9, GOLD, { tone: 3 }));
+    T.push(mass(M([[e * 27, 4], [e * 28, -82], [e * 32, -96], [e * 36, -82], [e * 38, 4]]), W, { w: 3, tone: 3, tex: courses(x, y, 7, 8, 5) }));
+  }
+  T.push(mass(M([[-29, 4], [-29, -84], [0, -118], [29, -84], [29, 4]]), W, { w: 4, tone: 2, tex: courses(x, y, 11, 7, 17) })); for (const e of both) { T.push(limb(M([[0, -121], [e * 33, -83]]), 2.8, W, { tone: 3 })); for (let i = 1; i < 5; i++) T.push(orb(x + e * i * 7, y - 124 + i * 8, 2.2, 2.4, W, { tone: 3 })); }
+  for (const [i, w] of [21, 17, 13].entries()) T.push(mass(M(arch(0, 4, w, 48 - i * 5)), W, { tone: 3 - (i % 2), w: 2 })); T.push(mass(M(arch(0, 4, 10, 34)), W, { tone: 1, w: 0, tex: (t, X, Y) => (abs(X - x) < 0.7 ? C[0] : lit > 0.5 ? (abs(X - x) < 5 ? C[4] : C[3]) : floor(X - x + 100) % 4 === 0 ? 0 : 1) })); T.push(orb(x, y - 70, 20, 20, W, { tone: 3 }), orb(x, y - 70, 16.5, 16.5, W, { tone: 1, tex: (t, u, v) => { const r = Math.hypot(u, v), a = Math.atan2(v, u) / TAU * 12, q = abs(a - Math.round(a)); return r < 0.2 ? C[4] : r < 0.28 ? C[0] : r > 0.92 || q > 0.44 ? C[0] : r > 0.6 && r < 0.66 ? C[0] : glass[(floor(a + 20.5) + (r > 0.63 ? 1 : 0)) % 3]; } }));
+  T.push(mass(M([[-118, 6], [-116, 0], [116, 0], [118, 6]]), W, { tone: 3, w: 1.6 }), limb(M([[0, -118], [0, -138]]), 1.3, GOLD, { tone: 3 }), limb(M([[-5, -131], [5, -131]]), 1.3, GOLD, { tone: 3 })); sculpt(p, T, C[0], o);
 }

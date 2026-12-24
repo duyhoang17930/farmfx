@@ -1,19 +1,18 @@
 // Phong, wind. Wind Track is mint, Wind Coil a sharp teal, Wings of Wind a pale sky blue.
 import { loongHead } from "./giants.js";
-import { abs, cloud, cos, CREAM, cut, dust, EARTH, ease, floor, floorRing, ghost, hitStar, hold, INK, K, lerp, max, min, PI, pulse, rand, round, seg, shape, sin, soft, sparks, stain, TAU, tube, WHITE, windWing } from "./kit.js";
+import { limb, orb, sculpt } from "./sculpt.js";
+import { abs, cloud, cos, CREAM, cut, dust, EARTH, ease, floor, floorRing, ghost, hitStar, hold, INK, K, lerp, max, min, PI, pulse, rand, round, seg, shape, sin, soft, sparks, stain, TAU, WHITE, windWing } from "./kit.js";
 
 const COIL = ["#174a52", "#2b7f84", "#52b8ac", "#a4ead0", "#f6fff0"], WING = ["#35518a", "#6b95cc", "#a0cdec", "#d4f2f6", "#ffffff"];
 /** A ribbon of wind along f(u) -> [x, y], thickest in the middle; only the part from a to b. */
 const gust = (p, f, a, b, w, C, n = 26) => { if (b - a < 0.03) return; const P = Array.from({ length: n + 1 }, (_, i) => f(lerp(a, b, i / n))); for (const [m, c, dy] of [[1, C[2], 0.5], [0.62, C[3], 0], [0.3, C[4], -0.4]]) for (let i = 0; i < n; i++) { const W = w * m * sin(PI * min(1, (i + 0.7) / n)); if (W > 0.5) p.beam(P[i][0], P[i][1] + dy, P[i + 1][0], P[i + 1][1] + dy, W, c); } };
 
 export const PHONG = {
-  "swift-wind": { d: 0.8, size: [120, 72], origin: [72, 58], loop: true, aim: "self", desc: "A track of wind runs under a sprinter's feet, winged gusts at the ankles. Faces right.",
-    back(p, t, C) { for (let i = 0; i < 3; i++) { const o = i / 3, u = (t + o) % 1; gust(p, (v) => [14 - 74 * v, -8 - i * 9 + 3 * sin(v * 5 + i * 2 + t * TAU)], u * 0.7, min(1, u * 0.7 + 0.3 * sin(PI * u) + 0.06), 3.4, C); } },
-    paint(p, t, C) {
-      stain(p, -8, 1, 30, C[2], 0.34, 0.2); for (let i = 0; i < 4; i++) { const u = (t + i / 4) % 1; gust(p, (v) => [22 - 80 * v, 1 + (i - 1.5) * 3 + 2.4 * sin(v * 9 + i)], u * 0.72, min(1, u * 0.72 + 0.3 * sin(PI * u) + 0.05), 3.2, C); }
-      for (const [x, y, k] of [[4, -3, 1], [-7, -5, 0.8]]) for (let i = 0; i < 3; i++) { const f = 0.25 * pulse(t, 2, k); tube(p, soft([[x, y], [x - 7 * k, y - (3 + i * 3) * k], [x - (15 - i * 3) * k, y - (4 + i * 6) * (1 + f) * k]], 2, false), (v) => 0.5 + 1.6 * sin(PI * min(1, v * 0.9 + 0.1)) * k, C, { tone: 3, ink: C[1] }); }
-      cloud(p, Array.from({ length: 7 }, (_, i) => { const v = (t + i / 7) % 1; return [-10 - 42 * v, 1 - 5 * v * rand(i, 2, 1), 4.4 * sin(PI * v) ** 0.7 * (1 - v * 0.4)]; }), CREAM, 5 / 6);
-    } },
+  "swift-wind": { d: 0.8, size: [136, 88], origin: [86, 68], loop: true, aim: "self", desc: "Winged gusts beat at a sprinter's ankles and the wind runs off behind in long curling strokes. Faces right.",
+    wing(p, x, y, s, f, C) { const T = []; for (let i = 0; i < 4; i++) { const a = -2.92 + i * 0.36 + f * (0.1 + i * 0.09), l = [25, 25, 21, 15][i] * s; T.push(limb(soft([[x, y], [x + cos(a) * l * 0.55, y + sin(a) * l * 0.55 - 2], [x + cos(a - 0.12) * l, y + sin(a - 0.12) * l]], 1, false), (u) => 3.9 * s * sin(PI * min(1, 0.16 + 0.8 * u)) + 0.3, C, { tone: 2 + (i > 1 ? 1 : 0) })); } T.push(orb(x, y, 3.6 * s, 3.2 * s, C, { tone: 3 })); sculpt(p, T, C[0]); },
+    curl(p, t, C, i, y, L, w) { const u = (t + i * 0.27) % 1, e = i % 2 ? -1 : 1, f = (v) => { if (v < 0.6) return [18 - L * v / 0.6, y + 3 * sin(v * 6 + i)]; const a = (v - 0.6) * 13, r = 8.5 * (1 - (v - 0.6) * 1.9), y0 = y + 3 * sin(3.6 + i); return [18 - L - sin(a) * r, y0 - e * (8.5 - cos(a) * r)]; }; gust(p, f, max(0, u * 1.5 - 0.62), min(1, u * 1.5), w, C, 40); },
+    back(p, t, C) { for (const [i, y, L] of [[0, -30, 52], [1, -19, 66]]) this.curl(p, t, C, i, y, L, 4); this.wing(p, -4, -7, 0.85, pulse(t, 2, 0.1), [C[0], C[0], C[1], C[2], C[3]]); },
+    paint(p, t, C) { stain(p, -14, 1, 34, C[1], 0.34, 0.2); cloud(p, Array.from({ length: 7 }, (_, i) => { const v = (t + i / 7) % 1; return [-8 - 46 * v, 1 - 6 * v * rand(i, 2, 1), 5 * sin(PI * v) ** 0.7 * (1 - v * 0.4)]; }), CREAM, 5 / 6); for (const [i, y, L] of [[2, -8, 58], [3, 2, 44]]) this.curl(p, t, C, i, y, L, 4.4); this.wing(p, 4, -4, 1, pulse(t, 2), C); } },
   "flash-step": { d: 0.7, size: [192, 88], origin: [44, 62], hit: 0.4, aim: "self", desc: "The caster is gone in a blink: an after-image, a streak of wind, and a landing far to the right.",
     paint(p, t, C, o) {
       t *= 0.75; const D = 104, u = ease.outQuart(seg(t, 0.12, 0.3)), g = seg(t, 0.06, 0.42), h = seg(t, 0.28, 0.9);
