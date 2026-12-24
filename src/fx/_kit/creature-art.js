@@ -383,7 +383,9 @@ function slime(p, id, C, side, back, wind, beat) {
     return [...right, ...left];
   };
   p.poly(shape(rx + 1.1, ry + 1.2, 0.6), C[0]);
-  p.poly(shape(rx, ry, 0), (x, yy) => { const u = x / rx, v = (yy - y) / ry; return u < -0.42 && v < 0.35 ? C[3] : u > 0.48 || v > 0.5 ? C[1] : C[2]; });
+  p.poly(shape(rx, ry, 0), (x, yy) => { const u = x / rx, v = (yy - y) / ry;
+    if (king) { const l = -u * 0.55 - v * 0.7, d = Math.hypot(u, v); return d > 0.9 && l < 0 ? C[3] : l > 0.34 ? C[3] : l > -0.42 ? C[2] : C[1]; }
+    return u < -0.42 && v < 0.35 ? C[3] : u > 0.48 || v > 0.5 ? C[1] : C[2]; });
   // the glossy shine: a big soft highlight high on the lit side with a sharp spark in it, a second small one
   p.ellipse(-rx * 0.42, y - ry * 0.28, rx * 0.2, ry * 0.3, C[4]); p.px(-rx * 0.48, y - ry * 0.42, c$("#ffffff")); p.px(-rx * 0.48, y - ry * 0.32, c$("#ffffff"));
   p.px(-rx * 0.22, y - ry * 0.62, C[4]);
@@ -691,6 +693,93 @@ function winged(p, id, f, C, side, back, phase, wind, bite) {
     }
     for (const a of [-1, 1]) { p.line(a * 2, hy + 7, a * 2, hy + 10, GOLD[2]); p.line(a * 2, hy + 10, a * 2 + a, hy + 10, GOLD[2]); }
   }
+}
+
+const YOLK = ["#8a5526", "#c98a2e", "#f2bb3f", "#fbd865", "#fff2a8"].map(c$), INK = c$("#1d1826"), SHINE = c$("#ffffff");
+const PLUME = {
+  duckling: YOLK, chick: YOLK, goose: ["#5f6379", "#99a0ae", "#d3d8d6", "#eff0e6", "#ffffff"].map(c$), penguin: ["#1f2438", "#303a56", "#46557a", "#6a7ea0", "#9db1c6"].map(c$),
+  owl: ["#3f2a2a", "#6b4736", "#94684a", "#bd9064", "#e6c491"].map(c$), eagle: ["#2f2228", "#533a35", "#7a5643", "#a17b57", "#cda979"].map(c$),
+  parrot: ["#1f4a3a", "#2f7a4a", "#4aa856", "#86cf62", "#d2ee8c"].map(c$), rooster: ["#57262f", "#963b36", "#cc5f3d", "#ee924c", "#ffcb77"].map(c$),
+};
+/** Whether a bird is drawn on its feet, wings folded; the ones that fly spread them only to travel. */
+export const perched = (id, state) => id in PLUME && !(state === "walk" && ["eagle", "owl", "parrot"].includes(id));
+/** A bird on its feet: an egg of a body with the wings folded along it, a big head, what sets its kind apart on top. */
+function perchedBird(p, id, C0, own, side, back, phase, step, bite, state) {
+  // its natural plumage unless the caller recolored it
+  const C = own ? PLUME[id] : C0, baby = id === "chick" || id === "duckling", water = id === "duckling" || id === "goose";
+  const owl = id === "owl", eagle = id === "eagle", penguin = id === "penguin", parrot = id === "parrot", rooster = id === "rooster", goose = id === "goose";
+  const asleep = state === "sleep", breath = wave(phase) * 0.35, hop = Math.abs(step) * 0.5, up = penguin || owl ? 2 : 0;
+  const by = -7.5 - up * 0.6 - hop, bw = side ? 8.2 : baby ? 7 : 7.2, bh = (penguin || owl ? 8.2 : 6.6) + breath * 0.5;
+  const neck = goose ? 7 : rooster || eagle ? 2 : 0, hx = side * (penguin || owl ? 1.5 : 5.2), hy = by - (penguin || owl ? 9.5 : baby ? 7.6 : 7.4) - neck + bite * 1.3 + (asleep ? 3 : 0);
+  const leg = penguin || water ? c$("#e8963a") : GOLD[2], legD = penguin || water ? c$("#a85a2a") : GOLD[1];
+  // feet, stepping one after the other
+  for (const a of [-1, 1]) {
+    const fx = a * (side ? 1.8 : 2.6) + side * 0.5, lift = step * a > 0 ? 1.5 : 0;
+    p.line(fx, by + bh - 1.5, fx, -lift - 0.6, legD);
+    p.line(fx - (side ? 0 : 1.4), -lift, fx + (side ? side * 2.6 : 1.4), -lift, leg);
+  }
+  // the tail: a rooster's sickle plumes, a fan from behind, a wedge from the side
+  if (rooster) {
+    const s = side ? -side : 0;
+    for (const [i, c] of [c$("#1f3a40"), c$("#2f6a62"), c$("#45958a"), c$("#25495a")].entries()) {
+      const x0 = s * 6, a = s || (i % 2 ? 1 : -1), r = 4 + i * 1.6;
+      if (side || back || true) p.arc(x0 + a * (side ? 2.5 : 3 + i), by - 1, r + 2, 2.2, side ? (s < 0 ? Math.PI * 0.95 : Math.PI * 1.25) : (a < 0 ? Math.PI * 1.05 : Math.PI * 1.45), side ? (s < 0 ? Math.PI * 1.75 : Math.PI * 2.05) : (a < 0 ? Math.PI * 1.55 : Math.PI * 1.95), c);
+    }
+  } else if (side) {
+    const s = -side, L = parrot ? 9 : eagle ? 6 : baby ? 2.5 : 4;
+    p.poly([[s * 5, by - 2.5], [s * (7.5 + L), by + (parrot ? 5 : -2.5)], [s * (7 + L), by + (parrot ? 7 : 0.5)], [s * 4.5, by + 4]], parrot ? RED[2] : C[1]);
+    p.line(s * 5, by - 2.5, s * (7.5 + L), by + (parrot ? 5 : -2.5), parrot ? RED[3] : C[3]);
+  } else if (back) p.poly([[-3, by + 1], [3, by + 1], [4, by + bh + (parrot ? 4 : 1.5)], [-4, by + bh + (parrot ? 4 : 1.5)]], parrot ? RED[2] : C[1]);
+  if (goose) { limb(p, side * 3, by - 3, hx, hy + 2, 3.4, C, 3); }
+  blob(p, side * -0.5, by, bw, bh, C);
+  // the front of it: a paler breast, barred or spotted
+  if (!back) {
+    const B = penguin ? [0, "#b9c4cc", "#e9ece2", "#fbfaf0"] : owl ? [0, "#b08a62", "#dcbd8c", "#f0dcb0"] : eagle ? [0, "#6b4a3c", "#94694c", "#b58a5e"] : parrot ? [0, "#b9b04a", "#eadb68", "#fbf0a0"] : rooster ? [0, "#6b2f33", "#a5483a", "#cf6a40"] : null;
+    if (B) { const cx = side * 3.4, w = side ? 4 : 4.8; p.ellipse(cx, by + 1.2, w, bh - 1.6, (d, a) => (d > 0.84 && a > 0 ? c$(B[1]) : a < -0.6 && a > -2.6 ? c$(B[3]) : c$(B[2]))); }
+    if (owl) for (const [x, y] of [[-2, 0], [1, 0], [-1, 2.4], [2, 2.4], [-2.4, 4.6], [0.6, 4.6]]) p.line(x + side * 3, by + y, x + side * 3 + 0.8, by + y, C[1]);
+  }
+  // wings folded at the sides, a ruffle now and then; from the side one wing lies along the flank
+  const ruffle = !asleep && phase > 0.55 && phase < 0.8 ? 1.1 : 0, W = parrot ? [C[0], WATER[1], WATER[2], C[3], GOLD[3]] : rooster ? [C[0], c$("#2a4350"), c$("#7a3436"), C[2], C[4]] : C;
+  if (side) {
+    const s = -side, y = by - 0.5 - ruffle;
+    p.poly([[side * 4, y - 3], [s * 3, y - 3.6], [s * 9, y + 2], [s * 4, y + 4], [side * 2, y + 3.4]], W[0]);
+    p.poly([[side * 3.2, y - 2.2], [s * 3, y - 2.7], [s * 7.4, y + 1.8], [s * 3.6, y + 3], [side * 1.6, y + 2.5]], W[2]);
+    p.line(side * 3, y - 2.2, s * 3, y - 2.8, W[4]); p.line(side * 1, y + 0.6, s * 6, y + 1.8, W[1]); p.line(side * 2, y - 0.8, s * 4.5, y - 0.6, W[3]);
+  } else for (const a of [-1, 1]) {
+    const x = a * (bw - 0.6 + ruffle), y = by - 0.4 - ruffle, long = penguin ? 6.4 : baby ? 3 : 5.4, wide = penguin ? 1.7 : baby ? 1.7 : 2.3;
+    p.ellipse(x, y + 0.6, wide + 0.7, long + 0.5, W[0]); p.ellipse(x, y + 0.4, wide, long - 0.3, W[a < 0 ? 3 : 2]);
+    if (!baby) { p.line(x, y + 1, x, y + long - 1.4, W[1]); p.line(x - 0.8, y - long + 1.6, x - 0.8, y - 1, W[a < 0 ? 4 : 3]); }
+  }
+  if (back && !baby) { p.line(0, by - 3, 0, by + 2, C[1]); for (const a of [-1, 1]) p.line(a * 4.6, by + 3.6, a * 1, by + 5.4, C[1]); }
+  // the head
+  const H = eagle ? ["#8a7f86", "#c3bcb4", "#ece6d6", "#faf6e8", "#ffffff"].map(c$) : C, hr = owl ? 7.2 : baby ? 5.8 : goose ? 4.2 : 5.2;
+  blob(p, hx, hy, hr, owl ? 5.8 : hr * 0.93, H);
+  if (eagle && !back) for (const [x, y] of [[-3, 4], [0, 5], [3, 4]]) p.tri(hx + x - 1.4, hy + y - 1, hx + x + 1.4, hy + y - 1, hx + x, hy + y + 2, H[3]);
+  if (rooster) { // comb and wattles
+    const f = side || 1; for (const [x, r] of [[-2.4, 1.5], [0, 2], [2.5, 1.6]]) p.circle(hx + x * f, hy - 4.8 - (x === 0 ? 0.8 : 0), r + 0.5, RED[0]);
+    for (const [x, r] of [[-2.4, 1.5], [0, 2], [2.5, 1.6]]) p.circle(hx + x * f, hy - 4.8 - (x === 0 ? 0.8 : 0), r - 0.1, RED[2]); p.px(hx - 0.5, hy - 6.6, RED[4]);
+  }
+  if (owl) for (const a of [-1, 1]) { p.poly([[hx + a * 2.5, hy - 4.4], [hx + a * 6.6, hy - 8.6], [hx + a * 6.6, hy - 2.5]], C[0]); p.poly([[hx + a * 3.4, hy - 4.2], [hx + a * 6, hy - 7], [hx + a * 6, hy - 3]], C[a < 0 ? 3 : 2]); }
+  if (id === "chick") for (const x of [-1, 0.6]) p.line(hx + x * 0.5, hy - 5, hx + x * 2, hy - 7, C[3]);
+  if (parrot) { p.poly([[hx - side * 1 - 1.5, hy - 4], [hx - side * 3 - 2, hy - 8], [hx + 0.6 - side, hy - 5.6], [hx - side * 1 + 1.6, hy - 8.6], [hx + 2, hy - 4]], RED[2]); p.line(hx - 1.5, hy - 4.6, hx + 1.6, hy - 4.6, GOLD[3]); }
+  if (back) return;
+  if (penguin) { for (const a of side ? [side] : [-1, 1]) p.ellipse(hx + a * 2.3, hy + 1.2, 2.5, 3, c$("#f3f1e6")); p.poly([[hx - 1, hy - 4], [hx + 1, hy - 4], [hx, hy + 0.5]], C[1]); }
+  // eyes: round, wide apart, with a shine; shut to a line in sleep and in the blink
+  const shut = asleep || (phase > 0.9 && phase < 0.97), ey = hy - (owl ? 0.2 : 0.4), gap = owl ? 3 : goose ? 2.1 : 2.8;
+  for (const a of side ? [side] : [-1, 1]) {
+    const x = hx + (side ? side * (owl ? 2.6 : 1.7) : a * gap);
+    if (owl) { p.ellipse(x, ey, 2.9, 3, c$("#f2ddb2")); p.ellipse(x, ey, 2, 2.1, shut ? C[2] : GOLD[3]); }
+    if (eagle && !shut) p.line(x - a * 1.6, ey - 0.8, x + a * 1.4, ey - 1.9, C[1]);
+    if (shut) p.line(x - 1, ey + 0.5, x + 1, ey + 0.5, owl ? C[0] : INK);
+    else { p.rect(x - 0.7, ey - 0.7, owl ? 1.8 : 1.5, owl ? 2 : 2.1, INK); p.px(x - 0.6, ey - 0.7, SHINE); }
+  }
+  if (baby && !side) for (const a of [-1, 1]) p.px(hx + a * 4.4, hy + 1.6, c$("#f59a6a"));
+  // the beak: a flat bill, a hook, or a short wedge
+  const bx = hx + side * (hr - 0.3), y = hy + 1.4;
+  if (water) { const w = side ? 2.6 : 2.4; p.ellipse(bx + side * 1.2, y + 0.7, w + 0.5, 1.8, legD); p.ellipse(bx + side * 1.2, y + 0.3, w, 1.2, leg); p.px(bx + side * 1.2 - 0.8, y - 0.2, GOLD[4]); }
+  else if (side) { const hook = eagle || parrot ? 3.4 : 1; p.poly([[bx - side, y - 1.6], [bx + side * 3.6, y], [bx + side * 3, y + hook], [bx - side, y + 1.4]], GOLD[1]); p.poly([[bx - side, y - 1.2], [bx + side * 2.8, y], [bx - side, y + 0.7]], GOLD[3]); }
+  else { const h = eagle || parrot ? 4.2 : owl ? 3 : 2.6, w = owl ? 1.2 : 1.8; p.poly([[bx - w - 0.5, y - 0.6], [bx + w + 0.5, y - 0.6], [bx, y + h]], GOLD[1]); p.poly([[bx - w, y - 0.5], [bx + w, y - 0.5], [bx, y + h - 1]], GOLD[3]); p.px(bx - 0.6, y - 0.4, GOLD[4]); }
+  if (rooster) for (const a of side ? [side] : [-1, 1]) p.ellipse(hx + (side ? side * 3.6 : a * 1.5), hy + 5, 1.1, 1.9, RED[2]);
 }
 
 // ---------------------------------------------------------------- things on legs (or fins)
@@ -1136,7 +1225,7 @@ function turkey(p, C, side, back, phase, wind, step) {
 }
 
 /** Draw one creature, feet at (0, 0). spec: { family, palette }, C its ramp, the rest its pose this frame. */
-export function drawCreature(p, spec, id, C, { phase, state, facing, tails }) {
+export function drawCreature(p, spec, id, C, { phase, state, facing, tails, natural = true }) {
   const side = facing === "left" ? -1 : facing === "right" ? 1 : 0, back = facing === "up", wind = wave(phase);
   const step = ["move", "walk"].includes(state) ? Math.round(2 * wave(phase, 2)) : 0;
   const beat = state.startsWith("attack") ? Math.sin(Math.PI * phase) : 0;
@@ -1147,6 +1236,8 @@ export function drawCreature(p, spec, id, C, { phase, state, facing, tails }) {
   if (id === "pufferfish") return pufferfish(p, C, side, back, phase);
   if (id === "jellyfish") return jellyfish(p, C, phase);
   if (id === "turkey") return turkey(p, C, side, back, phase, wind, step);
+  if (f === "bird" && natural && id in PLUME) C = PLUME[id];
+  if (f === "bird" && perched(id, state)) return perchedBird(p, id, C, natural, side, back, phase, step, bite, state);
   if (f === "slime") slime(p, id, C, side, back, wind, beat);
   else if (["folk", "bone", "golem", "treant", "demon", "mummy", "wizard"].includes(f)) humanoid(p, id, f, C, side, back, step, beat, phase, wind);
   else if (f === "ghost" || f === "elemental") ghost(p, id, f, C, side, back, phase, wind, beat);

@@ -1,5 +1,5 @@
 import { ease, fit, hex, rand, TAU } from "../../core/index.js";
-import { drawCreature } from "./creature-art.js";
+import { drawCreature, perched } from "./creature-art.js";
 import { CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, round, wave } from "./art.js";
 import { groundShadow, Layer, twinkle } from "./sprite.js";
 import { detailSlabs, rimLight } from "./surface-detail.js";
@@ -68,10 +68,10 @@ export function worldCreature(id,kind,spec){
     const attack=state.startsWith("attack"),side=o.facing==="left"?-1:1,scale=spec.scale*(kind==="boss"?1.9:1);
     const shift=(state==="hurt"?3:attack?(state==="attack-heavy"?8:4):0)*Math.sin(phase*Math.PI)*side;
     const depth=state==="sleep"?4:0;
-    const flying=["bird","bat","bee","dragon","insect","ghost"].includes(spec.family);
+    const flying=["bird","bat","bee","dragon","insect","ghost"].includes(spec.family)&&!(kind==="animal"&&perched(id,state));
     groundShadow(p,shift,flying?2:0,Math.min(21,12*scale)*(flying?.86:1),flying?2.7:3.8,visibility*(flying?.58:.85));
     const layer=layers[kind], L=layer.f.w;
-    drawCreature(new Scaled(layer.begin(-L/2,-L+12),scale),spec,id,C,{phase,state,facing:o.facing,tails});
+    drawCreature(new Scaled(layer.begin(-L/2,-L+12),scale),spec,id,C,{phase,state,facing:o.facing,tails,natural:!o.palette||o.palette===palettes[spec.palette]});
     // a creature drawn big gets fills to match: 1 px material detail in every slab, so it has the texel density
     // of the small sprites round it
     detailSlabs(layer.f,materialOf(spec,C),{min:kind==="boss"?36:scale>=1.1?56:80,seed:o.seed});
@@ -79,7 +79,7 @@ export function worldCreature(id,kind,spec){
     if(kind!=="animal")rimLight(layer.f);
     // jelly bodies are translucent: the inner fill (the two middle tones, away from the rim) lets the ground show
     if(spec.family==="slime"||spec.family==="jelly"){
-      const f=layer.f,col=f.color,w=f.w,mids=new Set([C[2]>>>0,C[3]>>>0]);
+      const f=layer.f,col=f.color,w=f.w,mids=new Set(id==="slime-king"?[C[1]>>>0,C[2]>>>0,C[3]>>>0]:[C[2]>>>0,C[3]>>>0]);
       const keep=col.slice();
       for(let i=w;i<col.length-w;i++){
         const c=keep[i]>>>0;

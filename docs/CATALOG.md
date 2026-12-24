@@ -108,8 +108,8 @@ woodland and fantasy trees, saplings, regrowth stages and a chopping animation.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
-| Bamboo tree | `trees/bamboo-tree` | loop 3s | 64×64 | A mature stand of five tall, segmented bamboo culms with narrow leaves. |
-| Birch | `trees/birch` | loop 3s | 64×64 | A slender pale trunk with broken dark bark bands and a light green crown. |
+| Bamboo tree | `trees/bamboo-tree` | loop 3s | 64×64 | A stand of six segmented bamboo culms with fans of drooping leaves. |
+| Birch | `trees/birch` | loop 3s | 64×64 | A slender pale trunk with broken dark bark marks and a light, airy crown. |
 | Burnt tree | `trees/burnt-tree` | loop 3s | 64×64 | A blackened snag with cracked bark and faint embers down at the roots. |
 | Crystal tree | `trees/crystal-tree` | loop 3s | 64×64 | A faceted mineral trunk branching into cyan prisms with occasional glints. |
 | Dead tree | `trees/dead-tree` | loop 1s | 64×64 | A bare weathered snag with a broken crown and crooked branches. |
@@ -118,13 +118,13 @@ woodland and fantasy trees, saplings, regrowth stages and a chopping animation.
 | Magical tree | `trees/magical-tree` | loop 4s | 64×64 | A violet crown with golden lantern fruit and looping motes of light. |
 | Maple | `trees/maple` | loop 3s | 64×64 | A broad autumn maple with a forked trunk and copper-red foliage. |
 | Mushroom tree | `trees/mushroom-tree` | loop 3s | 64×64 | A giant speckled mushroom cap with a branching smaller shelf cap. |
-| Oak | `trees/oak` | loop 2s | 48×64 | A broad oak with a forked trunk and swaying layered foliage. |
-| Palm | `trees/palm` | loop 3s | 64×64 | A leaning tropical palm with ringed bark, wind-tossed fronds and coconuts. |
-| Pine | `trees/pine` | loop 2s | 48×64 | A tall pine with four staggered tiers of evergreen needles. |
+| Oak | `trees/oak` | loop 2s | 48×64 | A broad oak with a forked trunk and swaying clustered foliage, lit from the top left. |
+| Palm | `trees/palm` | loop 3s | 64×64 | A leaning tropical palm with a ringed trunk, combed fronds and coconuts. |
+| Pine | `trees/pine` | loop 2s | 48×64 | A tall pine with three scalloped tiers of evergreen needles. |
 | Sapling | `trees/sapling` | loop 3s | 32×32 | A small, two-leaf sapling that sways gently. |
-| Snow-covered tree | `trees/snow-covered-tree` | loop 3s | 64×64 | A layered evergreen with broad snow caps and exposed needle tips. |
+| Snow-covered tree | `trees/snow-covered-tree` | loop 3s | 64×64 | A tiered evergreen under thick snow caps with dark needles showing beneath. |
 | Tree regrowth | `trees/tree-regrowth` | loop 6s | 64×64 | Four selectable stages from cut stump to sapling, young tree and mature maple. |
-| Willow | `trees/willow` | loop 3s | 64×64 | A slanted trunk under a spreading canopy with hanging green fronds. |
+| Willow | `trees/willow` | loop 3s | 64×64 | A leaning trunk under a broad dome with a curtain of hanging green fronds. |
 | Wind pine | `trees/wind-pine` | loop 2.5s | 64×80 | A coastal conifer with sunlit needle clusters, a flexible crown and a cut stump. |
 | Wind pine fall | `trees/wind-pine-fall` | one-shot 0.78s | 144×96 | The wind pine tips from its cut base, settles near the ground and fades into a dust puff. |
 
@@ -136,24 +136,24 @@ farm livestock, pets, pond animals and flying wildlife.
 |---|---|---|---|---|
 | Bee | `animals/bee` | loop 2.4s | 48×48 | A striped bee buzzing in a short figure eight, facing right; flip for left. |
 | Butterfly | `animals/butterfly` | loop 2.4s | 48×48 | A violet butterfly flapping over a drifting path, viewed from above and facing up. |
-| calf | `animals/calf` | loop 1.25s | 48×48 | A top-down calf with selectable animation states. |
-| Cat | `animals/cat` | loop 3.2s | 48×48 | An orange tabby with pointed ears, whiskers and an upright tail, animated in four directions. |
+| Calf | `animals/calf` | loop 3.2s | 48×48 | A young white calf with black patches and a pink nose, animated in four directions. |
+| Cat | `animals/cat` | loop 3.2s | 48×48 | An orange tabby with pointed ears and a striped back, knee-high to the farmer: sits with its tail round its feet, walks with it held high, in four directions. |
 | chick | `animals/chick` | loop 1.25s | 48×48 | A top-down chick with selectable animation states. |
-| Chicken | `animals/chicken` | loop 3.2s | 48×48 | A hen, side-facing (flip for left), top-down 3/4: three grains land around her feet, she pecks each up, flaps, drops a feather, jerks her head about and blinks. |
+| Chicken | `animals/chicken` | loop 3.2s | 48×48 | A hen, side-facing (flip for left), knee-high to the farmer: she pecks three times, flaps and blinks. |
 | Coastal livestock | `animals/coastal-livestock` | loop 2.5s | 48×48 | Farm and woodland animals at consistent scale, with gentle idle and feeding loops. |
 | Cow | `animals/cow` | loop 3.2s | 48×48 | A spotted dairy cow with four facings, a swishing tail and idle, walk and graze loops. |
 | crab | `animals/crab` | loop 1.25s | 48×48 | A top-down crab with selectable animation states. |
 | Crow | `animals/crow` | loop 2.4s | 48×48 | A charcoal crow hops, dips its beak to peck and flicks its tail. Faces right; flip for left. |
-| deer | `animals/deer` | loop 1.25s | 48×48 | A top-down deer with selectable animation states. |
-| Dog | `animals/dog` | loop 3.2s | 48×48 | A cream and brown dog with floppy ears and a wagging tail, animated in four directions. |
-| donkey | `animals/donkey` | loop 1.25s | 48×48 | A top-down donkey with selectable animation states. |
+| Deer | `animals/deer` | loop 3.2s | 48×48 | A slender red deer with branching antlers and a pale muzzle, animated in four directions. |
+| Dog | `animals/dog` | loop 3.2s | 48×48 | A cream and brown dog with a floppy ear and a saddle patch, hip-high to the farmer, walking or wagging in four directions. |
+| Donkey | `animals/donkey` | loop 3.2s | 48×48 | A grey-brown donkey with long upright ears, a short mane and a pale muzzle, animated in four directions. |
 | dragonfly | `animals/dragonfly` | loop 1.25s | 48×48 | A top-down dragonfly with selectable animation states. |
 | Duck | `animals/duck` | loop 2.4s | 48×48 | A mallard paddling and dipping its beak, facing right; flip for left. |
 | duckling | `animals/duckling` | loop 1.25s | 48×48 | A top-down duckling with selectable animation states. |
 | eagle | `animals/eagle` | loop 1.25s | 48×48 | A top-down eagle with selectable animation states. |
 | firefly | `animals/firefly` | loop 1.25s | 48×48 | A top-down firefly with selectable animation states. |
 | Pond fish | `animals/fish` | loop 2.4s | 48×48 | An orange fish with a fanned tail and optional water ripples, facing right; flip for left. |
-| fox | `animals/fox` | loop 1.25s | 48×48 | A top-down fox with selectable animation states. |
+| Fox | `animals/fox` | loop 3.2s | 48×48 | A red fox with white cheeks, dark socks and a white-tipped brush, animated in four directions. |
 | Frog | `animals/frog` | loop 2.4s | 48×48 | A pond frog blinking, squatting and springing onto a lily pad, facing down. |
 | Goat | `animals/goat` | loop 3.2s | 48×48 | A cream goat with curved horns and a small beard, animated in four directions. |
 | goose | `animals/goose` | loop 1.25s | 48×48 | A top-down goose with selectable animation states. |
@@ -161,26 +161,26 @@ farm livestock, pets, pond animals and flying wildlife.
 | jellyfish | `animals/jellyfish` | loop 1.25s | 48×48 | A top-down jellyfish with selectable animation states. |
 | koi fish | `animals/koi-fish` | loop 1.25s | 48×48 | A top-down koi fish with selectable animation states. |
 | ladybug | `animals/ladybug` | loop 1.25s | 48×48 | A top-down ladybug with selectable animation states. |
-| lamb | `animals/lamb` | loop 1.25s | 48×48 | A top-down lamb with selectable animation states. |
+| Lamb | `animals/lamb` | loop 3.2s | 48×48 | A woolly cream lamb with a dark face and little ears, animated in four directions. |
 | lobster | `animals/lobster` | loop 1.25s | 48×48 | A top-down lobster with selectable animation states. |
 | octopus | `animals/octopus` | loop 1.25s | 48×48 | A top-down octopus with selectable animation states. |
 | owl | `animals/owl` | loop 1.25s | 48×48 | A top-down owl with selectable animation states. |
 | parrot | `animals/parrot` | loop 1.25s | 48×48 | A top-down parrot with selectable animation states. |
 | penguin | `animals/penguin` | loop 1.25s | 48×48 | A top-down penguin with selectable animation states. |
 | Pig | `animals/pig` | loop 3.2s | 48×48 | A pink pig with a curled tail, round snout and four-direction idle, walk and graze loops. |
-| piglet | `animals/piglet` | loop 1.25s | 48×48 | A top-down piglet with selectable animation states. |
+| Piglet | `animals/piglet` | loop 3.2s | 48×48 | A little pink piglet with a curled tail and round snout, animated in four directions. |
 | pufferfish | `animals/pufferfish` | loop 1.25s | 48×48 | A top-down pufferfish with selectable animation states. |
 | Rabbit | `animals/rabbit` | loop 2.4s | 48×48 | A round brown rabbit with long ears, a white tail and a short hop, facing right; flip for left. |
-| raccoon | `animals/raccoon` | loop 1.25s | 48×48 | A top-down raccoon with selectable animation states. |
+| Raccoon | `animals/raccoon` | loop 3.2s | 48×48 | A grey raccoon with a black bandit mask and a ringed tail, animated in four directions. |
 | rooster | `animals/rooster` | loop 1.25s | 48×48 | A top-down rooster with selectable animation states. |
 | salmon | `animals/salmon` | loop 1.25s | 48×48 | A top-down salmon with selectable animation states. |
 | Sheep | `animals/sheep` | loop 3.2s | 32×32 | A woolly sheep with a charcoal face, four facings and idle, walk and graze loops. |
 | snail | `animals/snail` | loop 1.25s | 48×48 | A top-down snail with selectable animation states. |
 | Songbird | `animals/songbird` | loop 2.4s | 48×48 | A small blue songbird that hops, flutters and pecks, facing right; flip for left. |
-| squirrel | `animals/squirrel` | loop 1.25s | 48×48 | A top-down squirrel with selectable animation states. |
+| Squirrel | `animals/squirrel` | loop 3.2s | 48×48 | A russet squirrel with tufted ears under a tall curling plume of a tail, animated in four directions. |
 | tuna | `animals/tuna` | loop 1.25s | 48×48 | A top-down tuna with selectable animation states. |
 | turkey | `animals/turkey` | loop 1.25s | 48×48 | A top-down turkey with selectable animation states. |
-| turtle | `animals/turtle` | loop 1.25s | 48×48 | A top-down turtle with selectable animation states. |
+| Turtle | `animals/turtle` | loop 3.2s | 48×48 | A green turtle under a domed, plated brown shell, plodding in four directions. |
 
 ## tiles
 
@@ -321,7 +321,7 @@ farmhouses, livestock shelters, workshops and market buildings.
 | watchtower | `buildings/watchtower` | loop 3s | 96×112 | A top-down watchtower with a selectable door and interior lights. |
 | weapon shop | `buildings/weapon-shop` | loop 3s | 96×112 | A top-down weapon shop with a selectable door and interior lights. |
 | Water well | `buildings/well` | loop 3.2s | 48×48 | A stone well with a wooden canopy and a bucket rising from the water. |
-| Windmill | `buildings/windmill` | loop 4s | 80×80 | A stone mill tower with four slowly turning cloth sails around a wooden hub. |
+| Windmill | `buildings/windmill` | loop 4s | 80×80 | A stone mill tower with four slowly turning lattice sails, cloth on a wooden frame, around a wooden hub. |
 | Workshop | `buildings/workshop` | loop 3.2s | 80×64 | A moss-roofed workshop with a wide door, a wall-mounted wrench and a smoking chimney. |
 
 ## tools
@@ -331,35 +331,35 @@ hand tools, carried equipment and placeable farm equipment.
 | effect | id | | size | what it does |
 |---|---|---|---|---|
 | advanced sprinkler | `tools/advanced-sprinkler` | loop 2s | 48×48 | A rotating sprinkler with four spray arms. |
-| Axe | `tools/axe` | loop 2s | 32×32 | A wood-handled axe with a broad beveled cutting edge. |
+| Axe | `tools/axe` | loop 2s | 48×48 | A wood-handled axe with a broad beveled cutting edge. |
 | backpack | `tools/backpack` | loop 1s | 48×48 | A stitched backpack with pockets and straps. |
-| Bucket | `tools/bucket` | loop 2s | 32×32 | A slatted wood bucket with an iron bail and a rippling water surface. |
+| Bucket | `tools/bucket` | loop 2s | 48×48 | A slatted wood bucket with an iron bail and a rippling water surface. |
 | bug net | `tools/bug-net` | loop 1s | 48×48 | A mesh ring on a wooden handle. |
 | chainsaw | `tools/chainsaw` | loop 2s | 48×48 | A motor housing and long toothed bar. |
 | compass | `tools/compass` | loop 2s | 48×48 | A brass compass with a moving needle. |
 | fishing bait | `tools/fishing-bait` | loop 2s | 48×48 | A curled red bait worm. |
 | fishing hook | `tools/fishing-hook` | loop 1s | 48×48 | A small steel hook with barbed point. |
-| Fishing rod | `tools/fishing-rod` | loop 2s | 32×32 | A bent rod with a spool, thin line and a swaying red float. |
+| Fishing rod | `tools/fishing-rod` | loop 2s | 48×48 | A bent rod with a spool, thin line and a swaying red float. |
 | golden sprinkler | `tools/golden-sprinkler` | loop 2s | 48×48 | A gold sprinkler with two wide spray arms. |
 | grappling hook | `tools/grappling-hook` | loop 1s | 48×48 | A three-pronged hook on a coil of rope. |
-| Hammer | `tools/hammer` | loop 2s | 32×32 | A carpenter's hammer with a blocky iron head and wooden handle. |
+| Hammer | `tools/hammer` | loop 2s | 48×48 | A carpenter's hammer with a blocky iron head and wooden handle. |
 | hand drill | `tools/hand-drill` | loop 2s | 48×48 | A compact drill with a spinning auger. |
 | hoe | `tools/hoe` | loop 1s | 48×48 | A long-handled flat-bladed hoe. |
 | irrigation pipe | `tools/irrigation-pipe` | loop 1s | 48×48 | A metal elbow pipe with a valve. |
 | jackhammer | `tools/jackhammer` | loop 2s | 48×48 | A tall impact tool with a pulsing chisel. |
-| Lantern | `tools/lantern` | loop 2s | 32×32 | An iron-framed lantern with warm glass and a flickering flame. |
+| Lantern | `tools/lantern` | loop 2s | 48×48 | An iron-framed lantern with warm glass and a flickering flame. |
 | magnifying glass | `tools/magnifying-glass` | loop 1s | 48×48 | A brass-rimmed glass lens. |
 | milking bucket | `tools/milking-bucket` | loop 1s | 48×48 | A bucket with a wire handle and white milk. |
-| Pickaxe | `tools/pickaxe` | loop 2s | 32×32 | A mining pick with a hooked iron head and a varnished handle. |
+| Pickaxe | `tools/pickaxe` | loop 2s | 48×48 | A mining pick with a hooked iron head and a varnished handle. |
 | Scarecrow | `tools/scarecrow` | loop 2s | 48×48 | A straw-headed scarecrow in a patched coat, swaying slightly in the breeze. |
-| Scythe | `tools/scythe` | loop 2s | 32×32 | A long farm scythe with an offset grip and a curved blade. |
-| Seed bag | `tools/seed-bag` | loop 2s | 32×32 | A tied kraft pouch printed with a little green seedling. |
+| Scythe | `tools/scythe` | loop 2s | 48×48 | A long farm scythe with an offset grip and a curved blade. |
+| Seed bag | `tools/seed-bag` | loop 2s | 48×48 | A tied kraft pouch printed with a little green seedling. |
 | shears | `tools/shears` | loop 1s | 48×48 | Two hinged blades with red handles. |
-| Shovel | `tools/shovel` | loop 2s | 32×32 | A spade with a D-ring handle and a polished pointed blade. |
+| Shovel | `tools/shovel` | loop 2s | 48×48 | A spade with a D-ring handle and a polished pointed blade. |
 | sickle | `tools/sickle` | loop 1s | 48×48 | A hooked steel sickle. |
 | Sprinkler | `tools/sprinkler` | loop 2s | 48×48 | A low irrigation head that spins and throws water out in a circle. |
 | treasure detector | `tools/treasure-detector` | loop 2s | 48×48 | A detector with a search coil and signal display. |
-| Watering can | `tools/watering-can` | loop 2s | 32×32 | A blue-green can with a perforated spout, fill opening and loop handle. |
+| Watering can | `tools/watering-can` | loop 2s | 48×48 | A blue-green can with a perforated spout, fill opening and loop handle. |
 
 ## objects
 
@@ -780,7 +780,7 @@ metal ores, gemstone clusters, mineral deposits and wild gatherables.
 | Gold ore | `resources/gold-ore` | loop 1s | 32×32 | Two dark crags with a wide, bright seam of exposed gold. |
 | Iron ore | `resources/iron-ore` | loop 1s | 32×32 | A high, rusty ridge with square hematite bands across its face. |
 | Limestone deposit | `resources/limestone-deposit` | loop 1s | 32×32 | Two rough chalky slabs with cool seams and broken ivory edges. |
-| Meteorite | `resources/meteorite` | loop 2.5s | 32×32 | A scorched, pitted meteorite lodged in a shallow crater with dim pulsing embers. |
+| Meteorite | `resources/meteorite` | loop 2.5s | 32×32 | A charred meteorite sunk in its impact crater, molten cracks glowing through the crust and smoke rising. |
 | Mushroom | `resources/mushroom` | loop 2.5s | 32×32 | A cluster of rounded chestnut caps on pale stems. |
 | Obsidian deposit | `resources/obsidian-deposit` | loop 1s | 32×32 | Two sharp volcanic glass splinters with narrow blue-purple reflection lines. |
 | Red mushroom | `resources/red-mushroom` | loop 2.5s | 32×32 | Scarlet toadstools marked with cream spots. |
@@ -803,7 +803,7 @@ crafting stations, industrial machinery, power, automation and conveyors.
 |---|---|---|---|---|
 | Advanced furnace | `machines/advanced-furnace` | loop 2s | 64×64 | A reinforced double-door furnace with lit viewports and a side pressure gauge. |
 | Alchemy station | `machines/alchemy-station` | loop 2s | 64×64 | Glass alembics and a coiled copper tube bubble over a cluttered bench. |
-| Anvil | `machines/anvil` | loop 1s | 64×64 | A steel anvil on a banded stump with a hammer resting beside the horn. |
+| Anvil | `machines/anvil` | loop 1s | 64×64 | A steel anvil on an iron-banded stump, a glowing bar on its face and a hammer resting by the horn. |
 | Assembly machine | `machines/assembly-machine` | loop 2s | 64×64 | An enclosed assembly station stamps components on a short feed track. |
 | Auto collector | `machines/auto-collector` | loop 2s | 64×64 | A teal intake pulls loose items into a strapped collection bin. |
 | Auto feeder | `machines/auto-feeder` | loop 2s | 64×64 | A grain hopper dispenses feed into a long wooden animal trough. |
@@ -909,13 +909,13 @@ inventory icons for materials, components, gems, produce, animal products and me
 | Speed potion | `items/consumables/speed-potion` | loop 1s | 16×16 | A slim green elixir with a lightning mark. |
 | Strength potion | `items/consumables/strength-potion` | loop 1s | 16×16 | A square amber tonic with a bright sediment line. |
 | Teleport scroll | `items/consumables/teleport-scroll` | loop 1s | 16×16 | A folded scroll with a violet travel rune. |
-| Bread | `items/food/bread` | loop 1s | 16×16 | A golden loaf with scored crust and a pale cut end. |
+| Bread | `items/food/bread` | loop 1s | 16×16 | A domed loaf with three scored slashes and a darker base. |
 | Burger | `items/food/burger` | loop 1s | 16×16 | A sesame bun stacked over lettuce, cheese and a dark patty. |
 | Cake | `items/food/cake` | loop 1s | 16×16 | A layer-cake slice with pink filling, icing and a red topping. |
-| Cheese pizza | `items/food/cheese-pizza` | loop 1s | 16×16 | A triangular pizza slice with a thick crust and melted cheese. |
+| Cheese pizza | `items/food/cheese-pizza` | loop 1s | 16×16 | A pizza slice, point down: a thick crust, melted cheese, rounds of pepperoni. |
 | Coffee | `items/food/coffee` | loop 1s | 16×16 | A warm stoneware cup of dark coffee with a pale steam curl. |
 | Cooked fish | `items/food/cooked-fish` | loop 1s | 16×16 | A roasted golden fish with a fan tail and dark grill marks. |
-| Cooked meat | `items/food/cooked-meat` | loop 1s | 16×16 | A browned steak with a caramelized rim and short grill marks. |
+| Cooked meat | `items/food/cooked-meat` | loop 1s | 16×16 | A roast on the bone, glazed brown, the bone end sticking out. |
 | Cookie | `items/food/cookie` | loop 1s | 16×16 | A round golden cookie with dark chocolate chips. |
 | Fried egg | `items/food/fried-egg` | loop 1s | 16×16 | A sunny-side-up egg with a golden yolk and an irregular white edge. |
 | Fruit bowl | `items/food/fruit-bowl` | loop 1s | 16×16 | A clay bowl topped with red, yellow and purple fruit. |
@@ -932,7 +932,7 @@ inventory icons for materials, components, gems, produce, animal products and me
 | Soup | `items/food/soup` | loop 1s | 16×16 | An orange broth with a pale swirl in a blue bowl. |
 | Sushi | `items/food/sushi` | loop 1s | 16×16 | Two rice rolls edged in dark seaweed with salmon centers. |
 | Tea | `items/food/tea` | loop 1s | 16×16 | A light green teacup holding brewed tea, with a tiny leaf beside it. |
-| Toast | `items/food/toast` | loop 1s | 16×16 | A browned bread slice with a dark crust and toasted crumbs. |
+| Toast | `items/food/toast` | loop 1s | 16×16 | A square slice of toast with a crust rim and a pat of butter. |
 | Vegetable stew | `items/food/vegetable-stew` | loop 1s | 16×16 | A wide earthenware bowl of brown stew with carrot and green vegetable pieces. |
 | Amber | `items/gems/amber` | loop 1s | 16×16 | An irregular honey-brown amber nugget with a dark inclusion. |
 | Amethyst | `items/gems/amethyst` | loop 1s | 16×16 | A violet triangular cut with a lilac crown and deep plum edges. |
@@ -941,9 +941,9 @@ inventory icons for materials, components, gems, produce, animal products and me
 | Jade | `items/gems/jade` | loop 1s | 16×16 | A softly polished sage-green jade bead with a drilled center. |
 | Opal | `items/gems/opal` | loop 1s | 16×16 | A milky oval opal with teal and purple flashes. |
 | Quartz | `items/gems/quartz` | loop 1s | 16×16 | A rose-tinged hexagonal quartz prism with an unpolished base. |
-| Ruby | `items/gems/ruby` | loop 1s | 16×16 | A cushion-cut red gem with a broad pink highlight. |
-| Sapphire | `items/gems/sapphire` | loop 1s | 16×16 | An oval cobalt gem with an asymmetric star of blue facets. |
-| Topaz | `items/gems/topaz` | loop 1s | 16×16 | An amber-yellow pear cut with a pointed tip and a pale center. |
+| Ruby | `items/gems/ruby` | loop 1s | 16×16 | A cushion-cut red gem: a ring of facets round a pale table, a glint at the top. |
+| Sapphire | `items/gems/sapphire` | loop 1s | 16×16 | An oval-cut cobalt gem with facets stepping down from a bright table. |
+| Topaz | `items/gems/topaz` | loop 1s | 16×16 | A golden pear cut, pointed at the top, facets round a pale table. |
 | Brick | `items/processed/brick` | loop 1s | 16×16 | Two stacked fired-clay bricks with orange top faces. |
 | Bronze ingot | `items/processed/bronze-ingot` | loop 1s | 16×16 | A warm dark bronze bar stamped with two marks. |
 | Cement | `items/processed/cement` | loop 1s | 16×16 | A gray mortar sack with a folded top and worn seam. |
@@ -1305,8 +1305,8 @@ terrain and props for eight island biomes.
 | desert ground | `biomes/desert/desert-ground` | loop 1s | 16×16 | A seamless ground tile with seeded texture. |
 | desert shore | `biomes/desert/desert-shore` | loop 2.5s | 16×16 | A connected bank with configurable shoreline edges and inside corners. |
 | dried bush | `biomes/desert/dried-bush` | loop 2.5s | 48×48 | A dried bush sprite for the desert biome. |
-| oasis | `biomes/desert/oasis` | loop 1s | 48×48 | A oasis sprite for the desert biome. |
-| sand dune | `biomes/desert/sand-dune` | loop 1s | 48×48 | A sand dune sprite for the desert biome. |
+| oasis | `biomes/desert/oasis` | loop 2.5s | 48×48 | A oasis sprite for the desert biome. |
+| sand dune | `biomes/desert/sand-dune` | loop 2.5s | 48×48 | A sand dune sprite for the desert biome. |
 | sandstone rock | `biomes/desert/sandstone-rock` | loop 1s | 48×48 | A sandstone rock sprite for the desert biome. |
 | dirt ground | `biomes/grassland/dirt-ground` | loop 1s | 16×16 | A seamless ground tile with seeded texture. |
 | flower ground | `biomes/grassland/flower-ground` | loop 1s | 16×16 | A seamless ground tile with seeded texture. |
@@ -1339,7 +1339,7 @@ terrain and props for eight island biomes.
 | swamp vines | `biomes/swamp/swamp-vines` | loop 2.5s | 48×48 | A swamp vines sprite for the swamp biome. |
 | swamp water | `biomes/swamp/swamp-water` | loop 2.5s | 16×16 | A flowing 16 pixel water tile. |
 | beach sand | `biomes/tropical/beach-sand` | loop 1s | 16×16 | A seamless ground tile with seeded texture. |
-| coral | `biomes/tropical/coral` | loop 1s | 48×48 | A coral sprite for the tropical biome. |
+| coral | `biomes/tropical/coral` | loop 2.5s | 48×48 | A coral sprite for the tropical biome. |
 | tropical cliff | `biomes/tropical/tropical-cliff` | loop 1s | 16×16 | A raised connected cliff edge with a fractured face. |
 | tropical flower | `biomes/tropical/tropical-flower` | loop 2.5s | 48×48 | A tropical flower sprite for the tropical biome. |
 | tropical grass | `biomes/tropical/tropical-grass` | loop 2.5s | 48×48 | A tropical grass sprite for the tropical biome. |
@@ -1353,7 +1353,7 @@ terrain and props for eight island biomes.
 | lava waterfall | `biomes/volcanic/lava-waterfall` | loop 2.5s | 48×48 | A lava waterfall sprite for the volcanic biome. |
 | volcanic cliff | `biomes/volcanic/volcanic-cliff` | loop 1s | 16×16 | A raised connected cliff edge with a fractured face. |
 | volcanic ground | `biomes/volcanic/volcanic-ground` | loop 1s | 16×16 | A seamless ground tile with seeded texture. |
-| volcanic rock | `biomes/volcanic/volcanic-rock` | loop 1s | 48×48 | A volcanic rock sprite for the volcanic biome. |
+| volcanic rock | `biomes/volcanic/volcanic-rock` | loop 2.5s | 48×48 | A volcanic rock sprite for the volcanic biome. |
 
 ## dungeons
 

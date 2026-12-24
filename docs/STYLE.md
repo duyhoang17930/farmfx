@@ -114,6 +114,9 @@ effects reads as one set.
 - **Translucent volumes** (smoke, gas, vapour, mist) use `blend`/`disc` with a flat alpha per puff; their edges come
   from overlapping puffs, and each volume needs a readable silhouette: a lit rim or a darker outline row, not just
   a fade.
+- **Small bits come from one box.** Dust, stones, leaves, drops, coins, hearts, floor rings and rays are drawn by
+  `_kit/fx-bits.js`. They go away by shrinking, not by dithering out, and `cloud()` merges puffs into one volume with a
+  single rim, a lit cap on every lump and a shaded underside.
 - **Cooling fire leaves the fire ramp.** Flame puffs past orange turn translucent and drift into the smoke ramp;
   they never linger as hard saturated red discs.
 - **One pixel size.** Detail is 1 px at the effect's scale. No 2 x 2 or larger "fat pixels" mixed in with 1 px ones.
@@ -130,5 +133,5 @@ effects reads as one set.
 
 ## Previews
 
-Render on the `field` backdrop (`bg: "field"`): grass seen from above with a faint 16 px tile grid, so size and
+Render on the `field` backdrop (`bg: "field"`): grass seen from above with a faint dotted 16 px tile grid, so size and
 footing are easy to judge. Sprite sheets stay transparent: the game draws the ground.
