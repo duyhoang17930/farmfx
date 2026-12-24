@@ -1,6 +1,6 @@
 # Catalog
 
-1795 effects in 30 categories. Every one is a file in
+1803 effects in 30 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## characters
@@ -1469,6 +1469,10 @@ animated combat hits, spells, projectiles and status effects.
 | dash strike | `combat/dash-strike` | one-shot 0.9s | 184×80 | A streak to the right, a held breath, then the cut opens along the whole path. |
 | dazzling flash | `combat/dazzling-flash` | one-shot 1.1s | 208×160 | Light is drawn into one point, winks out for a heartbeat, then flares in a great many-pointed star. Tier 1 light, Radiance. |
 | deep freeze | `combat/deep-freeze` | one-shot 2s | 104×104 | Frost creeps in under the target and shuts it in a block of clear ice, which holds, cracks and shatters. Tier 1 ice, Creeping Ice. |
+| demon blood | `combat/demon-blood` | loop 2s | 120×120 | A second heart beats over the chest; with each beat the old blood lights the body's veins and swings round it in ribbons. Tier 3 demon, Demon. |
+| demon form | `combat/demon-form` | one-shot 3s | 232×232 | Behind the caster a second self stands up out of the tar, horned and winged and four times as tall, and roars. Tier 3 demon, Demon. |
+| demon power | `combat/demon-power` | loop 2s | 120×136 | The power stands off the skin as a black fire with a red edge; stones leave the ground and small lightning walks between them. Tier 3 demon, Demon. |
+| demonization | `combat/demonization` | one-shot 2.8s | 200×192 | The ground cracks red, fire closes over the body, and when it opens there are horns and two great wings. Tier 3 demon, Demon. |
 | devout faith | `combat/devout-faith` | one-shot 2.6s | 128×152 | Candles light in a ring, two hands of light fold in prayer overhead, and grace comes down between them. Tier 2 blessing, Prayer. |
 | dragon twister | `combat/dragon-twister` | one-shot 2s | 152×176 | Wind spins up into a column and a dragon of air climbs round it, dragging the target up with it. Tier 2 wind, Wind Coil. |
 | drifting shadow | `combat/drifting-shadow` | loop 1.6s | 128×80 | After-images sway out to both sides and slip back, so nobody can tell which one is real. Tier 1 wind, Wind Track. |
@@ -1681,6 +1685,10 @@ skill icons grouped by progression branch.
 | dash strike | `skills/active/dash-strike` | loop 1s | 32×32 | The badge of a cast skill. A streak to the right, a held breath, then the cut opens along the whole path. |
 | dazzling flash | `skills/active/dazzling-flash` | loop 1s | 32×32 | The badge of a cast skill. Light is drawn into one point, winks out for a heartbeat, then flares in a great many-pointed star. |
 | deep freeze | `skills/active/deep-freeze` | loop 1s | 32×32 | The badge of a cast skill. Frost creeps in under the target and shuts it in a block of clear ice, which holds, cracks and shatters. |
+| demon blood | `skills/active/demon-blood` | loop 1s | 32×32 | The badge of a cast skill. A second heart beats over the chest; with each beat the old blood lights the body's veins and swings round it in ribbons. |
+| demon form | `skills/active/demon-form` | loop 1s | 32×32 | The badge of a cast skill. Behind the caster a second self stands up out of the tar, horned and winged and four times as tall, and roars. |
+| demon power | `skills/active/demon-power` | loop 1s | 32×32 | The badge of a cast skill. The power stands off the skin as a black fire with a red edge; stones leave the ground and small lightning walks between them. |
+| demonization | `skills/active/demonization` | loop 1s | 32×32 | The badge of a cast skill. The ground cracks red, fire closes over the body, and when it opens there are horns and two great wings. |
 | devout faith | `skills/active/devout-faith` | loop 1s | 32×32 | The badge of a cast skill. Candles light in a ring, two hands of light fold in prayer overhead, and grace comes down between them. |
 | dragon twister | `skills/active/dragon-twister` | loop 1s | 32×32 | The badge of a cast skill. Wind spins up into a column and a dragon of air climbs round it, dragging the target up with it. |
 | drifting shadow | `skills/active/drifting-shadow` | loop 1s | 32×32 | The badge of a cast skill. After-images sway out to both sides and slip back, so nobody can tell which one is real. |

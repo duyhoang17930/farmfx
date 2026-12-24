@@ -13,6 +13,7 @@ import { PSYCHIC } from "./spells/psychic.js";
 import { PLANT } from "./spells/plant.js";
 import { GRACE } from "./spells/grace.js";
 import { SHADOW } from "./spells/shadow.js";
+import { DEMON } from "./spells/demon.js";
 import { CURSE } from "./spells/curse.js";
 import { UNDEAD } from "./spells/undead.js";
 import { POISON } from "./spells/poison.js";
@@ -80,6 +81,8 @@ export const SCHOOLS = [
     ["Venom Marrow", [["Venom Fang", "Độc Tủy - Độc Nha"], ["Toxic Breath", "Độc Tủy - Thổ Nạp"], ["Venom Refining", "Độc Tủy - Luyện Hóa"]]],
     ["Venom Pit", [["Venom Bomb", "Độc Huyệt - Tự Bạo Độc"], ["Spreading Infection", "Độc Huyệt - Phiếm Phát Cảm Nhiễm"], ["Parasite Venom", "Độc Huyệt - Ký Sinh Độc"]]],
     ["Venom Change", [["Venom Transformation", "Độc Biến - Độc Hóa"], ["Toxin Detonation", "Độc Biến - Độc Bạo"]]]]],
+  ["demon", "demon", DEMON, [
+    ["Demon", [["Demonization", "Ác Ma Hóa"], ["Demon Power", "Ác Ma Chi Lực"], ["Demon Blood", "Ác Ma Chi Huyết"], ["Demon Form", "Ác Ma Biến Thân"]], 3]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */

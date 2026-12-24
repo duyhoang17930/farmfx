@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1795 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1803 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (216)
+## Combat (220)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1418,6 +1418,10 @@
 | dash strike | [`combat/dash-strike`](src/fx/combat/dash-strike.js) | — |
 | dazzling flash | [`combat/dazzling-flash`](src/fx/combat/dazzling-flash.js) | — |
 | deep freeze | [`combat/deep-freeze`](src/fx/combat/deep-freeze.js) | — |
+| demon blood | [`combat/demon-blood`](src/fx/combat/demon-blood.js) | — |
+| demon form | [`combat/demon-form`](src/fx/combat/demon-form.js) | — |
+| demon power | [`combat/demon-power`](src/fx/combat/demon-power.js) | — |
+| demonization | [`combat/demonization`](src/fx/combat/demonization.js) | — |
 | devout faith | [`combat/devout-faith`](src/fx/combat/devout-faith.js) | — |
 | dragon twister | [`combat/dragon-twister`](src/fx/combat/dragon-twister.js) | — |
 | drifting shadow | [`combat/drifting-shadow`](src/fx/combat/drifting-shadow.js) | — |
@@ -1598,7 +1602,7 @@
 | wounding curse | [`combat/wounding-curse`](src/fx/combat/wounding-curse.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (213)
+## Skills (217)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1628,6 +1632,10 @@
 | dash strike | [`skills/active/dash-strike`](src/fx/skills/active/dash-strike.js) | — |
 | dazzling flash | [`skills/active/dazzling-flash`](src/fx/skills/active/dazzling-flash.js) | — |
 | deep freeze | [`skills/active/deep-freeze`](src/fx/skills/active/deep-freeze.js) | — |
+| demon blood | [`skills/active/demon-blood`](src/fx/skills/active/demon-blood.js) | — |
+| demon form | [`skills/active/demon-form`](src/fx/skills/active/demon-form.js) | — |
+| demon power | [`skills/active/demon-power`](src/fx/skills/active/demon-power.js) | — |
+| demonization | [`skills/active/demonization`](src/fx/skills/active/demonization.js) | — |
 | devout faith | [`skills/active/devout-faith`](src/fx/skills/active/devout-faith.js) | — |
 | dragon twister | [`skills/active/dragon-twister`](src/fx/skills/active/dragon-twister.js) | — |
 | drifting shadow | [`skills/active/drifting-shadow`](src/fx/skills/active/drifting-shadow.js) | — |

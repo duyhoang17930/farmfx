@@ -1292,6 +1292,10 @@ import * as combat_dark_judgment from "./combat/dark-judgment.js";
 import * as combat_dash_strike from "./combat/dash-strike.js";
 import * as combat_dazzling_flash from "./combat/dazzling-flash.js";
 import * as combat_deep_freeze from "./combat/deep-freeze.js";
+import * as combat_demon_blood from "./combat/demon-blood.js";
+import * as combat_demon_form from "./combat/demon-form.js";
+import * as combat_demon_power from "./combat/demon-power.js";
+import * as combat_demonization from "./combat/demonization.js";
 import * as combat_devout_faith from "./combat/devout-faith.js";
 import * as combat_dragon_twister from "./combat/dragon-twister.js";
 import * as combat_drifting_shadow from "./combat/drifting-shadow.js";
@@ -1497,6 +1501,10 @@ import * as skills_active_dark_judgment from "./skills/active/dark-judgment.js";
 import * as skills_active_dash_strike from "./skills/active/dash-strike.js";
 import * as skills_active_dazzling_flash from "./skills/active/dazzling-flash.js";
 import * as skills_active_deep_freeze from "./skills/active/deep-freeze.js";
+import * as skills_active_demon_blood from "./skills/active/demon-blood.js";
+import * as skills_active_demon_form from "./skills/active/demon-form.js";
+import * as skills_active_demon_power from "./skills/active/demon-power.js";
+import * as skills_active_demonization from "./skills/active/demonization.js";
 import * as skills_active_devout_faith from "./skills/active/devout-faith.js";
 import * as skills_active_dragon_twister from "./skills/active/dragon-twister.js";
 import * as skills_active_drifting_shadow from "./skills/active/drifting-shadow.js";
@@ -3091,6 +3099,10 @@ export const effects = {
   "combat/dash-strike": combat_dash_strike,
   "combat/dazzling-flash": combat_dazzling_flash,
   "combat/deep-freeze": combat_deep_freeze,
+  "combat/demon-blood": combat_demon_blood,
+  "combat/demon-form": combat_demon_form,
+  "combat/demon-power": combat_demon_power,
+  "combat/demonization": combat_demonization,
   "combat/devout-faith": combat_devout_faith,
   "combat/dragon-twister": combat_dragon_twister,
   "combat/drifting-shadow": combat_drifting_shadow,
@@ -3296,6 +3308,10 @@ export const effects = {
   "skills/active/dash-strike": skills_active_dash_strike,
   "skills/active/dazzling-flash": skills_active_dazzling_flash,
   "skills/active/deep-freeze": skills_active_deep_freeze,
+  "skills/active/demon-blood": skills_active_demon_blood,
+  "skills/active/demon-form": skills_active_demon_form,
+  "skills/active/demon-power": skills_active_demon_power,
+  "skills/active/demonization": skills_active_demonization,
   "skills/active/devout-faith": skills_active_devout_faith,
   "skills/active/dragon-twister": skills_active_dragon_twister,
   "skills/active/drifting-shadow": skills_active_drifting_shadow,
