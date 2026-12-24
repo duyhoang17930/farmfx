@@ -95,9 +95,9 @@ export function worldCreature(id,kind,spec){
     const bounds=Math.min(L/2,size[0]/2)-1;
     p.shade(-bounds,-origin[1]+1,bounds,10,(x,y,v)=>{
       const color=layer.get(x-shift-(bend?bend[10-y]??0:0),y-depth), al=color>>>24;
-      if(kind==="enemy"&&(exit||enter)){
+      if(kind!=="animal"&&(exit||enter)){
         // it goes to pieces, or gathers out of them, in clumps rather than a fine mesh
-        if(color&&visibility<1&&rand(Math.floor(x/2)+40,Math.floor(y/2)+60,o.seed)*.8+(exit?-y:y+44)/220>visibility)return 0;
+        if(color&&visibility<1&&rand(Math.floor(x/2)+40,Math.floor(y/2)+60,o.seed)*.8+(exit?-y:y+(kind==="boss"?80:44))/(kind==="boss"?400:220)>visibility)return 0;
       }else v.a=visibility;
       if(state==="hurt"&&phase<0.23&&color)return C[4];
       // translucent jelly is blended over what's below (a semi-transparent pixel in a sheet), not dithered
@@ -127,8 +127,8 @@ export function worldCreature(id,kind,spec){
       if(state==="attack-ranged")p.ellipse(side*(17+19*u),-11,4,3,C[4],1-u);
       else if(kind==="boss"){
         // a broad crescent at chest height on the side the blow comes from
-        const m=side<0?Math.PI:0,s=side<0?-1:1,w=v=>1+4*Math.sin(v*Math.PI)*(1-u);
-        p.arc(shift+side*6,-34,28+9*u,w,m-s*1.15+(s<0?-2.1:0),m-s*1.15+(s<0?0:2.1),(natural?NATURAL[id]:C)[4],1-u*.8);
+        const m=side<0?Math.PI:0,s=side<0?-1:1,w=v=>5.5*Math.sin(v*Math.PI)*(1-u*u);
+        for(const [q,c] of [[0,3],[1.6,4]])p.arc(shift+side*6+(s<0?-1:1)*q*.5,-34,28+9*u-q*.3,v=>Math.max(0,w(v)-q),m-s*1.15+(s<0?-2.1:0)+(u>.5?s*(u-.5)*1.6:0),m-s*1.15+(s<0?0:2.1),(natural?NATURAL[id]:C)[c],1);
       }else p.arc(shift,-10,Math.min(23,11*scale+9*u),2,-1.2,1.2,C[4],1-u);
     }
   }

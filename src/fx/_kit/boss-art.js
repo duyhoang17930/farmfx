@@ -118,8 +118,8 @@ function titan(p,id,C,s){
     rock(p,a*32,-30-up*14+b,7,9,C,a+20,{tone:-1});
     rock(p,a*28,-45+b,13,12,C,a+30);
     if(cry){shard(p,a*30,-52+b,4,15,a*5,C);shard(p,a*35,-49+b,3,11,a*6,C);}
-    rock(p,fx,fy,12,13,C,a+40,{n:10});
-    for(const k of[-1,0,1])p.beam(fx+k*5,fy+5,fx+k*5,fy+10,1,C[0]);
+    if(cry){for(const [x,h,d] of[[-7,15,-4],[7,15,4],[-2.5,20,-1],[3,18,2]])shard(p,fx+x*.8,fy-4,4,-h,d,ICE);rock(p,fx,fy-5,11,9,C,a+40,{n:7});}
+    else{rock(p,fx,fy,12,13,C,a+40,{n:10});for(const k of[-1,0,1])p.beam(fx+k*5,fy+5,fx+k*5,fy+10,1,C[0]);}
     if(lava){crack([[a*22,-50+b],[a*28,-45+b],[a*27,-38+b]]);crack([[fx-6,fy-7],[fx,fy-2],[fx-2,fy+4]]);p.glow(fx,fy,13,FIRE[2],.3);}
     if(ice||stone){const T=ice?R("#5c86b4","#a8cfe0","#d8f0f4","#ffffff","#ffffff"):MOSS;
       shape(p,[[a*28-12,-46+b],[a*28-10,-54+b],[a*28-3,-58+b],[a*28+5,-57+b],[a*28+12,-51+b],[a*28+11,-45+b],[a*28+7,-49+b],[a*28+3,-43+b],[a*28-2,-48+b],[a*28-7,-43+b]],(x,y)=>y<-54+b-(x-a*28)*.12?T[4]:y<-49.5+b?T[3]:T[2],T[0]);}
@@ -264,11 +264,11 @@ function wizard(p,_id,C,s){
   for(let i=0;i<3;i++){const a=(ph+i/3)*TAU,x=Math.cos(a)*38,y=-34+Math.sin(a)*8+b;if(Math.abs(x)>43)continue;ball(p,x,y,3.2,3.2,[ARC,ICE,FIRE][i],{bias:.2});p.glow(x,y,8,[ARC,ICE,FIRE][i][3],.45);}
 }
 function pharaoh(p,_id,C,s){
-  const {phase:ph,side,back,wind,step,beat}=s,b=Math.round(wind),flip=side||1,LAP=R("#1c2c62","#2c54a0","#3c8cc8","#74cce0","#d4fbf0"),W=R("#6a5864","#a8988c","#d6c8a8","#f4ead0","#ffffff");
+  const {phase:ph,side,back,wind,step,beat}=s,b=Math.round(wind),flip=side||1,SUN=R("#4a1c34","#7c2c3c","#a83c3c","#c85440","#e4784c"),LAP=R("#1c2c62","#2c54a0","#3c8cc8","#74cce0","#d4fbf0"),W=R("#6a5864","#a8988c","#d6c8a8","#f4ead0","#ffffff");
   // the sun he claims to be, its rays turning slowly behind him
   p.glow(0,-52,38,GOLD[3],.3);for(let i=0;i<16;i++){const a=(i+ph)/16*TAU,r=i%2?29:25;shape(p,[[Math.cos(a-.09)*20,-52+Math.sin(a-.09)*20],[Math.cos(a)*r,-52+Math.sin(a)*r],[Math.cos(a+.09)*20,-52+Math.sin(a+.09)*20]],i%2?GOLD[3]:FIRE[3],GOLD[0]);}
-  ball(p,0,-52,20.5,20.5,GOLD,{mark:(nx,ny)=>{const d=Math.hypot(nx,ny);return d>.82&&d<.9?FIRE[2]:0;}});
-  for(const a of[-1,1]){const T=[];for(let i=0;i<=5;i++)T.push([a*(13+i*4.6),-34+i*4.6+Math.sin(ph*TAU+i*.9)*2]);tube(p,T,u=>2.6-u,W,{band:d=>Math.floor(d)%5===0?W[1]:0});}
+  ball(p,0,-52,20.5,20.5,SUN,{mark:(nx,ny)=>{const d=Math.hypot(nx,ny);return d>.84?GOLD[nx+ny<0?4:2]:d>.76?SUN[0]:0;}});
+  for(const a of[-1,1]){const T=[];for(let i=0;i<=5;i++)T.push([a*(17+i*1.8+Math.sin(ph*TAU+i*.8)*1.2),-30+i*5]);tube(p,T,u=>2.4-u*.8,W,{band:d=>Math.floor(d)%5===0?W[1]:0});}
   for(const a of[-1,1]){const l=a*step>0?2:0;tube(p,[[a*6,-14],[a*7,-3-l]],4.2,W,{band:d=>Math.floor(d)%4===0?W[1]:0});slab(p,[[a*8-7,-3-l],[a*8+6,-3-l],[a*8+7,1-l],[a*8-7,1-l]],GOLD,{w:1});}
   shape(p,[[-12,-26],[12,-26],[18,-7],[-18,-7]],(x,y)=>Math.floor((x/(1+(y+26)*.028)+60)/2.4)%2?W[3]:W[2],W[0]);
   slab(p,[[-5,-26],[5,-26],[7,-3],[0,1],[-7,-3]],LAP,{w:1.6,face:(x,y)=>Math.floor(y+60)%5<2?GOLD[3]:LAP[2]});
@@ -286,7 +286,7 @@ function pharaoh(p,_id,C,s){
   const N=[[hx-9,hy-12],[hx+9,hy-12],[hx+15,hy-3],[hx+18,hy+15],[hx+9,hy+17],[hx+8,hy+4],[hx-8,hy+4],[hx-9,hy+17],[hx-18,hy+15],[hx-15,hy-3]];
   shape(p,N,(x,y)=>Math.floor((y+Math.abs(x-hx)*.35+90)/2.5)%2?GOLD[x<hx?4:3]:LAP[x<hx?2:1],GOLD[0]);
   if(back){shape(p,[[hx-9,hy-4],[hx+9,hy-4],[hx+4,hy+20],[hx-4,hy+20]],(x,y)=>Math.floor((y+90)/2.5)%2?GOLD[3]:LAP[2],GOLD[0]);return;}
-  const fx=hx+side*3;ball(p,fx,hy,9.6,11,GOLD);
+  const fx=hx+side*3;ball(p,fx,hy,9.6,11,GOLD,{bias:.26});
   for(const a of side?[side]:[-1,1]){p.rect(Math.round(fx+a*4)-3,hy-1,6,3,INK);p.rect(Math.round(fx+a*4)-2,hy,4,1,ICE[4]);p.line(fx+a*6,hy,fx+a*9,hy+3,INK);p.line(fx+a*2,hy-4,fx+a*7,hy-4,LAP[1]);p.glow(fx+a*4,hy,6,ICE[3],.5);}
   p.rect(fx-1,hy+1,2,4,GOLD[2]);p.rect(fx-3,hy+7,6,1,GOLD[0]);tube(p,[[fx,hy+11],[fx,hy+18]],2.2,LAP,{band:d=>Math.floor(d)%3===0?GOLD[3]:0});
   p.rect(hx-9,hy-11,18,3,GOLD[0]);p.rect(hx-8,hy-10,16,1,GOLD[4]);tube(p,[[fx,hy-9],[fx+1,hy-14],[fx-1,hy-18]],1.8,LAP);ball(p,fx-1,hy-18,3,2.6,GOLD);p.px(fx-2,hy-18,FIRE[2]);
@@ -350,8 +350,10 @@ function spider(p,_id,C,s){
   // four pairs of arched legs, the back pairs first; knees high over the body
   const legs=[];for(let n=3;n>=0;n--)for(const a of[-1,1]){
     const m=(n+(a>0?1:0))%2,t=step*(m?1:-1)*.9+Math.sin((ph*2+n*.23+(a>0?.5:0))*TAU)*.8,up=beat*(n===0?14:0);
-    legs.push([[head[0]*.6+a*7,-22+b],[a*(19+n*4.6),-37-n*4.4+t-up*.6],[a*(29+n*4.4),-20-n*3.4-up],[a*(26+n*5.4)*(n===0?.9:1),2-n*3.6-Math.max(0,t)*.8-up]]);}
-  for(const [i,L] of legs.entries()){const n=3-Math.floor(i/2);tube(p,L,u=>3.6-u*2.3,C,{tone:n>1?1:2,band:(d,l,u)=>(u>.3&&u<.36)||(u>.63&&u<.69)?V[l>0?3:2]:0});}
+// the front pair reaches forward, the hind pair back and up the screen, so all eight stand clear of each other
+    const [kx,ky,ex,ey]=[[17,-30,19,5],[29,-37,37,4],[34,-46,45,-10],[27,-58,42,-31]][n];
+    legs.push([[head[0]*.4+a*8,-22-n*2+b],[a*(kx-2),ky+t-up],[a*(kx+3),ky+2+t-up],[a*ex,ey-Math.max(0,t)*.8-up*1.2]]);}
+  for(const [i,L] of legs.entries()){const n=3-Math.floor(i/2);tube(p,L,u=>3.3-u*2.1,C,{tone:n>1?1:2,band:(d,l,u)=>(u>.3&&u<.36)||(u>.63&&u<.69)?V[l>0?3:2]:0});}
   ball(p,abd[0],abd[1],23,20,C,{mark:(nx,ny)=>{
     const x=nx-side*-.1;if(!back||1){const Y=ny-.05,w=Math.abs(Y)*.55+.05;if(Math.abs(Y)<.42&&Math.abs(x)<w)return Math.abs(Y)>.36||Math.abs(x)>w-.07?V[1]:x+Y<0?V[3]:V[2];}
     const d=Math.hypot(nx,ny);return Math.floor(d*9+Math.sin(Math.atan2(ny,nx)*8)*.7)%3===0&&rand(Math.floor(nx*12+40),Math.floor(ny*10+40),2)>.45?C[1]:0;}});
@@ -366,19 +368,21 @@ function wormQueen(p,_id,C,s){
   const {phase:ph,side,back,wind,beat}=s,SAND=R("#8a5a44","#c08c58","#e4b878","#f8dca0","#fff6d0"),FL=R("#4a1434","#962c4c","#dc5a5c","#ff9880","#ffd8b8");
   ball(p,0,-1,34,9,SAND,{mark:(nx,ny)=>Math.floor(Math.hypot(nx,ny*1.1)*9-ph*3+30)%3===0?SAND[1]:0});
   for(let i=0;i<9;i++){const u=(ph+i/9)%1,x=(i/8-.5)*60;ball(p,x*(1+u*.15),-6-Math.sin(u*Math.PI)*11,1.6-u*.8,1.6-u*.8,SAND);}
-  const n=9,lunge=beat*8,P=[];for(let i=0;i<=n;i++){const u=i/n;P.push([Math.sin(u*3.4+ph*TAU)*(1-u)*5+(side||.4)*(-9*Math.sin(u*Math.PI)+u*u*(8+lunge)),-4-u*44+lunge*u*u*.7,14+Math.sin(u*2.6)*5]);}
+  // the body rears out of the pit in a slow S: plated back, pale belly, a row of hooked spines down each side
+  const n=11,lunge=beat*8,P=[];for(let i=0;i<=n;i++){const u=i/n;P.push([Math.sin(u*5.2+.5+Math.sin(ph*TAU-u*2)*.22)*8*(1-u*.55)+(side||0)*(-8*Math.sin(u*Math.PI)+u*u*(9+lunge)),-3-u*47+lunge*u*u*.9,18-u*5+Math.sin(u*Math.PI)*2]);}
   for(let i=0;i<=n;i++){const [x,y,r]=P[i];
-    for(const a of[-1,1])if(i%2===0&&i<n)shape(p,[[x+a*(r-2),y-3],[x+a*(r+9),y-6],[x+a*(r-2),y+3]],BONE[a<0?3:2],BONE[0]);
-    ball(p,x,y,r,r*.62,C,{mark:(nx,ny)=>ny>.8?C[1]:!back&&Math.abs(nx-side*.35)<.36?(ny<.45?SAND[4]:SAND[2]):nx<-.8?C[2]:nx<-.42?C[4]:nx<.1?C[3]:nx<.62?C[2]:C[1]});}
-  const [x,y]=[P[n][0]+side*2,P[n][1]-4],o=1+.12*wind+beat*.25;
-  if(back){ball(p,x,y,20,16,C);crown(p,x,y-11,11);return;}
-  // a head that is nearly all mouth: four jaws folded back from rings of teeth
-  const mx=x+side*5;ball(p,x,y,21,18,C);
-  for(const [a,k] of[[-2.35,1],[-.8,1],[.8,1],[2.35,1]]){const c=Math.cos(a),d=Math.sin(a);shape(p,[[mx+c*9-d*8,y+d*9+c*8],[mx+c*22*o,y+d*19*o],[mx+c*9+d*8,y+d*9-c*8]],(px,py)=>-(px-mx)*.6-(py-y)*.8>0?C[4]:C[2],C[0]);void k;shape(p,[[mx+c*18*o-2,y+d*15*o],[mx+c*18*o+2,y+d*15*o],[mx+c*27*o,y+d*23*o]],BONE[4],BONE[0]);}
-  ball(p,mx,y,13.5*o,12*o,FL,{ink:FL[0],mark:(nx,ny)=>{const d=Math.hypot(nx,ny),t=Math.atan2(ny,nx);return d<.34?INK:d<.42?FL[0]:Math.floor((t/TAU+1)*14)%2===0&&((d>.74)||(d>.46&&d<.58))?WHITE:d<.6?FL[1]:FL[2];}});
+    if(i%2===1&&i<n)for(const a of[-1,1])tube(p,[[x+a*(r-3),y],[x+a*(r+4),y-2],[x+a*(r+7),y-8]],u=>3-u*2.4,BONE,{tone:a<0?2:1});
+    ball(p,x,y,r,r*.5,C,{mark:(nx,ny)=>{const m=nx-side*.4;return !back&&Math.abs(m)<.4&&ny>-.3?(ny>.72?SAND[1]:Math.abs(m)>.32?SAND[2]:m<0?SAND[4]:SAND[3]):ny>.7?C[1]:nx<-.8?C[2]:nx<-.45?C[4]:nx<.05?C[3]:nx<.6?C[2]:C[1];}});}
+  const [x,y]=[P[n][0]+side*2,P[n][1]-3],o=1+.08*wind+beat*.2,mx=x+side*5;
+  // a collar of plates like a lizard's frill, then four jaws opened round the gullet
+  for(let i=0;i<9;i++){const a=Math.PI*(1.06+i/8*.88),c=Math.cos(a),d=Math.sin(a);shape(p,[[x+c*13-d*5,y+d*11+c*5],[x+c*(27+wind),y+d*(23+wind)],[x+c*13+d*5,y+d*11-c*5]],(px,py)=>Math.hypot(px-x,py-y)>21?CAPE[3]:c<-.3?C[4]:c<.4?C[3]:C[2],C[0]);}
+  ball(p,x,y,18,16,C);
+  if(back){for(const q of[-8,0,8])shape(p,[[x+q-3,y-4],[x+q,y-13],[x+q+3,y-4]],BONE[3],BONE[0]);crown(p,x,y-14,10);return;}
+  for(const a of[.55,2.59,-.45,-2.69]){const c=Math.cos(a),d=Math.sin(a);tube(p,[[mx+c*9,y+d*8],[mx+c*17*o,y+d*14*o],[mx+c*19*o,y+d*20*o]],u=>4.6-u*2.8,C,{tone:c<0?3:2});tube(p,[[mx+c*19*o,y+d*19*o],[mx+c*16*o,y+d*24*o]],u=>1.8-u*1.2,BONE,{tone:3});}
+  ball(p,mx,y+1,12.5*o,11.5*o,FL,{ink:FL[0],mark:(nx,ny)=>{const d=Math.hypot(nx,ny),t=Math.atan2(ny,nx)/TAU+1,g=(t*13)%1;return d<.32?INK:d<.4?FL[0]:d>.64&&Math.abs(g-.5)<(d-.6)*1.15?WHITE:d<.62&&d>.44&&Math.floor(t*9)%2?BONE[3]:d<.62?FL[1]:FL[2];}});
   p.glow(mx,y,9,FL[2],.3);
-  for(const a of[-1,1])for(const k of[0,1]){const ex=x+a*(15+k*3),ey=y-9+k*6;ball(p,ex,ey,2.4,2.4,ICE,{bias:.2});}
-  crown(p,x,y-14,10);
+  for(const a of[-1,1])for(const [q,w,r] of[[11,-10,2.8],[15.5,-4,2]]){ball(p,x+a*q+side,y+w,r,r,ICE,{bias:.2});p.px(x+a*q+side,y+w,INK);}
+  crown(p,x,y-15,10);
 }
 function slimeKing(p,_id,C,s){
   const {phase:ph,side,back,wind,beat}=s,q=wind*.06+beat*.12,rx=34*(1+q),ry=29*(1-q),y=-ry*.78;

@@ -23,7 +23,9 @@ export const ENEMIES = {
   "fire-elemental": [FIRE, 1], "ice-elemental": [ICE, 1], "lightning-elemental": [R("#2a2848", "#4a4a78", "#7478a8", "#a8b0d4", "#e8ecfc"), 1],
   "wolf": [R("#26222e", "#46424e", "#6c6a74", "#9a989a", "#d4d0c8"), 1], "snow-wolf": [R("#3a4a70", "#7490b4", "#b4cce0", "#e4f0f6", "#ffffff"), 1], "hell-hound": [R("#241620", "#482430", "#70343a", "#a04c44", "#e08858"), 1.05], "angry-boar": [R("#33202a", "#5c3834", "#8a563e", "#b47c50", "#e4b47c"), 1], "giant-rat": [R("#30262e", "#544448", "#806c64", "#ac9684", "#dccab0"), 0.95],
   "spider": [R("#241a36", "#443054", "#6a4a74", "#966c94", "#d0a0bc"), 1], "poison-spider": [R("#1c3030", "#345440", "#5c8840", "#9cc444", "#e4f478"), 1], "scorpion": [R("#4a2430", "#8c4430", "#cc7c38", "#f0b050", "#ffe89c"), 1], "cobra": [R("#2c2c40", "#5c4a3c", "#a07c40", "#d8b450", "#fcec9c"), 1],
-  "corrupted-tree": [R("#281c30", "#48303c", "#6c4a4a", "#94705c", "#c8a47c"), 1], "carnivorous-plant": [R("#1f3a34", "#33683c", "#549644", "#8cc050", "#d2e678"), 1], "giant-bee": [R("#4a2a24", "#9c5c24", "#e49c2c", "#ffc83c", "#fff09c"), 1], "mimic-chest": [WOOD, 1], "mini-dragon": [R("#4a1430", "#8e2438", "#cc4038", "#f07444", "#ffbe70"), 1],
+  "corrupted-tree": [R("#281c30", "#48303c", "#6c4a4a", "#94705c", "#c8a47c"), 1], "carnivorous-plant": [R("#1f3a34", "#33683c", "#549644", "#8cc050", "#d2e678"), 1], "giant-bee": [R("#4a2a24", "#9c5c24", "#e49c2c", "#ffc83c", "#fff09c"), 1], "mimic-chest": [WOOD, 1], "green-slime": [R("#1d4a3c", "#2f8048", "#56b850", "#98e060", "#e8ffa8"), 1], "blue-slime": [R("#20356c", "#2f68b4", "#48a4e0", "#8cdcf4", "#ecfeff"), 1], "red-slime": [R("#561a34", "#a42c40", "#e4504a", "#ff9468", "#ffe0b0"), 1], "poison-slime": [R("#34204e", "#64388c", "#9a5cc4", "#cc94ec", "#f6dcff"), 1], "crystal-slime": [R("#24406c", "#3f84a8", "#6cc4cc", "#b0f0e4", "#f8ffff"), 1],
+  "mushroom-monster": [R("#4c1a34", "#902c3c", "#cc4440", "#f07858", "#ffc098"), 1], "sand-worm": [R("#50303a", "#94583e", "#cc8c4c", "#ecc070", "#fff0b4"), 1], "bat": [R("#241a38", "#42305c", "#685088", "#987cb4", "#d0b8dc"), 0.72], "vampire-bat": [R("#3c1028", "#741c34", "#b03040", "#dc5a50", "#ffa884"), 0.84],
+  "mini-dragon": [R("#4a1430", "#8e2438", "#cc4038", "#f07444", "#ffbe70"), 1],
 };
 
 /** The painter, mirrored for whichever way the creature faces. */
@@ -383,7 +385,72 @@ function dragon(g, id, C) {
   if (k > 0.4) { g.flame(X, hy + 14, 3.4, 8, 0.2); g.glow(X, hy + 9, 11, FIRE[3], 0.7); }
 }
 
-const FAMILY = [[/^goblin|^orc$/, goblin], [/^skeleton/, bones], [/^zombie$/, zombie], [/^mummy$/, mummy], [/^swamp/, swamp], [/^dark-knight$/, knight], [/^demon$/, demon], [/golem$|^crystal-guardian$/, golem], [/elemental$/, elemental], [/wolf$|hound$|boar$|rat$/, beast],
+/** A jelly: a glossy dome that hops, dark at the foot and lit through on the far side, with something of its kind on top. */
+function slime(g, id, C) {
+  const { s } = g, { side, back, wind, ph, go, k } = s, hop = go ? max(0, sin(ph * 2 * TAU)) : 0, q = wind * 0.05 + (go ? 0.14 * cos(ph * 2 * TAU + 0.6) : 0) - (k < 0 ? k * 0.2 : -k * 0.12);
+  const rx = 13.5 * (1 + q), ry = 17 * (1 - q), up = hop * 5 + max(0, k) * 4, y0 = 1 - up, kind = id.split("-")[0], x0 = max(0, k) * (side ? 4 : 0), body = [];
+  for (let i = 0; i <= 24; i++) { const a = PI + (i / 24) * PI; body.push([x0 + cos(a) * rx * (1 - 0.1 * sin(a) ** 2), y0 - 6 + sin(a) * (ry - 6)]); }
+  for (let i = 0; i <= 10; i++) { const a = (i / 10) * PI; body.push([x0 + cos(a) * rx * 1.05, y0 - 6 + sin(a) ** 0.5 * 6]); }
+  if (kind === "crystal") for (const [x, h, w, d] of [[-6, 9, 2, -4], [7, 10, 2.2, 4], [0, 13, 2.8, 0.5]]) g.shard(x0 + x, y0 - ry + 6 + abs(x) * 0.4, w, h, d, ICE);
+  if (kind === "red") for (const a of [-1, 1]) g.tube([[x0 + a * 6, y0 - ry + 3], [x0 + a * 9, y0 - ry - 1], [x0 + a * 8, y0 - ry - 5]], (u) => 2.2 - u * 1.6, BONE);
+  g.shape(body, (x, y) => {
+    const nx = (x - x0) / rx, ny = (y - y0 + ry * 0.45) / (ry * 0.55), d = Math.hypot(nx, ny * 0.96), l = -nx * 0.55 - ny * 0.75;
+    if (d > 0.8 && l < -0.1 && y < y0 - 1.5) return C[3];                     // light gathers where it leaves the jelly
+    if (y > y0 - 2) return C[1];
+    return l > 0.52 ? C[3] : l > -0.3 ? C[2] : C[1];
+  }, C[0]);
+  // a core, a few bubbles going up, the wet shine
+  for (let i = 0; i < 3; i++) { const u = (ph + i / 3) % 1; g.px(x0 + [6, -7, 1][i] + sin(u * TAU), y0 - 3 - u * (ry - 6), C[4]); }
+  g.shape([[x0 - rx * 0.66, y0 - ry * 0.5], [x0 - rx * 0.52, y0 - ry * 0.74], [x0 - rx * 0.1, y0 - ry * 0.9], [x0 - rx * 0.3, y0 - ry * 0.72], [x0 - rx * 0.5, y0 - ry * 0.48]], C[4], 0); g.px(x0 - rx * 0.62, y0 - ry * 0.38, C[4]);
+  if (kind === "green") { const t = wind * 1.2; g.tube([[x0, y0 - ry + 1], [x0 + 0.6, y0 - ry - 4]], 0.7, MOSS); for (const a of [-1, 1]) g.shape([[x0 + 0.5, y0 - ry - 3.5], [x0 + a * 3, y0 - ry - 7 + a * t * 0.4], [x0 + a * 7, y0 - ry - 6 + a * t], [x0 + a * 4, y0 - ry - 3]], a < 0 ? MOSS[4] : MOSS[3], MOSS[0]); }
+  if (kind === "blue") { g.shape([[x0 - 3, y0 - ry + 1.5], [x0 - 1.5, y0 - ry - 3], [x0 + 2 + wind, y0 - ry - 6], [x0 + 2, y0 - ry - 2], [x0 + 4, y0 - ry + 1.5]], (x) => (x < x0 + 0.5 ? C[3] : C[2]), C[0]); g.rect(x0 - 2, y0 - ry + 1.5, 5, 2, C[2]); }
+  if (kind === "poison") for (const [x, r, i] of [[-5, 2.2, 0], [1, 3, 0.4], [6, 1.8, 0.7]]) { const u = (ph + i) % 1, e = r * (0.5 + 0.5 * sin(u * PI)); g.ball(x0 + x, y0 - ry + 1.4 + abs(x) * 0.35 - e * 0.5, e, e, MOSS, { bias: 0.2 }); if (u > 0.8) g.px(x0 + x, y0 - ry - 5, MOSS[4]); }
+  if (back) return;
+  const X = x0 + (side ? 4 : 0), Y = y0 - ry * 0.42, shut = !go && k === 0 && ph > 0.9;
+  for (const a of [-1, 1]) { const e = round(X + a * 4.6) - 1; if (shut) { g.rect(e, Y + 1, 3, 1, INK); continue; } g.rect(e, Y - 2, 3, 4, INK); g.px(e, Y - 2, WHITE); g.px(e + 2, Y + 1, C[2]); if (kind === "red" || k) g.line(e - (a > 0 ? 1 : 0), Y - (a < 0 ? 4 : 3), e + 2 + (a < 0 ? 1 : 0), Y - (a < 0 ? 3 : 4), INK); g.rect(e + a * 2, Y + 3, 2, 1, PINK); }
+  const m = max(0, k) * 3; if (m > 0.4) g.shape([[X - 3, Y + 2], [X + 3, Y + 2], [X + 2, Y + 4 + m], [X - 2, Y + 4 + m]], (x, y) => (y > Y + 3 + m * 0.6 ? PINK : INK), INK); else { g.rect(X - 1, Y + 3, 2, 1, INK); g.px(X - 2, Y + 2, INK); g.px(X + 1, Y + 2, INK); if (kind === "poison") g.rect(X, Y + 3, 1, 3, MOSS[3]); }
+}
+/** A toadstool on two stubby feet: a spotted cap with gills beneath, a sour face on the stalk. */
+function toadstool(g, id, C) {
+  const { s } = g, { side, back, wind, ph, go, k } = s, b = (go ? -abs(sin(ph * 2 * TAU)) * 1.8 : wind * 0.6) - max(0, k) * 2, x = side ? 1 : 0, S = BONE, w = 16 + wind * 0.4 + max(0, k) * 2, y = -17 + b;
+  for (const a of [-1, 1]) { const c = sin(ph * 2 * TAU) * a * go; g.ball(a * 4 + (side ? c * 3 : 0) + (side ? 1 : 0), -1.4 - max(0, c) * 2.4, 3.8, 2.6, HIDE); }
+  g.shape([[-6, y + 3], [6, y + 3], [7.6, -6 + b], [6, -2 + b * 0.5], [-6, -2 + b * 0.5], [-7.6, -6 + b]], (px, py) => (py < y + 6 ? S[1] : px < -3 ? S[4] : px < 3.6 ? S[3] : S[2]), S[0]);
+  for (const a of side ? [1] : [-1, 1]) g.tube([[a * 6.4, -9 + b], [a * 9.6, -7 + b - max(0, k) * 4], [a * 10 + (side ? k * 2 : 0), -4 + b - max(0, k) * 6 + wind]], 1.5, S);
+  // gills, then the cap over them
+  g.shape([[-w + 2, y + 1], [w - 2, y + 1], [7, y + 5.4], [-7, y + 5.4]], (px) => (floor(px * 0.5 + 60) % 2 ? HIDE[3] : HIDE[2]), C[0]);
+  const top = []; for (let i = 0; i <= 20; i++) { const a = PI + (i / 20) * PI; top.push([x + cos(a) * w, y + 1 + sin(a) * 16 * (1 - 0.12 * cos(a) ** 2)]); } top.push([x + w - 1, y + 3], [x + w * 0.5, y + 2], [x, y + 3.4], [x - w * 0.5, y + 2], [x - w + 1, y + 3]);
+  g.shape(top, (px, py) => { const nx = (px - x) / w, ny = (py - y) / 16; for (const [a, c, r] of [[-0.42, -0.42, 0.2], [0.12, -0.72, 0.17], [0.5, -0.36, 0.22], [-0.02, -0.18, 0.13], [-0.8, -0.1, 0.12], [0.86, -0.06, 0.1]]) { const d = Math.hypot((nx - a), (ny - c) * 1.1); if (d < r) return d > r - 0.07 && nx - a > 0 ? S[2] : S[4]; } const l = -nx * 0.6 - ny * 0.8; return py > y + 0.6 ? C[1] : l > 0.86 ? C[4] : l > 0.44 ? C[3] : l > 0 ? C[2] : C[1]; }, C[0]);
+  if (!back) { const X = side ? 3 : 0, Y = -8 + b; for (const a of [-1, 1]) { const e = round(X + a * 3) - 1; g.rect(e, Y - 1, 2, 3, INK); g.px(e, Y - 1, WHITE); g.line(e - (a > 0 ? 0 : 1), Y - (a < 0 ? 3 : 2), e + 1 + (a > 0 ? 1 : 0), Y - (a < 0 ? 2 : 3), HIDE[1]); } g.rect(X - 1, Y + 3 , 3, 1 + round(max(0, k) * 1.6), INK); g.px(X - 2, Y + 4, INK); g.px(X + 2, Y + 4, INK); }
+  for (let i = 0; i < 5; i++) { const u = (ph + i / 5) % 1; g.px(x + (rand(i, 3, 7) - 0.5) * 30 + sin(u * TAU + i) * 2, y - 4 - u * 18 , u < 0.6 ? C[4] : C[3]); }
+}
+/** A worm reared out of the sand: ringed plates, a pale belly, a round mouth full of teeth. */
+function sandWorm(g, id, C) {
+  const { s } = g, { side, back, wind, ph, go, k } = s, D = R("#7c5444", "#b88858", "#dcb478", "#f4d89c", "#fff4cc"), F = R("#4a1434", "#902c48", "#d8545c", "#ff9480", "#ffd8b8"), w = (u) => sin((ph * (go ? 2 : 1) - u * 0.5) * TAU);
+  g.ball(0, 0, 14, 4.2, D, { mark: (nx, ny) => (Math.hypot(nx, ny) < 0.62 ? D[1] : 0) }); g.ball(-13, -0.6 + 0, 3, 2, D); g.ball(12, 0.6, 3.4, 2, D);
+  const P = []; for (let i = 0; i <= 8; i++) { const u = i / 8, reach = k * u * u * (side ? 9 : 3); P.push([(side ? -7 + 14 * u ** 1.6 : sin(u * 3.6 + 0.4) * 3.4 * (1 - u * 0.5)) + w(u) * u * 1.6 + reach, -1 - 26 * u ** 0.86 + max(0, k) * u * u * (side ? 6 : 9), 7.4 + sin(u * PI * 0.9) * 1.8 - (u > 0.85 ? 0.6 : 0)]); }
+  for (let i = 0; i < 8; i++) { const [x, y, r] = P[i]; if (i % 2 && i < 8) for (const a of [-1, 1]) g.shape([[x + a * (r - 1.4), y - 2.4], [x + a * (r + 3.6), y - 4], [x + a * (r - 1.4), y + 1]], BONE[a < 0 ? 4 : 2], BONE[0]); g.ball(x, y, r, r * 0.62, C, { bias: 0.06, mark: (nx, ny) => (!back && abs(nx - (side ? 0.55 : 0.04)) < (side ? 0.3 : 0.4) && ny > -0.4 ? (ny > 0.6 ? D[2] : nx < 0 ? D[4] : D[3]) : 0) }); }
+  const [x, y] = P[8], o = 1 + max(0, k) * 0.25 + wind * 0.05; if (back) { g.ball(x, y - 1, 9.4, 8, C, { bias: 0.1 }); g.shape([[x - 1.6, y - 6], [x, y - 12], [x + 1.6, y - 6]], BONE[3], BONE[0]); return; }
+  const X = x + (side ? 3.4 : 0); g.ball(x, y - 1, 9.6, 8.4, C, { bias: 0.1 });
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + 0.52, c = cos(a), d = sin(a); g.shape([[X + c * 6 - d * 2.4, y - 1 + d * 5.4 + c * 2.4], [X + c * 11 * o, y - 1 + d * 9.6 * o], [X + c * 6 + d * 2.4, y - 1 + d * 5.4 - c * 2.4]], c + d < 0 ? C[4] : C[3], C[0]); }
+  g.ball(X, y - 1, (side ? 5 : 6.4) * o, 6 * o, F, { mark: (nx, ny) => { const d = Math.hypot(nx, ny), t = Math.atan2(ny, nx); return d < 0.42 ? INK : d > 0.66 && floor((t / TAU + 1) * 10) % 2 ? WHITE : d < 0.6 ? F[1] : F[2]; } });
+  for (const a of [-1, 1]) { g.ball(x + a * 8, y - 6.6, 1.4, 1.4, FIRE, { bias: 0.4 }); }
+}
+/** A bat: a round furry body, big ears, skin stretched between the fingers of its wings. */
+function bat(g, id, C) {
+  const { s } = g, { side, back, wind, ph, k } = s, vamp = id === "vampire-bat", fl = sin(ph * 2 * TAU), y = -19 - fl * 1.6 + max(0, k) * 5, x = (side ? 1 : 0) + k * (side ? 5 : 0), M = vamp ? R("#3c1028", "#5c1838", "#8c2840", "#b84450", "#e07c6c") : R("#241a38", "#54345c", "#8c5074", "#b8748c", "#e0a8ac");
+  const wings = () => { for (const a of side ? [1, -1] : [-1, 1]) { const q = side && a > 0 ? 0.6 : 1, X = (v) => (x + a * v * q) * s.f, u = fl * 7; wing(g.p, a * s.f, [X(3), y - 1], [X(12), y - 9 - u], [[X(25), y - 7 - u * 0.9], [X(24), y + 3 - u * 0.4], [X(16), y + 7 - u * 0.1], [X(8), y + 6]], C, M); } };
+  if (!back) wings();
+  for (const a of [-1, 1]) g.tube([[x + a * 2, y + 6], [x + a * 2.4, y + 9 + wind * 0.4]], 0.9, C);
+  g.ball(x, y + 2, 5.4, 5.8, C, { bias: 0.02, mark: (nx, ny, t) => (!back && ny > -0.1 && abs(nx) < 0.55 ? ((floor(nx * 6 + 20) + floor(ny * 5 + 20)) % 3 === 0 ? C[2] : C[3]) : 0) });
+  if (vamp && !back) { g.shape([[x - 5, y], [x, y + 3], [x + 5, y], [x + 3, y + 4.6], [x, y + 3.4], [x - 3, y + 4.6]], BONE[4], BONE[1]); g.gem(x, y + 3, 1.6, RED); }
+  const hy = y - 4, X = x + (side ? 1.6 : 0);
+  for (const a of [-1, 1]) g.shape([[x + a * 1.6, hy - 3.4], [x + a * (vamp ? 5.6 : 6.4), hy - 11 + wind * 0.5], [x + a * 6, hy - 1]], (px, py) => (abs(px - x) < 5.6 && py > hy - 8 && abs(px - x) > 3 && !back ? M[3] : C[a < 0 ? 3 : 2]), C[0]);
+  g.ball(x, hy, 6.2, 5.4, C, { bias: 0.12 }); if (back) { wings(); return; }
+  for (const a of [-1, 1]) { const e = round(X + a * 2.8) - 1; g.rect(e, hy - 2, 2, 3, vamp ? RED[4] : GOLD[4]); g.px(e + (a < 0 ? 1 : 0), hy - 1, INK); g.line(e - 1 , hy - (a < 0 ? 3 : 2), e + 2, hy - (a < 0 ? 2 : 3), C[0]); g.glow(X + a * 2.8, hy, 4, vamp ? RED[3] : GOLD[3], 0.3); }
+  const m = 1 + round(max(0, k) * 2.4); g.px(X - 0.5, hy + 1, INK); g.rect(X - 2, hy + 3, 4, m, INK); g.rect(X - 2, hy + 3, 1, 2, WHITE); g.rect(X + 1, hy + 3, 1, 2, WHITE);
+}
+
+const FAMILY = [[/slime$/, slime], [/^mushroom/, toadstool], [/worm$/, sandWorm], [/bat$/, bat], [/^goblin|^orc$/, goblin], [/^skeleton/, bones], [/^zombie$/, zombie], [/^mummy$/, mummy], [/^swamp/, swamp], [/^dark-knight$/, knight], [/^demon$/, demon], [/golem$|^crystal-guardian$/, golem], [/elemental$/, elemental], [/wolf$|hound$|boar$|rat$/, beast],
   [/spider$/, spider], [/^scorpion$/, scorpion], [/^cobra$/, cobra], [/tree$/, treant], [/plant$/, plant], [/bee$/, bee], [/^mimic/, mimic], [/dragon$/, dragon]];
 export function drawEnemy(p, id, C, s) { FAMILY.find(([re]) => re.test(id))[1](rig(p, s), id, C); }
 /** How far a row of the body sways, at height u (0 the ground, 1 the crown). */
