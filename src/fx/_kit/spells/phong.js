@@ -1,5 +1,5 @@
 // Phong, wind. Wind Track is mint, Wind Coil a sharp teal, Wings of Wind a pale sky blue.
-import { abs, ball, chips, cloud, cos, cracks, CREAM, cut, dust, EARTH, ease, floor, floorRing, gather, ghost, glint, hitStar, hold, INK, K, lerp, max, min, PI, pulse, rand, round, seg, shape, shift, sigil, sin, soft, sparks, stain, TAU, tube, veil, WHITE, windWing } from "./kit.js";
+import { abs, cloud, cos, CREAM, cut, dust, EARTH, ease, floor, floorRing, ghost, hitStar, hold, INK, K, lerp, max, min, PI, pulse, rand, round, seg, shape, sin, soft, sparks, stain, TAU, tube, WHITE, windWing } from "./kit.js";
 
 const COIL = ["#174a52", "#2b7f84", "#52b8ac", "#a4ead0", "#f6fff0"], WING = ["#35518a", "#6b95cc", "#a0cdec", "#d4f2f6", "#ffffff"];
 /** A ribbon of wind along f(u) -> [x, y], thickest in the middle; only the part from a to b. */
@@ -59,7 +59,7 @@ export const PHONG = {
     paint(p, t, C) {
       const b = pulse(t); for (const s of [-1, 1]) windWing(p, s, s * (3 + b), -24 - 0.6 * b, 52, 0, 1, C); for (let i = 0; i < 2; i++) { const u = (t + i / 2) % 1; gust(p, (v) => { const a = v * PI; return [cos(a) * 41, -8 - i * 17 + sin(a) * 11]; }, max(0, u * 1.3 - 0.3), min(1, u * 1.3), 3.4, C); }
     } },
-  "thousand-wind-spikes": { pal: WING, d: 2, size: [320, 152], origin: [92, 112], hit: 0.34, aim: "aimed", desc: "Wings open behind the caster and every feather becomes an awl of wind, pouring to the right in a storm.",
+  "thousand-wind-spikes": { pal: WING, d: 2, size: [328, 152], origin: [97, 112], hit: 0.34, aim: "aimed", desc: "Wings open behind the caster and every feather becomes an awl of wind, pouring to the right in a storm.",
     back(p, t, C) { const k = hold(t, 0, 0.16, 0.66, 0.85); if (k > 0.08) for (const s of [-1, 1]) windWing(p, s, s * 4, -22, 56 * k, 0.6 + 0.3 * pulse(t, 5), 0, C); },
     paint(p, t, C, o) {
       const N = 58, awl = (x, y, l, w) => { p.poly([[x + l * 0.4, y], [x - l * 0.2, y - w - 1], [x - l * 0.8, y], [x - l * 0.2, y + w + 1]], C[1]); p.poly([[x + l * 0.36, y], [x - l * 0.2, y - w], [x - l * 0.7, y], [x - l * 0.2, y + w]], C[3]); p.line(x - l * 0.6, y - 1, x + l * 0.3, y, C[4]); };
