@@ -225,8 +225,8 @@ seasonal ground, path and water tiles, cliffs, foliage and crossings.
 | grass to snow | `tiles/grass-to-snow` | loop 1s | 16×16 | Connects two ground materials with configurable edges and inside corners. |
 | grass to stone | `tiles/grass-to-stone` | loop 1s | 16×16 | Connects two ground materials with configurable edges and inside corners. |
 | Winter grass | `tiles/grass-winter` | loop 2.5s | 16×16 | The winter grass tile with seeded ground texture and animated tufts. |
-| iron fence | `tiles/iron-fence` | loop 1s | 16×16 | A rail panel with posts and selectable joins. |
-| iron gate | `tiles/iron-gate` | loop 1s | 16×16 | A hinged gate with a configurable opening. |
+| iron fence | `tiles/iron-fence` | loop 2s | 16×24 | Wrought-iron railings with spear points between two rails. |
+| iron gate | `tiles/iron-gate` | loop 2s | 16×24 | A wrought-iron gate that swings open between two posts. |
 | island edge | `tiles/island-edge` | loop 2.5s | 16×16 | A connected bank with configurable shoreline edges and inside corners. |
 | island inner corner | `tiles/island-inner-corner` | loop 2.5s | 16×16 | A connected bank with configurable shoreline edges and inside corners. |
 | island outer corner | `tiles/island-outer-corner` | loop 2.5s | 16×16 | A connected bank with configurable shoreline edges and inside corners. |
@@ -252,7 +252,7 @@ seasonal ground, path and water tiles, cliffs, foliage and crossings.
 | shallow water | `tiles/shallow-water` | loop 2.5s | 16×16 | A flowing 16 pixel water tile. |
 | snow to ice | `tiles/snow-to-ice` | loop 1s | 16×16 | Connects two ground materials with configurable edges and inside corners. |
 | stone bridge | `tiles/stone-bridge` | loop 1s | 16×16 | A raised bridge deck with matching plank and rail edges. |
-| stone fence | `tiles/stone-fence` | loop 1s | 16×16 | A rail panel with posts and selectable joins. |
+| stone fence | `tiles/stone-fence` | loop 2s | 16×24 | A low dry-stone wall with a course of coping stones on top. |
 | stone floor | `tiles/stone-floor` | loop 1s | 16×16 | A repeatable patterned floor with matching side edges. |
 | stone gate | `tiles/stone-gate` | loop 1s | 16×16 | A hinged gate with a configurable opening. |
 | Stone path | `tiles/stone-path` | loop 2s | 16×16 | Staggered 16 px flagstones with pale bevels and configurable path edges. Wandering verges, rounded turns, filleted crossings. |
@@ -1439,7 +1439,7 @@ animated combat hits, spells, projectiles and status effects.
 | arrow impact | `combat/arrow-impact` | one-shot 0.5s | 136×80 | The everyday hit: a sharp, lopsided cross flare with one long ray along the blow round a white diamond core, then a cone of sparks and hot chips that fall and bounce. |
 | arrow projectile | `combat/arrow-projectile` | loop 0.6s | 112×32 | An arrow in flight: a steel broadhead catching the light, a wooden shaft, fletching fluttering in the wind, streaks of air peeling off its head and swirling off its feathers. |
 | arrow rain | `combat/arrow-rain` | one-shot 1.9s | 176×168 | A volley comes down over a circle of ground; the arrows stand in it, then go. |
-| axe cleave | `combat/axe-cleave` | one-shot 1.9s | 208×116 | A glint over the head, then a thick ember arc accelerates over the top into the floor: a white slam, glowing cracks, dust rolling both ways, grit and rising embers. |
+| axe cleave | `combat/axe-cleave` | one-shot 1.3s | 160×116 | An axe swung over the shoulder in a hot arc, biting into the ground ahead. |
 | ball lightning | `combat/ball-lightning` | loop 0.8s | 96×72 | A crackling sphere of lightning in flight to the right. |
 | beast tide | `combat/beast-tide` | one-shot 2.6s | 296×144 | Three gates open side by side and a herd pours out of them, wolf, boar, panther and stag, shoulder to shoulder to the right. Tier 2 summoning, Beast Tide. |
 | beast tombs | `combat/beast-tombs` | one-shot 3s | 360×184 | The barrow field of a dead kingdom rises: horned skulls on every mound, and under each one something that was buried hungry. Tier 3 summoning, Ancient Gates. |
@@ -1453,7 +1453,7 @@ animated combat hits, spells, projectiles and status effects.
 | blinding light | `combat/blinding-light` | one-shot 2s | 96×104 | An eye of light bursts before the target's face; a hot white band stays across its eyes and stars reel round its head. Tier 1 light, Radiance. |
 | blossom swap | `combat/blossom-swap` | one-shot 2s | 208×112 | Two great buds close, one here and one far right; a stream of petals crosses between them, and they open with what was in the other. Tier 4 plant, Hundred Flowers. |
 | bodiless spirit | `combat/bodiless-spirit` | loop 2.2s | 104×112 | A ghost with no body to go home to turns slowly in its own cold light. Tier 1 undead, Undead. |
-| bomb explosion | `combat/bomb-explosion` | one-shot 5.2s | 300×240 | An explosive barrel shudders, its lid bulging and spitting flame, then blows: a fireball column, staves and the lid flying, burning fuel splashed over the floor. |
+| bomb explosion | `combat/bomb-explosion` | one-shot 2.7s | 216×194 | A powder keg rattles on its fuse, then goes up in fire; staves, hoops and stones land all round and the smoke rolls away. |
 | bone burner | `combat/bone-burner` | one-shot 1.9s | 104×112 | Fire sinks into the target until its very bones glow through. Tier 1 fire, Burning Will. |
 | bone construct | `combat/bone-construct` | one-shot 2.2s | 152×144 | Bones slide in from every side, stack themselves from the feet up, and flesh of green light closes over them. Tier 1 undead, Undead. |
 | bone crushing chains | `combat/bone-crushing-chains` | one-shot 2s | 144×128 | A coil of heavy frozen chain winds up round the target, squeezes twice and grinds it to splinters. Tier 2 ice, Ice Lock. |
@@ -1503,7 +1503,7 @@ animated combat hits, spells, projectiles and status effects.
 | fire breath | `combat/fire-breath` | one-shot 1.4s | 172×112 | A cone of flame poured out to the right from the caster's mouth. |
 | fire fissure | `combat/fire-fissure` | one-shot 1.7s | 208×128 | A blow on the ground splits it open to the right, and fire jets out of the crack. Tier 2 fire, Fierce Fist. |
 | fireball | `combat/fireball` | loop 1.2s | 136×56 | A fireball flying right: a churning white-hot head with a corona of flame, a long torn tail of flame puffs cooling into smoke, embers shed behind. |
-| fireball impact | `combat/fireball-impact` | one-shot 5.4s | 300×240 | A ground blast: a white flash and shock rings, fire that cools into a rolling smoke column, sparks, burning brands that land and keep burning, tumbling rocks and a glowing scorch. |
+| fireball impact | `combat/fireball-impact` | one-shot 1.6s | 160×148 | A fireball bursts: tongues of flame leap out of the ground, embers rain, and the last fires burn low. |
 | flame burst | `combat/flame-burst` | one-shot 1.4s | 232×136 | A seed of fire streaks to the right, swells, and blows up in rings of flame. Tier 1 fire, Burning Will. |
 | flame pillar | `combat/flame-pillar` | one-shot 1.6s | 112×152 | A ring lights on the ground, then a pillar of fire roars up out of it. |
 | flame rain | `combat/flame-rain` | one-shot 2s | 256×232 | Fire pours down over the battlefield like rain, splashing where each drop lands. Tier 3 fire, Heavenfire Funeral. |
@@ -1520,8 +1520,8 @@ animated combat hits, spells, projectiles and status effects.
 | great stone wall | `combat/great-stone-wall` | one-shot 2.2s | 200×144 | A mountain screen: slab after slab of rock heaves out of the ground into one giant wall. Tier 2 earth, Rock Barrier. |
 | great wave | `combat/great-wave` | one-shot 2s | 368×144 | The sea stands up: a towering breaker with claws of foam and two more behind it sweep to the right and crash. Tier 2 water, Raging Waves. |
 | gripping mire | `combat/gripping-mire` | one-shot 2.2s | 136×96 | The ground turns to mire; hands of mud climb out of it and hold on to the target's legs. Tier 1 earth, Earth Wave. |
-| ground crack | `combat/ground-crack` | one-shot 3.4s | 272×150 | The floor cracks with light and heaves, a faceted stone spike rams up with two side shards in a burst of chips, grit and dust; rubble rains, then it splits and crumbles. |
-| ground slam | `combat/ground-slam` | one-shot 3.2s | 288×208 | Something lands hard: the floor flashes and cracks, two crescent shock waves race out along it, a dust wave and a tall dust cloud rise, rocks erupt, bounce and settle. |
+| ground crack | `combat/ground-crack` | one-shot 2s | 160×136 | Cracks run through the ground, it bulges, and a spire of rock drives up out of it among smaller ones. |
+| ground slam | `combat/ground-slam` | one-shot 1.6s | 208×128 | Something heavy comes down: the ground dents, slabs tip up round the dent, and stones and dust fly out. |
 | Ground telegraph | `combat/ground-telegraph` | one-shot 1.1s | 128×80 | A circle, a lane or a cone that fills toward the attack cue on the ground plane. |
 | guardian wings | `combat/guardian-wings` | loop 1.6s | 120×112 | The wings fold forward round the body and turn blows aside, a slow wind circling them. Tier 3 wind, Wings of Wind. |
 | hail storm | `combat/hail-storm` | one-shot 2s | 152×160 | Lumps of ice hammer a circle of ground and burst where they land. |
@@ -1533,7 +1533,7 @@ animated combat hits, spells, projectiles and status effects.
 | heavenly sand | `combat/heavenly-sand` | loop 2.4s | 160×136 | Sand and rock stream round the caster in a high shell, plates of stone turning in it and the demon's eye keeping watch. Tier 3 earth, Eye of the Rock Demon. |
 | heavenly water dome | `combat/heavenly-water-dome` | loop 2.4s | 240×176 | Water springs from a crown high overhead and falls all round in one vast dome, a lotus of foam turning at its top. Tier 3 water, Curtain of Heaven. |
 | heavenly waterfall | `combat/heavenly-waterfall` | one-shot 2.2s | 184×240 | The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. Tier 3 water, Curtain of Heaven. |
-| heavy slash | `combat/heavy-slash` | one-shot 1.9s | 208×116 | A glint over the head, then a thick ember arc accelerates over the top into the floor: a white slam, glowing cracks, dust rolling both ways, grit and rising embers. |
+| heavy slash | `combat/heavy-slash` | one-shot 1.3s | 160×116 | A slow, heavy overhead cut that lands ahead of the fighter and splits the ground. |
 | hellfire meteor | `combat/hellfire-meteor` | one-shot 2.4s | 240×296 | A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. Tier 3 fire, Heavenfire Funeral. |
 | holy beam | `combat/holy-beam` | one-shot 1.6s | 120×160 | A shaft of light comes down on the target and flares on the ground. |
 | holy rampart | `combat/holy-rampart` | one-shot 2.6s | 248×200 | A cathedral front of light rises out of the ground: towers, pointed arches and a rose window that blazes when it is whole. Tier 3 light, Staff of Falling Light. |
@@ -1552,12 +1552,12 @@ animated combat hits, spells, projectiles and status effects.
 | ice shard | `combat/ice-shard` | loop 0.8s | 176×64 | A faceted ice spear flying right: a light pulse runs through its core, rings of cold air shear off the tip, frost peels off into a wake and crystals shed behind it. |
 | ice shell | `combat/ice-shell` | one-shot 2s | 120×128 | Plates of ice fly in and close over the target one by one, a coat it cannot move in. Tier 1 ice, Creeping Ice. |
 | ice spikes | `combat/ice-spikes` | one-shot 1.7s | 180×100 | Crystals break out of the ground one after another in a line to the right. |
-| imprint seal | `combat/imprint-seal` | one-shot 2.4s | 208×160 | A square seal comes down on a flame that somebody else cast, lifts its print, and stamps out a second flame in the wrong colours. Tier 1 chaos, Change of Order. |
+| imprint seal | `combat/imprint-seal` | one-shot 2.4s | 208×176 | A square seal comes down on a flame that somebody else cast, lifts its print, and stamps out a second flame in the wrong colours. Tier 1 chaos, Change of Order. |
 | instant shift | `combat/instant-shift` | one-shot 1.3s | 216×96 | The body folds to a line and is gone; the same line stands up far to the right and unfolds. Tier 2 space, Rhythm of Space. |
 | invulnerability | `combat/invulnerability` | loop 2.4s | 88×84 | A bubble of gold light round the character: a bright rim and a thin gold film, meridians turning like a slow globe, a sheen sweeping across and sparkles winking on it. |
 | jamming wave | `combat/jamming-wave` | loop 1.8s | 144×120 | Static. Every channel round the target's head is a different wrong station. Tier 2 sound, Sound String. |
 | knockback | `combat/knockback` | one-shot 1.6s | 176×80 | A character lands hard: the floor dents and cracks under their feet, two rings of dust roll out along the floor one after the other, and pebbles hop away. |
-| large explosion | `combat/large-explosion` | one-shot 7.2s | 360×300 | A huge ground blast in three beats: a white dome, a rolling fireball that climbs into a mushrooming smoke column, heavy rocks, and fires left burning. |
+| large explosion | `combat/large-explosion` | one-shot 3.4s | 264×262 | A great blast: a sheet of fire, a ring that flattens the grass, and a column of smoke that opens into a cap. |
 | leaf storm | `combat/leaf-storm` | one-shot 1.7s | 168×128 | Leaves spin up round the caster and fly out in a cutting ring. |
 | light arrow | `combat/light-arrow` | one-shot 1.3s | 264×104 | A bow of light bends in the caster's hands and looses one shining arrow far to the right. Tier 3 light, Staff of Falling Light. |
 | lightning bolt | `combat/lightning-bolt` | one-shot 3s | 240×264 | A targeted strike: a sigil charges on the floor, the scene darkens, a thick bolt slams into it, arcs race out along the cracks it splits, the channel crumbles to a scorch. |
@@ -1566,9 +1566,9 @@ animated combat hits, spells, projectiles and status effects.
 | living skin | `combat/living-skin` | one-shot 2.2s | 88×104 | Life runs up through the body in bright cells that join edge to edge until the skin is whole. Tier 1 healing, Self Mending. |
 | lost in black fog | `combat/lost-in-black-fog` | loop 3s | 224×144 | A bank of black fog with no way through: lights show in it, now here, now there, and none of them is the way out. Tier 3 shadow, Rule of Night. |
 | magic circle | `combat/magic-circle` | loop 4s | 136×100 | A rune circle turns on the floor in perspective: a carousel of runes lit by chasing light, a turning square, ticks, motes rising off it. |
-| magic explosion | `combat/magic-explosion` | one-shot 1.8s | 208×150 | Energy rushes into a point and blows out in a white flash and rings, flinging glowing runes that flare and pop into sparks one after another. |
+| magic explosion | `combat/magic-explosion` | one-shot 1.5s | 160×144 | A circle of runes flares, magic is drawn in, and it bursts in a full ring of light and crystal splinters. |
 | magic missile | `combat/magic-missile` | one-shot 1.9s | 208×112 | Motes gather into an arcane orb at a hand `height` px above the floor (the origin); it weaves to its target trailing a twisting ribbon and bursts into a star of light. |
-| magic shield | `combat/magic-shield` | loop 2.4s | 184×104 | A glassy dome of hex plates over the hero: plates glint, tracers from the right slam into it, a ripple and cracks of light race across, sparks glance off. |
+| magic shield | `combat/magic-shield` | loop 2.4s | 88×88 | A dome of light standing on a ring round its caster, honeycombed, with a gleam running over it. |
 | medal of holy song | `combat/medal-of-holy-song` | one-shot 2.1s | 96×144 | A golden medal bearing a bell rings three times, and the last note stays in the body. Tier 1 blessing, Medals. |
 | medal of might | `combat/medal-of-might` | one-shot 2.1s | 96×144 | A crimson medal with a raised blade spins down, blazes, and sinks into the arm that will strike. Tier 1 blessing, Medals. |
 | medal of spirit | `combat/medal-of-spirit` | one-shot 2.1s | 96×144 | A blue medal set with a living gem; its light runs in threads into the mind. Tier 1 blessing, Medals. |
@@ -1592,7 +1592,7 @@ animated combat hits, spells, projectiles and status effects.
 | piercing icicle | `combat/piercing-icicle` | one-shot 1.4s | 264×96 | A lance of ice grows at the caster's side, flies to the right and runs its target through. Tier 2 ice, Ice Lock. |
 | piercing note | `combat/piercing-note` | one-shot 1.2s | 272×96 | A note so high it has a point. It leaves a line of rings and goes straight through. Tier 2 sound, Sound String. |
 | poison cloud | `combat/poison-cloud` | loop 3s | 144×110 | A bank of poison gas that churns over a circle of ground, bubbles rising through it. |
-| poison hit | `combat/poison-hit` | one-shot 2.8s | 184×116 | A gob of acid bursts into a crown and spatters; it eats a glowing, smoking pit into the floor and boils down into it, spitting bright beads, pale steam curling off. |
+| poison hit | `combat/poison-hit` | one-shot 1.7s | 136×100 | A gob of venom arcs in, splashes up in a crown, and leaves a bubbling puddle that dries from its rim. |
 | purifying light | `combat/purifying-light` | one-shot 2s | 112×128 | A lily of light opens underfoot; the dark clinging to the body is drawn up, breaks and turns to sparks. Tier 1 light, Radiance. |
 | raise undead | `combat/raise-undead` | one-shot 2.4s | 120×112 | The grave splits, a hand finds the air, and a skeleton hauls itself up into green light. Tier 1 undead, Undead. |
 | ranged hit | `combat/ranged-hit` | one-shot 1.1s | 232×84 | A tracer streaks down onto the floor, glances off with a white-hot star and skips away at an angle, leaving a glowing skid while sparks skitter along the ground. |
@@ -1602,7 +1602,7 @@ animated combat hits, spells, projectiles and status effects.
 | repelling wave | `combat/repelling-wave` | one-shot 1.5s | 216×128 | A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. Tier 2 water, Raging Waves. |
 | repulsion | `combat/repulsion` | one-shot 1.4s | 200×144 | Space draws one breath in and shoves everything out: a bare ring of force, dust and stones on its lip. Tier 1 space, Mind Control. |
 | rewind | `combat/rewind` | one-shot 2.2s | 208×160 | The clock behind the caster spins back; the last few steps are taken again in reverse, and where they end, so do the wounds. Tier 2 time, Turning Back. |
-| rock projectile | `combat/rock-projectile` | one-shot 2.3s | 264×120 | A spinning boulder arcs right shedding dust and pebbles, smashes into the floor in a white flash and bursts into tumbling chunks, gravel and rolling dust. |
+| rock projectile | `combat/rock-projectile` | one-shot 1.9s | 248×116 | A boulder hurled to the right skips off the ground once and breaks to pieces on its mark. |
 | rock thorns | `combat/rock-thorns` | one-shot 2s | 136×104 | A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. Tier 2 earth, Rock Barrier. |
 | root cage | `combat/root-cage` | one-shot 2.3s | 128×112 | Roots arch over from every side, weave through one another and tighten into a cage. Tier 3 plant, Ghost Wood Hand. |
 | rotting curse | `combat/rotting-curse` | loop 2.4s | 120×104 | The ground goes soft and brown under the target, blisters rise and break, and flies come to see. Tier 4 curse, Grudge. |
@@ -1697,7 +1697,7 @@ animated combat hits, spells, projectiles and status effects.
 | wind net | `combat/wind-net` | one-shot 2.2s | 144×128 | Threads of wind weave a net overhead; it drops, closes round the target and draws tight. Tier 2 wind, Wind Coil. |
 | withering age | `combat/withering-age` | one-shot 3s | 176×192 | Sun and moon race overhead; under them a seed is a tree, the tree is bare, and the bare tree is dust, all in one breath. Tier 3 time, Hourglass. |
 | wood impalement | `combat/wood-impalement` | one-shot 1.8s | 184×152 | Stakes of living wood drive in from every side at once and meet in the target. Tier 4 plant, Hundred Flowers. |
-| wooden execution | `combat/wooden-execution` | one-shot 2s | 168×232 | The wooden hand rises clenched above the target, stops, and comes down like a judge's hammer. Tier 3 plant, Ghost Wood Hand. |
+| wooden execution | `combat/wooden-execution` | one-shot 2s | 168×240 | The wooden hand rises clenched above the target, stops, and comes down like a judge's hammer. Tier 3 plant, Ghost Wood Hand. |
 | wooden grasp | `combat/wooden-grasp` | one-shot 2s | 144×144 | A hand of dead wood as tall as a house comes up round the target and shuts. Tier 3 plant, Ghost Wood Hand. |
 | world overgrowth | `combat/world-overgrowth` | one-shot 2.8s | 272×168 | A tide of flowers rolls out over the whole field, wave behind wave, and goes to seed on the wind. Tier 4 plant, Hundred Flowers. |
 | wounding curse | `combat/wounding-curse` | one-shot 2.1s | 136×152 | A straw doll hangs in the air on a red thread; three long needles go into it, and each opens a wound below. Tier 1 curse, Medium of Fear. |

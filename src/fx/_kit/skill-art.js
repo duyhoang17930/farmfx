@@ -139,34 +139,18 @@ export const SKILLS = {
       if (k > 0.1) { for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + 0.5; flameLick(p, cos(a) * 17, 2 + sin(a) * 17 * K, (9 + 4 * wave(t, 8, i / 6)) * k, wave(t, 7, i / 4) * 3); } p.glow(0, -30, 54, C[3], 0.45 * k); }
       for (let i = 0; i < 12; i++) { const v = seg(t, 0.3 + i * 0.03, 0.62 + i * 0.03); if (v > 0 && v < 1) p.rect(Math.round((rand(i, 1, o.seed) - 0.5) * 44 + 5 * sin(v * 9 + i)), Math.round(-14 - 96 * v), v < 0.5 ? 2 : 1, v < 0.5 ? 2 : 1, C[v < 0.6 ? 4 : 2]); }
     } },
-  "fire-breath": { el: "fire", d: 1.4, size: [172, 112], origin: [28, 80], hit: 0.3, desc: "A cone of flame poured out to the right from the caster's mouth.",
-    paint(p, t, C, o) {
-      // one body of fire: its puffs overlap along the whole cone, ragged at the front and torn off at the back
-      const front = ease.outQuad(seg(t, 0.04, 0.3)), back = ease.inQuad(seg(t, 0.62, 0.94)); stain(p, 74, 2, 46 * hold(t, 0.2, 0.5, 0.7, 0.96), C[0], 0.35, 0.2);
-      for (const [tone, s, reach] of [[-1, 1, 1], [0, 0.74, 0.88], [1, 0.42, 0.68]]) cloud(p, flames(Array.from({ length: 34 }, (_, i) => {
-        const v = (i / 34 + t * 4) % 1, r = (i * 0.618) % 1 * 2 - 1; if (v > front * reach || v < back) return [0, 0, 0];
-        const edge = min(1, (front * reach - v) * 5 + 0.25, (v - back) * 6 + (back ? 0.1 : 1)); return [9 + 112 * v, -17 + r * 21 * v * s - 7 * v * v + 2 * wave(t, 9, i * 0.37), (2.6 + 11.5 * v) * s * edge * (0.75 + 0.4 * rand(i, 1, o.seed))]; })), C, 1, { tone, rim: tone < 1 });
-      for (let i = 0; i < 14; i++) { const v = seg(t, 0.12 + i * 0.045, 0.36 + i * 0.045); if (v > 0 && v < 1) p.rect(Math.round(16 + 122 * v), Math.round(-17 + (rand(i, 6, o.seed) - 0.5) * 62 * v - 14 * v * v), v < 0.6 ? 2 : 1, 1, C[v < 0.6 ? 4 : 2]); }
-      if (t > 0.05 && t < 0.72) { p.glow(12, -17, 14, C[3], 0.5); p.glow(64, -18, 46, C[2], 0.4); }
-    } },
+  // how the breath looks, and the burst of the phoenix, are in blasts.js: they need the tongues of spells/kit.js
+  "fire-breath": { el: "fire", d: 1.4, size: [172, 112], origin: [28, 80], hit: 0.3, desc: "A cone of flame poured out to the right from the caster's mouth." },
   "phoenix-strike": { el: "fire", d: 1.5, size: [216, 128], origin: [118, 98], hit: 0.56, desc: "A firebird sweeps in from the left, trailing flame, and bursts on its target.",
     paint(p, t, C, o) {
-      const u = seg(t, 0.02, 0.56), x = lerp(-72, 0, ease.inOutQuad(u)), y = -22 - 16 * sin(PI * u) + 4 * u, f = sin(t * TAU * 6), hit = seg(t, 0.56, 1), g = min(1, u * 6);
+      const u = seg(t, 0.02, 0.56), x = lerp(-72, 0, ease.inOutQuad(u)), y = -22 - 16 * sin(PI * u) + 4 * u, f = sin(t * TAU * 6), g = min(1, u * 6);
       for (let i = 0; i < 16; i++) { const v = seg(t, 0.06 + i * 0.03, 0.34 + i * 0.03), w = seg(0.06 + i * 0.03, 0.02, 0.56); if (v <= 0 || v >= 1 || w >= 1) continue; flameLick(p, lerp(-72, 0, ease.inOutQuad(w)) - 6, -20 - 16 * sin(PI * w) + 8 * rand(i, 2, o.seed), 11 * (1 - v), -5 * v); }
-      if (t < 0.56) {
         p.glow(x, y, 34, C[3], 0.5 * g);
         for (const s of [-1, 0, 1]) tube(p, soft([[x - 6, y], [x - 20, y + s * 6 + f * 2], [x - 32 * g, y + s * 10 - f * 3]], 2, false), (v) => 2.8 * (1 - v) + 0.6, C, { tone: 2 });
         const wing = (dx, k, ink) => { const up = f * k; shape(p, [[x + 5 + dx, y - 2], [x + 2 + dx, y - 12 * up - 6], [x - 8 + dx, y - 27 * up - 5], [x - 11 + dx, y - 17 * up - 1], [x - 17 + dx, y - 19 * up], [x - 16 + dx, y - 9 * up + 2], [x - 8 + dx, y + 3]], (X, Y) => { const q = hypot(X - x - 4 - dx, Y - y) / 26; return q < 0.35 ? C[4] : q < 0.68 ? C[3] : C[2]; }, ink); };
         wing(4, 0.8, C[1]); shape(p, soft([[x - 9, y + 1], [x, y - 5], [x + 9, y - 5], [x + 12, y - 1], [x + 5, y + 5], [x - 4, y + 5]], 1), (X, Y) => (Y < y - 1 ? C[4] : C[3]), C[1]); wing(0, 1, C[0]);
         ball(p, x + 12, y - 5, 4.4, 4, C, { bias: 0.4, ink: C[1] }); shape(p, [[x + 15, y - 7], [x + 21, y - 4], [x + 15, y - 3]], C[2], C[0]); p.rect(Math.round(x + 13), Math.round(y - 6), 1, 2, INK);
         for (let i = 0; i < 3; i++) p.line(x + 10 - i, y - 9, x + 5 - i * 3, y - 14 + i * 2, C[3]);
-        return;
-      }
-      const b = min(1, hit * 7) * (1 - hit * hit);
-      floorRing(p, 0, 0, 44 * ease.outCubic(seg(hit, 0, 0.7)), C, 1 - seg(hit, 0.1, 0.8), K);
-      for (const [tone, s] of [[-1, 1], [0, 0.75], [1, 0.45]]) cloud(p, flames(Array.from({ length: 8 }, (_, i) => { const a = i * TAU / 8; return [cos(a) * (6 + 18 * hit) * s, -20 + sin(a) * (6 + 16 * hit) * s - 10 * hit, 10 * b * s]; })), C, 1, { tone });
-      hitStar(p, 2, -20, 38, seg(hit, 0, 0.32), C); sparks(p, 0, -20, seg(hit, 0, 0.7), 16, 50, C, o.seed);
-      for (let i = 0; i < 7; i++) { const v = seg(hit, 0.1 + i * 0.03, 0.75 + i * 0.03); if (v > 0 && v < 1) { const X = (i - 3) * 13 * ease.outQuad(v) + 4 * sin(v * 8 + i), Y = -30 - 16 * rand(i, 6, o.seed) + 34 * v - 40 * v * (1 - v); tube(p, [[X - 2, Y + 3], [X + 2, Y - 3]], 1.5 * (1 - v) + 0.5, C, { tone: 3 }); } }
     } },
   // ---- ice
   "ice-spikes": { el: "ice", d: 1.7, size: [180, 100], origin: [26, 74], hit: 0.2, desc: "Crystals break out of the ground one after another in a line to the right.",

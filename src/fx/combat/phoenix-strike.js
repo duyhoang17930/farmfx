@@ -1,3 +1,3 @@
-import { skillEffect } from "../_kit/skill-art.js";
+import { blast } from "../_kit/blasts.js";
 
-export const { meta, draw } = skillEffect("phoenix-strike");
+export const { meta, draw } = blast("phoenix-strike");

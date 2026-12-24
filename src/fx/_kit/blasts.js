@@ -1,0 +1,177 @@
+// Explosions, ground blows and hits drawn on the same ground plane as the skills: every circle on the floor is an
+// ellipse, every stone has its own place to land, fire is tongues, smoke is round-lit puffs, and all of it goes away by
+// shrinking. Same entry format as skill-art.js: t runs 0..1, the origin is the feet, aimed things go right.
+import { effectOf, ELEMENTS, SKILLS } from "./skill-art.js";
+import { abs, ball, burning, chips, cloud, cos, cracks, CREAM, drop, dust, ease, flameLick, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, spike, stain, STONE, TAU, tube } from "./spells/kit.js";
+
+const FIRE = ramp(ELEMENTS.fire), SMOKE = ramp(["#2c2531", "#4c414b", "#746669", "#a0918a", "#cdbfae"]), WOOD = ramp(["#2e1f26", "#5a3a30", "#86583c", "#b48350", "#e0b878"]), IRON = ramp(["#22222e", "#434758", "#6d7484", "#a2abb4", "#e0e8e4"]), SOIL = ramp(["#2f2429", "#553d35", "#7f5d44", "#aa8259", "#d6b482"]);
+
+/** Bits thrown up from a blow. Each has its own arc and its own spot on the ground, where it lies until `end` shrinks it. */
+function rubble(p, u, n, r, h, s, C, seed, end = 0, x0 = 0, y0 = 0, draw) {
+  if (u <= 0 || end >= 1) return; const L = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i + 0.8 * rand(i, 1, seed)) * TAU / n, R = r * (0.34 + 0.66 * rand(i, 2, seed)), f = min(1, u / (0.26 + 0.2 * rand(i, 3, seed))), g = seg(u, 0.46, 0.6), q = f + 0.08 * ease.outQuad(g), H = h * (0.45 + 0.55 * rand(i, 4, seed));
+    L.push([x0 + cos(a) * R * q, y0 + sin(a) * R * q * K, 4 * H * f * (1 - f) + (f >= 1 ? 3 * sin(PI * g) : 0), s * (0.55 + 0.6 * rand(i, 5, seed)) * (1 - end), a + f * (5 + 4 * rand(i, 6, seed)), i]);
+  }
+  for (const [x, y, z, k, a, i] of L.sort((m, o) => m[1] - o[1])) { if (k < 0.5) continue; stain(p, x, y + 1, k * 1.2, INK, 0.3); draw ? draw(x, y - z, k, a, i) : nugget(p, x, y - z - k * 0.4, k, C, a); }
+}
+/** The ball of fire of an explosion: tongues bursting out of the ground every way but down, that thin and tear off. */
+function fireburst(p, u, r, C, seed, n = 13, y = 0) {
+  if (u <= 0 || u >= 1) return; const L = [];
+  for (let i = 0; i < n; i++) {
+    const v = n > 1 ? i / (n - 1) : 0.5, a = lerp(-1.62, 1.62, v) + (rand(i, 1, seed) - 0.5) * 0.3, late = 0.25 * rand(i, 2, seed), k = ease.outCubic(seg(u, 0, 0.2)) * (1 - ease.inQuad(seg(u, 0.3 + late, 0.75 + late))), go = r * 0.5 * ease.outQuad(seg(u, 0.08, 0.9));
+    L.push([sin(a) * (r * 0.12 + go), y - cos(a) * (r * 0.06 + go * 0.9), r * (0.62 + 0.4 * rand(i, 3, seed)) * k, r * 0.23 * k, rand(i, 4, seed), a * 0.9]);
+  }
+  const m = ease.outCubic(seg(u, 0, 0.15)) * (1 - ease.inQuad(seg(u, 0.22, 0.6))); L.push([0, y + 2, r * 0.95 * m, r * 0.42 * m, 0.3, 0]);
+  flames(p, L, C, u * 3); p.glow(0, y - r * 0.3, r * 1.5, C[3], 0.65 * (1 - ease.inQuad(u)));
+}
+/** Smoke rolling up out of a blast, lit from below while the fire lasts. */
+function plume(p, u, r, h, C, seed, n = 16, s = 1) {
+  if (u <= 0 || u >= 1) return; const L = [];
+  for (let i = 0; i < n; i++) {
+    const o = 0.22 * rand(i, 1, seed), v = seg(u, o, 0.74 + 0.26 * rand(i, 2, seed)); if (v <= 0 || v >= 1) continue; const a = i * 2.4, q = r * Math.sqrt((i + 0.5) / n), e = ease.outQuad(v);
+    L.push([cos(a) * q * (0.35 + 0.75 * e) + 7 * v * v, sin(a) * q * K * 0.8 - (h * (0.3 + 0.7 * rand(i, 3, seed))) * e - 3, s * (6 + 6 * rand(i, 4, seed)) * min(1, v * 5) * (1 - v) ** 0.6 * 1.25]);
+  }
+  cloud(p, L, C);
+}
+const scorch = (p, r, t, a = 0.5) => { const k = 1 - ease.inQuad(seg(t, 0.72, 0.99)); stain(p, 0, 0, r * k, INK, a); stain(p, 0, 0, r * 0.62 * k, INK, a * 0.7); };
+
+/** A powder keg about to go: staves, two hoops, a lit fuse. */
+function keg(p, x, y, k) {
+  stain(p, x, 1, 12, INK, 0.35);
+  shape(p, soft([[x - 6, y], [x - 8.5, y - 9], [x - 6.5, y - 18], [x + 6.5, y - 18], [x + 8.5, y - 9], [x + 6, y], [x, y + 2]], 1), (X, Y) => { const q = (X - x) / 8.5, hoop = abs(Y - y + 3.5) < 1.2 || abs(Y - y + 14) < 1.2; return hoop ? IRON[q < -0.3 ? 3 : q < 0.45 ? 2 : 1] : round(X - x + 20) % 4 === 0 ? WOOD[1] : WOOD[q < -0.35 ? 4 : q < 0.35 ? 3 : 2]; }, WOOD[0]);
+  p.ellipse(x, y - 18, 6.6, 2.8, WOOD[0]); p.ellipse(x, y - 18, 5.4, 2, WOOD[3]); p.line(x - 3, y - 18, x + 3, y - 18, WOOD[2]);
+  const l = 7 * (1 - k), fx = x + 2 + l * 0.5, fy = y - 19 - l; p.line(x + 1, y - 18, fx, fy, SMOKE[0]); p.glow(fx, fy, 9, FIRE[3], 0.7); hitStar(p, fx, fy, 7, 0.2 + 0.25 * ((k * 9) % 1), FIRE, 5);
+}
+const stave = (p) => (x, y, k, a) => { const c = cos(a) * k * 2, d = sin(a) * k * 1.4; tube(p, [[x - c, y - d], [x + c, y + d]], k * 0.55, WOOD, { tone: 3 }); };
+/** Torn slabs of ground, tipping away from the blow. */
+function slabs(p, n, R, g, seed, C = SOIL) {
+  if (g <= 0.04) return;
+  for (const [ca, sa, i] of Array.from({ length: n }, (_, i) => { const a = (i + 0.6 * rand(i, 3, seed)) * TAU / n; return [cos(a), sin(a), i]; }).sort((a, b) => a[1] - b[1])) {
+    const q = rand(i, 4, seed), D = R * (0.8 + 0.3 * rand(i, 5, seed)), x = ca * D, y = sa * D * K, h = (5 + 9 * q) * g, w = (4 + 4 * rand(i, 6, seed)) * min(1, g * 1.5), l = ca * 6 * g;
+    shape(p, [[x - w, y + 2], [x - w * 0.7 + l, y - h * 0.8], [x + w * (q - 0.5) + l, y - h - 1], [x + w * 0.8 + l, y - h * 0.6], [x + w, y + 2]], (X, Y) => (Y < y - h * 0.62 ? C[4] : X < x + l * 0.5 ? C[3] : C[i % 2 ? 2 : 1]), C[0]);
+  }
+}
+/** One heavy swing: the weapon's weight drawn back, a broad crescent, and the ground split where it lands. */
+const cleave = (desc, el, heavy) => ({ el, d: 1.3, size: [160, 116], origin: [54, 88], hit: 0.3, desc, options: { radius: 38 },
+  paint(p, t, C, o) {
+    const r = o.radius, x = r * 0.98, u = seg(t, 0.2, 0.34), hit = seg(t, 0.3, 1), pre = seg(t, 0, 0.2);
+    if (t < 0.2) { gather(p, -r * 0.34, -r * 0.95, pre, 9, 15, C, o.seed); glint(p, -r * 0.34, -r * 0.95, 2 + 3 * pre, C[3], C[4]); return; }
+    if (hit > 0) { const end = seg(hit, 0.62, 0.98); p.tx += x * p.fx; stain(p, 0, 1, 20 * (1 - end), INK, 0.4); cracks(p, 0, 1, r * 0.72 * ease.outCubic(seg(hit, 0, 0.12)) * (1 - end), 7, SOIL[0], o.seed); floorRing(p, 0, 1, 7 + r * 0.66 * ease.outCubic(seg(hit, 0, 0.45)), C, 1 - seg(hit, 0.05, 0.5), K); dust(p, 0, 1, seg(hit, 0.02, 0.8), r * 0.72, CREAM, 8, 3.6);
+      slabs(p, heavy ? 9 : 6, heavy ? 17 : 14, ease.outBack(seg(hit, 0, 0.12)) * (1 - end), o.seed); rubble(p, seg(hit, 0, 0.75), 9, r * 0.8, 20, 2.6, SOIL, o.seed, end); p.tx -= x * p.fx; }
+    slash(p, 2, -r * 0.42, r, r * (heavy ? 0.42 : 0.34), -2.5, 0.75, ease.outQuad(u), ease.inQuad(seg(t, 0.33, 0.52)), C, 0.92);
+    if (hit > 0 && hit < 0.24) hitStar(p, x, -3, r * 0.7, seg(hit, 0, 0.24) || 0.02, C); sparks(p, x, -3, seg(hit, 0, 0.4), 11, r * 0.75, C, o.seed);
+  } });
+
+export const BLASTS = {
+  "bomb-explosion": { el: "fire", d: 2.7, size: [216, 194], origin: [108, 142], hit: 0.28, desc: "A powder keg rattles on its fuse, then goes up in fire; staves, hoops and stones land all round and the smoke rolls away.",
+    paint(p, t, C, o) {
+      const u = seg(t, 0.28, 1), end = seg(t, 0.8, 0.99);
+      if (t < 0.28) { const k = t / 0.28, j = k * k * 1.6; for (let i = 0; i < 4; i++) { const v = (k * 5 + i / 4) % 1; p.rect(round(5 + 6 * v + 3 * i % 4), round(-26 - 9 * v), 1, 1, C[v < 0.5 ? 4 : 3]); } keg(p, round(j * sin(k * 60)), 0, k); return; }
+      scorch(p, 40, t); cracks(p, 0, 0, 44 * ease.outCubic(seg(u, 0, 0.08)) * (1 - end), 9, SMOKE[0], o.seed);
+      floorRing(p, 0, 0, 12 + 74 * ease.outCubic(seg(u, 0, 0.3)), C, 1 - seg(u, 0.03, 0.3), K); dust(p, 0, 0, seg(u, 0.01, 0.55), 72, CREAM, 13, 5.5);
+      plume(p, seg(u, 0.06, 0.92), 30, 74, SMOKE, o.seed, 20, 1.25); fireburst(p, seg(u, 0, 0.42), 58, C, o.seed, 15, -4);
+      rubble(p, seg(u, 0, 0.8), 11, 82, 62, 3, WOOD, o.seed + 1, end, 0, 0, stave(p)); rubble(p, seg(u, 0, 0.8), 9, 70, 44, 3, STONE, o.seed + 4, end);
+      burning(p, t, 5, 26, 11, C, hold(u, 0.18, 0.34, 0.62, 0.92)); hitStar(p, 0, -12, 74, seg(u, 0, 0.1) || 0.01, C, 10);
+    } },
+  "large-explosion": { el: "fire", d: 3.4, size: [264, 262], origin: [132, 184], hit: 0, desc: "A great blast: a sheet of fire, a ring that flattens the grass, and a column of smoke that opens into a cap.",
+    paint(p, t, C, o) {
+      const u = t, end = seg(t, 0.8, 0.99); scorch(p, 58, t); cracks(p, 0, 0, 66 * ease.outCubic(seg(u, 0, 0.07)) * (1 - end), 12, SMOKE[0], o.seed);
+      for (const d of [0, 0.05]) floorRing(p, 0, 0, 16 + 98 * ease.outCubic(seg(u, d, 0.3 + d)), C, 1 - seg(u, 0.04 + d, 0.3 + d), K); dust(p, 0, 0, seg(u, 0.01, 0.55), 100, CREAM, 17, 7);
+      // the stalk pulls smoke up into a cap that rolls over at its rim and thins from below
+      const rise = ease.outCubic(seg(u, 0.05, 0.62)), go = seg(u, 0.52, 0.97), L = [];
+      if (u > 0.05) { for (let i = 0; i < 12; i++) { const v = i / 11, w = seg(go, v * 0.4, 0.45 + v * 0.45); L.push([sin(i * 2.1 + t * 5) * (9 - 3 * v) + 8 * go, 2 - 92 * rise * v, (11 - 4 * sin(PI * v)) * min(1, rise * 2) * (1 - w)]); }
+        for (let i = 0; i < 17; i++) { const a = i * TAU / 17 * (i < 11 ? 17 / 11 : 17 / 6), q = i < 11 ? 1 : 0.45, w = seg(go, 0.3 + 0.3 * rand(i, 2, o.seed), 1), roll = sin(a) * 0.3; L.push([cos(a) * 42 * rise * q + 12 * go, -100 * rise - (i < 11 ? roll * 26 : 14) * rise - 10 * go, (13 + 6 * rand(i, 3, o.seed)) * min(1, rise * 1.5) * (1 - w)]); } }
+      cloud(p, L, SMOKE); if (u < 0.5) p.glow(0, -90 * rise, 60, C[3], 0.5 * (1 - u * 2)); fireburst(p, seg(u, 0, 0.36), 92, C, o.seed, 19, -4);
+      rubble(p, seg(u, 0, 0.66), 24, 112, 88, 4, STONE, o.seed, end); burning(p, t, 9, 42, 14, C, hold(u, 0.14, 0.3, 0.6, 0.94)); hitStar(p, 0, -16, 112, seg(u, 0, 0.08) || 0.01, C, 12);
+    } },
+  "ground-slam": { el: "earth", d: 1.6, size: [208, 128], origin: [104, 86], hit: 0, desc: "Something heavy comes down: the ground dents, slabs tip up round the dent, and stones and dust fly out.",
+    paint(p, t, C, o) {
+      const end = seg(t, 0.68, 0.98), g = ease.outBack(seg(t, 0, 0.1)) * (1 - ease.inQuad(end)); stain(p, 0, 0, 34 * (1 - end), INK, 0.45); stain(p, 0, 1, 20 * (1 - end), INK, 0.4);
+      cracks(p, 0, 0, 68 * ease.outCubic(seg(t, 0, 0.14)) * (1 - end), 12, SOIL[0], o.seed); floorRing(p, 0, 0, 14 + 74 * ease.outCubic(seg(t, 0, 0.4)), C, 1 - seg(t, 0.04, 0.42), K);
+      dust(p, 0, 0, seg(t, 0.02, 0.82), 78, CREAM, 14, 6); slabs(p, 13, 31, g, o.seed); rubble(p, seg(t, 0, 0.72), 17, 84, 42, 3.4, SOIL, o.seed, end); hitStar(p, 0, -3, 52, seg(t, 0, 0.17) || 0.01, C, 9);
+    } },
+  "ground-crack": { el: "earth", d: 2, size: [160, 136], origin: [80, 106], hit: 0.34, desc: "Cracks run through the ground, it bulges, and a spire of rock drives up out of it among smaller ones.",
+    paint(p, t, C, o) {
+      const pre = seg(t, 0, 0.32), end = seg(t, 0.76, 0.98), hit = seg(t, 0.34, 1), jit = t < 0.34 ? round(pre * 1.4 * sin(t * 190)) : 0; stain(p, 0, 0, 34 * pre * (1 - end), INK, 0.35);
+      cracks(p, jit, 0, 54 * ease.outQuad(pre) * (1 - end), 10, SOIL[0], o.seed); if (t < 0.34) { rubble(p, pre, 8, 26, 9, 2, SOIL, o.seed); slabs(p, 7, 13, 0.55 * pre, o.seed); return; }
+      floorRing(p, 0, 0, 12 + 50 * ease.outCubic(seg(hit, 0, 0.36)), C, 1 - seg(hit, 0.04, 0.4), K); const up = (i) => ease.outBack(seg(hit, i * 0.02, 0.1 + i * 0.02)) * (1 - ease.inQuad(seg(t, 0.78 + (i % 3) * 0.02, 0.97)));
+      for (const [x, y, h, w, l, i] of [[-15, -6, 34, 7, -0.24, 3], [16, -5, 40, 7.5, 0.22, 2], [0, 1, 72, 12, 0.05, 0], [-22, 4, 22, 6, -0.4, 5], [24, 5, 25, 6, 0.4, 4], [-9, 8, 28, 6.5, -0.16, 1], [11, 9, 21, 6, 0.2, 3]]) spike(p, x, y, h * up(i), w * min(1, up(i) * 1.3), l, SOIL);
+      slabs(p, 11, 32, up(1) * 0.8, o.seed + 2); dust(p, 0, 2, seg(hit, 0.01, 0.6), 50, CREAM, 11, 4.6); rubble(p, seg(hit, 0, 0.7), 13, 62, 46, 3, SOIL, o.seed, end);
+    } },
+  "rock-projectile": { el: "earth", d: 1.9, size: [248, 116], origin: [34, 88], hit: 0.5, desc: "A boulder hurled to the right skips off the ground once and breaks to pieces on its mark.", options: { size: 11 },
+    paint(p, t, C, o) {
+      const r = o.size, X = 150, u = seg(t, 0, 0.5), hop = 0.56, at = (v) => [X * v, v < hop ? -26 * (1 - v / hop) - 60 * (v / hop) * (1 - v / hop) - r * 0.7 : -74 * ((v - hop) / (1 - hop)) * (1 - (v - hop) / (1 - hop)) - r * 0.7];
+      const b = seg(t, 0.28, 0.72); if (b > 0) { p.tx += X * hop * p.fx; stain(p, 0, 0, 9 * (1 - b), INK, 0.4); dust(p, 0, 0, b, 20, CREAM, 6, 3.4); rubble(p, b, 5, 20, 12, 1.8, SOIL, o.seed + 3, seg(b, 0.7, 1)); p.tx -= X * hop * p.fx; }
+      if (t < 0.5) { const [x, y] = at(u), g = min(1, u * 8); stain(p, x, 0, r * (1.1 - 0.4 * min(1, -y / 60)), INK, 0.4); for (let i = 1; i < 6; i++) { const v = u - i * 0.03; if (v > 0) { const [a, c] = at(v); p.line(a - 7, c + (i % 3 - 1) * r * 0.5, a + 1, c + (i % 3 - 1) * r * 0.5, i < 3 ? CREAM[4] : CREAM[3]); } } nugget(p, x, y, r * g, STONE, u * 8); return; }
+      const h = seg(t, 0.5, 1), end = seg(h, 0.66, 0.98); p.tx += X * p.fx; stain(p, 0, 0, 20 * (1 - end), INK, 0.4); cracks(p, 0, 0, 30 * ease.outCubic(seg(h, 0, 0.12)) * (1 - end), 8, SOIL[0], o.seed); floorRing(p, 0, 0, 8 + 34 * ease.outCubic(seg(h, 0, 0.4)), C, 1 - seg(h, 0.05, 0.45), K);
+      dust(p, 0, 0, seg(h, 0.01, 0.8), 40, CREAM, 10, 4.6); rubble(p, seg(h, 0, 0.72), 14, 44, 36, r * 0.42, STONE, o.seed, end); hitStar(p, 0, -r * 0.7, 34, seg(h, 0, 0.18) || 0.01, C); p.tx -= X * p.fx;
+    } },
+  "fireball-impact": { el: "fire", d: 1.6, size: [160, 148], origin: [80, 108], hit: 0, desc: "A fireball bursts: tongues of flame leap out of the ground, embers rain, and the last fires burn low.",
+    paint(p, t, C, o) {
+      const end = seg(t, 0.74, 0.98); scorch(p, 26, t); floorRing(p, 0, 0, 10 + 50 * ease.outCubic(seg(t, 0, 0.36)), C, 1 - seg(t, 0.03, 0.38), K);
+      plume(p, seg(t, 0.1, 0.98), 18, 48, SMOKE, o.seed, 11, 0.8); fireburst(p, seg(t, 0, 0.55), 44, C, o.seed, 13, -3); burning(p, t, 6, 25, 12, C, hold(t, 0.16, 0.34, 0.6, 0.94)); rubble(p, seg(t, 0, 0.75), 12, 56, 40, 1.9, C, o.seed, end);
+      hitStar(p, 0, -9, 50, seg(t, 0, 0.18) || 0.01, C, 9); sparks(p, 0, -9, seg(t, 0, 0.42), 15, 54, C, o.seed);
+    } },
+  "heavy-slash": cleave("A slow, heavy overhead cut that lands ahead of the fighter and splits the ground.", "blade", true),
+  "axe-cleave": { ...cleave("An axe swung over the shoulder in a hot arc, biting into the ground ahead.", "blade", false), pal: ["#653940", "#a95e4f", "#df8971", "#ffc18d", "#fff1c9"], options: { radius: 35 } },
+  "magic-explosion": { el: "arcane", d: 1.5, size: [160, 144], origin: [80, 104], hit: 0.16, desc: "A circle of runes flares, magic is drawn in, and it bursts in a full ring of light and crystal splinters.",
+    paint(p, t, C, o) {
+      const pre = seg(t, 0, 0.16), h = seg(t, 0.16, 1), end = seg(t, 0.7, 0.98), y = -16; sigil(p, 0, 0, 34 * ease.outBack(seg(t, 0, 0.2)) * (1 - ease.inQuad(end)), C, t * 2, min(1, pre * 1.4), 6, 2);
+      if (t < 0.16) { gather(p, 0, y, pre, 16, 44, C, o.seed); ball(p, 0, y, 7 * pre, 7 * pre, C, { bias: 0.4 }); p.glow(0, y, 24, C[3], 0.6 * pre); return; }
+      floorRing(p, 0, 0, 10 + 60 * ease.outCubic(seg(h, 0, 0.45)), C, 1 - seg(h, 0.05, 0.5), K);
+      const L = []; for (let i = 0; i < 16; i++) { const a = i * TAU / 16 + 0.1, k = ease.outCubic(seg(h, 0, 0.12)) * (1 - ease.inQuad(seg(h, 0.12 + 0.12 * rand(i, 1, o.seed), 0.42))), d = 6 + 22 * ease.outQuad(seg(h, 0, 0.5)); L.push([cos(a) * d, y + sin(a) * d * 0.8, 26 * k * (0.7 + 0.5 * rand(i, 2, o.seed)), 6.5 * k, rand(i, 3, o.seed), a + PI / 2]); } flames(p, L, C, h * 3);
+      const R = 12 + 42 * ease.outCubic(seg(h, 0, 0.5)), w = 4 * (1 - seg(h, 0.08, 0.52)); if (w > 0.4) for (let i = 0; i < 72; i++) { const a = i * TAU / 72, b = a + TAU / 72; p.beam(cos(a) * R, y + sin(a) * R * 0.82, cos(b) * R, y + sin(b) * R * 0.82, w, a > PI * 0.8 && a < PI * 1.7 ? C[4] : C[3]); }
+      hitStar(p, 0, y, 50, seg(h, 0, 0.2) || 0.01, C, 10);
+      for (let i = 0; i < 13; i++) { const v = seg(h, 0.04, 0.6 + 0.35 * rand(i, 4, o.seed)), a = i * 2.4, d = 60 * (0.45 + 0.55 * rand(i, 5, o.seed)) * ease.outCubic(v); if (v > 0 && v < 1) glint(p, cos(a) * d, y + sin(a) * d * 0.8 - 8 * v, 3.4 * (1 - v), C[3], C[4]); }
+      p.glow(0, y, 54, C[3], 0.6 * (1 - seg(h, 0, 0.6)));
+    } },
+  "magic-shield": { el: "arcane", d: 2.4, size: [88, 88], origin: [44, 64], loop: true, desc: "A dome of light standing on a ring round its caster, honeycombed, with a gleam running over it.", options: { radius: 26, height: 44 }, pal: ["#24406b", "#3a76b0", "#63b4dc", "#a6e4ee", "#f2ffff"],
+    back(p, t, C, o) { const r = o.radius; stain(p, 0, 0, r, C[2], 0.28); ring(p, r, C, t, false); }, paint(p, t, C, o) {
+      const r = o.radius, h = o.height, base = r * K, s = 1 + 0.015 * sin(t * TAU);
+      p.each(-r - 1, -h - 1, r + 1, base + 1, (x, y, sx, sy) => {
+        const u = x / r / s, v = y < 0 ? y / h / s : y / base, q = hypot(u, v); if (q > 1) return; const e = (1 - q) * min(r, h);
+        if (e < 1.2) return p.put(sx, sy, y > 0 ? C[3] : u + v < -0.5 ? C[4] : C[3]); if (e < 2.6) return p.blendPx(sx, sy, C[2], 0.6);
+        // hexagons that bend with the dome: narrower toward its sides, flatter toward its top
+        const a = Math.asin(max(-1, min(1, u / Math.sqrt(max(0.05, 1 - min(0.94, v * v)))))) * 5.2, b = Math.asin(max(-1, min(1, v))) * 7, line = comb(a, b), gl = abs(((u * 0.6 - v * 0.5 + 2 - t * 2) % 2) - 0.6) < 0.13;
+        if (y > base * Math.sqrt(max(0, 1 - u * u)) * 0.98) return; if (line < 0.09) p.blendPx(sx, sy, gl ? C[4] : C[3], gl ? 0.85 : q > 0.6 ? 0.5 : 0.28); else p.blendPx(sx, sy, gl ? C[4] : C[2], gl ? 0.34 : q > 0.72 ? 0.3 : 0.1);
+      });
+      p.arc(-1, -h * 0.42, r * 0.7, 1.6, PI * 1.1, PI * 1.36, C[4]); ring(p, r, C, t, true); p.glow(0, -h * 0.4, r * 1.3, C[2], 0.3 + 0.06 * sin(t * TAU));
+    } },
+  "poison-hit": { el: "poison", d: 1.7, size: [136, 100], origin: [68, 74], hit: 0.18, desc: "A gob of venom arcs in, splashes up in a crown, and leaves a bubbling puddle that dries from its rim.",
+    paint(p, t, C, o) {
+      if (t < 0.18) { const u = t / 0.18, x = lerp(-46, 0, u), y = -30 + 22 * u - 40 * u * (1 - u); stain(p, x, 0, 6, INK, 0.3); for (let i = 3; i > 0; i--) ball(p, x - i * 5, y - i * (2 - 4 * u) * 1.2, 4.2 - i, 3.6 - i * 0.8, C, { tone: 1 }); ball(p, x, y, 5.6, 4.8, C, { bias: 0.4, tone: 1 }); return; }
+      const h = seg(t, 0.18, 1), r = 27 * ease.outCubic(seg(h, 0, 0.16)) * (1 - ease.inQuad(seg(h, 0.62, 0.99)));
+      if (r > 2) { const edge = (a) => 1 + 0.13 * sin(a * 3 + 1) + 0.08 * sin(a * 5 + 2.6); for (const [k, dy, c] of [[1.08, 1, C[0]], [1, 0, C[1]], [0.9, -0.4, C[3]], [0.66, 0.6, C[2]]]) p.each(-r * 1.4, -r * 0.8, r * 1.4, r * 0.8, (x, y, sx, sy) => { const a = Math.atan2((y - dy) / K, x); if (hypot(x, (y - dy) / K) < r * k * edge(a)) p.put(sx, sy, c); }); p.arc(-r * 0.3, -r * 0.12, r * 0.42, 1, PI * 1.05, PI * 1.5, C[4]); }
+      for (let i = 0; i < 9; i++) { const v = (h * 2.6 + rand(i, 1, o.seed)) % 1, a = i * 2.4, q = r * 0.7 * rand(i, 2, o.seed), x = cos(a) * q, y = sin(a) * q * K, z = (1.2 + 2.4 * rand(i, 3, o.seed)) * sin(PI * min(1, v * 1.2)); if (h < 0.12 || r < 9) break; if (v < 0.83 && z > 0.8) { p.ellipse(x, y - z * 0.6, z, z * 0.85, C[1]); p.ellipse(x, y - z * 0.6 - 0.4, z * 0.7, z * 0.6, C[3]); p.px(x - 1, y - z, C[4]); } }
+      const c = seg(h, 0, 0.34); if (c < 1) for (let i = 0; i < 13; i++) { const a = i * TAU / 13 + 0.2, f = c * (0.85 + 0.3 * rand(i, 4, o.seed)), d = 9 + 34 * f * (0.6 + 0.5 * rand(i, 5, o.seed)), H = 34 * (0.5 + 0.6 * rand(i, 6, o.seed)); if (f < 1) { const x = cos(a) * d, y = sin(a) * d * K - 4 * H * f * (1 - f); if (f < 0.5) p.beam(cos(a) * 11, sin(a) * 11 * K, x, y, 3 * (1 - 2 * f), C[2]); ball(p, x, y, 2.9 * (1 - f * 0.4), 2.7 * (1 - f * 0.4), C, { tone: 1 }); } }
+      hitStar(p, 0, -5, 26, seg(h, 0, 0.14) || 0.01, C, 7); cloud(p, Array.from({ length: 7 }, (_, i) => { const v = seg(h, 0.12 + i * 0.05, 0.6 + i * 0.05), a = i * 2.4; return [cos(a) * 14 + 5 * sin(v * 4 + i), sin(a) * 5 - 8 - 26 * v, 5 * sin(PI * v)]; }), C, 0.66);
+    } },
+  "fire-breath": { ...SKILLS["fire-breath"],
+    paint(p, t, C, o) {
+      const front = ease.outQuad(seg(t, 0.04, 0.32)), back = ease.inQuad(seg(t, 0.62, 0.94)), reach = 118, k = min(1, t * 12), x0 = 9, y0 = -20; stain(p, 74, 2, 44 * hold(t, 0.2, 0.5, 0.7, 0.96), INK, 0.3, 0.22);
+      const L = [], N = 30; for (let i = 0; i < N; i++) { const v = ((i + 0.5) / N + t * 3.4) % 1; if (v > front || v < back) continue; const e = (rand(i, 1, o.seed) - 0.5) * 2, spread = 24 * v ** 0.9, g = min(1, (front - v) * 6 + 0.35) * min(1, (v - back) * 7 + (back ? 0 : 1)); L.push([x0 + (reach - 26) * v, y0 + 12 * v + e * spread * 0.62, (16 + 24 * v) * g * k * (1 - 0.35 * abs(e)), (3 + 9.5 * v) * g * k, rand(i, 2, o.seed), PI / 2 + e * 0.36 - 0.16 * v]); }
+      if (front > 0.02 && back < 0.6) { const g = min(1, front * 2) * (1 - back); L.push([x0, y0, reach * 0.55 * front * g, 6 * g, 0.2, PI / 2 + 0.1], [x0, y0, reach * 0.8 * front * g, 8 * g, 0.6, PI / 2 + 0.04]); } flames(p, L, C, t * 7);
+      for (let i = 0; i < 12; i++) { const v = seg(t, 0.18 + i * 0.045, 0.42 + i * 0.045); if (v > 0 && v < 1) p.rect(round(48 + 74 * rand(i, 3, o.seed) + 14 * v), round(-14 - 30 * v + 8 * rand(i, 4, o.seed)), v < 0.5 ? 2 : 1, v < 0.5 ? 2 : 1, C[v < 0.5 ? 4 : 3]); }
+      if (back > 0) cloud(p, Array.from({ length: 8 }, (_, i) => { const v = seg(back, i * 0.05, 0.6 + i * 0.05); return [30 + i * 12, -14 - 18 * v - 5 * rand(i, 6, 1), 5.5 * sin(PI * v)]; }), SMOKE); p.glow(66 * front, -14, 58, C[3], 0.5 * k * (1 - back));
+    } },
+  "phoenix-strike": { ...SKILLS["phoenix-strike"],
+    paint(p, t, C, o) {
+      if (t < 0.56) return SKILLS["phoenix-strike"].paint(p, t, C, o);
+      // the bird breaks on its target: two wings of flame flung open, a crest between them, and feathers of fire falling
+      const h = seg(t, 0.56, 1), g = ease.outBack(seg(h, 0, 0.2)) * (1 - ease.inQuad(seg(h, 0.4, 0.86))), L = [], y = -16 - 10 * h;
+      stain(p, 0, 0, 22 * (1 - seg(h, 0.6, 0.98)), INK, 0.4); floorRing(p, 0, 0, 10 + 40 * ease.outCubic(seg(h, 0, 0.6)), C, 1 - seg(h, 0.08, 0.66), K);
+      for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const v = i / 6, bx = s * (4 + 34 * v) * g, by = y - (20 * sin(PI * 0.62 * v) + 4 * v) * g; L.push([bx, by, (17 + 15 * sin(PI * (0.25 + 0.6 * v))) * g, (6.4 - 2.4 * v) * g, i * 0.17, s * (0.15 + 1.25 * v)]); L.push([bx * 0.86, by + 5 * g, (11 + 8 * v) * g, 4.6 * g, i * 0.23, s * (2.5 - 0.7 * v)]); }
+      L.push([0, y + 10 * g, 50 * g, 10 * g, 0.4, 0], [-3, y + 6, 24 * g, 6 * g, 0.7, -0.4], [3, y + 6, 24 * g, 6 * g, 0.1, 0.4]); flames(p, L, C, h * 4);
+      burning(p, t, 5, 18, 10, C, hold(h, 0.2, 0.4, 0.6, 0.96)); hitStar(p, 2, -20, 42, seg(h, 0, 0.26) || 0.01, C); sparks(p, 0, -20, seg(h, 0, 0.6), 14, 50, C, o.seed);
+      for (let i = 0; i < 8; i++) { const v = seg(h, 0.16 + i * 0.03, 0.8 + i * 0.025); if (v > 0 && v < 1) { const x = (i - 3.5) * 13 * ease.outQuad(v) + 4 * sin(v * 8 + i), q = -34 - 14 * rand(i, 6, o.seed) + 34 * v - 40 * v * (1 - v); flameLick(p, x, q, 9 * (1 - v), 3 * cos(v * 8 + i), C, C); } }
+      p.glow(0, -24, 52, C[3], 0.55 * (1 - h));
+    } },
+};
+/** Distance to the nearest edge of a honeycomb of cells one unit across. */
+function comb(x, y) { const S = 1.732, f = (a, b) => [((a % 1) + 1) % 1 - 0.5, ((b % S) + S) % S - S / 2], A = f(x, y), B = f(x + 0.5, y + S / 2), [a, b] = hypot(...A) < hypot(...B) ? A : B; return 0.5 - max(abs(a), abs(a) * 0.5 + abs(b) * 0.866); }
+/** Half of the ring a shield stands on, with motes of light running round it. */
+function ring(p, r, C, t, front) { for (let i = 0; i < 64; i++) { const a = i * TAU / 64, s = sin(a); if (s >= 0 !== front) continue; const b = a + TAU / 64, run = ((i / 64 * 3 - t) % 1 + 1) % 1; p.line(cos(a) * r, s * r * K, cos(b) * r, sin(b) * r * K, run > 0.78 ? C[4] : front ? C[3] : C[2]); if (run > 0.86) p.px(cos(a) * r, s * r * K - 1, C[4]); } }
+
+/** The module of one blast: { meta, draw, drawBack }. */
+export const blast = (id) => effectOf(BLASTS[id], id.replaceAll("-", " "), [id]);
