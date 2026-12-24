@@ -201,7 +201,7 @@ zone([88, 1, 109, 8], ["buildings/church", "buildings/shrine", "buildings/abando
 zone([95, 10, 104, 19], [["biomes/graveyard/grave", {}, 4], ["biomes/graveyard/tombstone", {}, 4],
   "dungeons/skeleton-remains", "biomes/graveyard/graveyard-gate"], "grid", 2);
 zone([88, 10, 109, 26], ["bosses/skeleton-king", "biomes/graveyard/iron-fence", "trees/burnt-tree", "trees/dead-tree",
-  "enemies/skeleton", "enemies/skeleton-archer", "enemies/skeleton-knight", "enemies/zombie", "enemies/ghost",
+  "enemies/skeleton", "enemies/skeleton-archer", "enemies/skeleton-knight", "enemies/skeleton-mage", "enemies/zombie", "enemies/ghost",
   "enemies/dark-spirit", "enemies/vampire-bat", "enemies/goblin-warrior", "animals/crow", "tiles/iron-gate", "dungeons/cobweb", "player/death",
   "player/respawn"]);
 
@@ -219,14 +219,14 @@ zone([2, 51, 8, 56], ["animals/koi-fish", "animals/frog", "animals/turtle", ["bi
 zone([2, 32, 25, 63], [
   "bosses/ancient-tree-guardian", "bosses/goblin-king", "buildings/cave-entrance", "buildings/hunter-hut",
   "buildings/lumber-house", "trees/falling-tree", "trees/wind-pine-fall", "trees/oak", "trees/pine", "trees/birch",
-  "trees/maple", "trees/hollow-oak", "trees/apple-tree", "trees/ginkgo", "trees/cypress", "trees/wisteria", "trees/willow", "trees/wind-pine", "trees/mushroom-tree", "trees/fruit-tree", "trees/sapling",
+  "trees/maple", "trees/hollow-oak", "trees/apple-tree", "trees/ginkgo",  "trees/willow", "trees/wind-pine", "trees/mushroom-tree", "trees/fruit-tree", "trees/sapling",
   "trees/tree-regrowth", "trees/oak", "trees/pine", "tiles/stump", "tiles/fallen-log",
   "tiles/berry-bush", "tiles/weeds", "tiles/wildflowers", "tiles/coastal-wildflowers", ["biomes/grassland/tall-grass", {}, 3],
   "tiles/rock", "resources/mushroom", "resources/red-mushroom", "resources/fiber-bush", "resources/cotton-bush",
   "resources/bamboo", "animals/deer", "animals/fox", "animals/rabbit", "animals/squirrel", "animals/raccoon",
   "animals/butterfly", "animals/ladybug", "animals/snail", "animals/bee", "animals/eagle", "animals/dragonfly",
   "enemies/wolf", "enemies/angry-boar", "enemies/mushroom-monster", "enemies/carnivorous-plant",
-  "enemies/corrupted-tree", "enemies/giant-bee", "enemies/green-slime", "enemies/goblin", "enemies/goblin-archer",
+  "enemies/giant-bee", "enemies/green-slime", "enemies/goblin", "enemies/goblin-archer",
   "objects/campfire", "objects/wood-pile", "exploration/exploration-flag",
   "exploration/buried-treasure", "exploration/hidden-treasure-marker", "player/axe-swing",
   "player/bow-aim", "player/climbing", "tools/bug-net", "tools/chainsaw",
@@ -320,7 +320,7 @@ zone([25, 70, 42, 96], ["bosses/desert-pharaoh", "bosses/sand-worm-queen", "buil
   ["biomes/desert/sand-dune", {}, 3], ["biomes/desert/dried-bush", {}, 3], "biomes/desert/sandstone-rock",
   ["resources/cactus", {}, 4], "resources/fossil-deposit", "resources/bone-pile", "resources/meteorite",
   "exploration/fossil-discovery", "exploration/artifact-discovery", "exploration/cave-discovery", "exploration/secret-door",
-  "enemies/scorpion", "enemies/sand-worm", "enemies/mummy", "machines/oil-pump", "machines/solar-panel",
+  "enemies/scorpion", "enemies/cobra", "enemies/sand-worm", "enemies/mummy", "machines/oil-pump", "machines/solar-panel",
   "dungeons/ancient-statue", "exploration/treasure-dig", "tools/treasure-detector", "tools/magnifying-glass", "tools/compass", "player/dash",
   "player/sprint"]);
 
@@ -331,8 +331,8 @@ patch("biomes/swamp/swamp-cliff", 50, 74, 58, 74, { edges: "S", corners: [] }, {
 zone([49, 80, 55, 86], [["biomes/swamp/lily-pad", {}, 3], "animals/frog"], "sea", 2);
 zone([47, 70, 62, 96], ["bosses/slime-king", "bosses/giant-spider", ["buildings/potion-shop", { weathered: true }],
   ["biomes/swamp/swamp-grass", {}, 3], ["biomes/swamp/swamp-vines", {}, 2], "biomes/swamp/swamp-rock",
-  "enemies/swamp-monster", "enemies/poison-slime", "enemies/poison-spider", "enemies/spider", "enemies/blue-slime",
-  "enemies/red-slime", "machines/brewing-station", "trees/willow", "animals/firefly", "player/stunned", "player/hurt",
+  "enemies/swamp-monster", "enemies/goblin-shaman", "enemies/corrupted-tree", "enemies/poison-slime", "enemies/poison-spider", "enemies/spider", "enemies/blue-slime",
+  "enemies/red-slime", "machines/brewing-station", "trees/willow", "trees/wisteria", "trees/cypress", "animals/firefly", "player/stunned", "player/hurt",
   "player/knockback"]);
 
 // ---- Volcano: lava river and the fire bosses
@@ -347,7 +347,7 @@ zone([75, 67, 79, 72], ["biomes/volcanic/lava-waterfall"], "grid");
 zone([67, 68, 84, 96], ["bosses/fire-dragon", "bosses/lava-titan", "bosses/ancient-demon",
   ["biomes/volcanic/volcanic-rock", { seed: 1 }], ["biomes/volcanic/volcanic-rock", { seed: 6 }], ["biomes/volcanic/volcanic-rock", { seed: 11 }],
   "resources/obsidian-deposit", "resources/sulfur-deposit", "trees/burnt-tree",
-  "enemies/fire-elemental", "enemies/lava-golem", "enemies/mini-dragon", "enemies/demon", "machines/blast-furnace",
+  "enemies/fire-elemental", "enemies/lava-golem", "enemies/mini-dragon", "enemies/hell-hound", "enemies/demon", "machines/blast-furnace",
   "machines/advanced-furnace", "machines/forge", "machines/smelter", "machines/charcoal-kiln", "objects/brazier",
   "objects/furnace", "player/shield-block", "player/dodge-roll"]);
 
@@ -359,7 +359,7 @@ patch("dungeons/cracked-floor", 94, 88, 98, 92, { palette: DUNGEON_STONE });
 patch("dungeons/dungeon-stairs", 106, 92, 107, 93);
 zone([91, 70, 108, 94], ["buildings/dungeon-entrance", "bosses/dark-wizard",
   ...ids("dungeons/").filter((id) => !/floor$|wall$|stairs|cracked-floor|magic-crystal|ancient-statue|skeleton-remains|cobweb|wall-corner/.test(id)),
-  "enemies/dark-knight", "enemies/mimic-chest", "enemies/bat", "objects/treasure-chest", "objects/golden-chest",
+  "enemies/dark-knight", "enemies/orc", "enemies/giant-rat", "enemies/mimic-chest", "enemies/bat", "objects/treasure-chest", "objects/golden-chest",
   "objects/silver-chest", "objects/locked-chest", "objects/chest", "objects/stone-door", "player/sword-attack",
   "player/sword-combo", "player/heavy-attack", "player/spear-attack", "player/bow-shoot", "player/celebration",
   "player/level-up", "player/item-pickup", "player/item-throw", "player/run",
