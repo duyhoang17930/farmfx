@@ -166,6 +166,13 @@ mirror it with `flip`. `ELEMENTS` has a ramp per element, which the skill and it
 Every cast skill has a badge under `skills/active/` with the same name, drawn in `_kit/skill-glyphs.js`. Cast skills get
 square badges, passive ones round badges.
 
+## Enemies
+
+`_kit/enemy-art.js` draws each enemy for its own silhouette with the solid shapes of `_kit/forge.js`, laid out facing right
+and mirrored by a rig so the light stays top left. A blow is one number, `k`: -1 drawn back, 1 landed. People are about as
+tall as the hero (30 px); golems, the demon and the orc loom to about 40. Nothing fades through a mesh: a death or a spawn
+goes in clumps of pixels.
+
 ## Transitions
 
 A transition in `_kit/screen-transitions.js` is solid colour or one of six even steps of translucency, never a dithered

@@ -25,7 +25,7 @@ export const NATURAL={
 };
 
 /** A boulder with flat faces. */
-function rock(p,x,y,rx,ry,C,seed,{n=9,tone=0,mark}={}){
+export function rock(p,x,y,rx,ry,C,seed,{n=9,tone=0,mark}={}){
   const pts=[];for(let i=0;i<n;i++){const a=(i+.35*(rand(i,seed,3)-.5))/n*TAU,r=.9+.16*(rand(i,seed,5)-.5);pts.push([x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*r]);}
   shape(p,pts,(px,py)=>{
     const nx=(px-x)/rx,ny=(py-y)/ry,k=Math.floor((Math.atan2(ny,nx)/TAU+1)*n)%n,a=(k+.5)/n*TAU;
@@ -35,11 +35,11 @@ function rock(p,x,y,rx,ry,C,seed,{n=9,tone=0,mark}={}){
   },C[0]);
 }
 /** A spear of crystal from its foot (x, y) leaning dx over its height. */
-function shard(p,x,y,w,h,dx,C){
+export function shard(p,x,y,w,h,dx,C){
   const t=[x+dx,y-h],pts=[[x-w*.6,y],[x+dx*.75-w,y-h*.72],t,[x+dx*.75+w,y-h*.72],[x+w*.6,y]];
   shape(p,pts,(px,py)=>{const m=x+dx*Math.min(1,(y-py)/h),q=(px-m)/w;return py<y-h*.72+Math.abs(q)*2?(q<0?C[4]:C[3]):q<-.35?C[4]:q<.3?C[3]:C[2];},C[0]);
 }
-function flame(p,x,y,w,h,ph,k=0,F=FIRE){
+export function flame(p,x,y,w,h,ph,k=0,F=FIRE){
   const pts=[],wide=(u)=>Math.min(.65+u*2,1.05-u)**1.1,f=(u)=>Math.sin((ph*2+k)*TAU+u*3.4)*w*.28*u;
   for(let i=0;i<=8;i++){const u=i/8;pts.push([x-w*wide(u)+f(u),y-h*u]);}
   for(let i=8;i>=0;i--){const u=i/8;pts.push([x+w*wide(u)+f(u),y-h*u*.97]);}
@@ -54,7 +54,7 @@ function glare(p,x,y,gap,w,h,c,side,{slant=1,core=WHITE}={}){
   }
 }
 /** A leathery wing on arm a (-1 or 1): bones fan from the wrist, the skin hangs scalloped between their tips. */
-function wing(p,a,root,wrist,tips,C,M=C){
+export function wing(p,a,root,wrist,tips,C,M=C){
   const pts=[root,wrist,tips[0]];
   for(let i=1;i<tips.length;i++){const [ax,ay]=tips[i-1],[bx,by]=tips[i];pts.push([(ax+bx)/2+(wrist[0]-(ax+bx)/2)*.2,(ay+by)/2+(wrist[1]-(ay+by)/2)*.2],[bx,by]);}
   pts.push([root[0],root[1]+14]);
