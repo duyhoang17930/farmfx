@@ -3,10 +3,10 @@
 import { ease, hex, noise2, ramp, rand, seg, TAU } from "../../../core/index.js";
 import { CREAM } from "../art.js";
 import { ball, gem, glint, shape, slab, soft, tube, WHITE } from "../forge.js";
-import { cloud, drop, flameLick, floorRing, nugget } from "../fx-bits.js";
+import { drop, flameLick, floorRing, nugget } from "../fx-bits.js";
 import { chips, column, cut, hold, lerp, motes, slash, sparks, spike, stain } from "../skill-art.js";
 
-export { CREAM, ball, chips, cloud, column, cut, drop, ease, flameLick, floorRing, gem, glint, hex, hold, lerp, motes, noise2, nugget, ramp, rand, seg, shape, slab, slash, soft, sparks, spike, stain, TAU, tube, WHITE };
+export { CREAM, ball, chips, column, cut, drop, ease, flameLick, floorRing, gem, glint, hex, hold, lerp, motes, noise2, nugget, ramp, rand, seg, shape, slab, slash, soft, sparks, spike, stain, TAU, tube, WHITE };
 export const K = 0.45, INK = hex("#1a1426"), { cos, sin, PI, floor, min, max, abs, hypot, round, sqrt, atan2 } = Math;
 export const STONE = ramp(["#2e3040", "#565a6c", "#848a98", "#b4bab8", "#e4e6d6"]), EARTH = ramp(["#3b2c2c", "#6a4d3d", "#98714f", "#c49c69", "#ead09a"]);
 export const pulse = (t, n = 1, o = 0) => sin((t * n + o) * TAU);
@@ -27,15 +27,32 @@ export function bolt(p, x0, y0, x1, y1, C, seed, { w = 2.4, jag = 6, fork = 1 } 
   for (const [k, c] of [[w + 2, C[1]], [w, C[3]], [max(1, w * 0.45), C[4]]]) for (let i = 1; i < pts.length; i++) p.beam(...pts[i - 1], ...pts[i], k, c);
   p.glowLine(x0, y0, x1, y1, w * 4, C[2], 0.4); return pts;
 }
+/** Puffs as one bank of smoke: each lump has a round lit cap and a shadow crescent, and the bank as a whole is brighter
+ *  at its top left than at its foot. Same arguments as cloud() of fx-bits. */
+export function cloud(p, list, C, a = 1, { rim = true, tone = 0 } = {}) {
+  const live = list.filter((q) => q[2] > 0.6).sort((q, r) => q[1] + q[2] * 0.4 - r[1] - r[2] * 0.4); if (!live.length || a <= 0) return;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y, r] of live) { x0 = min(x0, x - r); y0 = min(y0, y - r); x1 = max(x1, x + r); y1 = max(y1, y + r); } x0 = floor(x0); y0 = floor(y0);
+  const w = Math.ceil(x1) - x0 + 1, h = Math.ceil(y1) - y0 + 1, at = (i) => C[max(0, min(4, i + tone))], depth = new Float32Array(w * h), own = new Uint16Array(w * h), f = p.fx < 0 ? -1 : 1;
+  for (const [n, [cx, cy, r]] of live.entries()) for (let j = max(0, floor(cy - r) - y0), e = min(h - 1, Math.ceil(cy + r) - y0); j <= e; j++) for (let i = max(0, floor(cx - r) - x0), g = min(w - 1, Math.ceil(cx + r) - x0); i <= g; i++) { const dx = i + x0 + 0.5 - cx, dy = j + y0 + 0.5 - cy, d = r - sqrt(dx * dx + dy * dy); if (d <= 0) continue; const k = j * w + i; if (d > depth[k]) depth[k] = d; own[k] = n; }
+  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) { const d = depth[k]; if (d <= 0) continue; const [cx, cy, r] = live[own[k]], u = (i + x0 + 0.5 - cx) / r * f, v = (j + y0 + 0.5 - cy) / r, z = 0.16 * (1 - 2 * (j / h) - 0.5 * ((f > 0 ? i : w - i) / w) + 0.25), hi = hypot(u + 0.34, v + 0.42), lo = hypot(u + 0.3, v + 0.42);
+    const c = rim && d < 1 && u * 0.55 + v * 0.84 > 0.2 ? at(1) : hi < 0.46 + z * 1.5 ? at(4) : lo < 1.02 + z ? at(3) : lo < 1.34 + z || r < 4 ? at(2) : at(1); if (a >= 1) p.px(i + x0, j + y0, c); else p.blend(i + x0, j + y0, c, a); }
+}
+/** Tongues of flame as one body: dark rim, two bands, a hot heart that sits low. list: [x, y, length, half width, phase,
+ *  heading (0 up, PI / 2 right)]. ph runs in whole turns over a loop. */
+export function flames(p, list, C, ph) {
+  const L = list.filter((q) => q[2] > 2 && q[3] > 0.6).map(([x, y, l, w, o = 0, a = 0]) => ({ x, y, l, w, o: (o - ph) * TAU, c: cos(a), s: sin(a) })); if (!L.length) return; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const q of L) { const e = q.w * 1.9; for (const [m, n] of [[q.x, q.y], [q.x + q.s * q.l, q.y - q.c * q.l]]) { x0 = min(x0, m - e); y0 = min(y0, n - e); x1 = max(x1, m + e); y1 = max(y1, n + e); } }
+  p.shade(x0, y0, x1, y1, (X, Y) => { let b = 0; for (const q of L) { const dx = X - q.x, dy = Y - q.y, s = (dx * q.s - dy * q.c) / q.l, m = dx * q.c + dy * q.s; if (s >= 1) continue; const e = s * q.l / q.w; if (e <= -0.9) continue; const r = s < 0 ? q.w * sqrt(1 - (e / 0.9) ** 2) : q.w * (1 - s) ** 0.8 * (1 + 0.55 * sin(PI * min(1, s * 2.2)) * (1 - s)) * (1 + 0.16 * sin(s * 9 + q.o * 2) * min(1, s * 3)), c = q.w * 0.95 * sin(s * 4.4 + q.o) * max(0, s) ** 0.8, d = 1 - abs(m - c) / r; if (d <= 0) continue; const v = min(d, 0.12 + 0.9 * d) * (1 - 0.62 * max(0, s)) + (s > 0 ? 0 : 0.16 * e); if (v > b) b = v; } return b <= 0 ? 0 : b < 0.13 ? C[1] : b < 0.34 ? C[2] : b < 0.64 ? C[3] : C[4]; });
+}
 /** Fire as one body in three nested tones. list: [[x, y, r], ...]. */
 export function blaze(p, list, C, up = 0) {
   for (const [tone, s] of [[-1, 1], [0, 0.72], [1, 0.42]]) cloud(p, list.map(([x, y, r]) => [x, y + (1 - s) * up, r * s]).filter((q) => q[2] > 0.6), C, 1, { tone, rim: tone < 1 });
 }
-/** A fire standing on the ground: puffs that rise, narrow and tear off at the top, all one body. */
+/** A fire standing on the ground: a tall tongue among shorter ones, whose tips tear off and fly up. */
 export function pyre(p, t, x, y, w, h, C, k = 1, seed = 1) {
-  if (k <= 0.05) return; const n = max(9, round(h * 0.36)), L = [];
-  for (let i = 0; i < n; i++) { const v = (t * 5 + i / n) % 1, a = rand(i, seed, 1) * 2 - 1; L.push([x + a * w * 0.72 * k * (1 - v) + sin(v * 7 + t * 24 + i * 0.4 + seed) * w * 0.17 * v, y - v * h * k, w * 0.52 * k * (1 - v) ** 0.72 * (0.75 + 0.5 * rand(i, seed, 2))]); }
-  for (const s of [-1, 0, 1]) L.push([x + s * w * 0.5 * k, y - (s ? 1 : 2), w * 0.36 * k]); blaze(p, L, C, 3);
+  if (k <= 0.05) return; const L = [], o = seed * 0.37;
+  for (const [m, l, r, q] of [[0, 1, 0.62, 0], [-0.5, 0.66, 0.44, 0.35], [0.52, 0.72, 0.44, 0.7], [-0.86, 0.36, 0.3, 0.15], [0.88, 0.4, 0.3, 0.55]]) L.push([x + m * w * k, y - (abs(m) < 0.3 ? 0 : 1), h * l * k * (0.88 + 0.16 * pulse(t, 6, q + o)), w * r * k, q + o]);
+  for (let i = 0; i < 3; i++) { const v = (t * 5 + i / 3 + o) % 1, z = sin(PI * v); L.push([x + (i - 1) * w * 0.42 * k + 3 * sin(v * 5 + i), y - h * k * (0.55 + 0.55 * v), 9 * z * k, 2.6 * z * k, i / 3]); } flames(p, L, C, t * 6);
 }
 /** Dust that rolls out from a blow in a few torn clumps, each going at its own time. */
 export function dust(p, x, y, u, r, C = CREAM, n = 9, s = 5) {
