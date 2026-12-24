@@ -1148,37 +1148,37 @@ fantasy weapon and shield sprites.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
-| arrow | `weapons/arrow` | loop 1s | 48×48 | A fletched game arrow with a colored tip. |
-| battle axe | `weapons/battle-axe` | loop 1s | 48×48 | A two-handed pole weapon with an outlined steel head. |
-| boomerang | `weapons/boomerang` | loop 1s | 48×48 | A curved wooden boomerang with capped tips. |
-| copper sword | `weapons/copper-sword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| crossbow | `weapons/crossbow` | loop 1s | 48×48 | A curved game bow with a taut string and grip. |
-| crystal shield | `weapons/crystal-shield` | loop 1s | 48×48 | A beveled shield with a colored crest and riveted rim. |
-| crystal sword | `weapons/crystal-sword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| dagger | `weapons/dagger` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| explosive arrow | `weapons/explosive-arrow` | loop 1s | 48×48 | A fletched game arrow with a colored tip. |
-| fire arrow | `weapons/fire-arrow` | loop 1s | 48×48 | A fletched game arrow with a colored tip. |
-| fire staff | `weapons/fire-staff` | loop 1s | 48×48 | A fantasy casting implement with a faceted focus. |
-| golden shield | `weapons/golden-shield` | loop 1s | 48×48 | A beveled shield with a colored crest and riveted rim. |
-| golden sword | `weapons/golden-sword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| greatsword | `weapons/greatsword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| ice arrow | `weapons/ice-arrow` | loop 1s | 48×48 | A fletched game arrow with a colored tip. |
-| ice staff | `weapons/ice-staff` | loop 1s | 48×48 | A fantasy casting implement with a faceted focus. |
-| iron shield | `weapons/iron-shield` | loop 1s | 48×48 | A beveled shield with a colored crest and riveted rim. |
-| iron sword | `weapons/iron-sword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| lightning staff | `weapons/lightning-staff` | loop 1s | 48×48 | A fantasy casting implement with a faceted focus. |
-| longbow | `weapons/longbow` | loop 1s | 48×48 | A curved game bow with a taut string and grip. |
-| magic bow | `weapons/magic-bow` | loop 1s | 48×48 | A curved game bow with a taut string and grip. |
-| magic staff | `weapons/magic-staff` | loop 1s | 48×48 | A fantasy casting implement with a faceted focus. |
-| magic wand | `weapons/magic-wand` | loop 1s | 48×48 | A fantasy casting implement with a faceted focus. |
-| obsidian sword | `weapons/obsidian-sword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| poison staff | `weapons/poison-staff` | loop 1s | 48×48 | A fantasy casting implement with a faceted focus. |
-| spear | `weapons/spear` | loop 1s | 48×48 | A two-handed pole weapon with an outlined steel head. |
-| steel sword | `weapons/steel-sword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| stone sword | `weapons/stone-sword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
-| wooden bow | `weapons/wooden-bow` | loop 1s | 48×48 | A curved game bow with a taut string and grip. |
-| wooden shield | `weapons/wooden-shield` | loop 1s | 48×48 | A beveled shield with a colored crest and riveted rim. |
-| wooden sword | `weapons/wooden-sword` | loop 1s | 48×48 | An outlined blade with a beveled edge and wrapped grip. |
+| arrow | `weapons/arrow` | loop 1s | 48×48 | A stout fletched arrow with its own head. |
+| battle axe | `weapons/battle-axe` | loop 1s | 48×48 | A two-handed pole weapon with a heavy steel head. |
+| boomerang | `weapons/boomerang` | loop 1s | 48×48 | A curved wooden boomerang with painted bands. |
+| copper sword | `weapons/copper-sword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| crossbow | `weapons/crossbow` | loop 1s | 48×48 | A thick-limbed bow with a taut string and a wrapped grip. |
+| crystal shield | `weapons/crystal-shield` | loop 1s | 48×48 | A solid shield with a rolled rim and its own crest. |
+| crystal sword | `weapons/crystal-sword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| dagger | `weapons/dagger` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| explosive arrow | `weapons/explosive-arrow` | loop 1s | 48×48 | A stout fletched arrow with its own head. |
+| fire arrow | `weapons/fire-arrow` | loop 1s | 48×48 | A stout fletched arrow with its own head. |
+| fire staff | `weapons/fire-staff` | loop 1s | 48×48 | A casting staff whose head shows its element. |
+| golden shield | `weapons/golden-shield` | loop 1s | 48×48 | A solid shield with a rolled rim and its own crest. |
+| golden sword | `weapons/golden-sword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| greatsword | `weapons/greatsword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| ice arrow | `weapons/ice-arrow` | loop 1s | 48×48 | A stout fletched arrow with its own head. |
+| ice staff | `weapons/ice-staff` | loop 1s | 48×48 | A casting staff whose head shows its element. |
+| iron shield | `weapons/iron-shield` | loop 1s | 48×48 | A solid shield with a rolled rim and its own crest. |
+| iron sword | `weapons/iron-sword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| lightning staff | `weapons/lightning-staff` | loop 1s | 48×48 | A casting staff whose head shows its element. |
+| longbow | `weapons/longbow` | loop 1s | 48×48 | A thick-limbed bow with a taut string and a wrapped grip. |
+| magic bow | `weapons/magic-bow` | loop 1s | 48×48 | A thick-limbed bow with a taut string and a wrapped grip. |
+| magic staff | `weapons/magic-staff` | loop 1s | 48×48 | A casting staff whose head shows its element. |
+| magic wand | `weapons/magic-wand` | loop 1s | 48×48 | A casting staff whose head shows its element. |
+| obsidian sword | `weapons/obsidian-sword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| poison staff | `weapons/poison-staff` | loop 1s | 48×48 | A casting staff whose head shows its element. |
+| spear | `weapons/spear` | loop 1s | 48×48 | A two-handed pole weapon with a heavy steel head. |
+| steel sword | `weapons/steel-sword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| stone sword | `weapons/stone-sword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
+| wooden bow | `weapons/wooden-bow` | loop 1s | 48×48 | A thick-limbed bow with a taut string and a wrapped grip. |
+| wooden shield | `weapons/wooden-shield` | loop 1s | 48×48 | A solid shield with a rolled rim and its own crest. |
+| wooden sword | `weapons/wooden-sword` | loop 1s | 48×48 | A broad blade with its own profile, a bright ground edge and a wrapped grip. |
 
 ## equipment
 

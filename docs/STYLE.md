@@ -117,6 +117,13 @@ effects reads as one set.
 - **Small bits come from one box.** Dust, stones, leaves, drops, coins, hearts, floor rings and rays are drawn by
   `_kit/fx-bits.js`. They go away by shrinking, not by dithering out, and `cloud()` merges puffs into one volume with a
   single rim, a lit cap on every lump and a shaded underside.
+- **Gear and bosses are built from solids.** `_kit/forge.js` works out rods, balls, slabs and cut stones pixel by pixel:
+  light from the top left, a bevel, one pixel of outline at any angle. Weapons and tools share the metals in
+  `_kit/metals.js`; each boss has its own colours and painter in `_kit/boss-art.js`. A tool is laid out along its handle
+  (`axis()`), so a slanted tool has a slanted head; only what obeys gravity, a flame or a drip, stays upright. Bosses hang
+  their weight to one side and sway from the ground up (`bossBend`), never the whole figure at once.
+- **Windows are parchment in a honey-wood frame.** `_kit/farm-ui.js` has the frame, ribbon, slot, button and gauge. Text
+  is dark ink on paper, light on a coloured button; green is the chosen or good answer, red closes or warns.
 - **Cooling fire leaves the fire ramp.** Flame puffs past orange turn translucent and drift into the smoke ramp;
   they never linger as hard saturated red discs.
 - **One pixel size.** Detail is 1 px at the effect's scale. No 2 x 2 or larger "fat pixels" mixed in with 1 px ones.

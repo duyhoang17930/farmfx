@@ -137,7 +137,7 @@ function out(name, frame, W, H, bgKind, labels = []) {
   const scene = [
     ["dungeons/dungeon-torch", 40, 44], ["dungeons/dungeon-torch", 280, 44], ["dungeons/cobweb", 14, 46], ["objects/golden-chest", 296, 100],
     ["dungeons/spike-trap", 56, 156], ["dungeons/skeleton-remains", 268, 166],
-    ["bosses/skeleton-king", 184, 98, { state: "hurt" }, 0.55], ["enemies/skeleton", 262, 128, { state: "move", facing: "left" }],
+    ["bosses/skeleton-king", 184, 112, { state: "hurt" }, 0.55], ["enemies/skeleton", 262, 128, { state: "move", facing: "left" }],
     ["enemies/bat", 98, 66, { state: "move" }], ["player/sword-attack", 168, 146, { facing: "up" }, 0.32],
   ].sort((a, b) => a[2] - b[2]);
   for (const [id, x, y, o, t] of scene) await put(frame, id, x, y, o, t);
@@ -192,7 +192,7 @@ function out(name, frame, W, H, bgKind, labels = []) {
   scene.sort((a, b) => a[2] - b[2]);
   for (const [id, x, y, o] of scene) await put(frame, id, x, y, o);
   await put(frame, "ui/health-bar", 52, 14, { value: 0.9 }, 0);
-  await put(frame, "ui/hud/resource-counter", 252, 16, { count: 1250, label: "Gold" }, 0);
+  await put(frame, "ui/currency", 278, 16, { amount: 1250 }, 0);
   await put(frame, "ui/hotbar", 160, 164, { selected: 2 }, 0);
   out("mockup-farm", frame, W, H, null);
 }
