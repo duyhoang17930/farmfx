@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1705 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1715 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (171)
+## Combat (176)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1412,6 +1412,7 @@
 | dash strike | [`combat/dash-strike`](src/fx/combat/dash-strike.js) | — |
 | dazzling flash | [`combat/dazzling-flash`](src/fx/combat/dazzling-flash.js) | — |
 | deep freeze | [`combat/deep-freeze`](src/fx/combat/deep-freeze.js) | — |
+| devout faith | [`combat/devout-faith`](src/fx/combat/devout-faith.js) | — |
 | dragon twister | [`combat/dragon-twister`](src/fx/combat/dragon-twister.js) | — |
 | drifting shadow | [`combat/drifting-shadow`](src/fx/combat/drifting-shadow.js) | — |
 | earth dragon spikes | [`combat/earth-dragon-spikes`](src/fx/combat/earth-dragon-spikes.js) | — |
@@ -1460,6 +1461,7 @@
 | holy shield | [`combat/holy-shield`](src/fx/combat/holy-shield.js) | — |
 | holy swords | [`combat/holy-swords`](src/fx/combat/holy-swords.js) | — |
 | hunting vine | [`combat/hunting-vine`](src/fx/combat/hunting-vine.js) | — |
+| hymn of renewal | [`combat/hymn-of-renewal`](src/fx/combat/hymn-of-renewal.js) | — |
 | ice arrow impact | [`combat/ice-arrow-impact`](src/fx/combat/ice-arrow-impact.js) | — |
 | ice ball | [`combat/ice-ball`](src/fx/combat/ice-ball.js) | — |
 | ice chains | [`combat/ice-chains`](src/fx/combat/ice-chains.js) | — |
@@ -1481,6 +1483,9 @@
 | magic explosion | [`combat/magic-explosion`](src/fx/combat/magic-explosion.js) | — |
 | magic missile | [`combat/magic-missile`](src/fx/combat/magic-missile.js) | — |
 | magic shield | [`combat/magic-shield`](src/fx/combat/magic-shield.js) | — |
+| medal of holy song | [`combat/medal-of-holy-song`](src/fx/combat/medal-of-holy-song.js) | — |
+| medal of might | [`combat/medal-of-might`](src/fx/combat/medal-of-might.js) | — |
+| medal of spirit | [`combat/medal-of-spirit`](src/fx/combat/medal-of-spirit.js) | — |
 | melancholy | [`combat/melancholy`](src/fx/combat/melancholy.js) | — |
 | melee hit | [`combat/melee-hit`](src/fx/combat/melee-hit.js) | — |
 | meteor strike | [`combat/meteor-strike`](src/fx/combat/meteor-strike.js) | — |
@@ -1553,7 +1558,7 @@
 | world overgrowth | [`combat/world-overgrowth`](src/fx/combat/world-overgrowth.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (168)
+## Skills (173)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1577,6 +1582,7 @@
 | dash strike | [`skills/active/dash-strike`](src/fx/skills/active/dash-strike.js) | — |
 | dazzling flash | [`skills/active/dazzling-flash`](src/fx/skills/active/dazzling-flash.js) | — |
 | deep freeze | [`skills/active/deep-freeze`](src/fx/skills/active/deep-freeze.js) | — |
+| devout faith | [`skills/active/devout-faith`](src/fx/skills/active/devout-faith.js) | — |
 | dragon twister | [`skills/active/dragon-twister`](src/fx/skills/active/dragon-twister.js) | — |
 | drifting shadow | [`skills/active/drifting-shadow`](src/fx/skills/active/drifting-shadow.js) | — |
 | earth dragon spikes | [`skills/active/earth-dragon-spikes`](src/fx/skills/active/earth-dragon-spikes.js) | — |
@@ -1614,6 +1620,7 @@
 | holy shield | [`skills/active/holy-shield`](src/fx/skills/active/holy-shield.js) | — |
 | holy swords | [`skills/active/holy-swords`](src/fx/skills/active/holy-swords.js) | — |
 | hunting vine | [`skills/active/hunting-vine`](src/fx/skills/active/hunting-vine.js) | — |
+| hymn of renewal | [`skills/active/hymn-of-renewal`](src/fx/skills/active/hymn-of-renewal.js) | — |
 | ice chains | [`skills/active/ice-chains`](src/fx/skills/active/ice-chains.js) | — |
 | ice coffin | [`skills/active/ice-coffin`](src/fx/skills/active/ice-coffin.js) | — |
 | ice shell | [`skills/active/ice-shell`](src/fx/skills/active/ice-shell.js) | — |
@@ -1623,6 +1630,9 @@
 | lightning dance | [`skills/active/lightning-dance`](src/fx/skills/active/lightning-dance.js) | — |
 | lightning fury | [`skills/active/lightning-fury`](src/fx/skills/active/lightning-fury.js) | — |
 | living skin | [`skills/active/living-skin`](src/fx/skills/active/living-skin.js) | — |
+| medal of holy song | [`skills/active/medal-of-holy-song`](src/fx/skills/active/medal-of-holy-song.js) | — |
+| medal of might | [`skills/active/medal-of-might`](src/fx/skills/active/medal-of-might.js) | — |
+| medal of spirit | [`skills/active/medal-of-spirit`](src/fx/skills/active/medal-of-spirit.js) | — |
 | melancholy | [`skills/active/melancholy`](src/fx/skills/active/melancholy.js) | — |
 | meteor strike | [`skills/active/meteor-strike`](src/fx/skills/active/meteor-strike.js) | — |
 | mind crushing movement | [`skills/active/mind-crushing-movement`](src/fx/skills/active/mind-crushing-movement.js) | — |

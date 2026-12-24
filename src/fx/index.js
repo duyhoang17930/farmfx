@@ -1286,6 +1286,7 @@ import * as combat_damage_number from "./combat/damage-number.js";
 import * as combat_dash_strike from "./combat/dash-strike.js";
 import * as combat_dazzling_flash from "./combat/dazzling-flash.js";
 import * as combat_deep_freeze from "./combat/deep-freeze.js";
+import * as combat_devout_faith from "./combat/devout-faith.js";
 import * as combat_dragon_twister from "./combat/dragon-twister.js";
 import * as combat_drifting_shadow from "./combat/drifting-shadow.js";
 import * as combat_earth_dragon_spikes from "./combat/earth-dragon-spikes.js";
@@ -1334,6 +1335,7 @@ import * as combat_holy_sanctuary from "./combat/holy-sanctuary.js";
 import * as combat_holy_shield from "./combat/holy-shield.js";
 import * as combat_holy_swords from "./combat/holy-swords.js";
 import * as combat_hunting_vine from "./combat/hunting-vine.js";
+import * as combat_hymn_of_renewal from "./combat/hymn-of-renewal.js";
 import * as combat_ice_arrow_impact from "./combat/ice-arrow-impact.js";
 import * as combat_ice_ball from "./combat/ice-ball.js";
 import * as combat_ice_chains from "./combat/ice-chains.js";
@@ -1355,6 +1357,9 @@ import * as combat_magic_circle from "./combat/magic-circle.js";
 import * as combat_magic_explosion from "./combat/magic-explosion.js";
 import * as combat_magic_missile from "./combat/magic-missile.js";
 import * as combat_magic_shield from "./combat/magic-shield.js";
+import * as combat_medal_of_holy_song from "./combat/medal-of-holy-song.js";
+import * as combat_medal_of_might from "./combat/medal-of-might.js";
+import * as combat_medal_of_spirit from "./combat/medal-of-spirit.js";
 import * as combat_melancholy from "./combat/melancholy.js";
 import * as combat_melee_hit from "./combat/melee-hit.js";
 import * as combat_meteor_strike from "./combat/meteor-strike.js";
@@ -1446,6 +1451,7 @@ import * as skills_active_chasing_lightning from "./skills/active/chasing-lightn
 import * as skills_active_dash_strike from "./skills/active/dash-strike.js";
 import * as skills_active_dazzling_flash from "./skills/active/dazzling-flash.js";
 import * as skills_active_deep_freeze from "./skills/active/deep-freeze.js";
+import * as skills_active_devout_faith from "./skills/active/devout-faith.js";
 import * as skills_active_dragon_twister from "./skills/active/dragon-twister.js";
 import * as skills_active_drifting_shadow from "./skills/active/drifting-shadow.js";
 import * as skills_active_earth_dragon_spikes from "./skills/active/earth-dragon-spikes.js";
@@ -1483,6 +1489,7 @@ import * as skills_active_holy_sanctuary from "./skills/active/holy-sanctuary.js
 import * as skills_active_holy_shield from "./skills/active/holy-shield.js";
 import * as skills_active_holy_swords from "./skills/active/holy-swords.js";
 import * as skills_active_hunting_vine from "./skills/active/hunting-vine.js";
+import * as skills_active_hymn_of_renewal from "./skills/active/hymn-of-renewal.js";
 import * as skills_active_ice_chains from "./skills/active/ice-chains.js";
 import * as skills_active_ice_coffin from "./skills/active/ice-coffin.js";
 import * as skills_active_ice_shell from "./skills/active/ice-shell.js";
@@ -1492,6 +1499,9 @@ import * as skills_active_light_arrow from "./skills/active/light-arrow.js";
 import * as skills_active_lightning_dance from "./skills/active/lightning-dance.js";
 import * as skills_active_lightning_fury from "./skills/active/lightning-fury.js";
 import * as skills_active_living_skin from "./skills/active/living-skin.js";
+import * as skills_active_medal_of_holy_song from "./skills/active/medal-of-holy-song.js";
+import * as skills_active_medal_of_might from "./skills/active/medal-of-might.js";
+import * as skills_active_medal_of_spirit from "./skills/active/medal-of-spirit.js";
 import * as skills_active_melancholy from "./skills/active/melancholy.js";
 import * as skills_active_meteor_strike from "./skills/active/meteor-strike.js";
 import * as skills_active_mind_crushing_movement from "./skills/active/mind-crushing-movement.js";
@@ -2995,6 +3005,7 @@ export const effects = {
   "combat/dash-strike": combat_dash_strike,
   "combat/dazzling-flash": combat_dazzling_flash,
   "combat/deep-freeze": combat_deep_freeze,
+  "combat/devout-faith": combat_devout_faith,
   "combat/dragon-twister": combat_dragon_twister,
   "combat/drifting-shadow": combat_drifting_shadow,
   "combat/earth-dragon-spikes": combat_earth_dragon_spikes,
@@ -3043,6 +3054,7 @@ export const effects = {
   "combat/holy-shield": combat_holy_shield,
   "combat/holy-swords": combat_holy_swords,
   "combat/hunting-vine": combat_hunting_vine,
+  "combat/hymn-of-renewal": combat_hymn_of_renewal,
   "combat/ice-arrow-impact": combat_ice_arrow_impact,
   "combat/ice-ball": combat_ice_ball,
   "combat/ice-chains": combat_ice_chains,
@@ -3064,6 +3076,9 @@ export const effects = {
   "combat/magic-explosion": combat_magic_explosion,
   "combat/magic-missile": combat_magic_missile,
   "combat/magic-shield": combat_magic_shield,
+  "combat/medal-of-holy-song": combat_medal_of_holy_song,
+  "combat/medal-of-might": combat_medal_of_might,
+  "combat/medal-of-spirit": combat_medal_of_spirit,
   "combat/melancholy": combat_melancholy,
   "combat/melee-hit": combat_melee_hit,
   "combat/meteor-strike": combat_meteor_strike,
@@ -3155,6 +3170,7 @@ export const effects = {
   "skills/active/dash-strike": skills_active_dash_strike,
   "skills/active/dazzling-flash": skills_active_dazzling_flash,
   "skills/active/deep-freeze": skills_active_deep_freeze,
+  "skills/active/devout-faith": skills_active_devout_faith,
   "skills/active/dragon-twister": skills_active_dragon_twister,
   "skills/active/drifting-shadow": skills_active_drifting_shadow,
   "skills/active/earth-dragon-spikes": skills_active_earth_dragon_spikes,
@@ -3192,6 +3208,7 @@ export const effects = {
   "skills/active/holy-shield": skills_active_holy_shield,
   "skills/active/holy-swords": skills_active_holy_swords,
   "skills/active/hunting-vine": skills_active_hunting_vine,
+  "skills/active/hymn-of-renewal": skills_active_hymn_of_renewal,
   "skills/active/ice-chains": skills_active_ice_chains,
   "skills/active/ice-coffin": skills_active_ice_coffin,
   "skills/active/ice-shell": skills_active_ice_shell,
@@ -3201,6 +3218,9 @@ export const effects = {
   "skills/active/lightning-dance": skills_active_lightning_dance,
   "skills/active/lightning-fury": skills_active_lightning_fury,
   "skills/active/living-skin": skills_active_living_skin,
+  "skills/active/medal-of-holy-song": skills_active_medal_of_holy_song,
+  "skills/active/medal-of-might": skills_active_medal_of_might,
+  "skills/active/medal-of-spirit": skills_active_medal_of_spirit,
   "skills/active/melancholy": skills_active_melancholy,
   "skills/active/meteor-strike": skills_active_meteor_strike,
   "skills/active/mind-crushing-movement": skills_active_mind_crushing_movement,

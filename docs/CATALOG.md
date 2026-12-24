@@ -1,6 +1,6 @@
 # Catalog
 
-1705 effects in 30 categories. Every one is a file in
+1715 effects in 30 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## characters
@@ -1463,6 +1463,7 @@ animated combat hits, spells, projectiles and status effects.
 | dash strike | `combat/dash-strike` | one-shot 0.9s | 184×80 | A streak to the right, a held breath, then the cut opens along the whole path. |
 | dazzling flash | `combat/dazzling-flash` | one-shot 1.1s | 208×160 | Light is drawn into one point, winks out for a heartbeat, then flares in a great many-pointed star. Tier 1 light, Radiance. |
 | deep freeze | `combat/deep-freeze` | one-shot 2s | 104×104 | Frost creeps in under the target and shuts it in a block of clear ice, which holds, cracks and shatters. Tier 1 ice, Creeping Ice. |
+| devout faith | `combat/devout-faith` | one-shot 2.6s | 128×152 | Candles light in a ring, two hands of light fold in prayer overhead, and grace comes down between them. Tier 2 blessing, Prayer. |
 | dragon twister | `combat/dragon-twister` | one-shot 2s | 152×176 | Wind spins up into a column and a dragon of air climbs round it, dragging the target up with it. Tier 2 wind, Wind Coil. |
 | drifting shadow | `combat/drifting-shadow` | loop 1.6s | 128×80 | After-images sway out to both sides and slip back, so nobody can tell which one is real. Tier 1 wind, Wind Track. |
 | earth dragon spikes | `combat/earth-dragon-spikes` | one-shot 2.1s | 296×152 | Something huge moves under the ground: its spine breaks the surface to the right, taller and taller, and ends in a dragon's jaws. Tier 3 earth, Eye of the Rock Demon. |
@@ -1511,6 +1512,7 @@ animated combat hits, spells, projectiles and status effects.
 | holy shield | `combat/holy-shield` | loop 2s | 104×104 | A tall shield of light with a golden cross hangs in front of the caster. Faces right. Tier 2 light, Light's Blessing. |
 | holy swords | `combat/holy-swords` | one-shot 2s | 136×168 | Five swords of light drop round the target, stand in the ground and dissolve. |
 | hunting vine | `combat/hunting-vine` | one-shot 1.7s | 224×104 | A thorned vine lunges out of the ground like a snake, weaves to the right after its prey and bites. Tier 1 plant, Demon Vine. |
+| hymn of renewal | `combat/hymn-of-renewal` | loop 2.4s | 144×120 | A hymn written on the air turns about the singer; every bar that passes gives back what was spent. Tier 3 blessing, Hymn. |
 | ice arrow impact | `combat/ice-arrow-impact` | one-shot 1.2s | 112×96 | An ice arrow strikes: a star of frost, crystals round the point and flying chips. |
 | ice ball | `combat/ice-ball` | loop 3s | 100×108 | A sphere of water floats and wobbles: a current circles inside it, the floor shows upside down through it, it shines, light gathers on the floor under it, and drips fall and plink. |
 | ice chains | `combat/ice-chains` | one-shot 2s | 152×112 | Four chains of ice leap out of rune points on the ground, wrap the target and pull tight. Tier 2 ice, Ice Lock. |
@@ -1532,6 +1534,9 @@ animated combat hits, spells, projectiles and status effects.
 | magic explosion | `combat/magic-explosion` | one-shot 1.8s | 208×150 | Energy rushes into a point and blows out in a white flash and rings, flinging glowing runes that flare and pop into sparks one after another. |
 | magic missile | `combat/magic-missile` | one-shot 1.9s | 208×112 | Motes gather into an arcane orb at a hand `height` px above the floor (the origin); it weaves to its target trailing a twisting ribbon and bursts into a star of light. |
 | magic shield | `combat/magic-shield` | loop 2.4s | 184×104 | A glassy dome of hex plates over the hero: plates glint, tracers from the right slam into it, a ripple and cracks of light race across, sparks glance off. |
+| medal of holy song | `combat/medal-of-holy-song` | one-shot 2.1s | 96×144 | A golden medal bearing a bell rings three times, and the last note stays in the body. Tier 1 blessing, Medals. |
+| medal of might | `combat/medal-of-might` | one-shot 2.1s | 96×144 | A crimson medal with a raised blade spins down, blazes, and sinks into the arm that will strike. Tier 1 blessing, Medals. |
+| medal of spirit | `combat/medal-of-spirit` | one-shot 2.1s | 96×144 | A blue medal set with a living gem; its light runs in threads into the mind. Tier 1 blessing, Medals. |
 | melancholy | `combat/melancholy` | loop 2.4s | 88×112 | A small grey cloud hangs over the target's head and rains on nobody else. Tier 1 psychic, Spirit Ripple. |
 | melee hit | `combat/melee-hit` | one-shot 0.9s | 128×88 | A heavy, soft thud: a white-hot lumpy blob cools to cream in a warm pool of light, inked wedges jab out and snap back, a squashed ring of dust puffs swells and drifts, clods drop. |
 | meteor strike | `combat/meteor-strike` | one-shot 1.7s | 168×192 | A burning boulder falls out of the sky, bursts on the ground and leaves glowing cracks. |
@@ -1630,6 +1635,7 @@ skill icons grouped by progression branch.
 | dash strike | `skills/active/dash-strike` | loop 1s | 32×32 | The badge of a cast skill. A streak to the right, a held breath, then the cut opens along the whole path. |
 | dazzling flash | `skills/active/dazzling-flash` | loop 1s | 32×32 | The badge of a cast skill. Light is drawn into one point, winks out for a heartbeat, then flares in a great many-pointed star. |
 | deep freeze | `skills/active/deep-freeze` | loop 1s | 32×32 | The badge of a cast skill. Frost creeps in under the target and shuts it in a block of clear ice, which holds, cracks and shatters. |
+| devout faith | `skills/active/devout-faith` | loop 1s | 32×32 | The badge of a cast skill. Candles light in a ring, two hands of light fold in prayer overhead, and grace comes down between them. |
 | dragon twister | `skills/active/dragon-twister` | loop 1s | 32×32 | The badge of a cast skill. Wind spins up into a column and a dragon of air climbs round it, dragging the target up with it. |
 | drifting shadow | `skills/active/drifting-shadow` | loop 1s | 32×32 | The badge of a cast skill. After-images sway out to both sides and slip back, so nobody can tell which one is real. |
 | earth dragon spikes | `skills/active/earth-dragon-spikes` | loop 1s | 32×32 | The badge of a cast skill. Something huge moves under the ground: its spine breaks the surface to the right, taller and taller, and ends in a dragon's jaws. |
@@ -1667,6 +1673,7 @@ skill icons grouped by progression branch.
 | holy shield | `skills/active/holy-shield` | loop 1s | 32×32 | The badge of a cast skill. A tall shield of light with a golden cross hangs in front of the caster. Faces right. |
 | holy swords | `skills/active/holy-swords` | loop 1s | 32×32 | The badge of a cast skill. Five swords of light drop round the target, stand in the ground and dissolve. |
 | hunting vine | `skills/active/hunting-vine` | loop 1s | 32×32 | The badge of a cast skill. A thorned vine lunges out of the ground like a snake, weaves to the right after its prey and bites. |
+| hymn of renewal | `skills/active/hymn-of-renewal` | loop 1s | 32×32 | The badge of a cast skill. A hymn written on the air turns about the singer; every bar that passes gives back what was spent. |
 | ice chains | `skills/active/ice-chains` | loop 1s | 32×32 | The badge of a cast skill. Four chains of ice leap out of rune points on the ground, wrap the target and pull tight. |
 | ice coffin | `skills/active/ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A coffin rises behind the target, its lid slides shut over it, and chains lock it in the cold. |
 | ice shell | `skills/active/ice-shell` | loop 1s | 32×32 | The badge of a cast skill. Plates of ice fly in and close over the target one by one, a coat it cannot move in. |
@@ -1676,6 +1683,9 @@ skill icons grouped by progression branch.
 | lightning dance | `skills/active/lightning-dance` | loop 1s | 32×32 | The badge of a cast skill. Streams of lightning dance across the field, each strike chasing the last from edge to edge. |
 | lightning fury | `skills/active/lightning-fury` | loop 1s | 32×32 | The badge of a cast skill. Power gathers in the palm, then one furious straight discharge tears across to the right. |
 | living skin | `skills/active/living-skin` | loop 1s | 32×32 | The badge of a cast skill. Life runs up through the body in bright cells that join edge to edge until the skin is whole. |
+| medal of holy song | `skills/active/medal-of-holy-song` | loop 1s | 32×32 | The badge of a cast skill. A golden medal bearing a bell rings three times, and the last note stays in the body. |
+| medal of might | `skills/active/medal-of-might` | loop 1s | 32×32 | The badge of a cast skill. A crimson medal with a raised blade spins down, blazes, and sinks into the arm that will strike. |
+| medal of spirit | `skills/active/medal-of-spirit` | loop 1s | 32×32 | The badge of a cast skill. A blue medal set with a living gem; its light runs in threads into the mind. |
 | melancholy | `skills/active/melancholy` | loop 1s | 32×32 | The badge of a cast skill. A small grey cloud hangs over the target's head and rains on nobody else. |
 | meteor strike | `skills/active/meteor-strike` | loop 1s | 32×32 | The badge of a cast skill. A burning boulder falls out of the sky, bursts on the ground and leaves glowing cracks. |
 | mind crushing movement | `skills/active/mind-crushing-movement` | loop 1s | 32×32 | The badge of a cast skill. A score unrolls round the target, its notes hammer down in time, and the last chord bursts the mind. |

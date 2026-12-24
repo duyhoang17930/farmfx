@@ -56,6 +56,9 @@ export const SCHOOLS = [
   ["healing", "heal", GRACE, [
     ["Self Mending", [["Living Skin", "Bất Dược Nhi Dũ - Sinh Cơ Hoạt Phu"], ["Swift Mending", "Bất Dược Nhi Dũ - Gia Tốc Dũ Hợp"], ["Healing Light", "Bất Dược Nhi Dũ - Trị Liệu Chi Quang"]]],
     ["Healing Spirits", [["Healing Spirit", "Trị Liệu Tinh Linh"]]], ["Star Seat", [["Aquarius Star Seat", "Bảo Bình Tinh Mang Tọa"]]]]],
+  ["blessing", "bless", GRACE, [
+    ["Medals", [["Medal of Might", "Chúc Phúc - Cường Hóa Huy Chương"], ["Medal of Holy Song", "Chúc Phúc - Thánh Âm Huy Chương"], ["Medal of Spirit", "Chúc Phúc - Linh Lực Huy Chương"]]],
+    ["Prayer", [["Devout Faith", "Chúc Phúc - Thành Kính Tín Niệm"]]], ["Hymn", [["Hymn of Renewal", "Chúc Phúc - Khúc Phục Nguyên"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */

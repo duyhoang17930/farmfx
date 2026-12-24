@@ -51,4 +51,9 @@ export const SPELL_GLYPHS_2 = {
   "healing-light"(p, C) { p.poly([[-3, -10], [3, -10], [8, 8], [-8, 8]], C[1]); p.poly([[-1.4, -10], [1.4, -10], [4, 8], [-4, 8]], C[3]); ringOn(p, 7, 9, C); plus(p, 0, 0, 1.9, C); },
   "healing-spirit"(p, C) { for (const s of [-1, 1]) { petal(p, 0, -1, -PI / 2 + s * 1, 10, 3, C, 4); petal(p, 0, 1, PI / 2 - s * 1.1, 7, 2.4, C, 3); } shape(p, [[-1.4, 0], [1.4, 0], [3, 7], [-3, 7]], LEAF[3], LEAF[0]); ball(p, 0, -2, 3.2, 3, CREAM, { bias: 0.3 }); p.px(-1, -2, INK); p.px(1, -2, INK); },
   "aquarius-star-seat"(p, C) { for (const [a, b, c, d] of [[-9, -6, -3, -9], [-3, -9, 4, -6], [4, -6, 9, -9]]) p.line(a, b, c, d, C[2]); for (const [x, y] of [[-9, -6], [-3, -9], [4, -6], [9, -9]]) glint(p, x, y, 1, C[4]); shape(p, soft([[-7, -3], [2, -5], [5, -1], [0, 6], [-7, 4]], 1), (X) => (X < -4 ? GOLD[4] : GOLD[3]), GOLD[0]); p.poly([[4, -3], [8, 0], [9, 9], [5, 9], [4, 2]], C[3]); p.line(6, 0, 7, 8, C[4]); },
+  "medal-of-might"(p, C) { medal(p, 0, -3, 0.62, C, (x, y) => p.beam(x, y - 4, x, y + 4, 2, WHITE)); },
+  "medal-of-holy-song"(p, C) { medal(p, 0, -3, 0.62, C, (x, y) => note(p, x - 1, y + 2.4, 0.7, [C[0], C[0], C[0], C[0], C[0]])); },
+  "medal-of-spirit"(p, C) { medal(p, 0, -3, 0.62, C, (x, y) => gem(p, x, y, 4, C)); },
+  "devout-faith"(p, C) { for (let i = 0; i < 7; i++) { const a = PI + (i + 0.5) * PI / 7; p.line(cos(a) * 7, -2 + sin(a) * 6, cos(a) * 10, -2 + sin(a) * 9, C[4]); } for (const s of [1, -1]) shape(p, soft([[0, 8], [s * 5, 7], [s * 4.6, 0], [s * 1.6, -8], [0, -8]], 1), s < 0 ? C[4] : C[3], C[0]); },
+  "hymn-of-renewal"(p, C) { for (let i = 0; i < 4; i++) p.polyline([[-10, 2 + i * 2.6], [-3, -1 + i * 2.6], [3, 2 + i * 2.6], [10, -1 + i * 2.6]], C[2]); note(p, -5, 4, 1, C, 1); plus(p, 6, -5, 1.2, LEAF); },
 };
