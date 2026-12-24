@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1779 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1795 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (208)
+## Combat (216)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1506,6 +1506,7 @@
 | netherworld gate | [`combat/netherworld-gate`](src/fx/combat/netherworld-gate.js) | — |
 | nightfall | [`combat/nightfall`](src/fx/combat/nightfall.js) | — |
 | nine palace fire | [`combat/nine-palace-fire`](src/fx/combat/nine-palace-fire.js) | — |
+| parasite venom | [`combat/parasite-venom`](src/fx/combat/parasite-venom.js) | — |
 | parry | [`combat/parry`](src/fx/combat/parry.js) | — |
 | petrify | [`combat/petrify`](src/fx/combat/petrify.js) | — |
 | phantom lurkers | [`combat/phantom-lurkers`](src/fx/combat/phantom-lurkers.js) | — |
@@ -1545,6 +1546,7 @@
 | spear thrust | [`combat/spear-thrust`](src/fx/combat/spear-thrust.js) | — |
 | speed aura | [`combat/speed-aura`](src/fx/combat/speed-aura.js) | — |
 | spirit convergence | [`combat/spirit-convergence`](src/fx/combat/spirit-convergence.js) | — |
+| spreading infection | [`combat/spreading-infection`](src/fx/combat/spreading-infection.js) | — |
 | stone shield | [`combat/stone-shield`](src/fx/combat/stone-shield.js) | — |
 | strength aura | [`combat/strength-aura`](src/fx/combat/strength-aura.js) | — |
 | stun stars | [`combat/stun-stars`](src/fx/combat/stun-stars.js) | — |
@@ -1565,11 +1567,17 @@
 | tidal wave | [`combat/tidal-wave`](src/fx/combat/tidal-wave.js) | — |
 | time stop | [`combat/time-stop`](src/fx/combat/time-stop.js) | — |
 | tornado | [`combat/tornado`](src/fx/combat/tornado.js) | — |
+| toxic breath | [`combat/toxic-breath`](src/fx/combat/toxic-breath.js) | — |
+| toxin detonation | [`combat/toxin-detonation`](src/fx/combat/toxin-detonation.js) | — |
 | twin shadow nails | [`combat/twin-shadow-nails`](src/fx/combat/twin-shadow-nails.js) | — |
 | umbral field | [`combat/umbral-field`](src/fx/combat/umbral-field.js) | — |
 | undead assassin | [`combat/undead-assassin`](src/fx/combat/undead-assassin.js) | — |
 | undead realm | [`combat/undead-realm`](src/fx/combat/undead-realm.js) | — |
 | underworld curse | [`combat/underworld-curse`](src/fx/combat/underworld-curse.js) | — |
+| venom bomb | [`combat/venom-bomb`](src/fx/combat/venom-bomb.js) | — |
+| venom fang | [`combat/venom-fang`](src/fx/combat/venom-fang.js) | — |
+| venom refining | [`combat/venom-refining`](src/fx/combat/venom-refining.js) | — |
+| venom transformation | [`combat/venom-transformation`](src/fx/combat/venom-transformation.js) | — |
 | vine growth | [`combat/vine-growth`](src/fx/combat/vine-growth.js) | — |
 | vine snare | [`combat/vine-snare`](src/fx/combat/vine-snare.js) | — |
 | wall of light | [`combat/wall-of-light`](src/fx/combat/wall-of-light.js) | — |
@@ -1590,7 +1598,7 @@
 | wounding curse | [`combat/wounding-curse`](src/fx/combat/wounding-curse.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (205)
+## Skills (213)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1684,6 +1692,7 @@
 | netherworld gate | [`skills/active/netherworld-gate`](src/fx/skills/active/netherworld-gate.js) | — |
 | nightfall | [`skills/active/nightfall`](src/fx/skills/active/nightfall.js) | — |
 | nine palace fire | [`skills/active/nine-palace-fire`](src/fx/skills/active/nine-palace-fire.js) | — |
+| parasite venom | [`skills/active/parasite-venom`](src/fx/skills/active/parasite-venom.js) | — |
 | petrify | [`skills/active/petrify`](src/fx/skills/active/petrify.js) | — |
 | phantom lurkers | [`skills/active/phantom-lurkers`](src/fx/skills/active/phantom-lurkers.js) | — |
 | phoenix strike | [`skills/active/phoenix-strike`](src/fx/skills/active/phoenix-strike.js) | — |
@@ -1712,6 +1721,7 @@
 | soul puppeteer | [`skills/active/soul-puppeteer`](src/fx/skills/active/soul-puppeteer.js) | — |
 | soul spider | [`skills/active/soul-spider`](src/fx/skills/active/soul-spider.js) | — |
 | spirit convergence | [`skills/active/spirit-convergence`](src/fx/skills/active/spirit-convergence.js) | — |
+| spreading infection | [`skills/active/spreading-infection`](src/fx/skills/active/spreading-infection.js) | — |
 | stone shield | [`skills/active/stone-shield`](src/fx/skills/active/stone-shield.js) | — |
 | swift mending | [`skills/active/swift-mending`](src/fx/skills/active/swift-mending.js) | — |
 | swift wind | [`skills/active/swift-wind`](src/fx/skills/active/swift-wind.js) | — |
@@ -1727,11 +1737,17 @@
 | tidal wave | [`skills/active/tidal-wave`](src/fx/skills/active/tidal-wave.js) | — |
 | time stop | [`skills/active/time-stop`](src/fx/skills/active/time-stop.js) | — |
 | tornado | [`skills/active/tornado`](src/fx/skills/active/tornado.js) | — |
+| toxic breath | [`skills/active/toxic-breath`](src/fx/skills/active/toxic-breath.js) | — |
+| toxin detonation | [`skills/active/toxin-detonation`](src/fx/skills/active/toxin-detonation.js) | — |
 | twin shadow nails | [`skills/active/twin-shadow-nails`](src/fx/skills/active/twin-shadow-nails.js) | — |
 | umbral field | [`skills/active/umbral-field`](src/fx/skills/active/umbral-field.js) | — |
 | undead assassin | [`skills/active/undead-assassin`](src/fx/skills/active/undead-assassin.js) | — |
 | undead realm | [`skills/active/undead-realm`](src/fx/skills/active/undead-realm.js) | — |
 | underworld curse | [`skills/active/underworld-curse`](src/fx/skills/active/underworld-curse.js) | — |
+| venom bomb | [`skills/active/venom-bomb`](src/fx/skills/active/venom-bomb.js) | — |
+| venom fang | [`skills/active/venom-fang`](src/fx/skills/active/venom-fang.js) | — |
+| venom refining | [`skills/active/venom-refining`](src/fx/skills/active/venom-refining.js) | — |
+| venom transformation | [`skills/active/venom-transformation`](src/fx/skills/active/venom-transformation.js) | — |
 | vine growth | [`skills/active/vine-growth`](src/fx/skills/active/vine-growth.js) | — |
 | vine snare | [`skills/active/vine-snare`](src/fx/skills/active/vine-snare.js) | — |
 | wall of light | [`skills/active/wall-of-light`](src/fx/skills/active/wall-of-light.js) | — |

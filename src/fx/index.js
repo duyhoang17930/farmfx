@@ -1380,6 +1380,7 @@ import * as combat_myriad_grudges from "./combat/myriad-grudges.js";
 import * as combat_netherworld_gate from "./combat/netherworld-gate.js";
 import * as combat_nightfall from "./combat/nightfall.js";
 import * as combat_nine_palace_fire from "./combat/nine-palace-fire.js";
+import * as combat_parasite_venom from "./combat/parasite-venom.js";
 import * as combat_parry from "./combat/parry.js";
 import * as combat_petrify from "./combat/petrify.js";
 import * as combat_phantom_lurkers from "./combat/phantom-lurkers.js";
@@ -1419,6 +1420,7 @@ import * as combat_soul_spider from "./combat/soul-spider.js";
 import * as combat_spear_thrust from "./combat/spear-thrust.js";
 import * as combat_speed_aura from "./combat/speed-aura.js";
 import * as combat_spirit_convergence from "./combat/spirit-convergence.js";
+import * as combat_spreading_infection from "./combat/spreading-infection.js";
 import * as combat_stone_shield from "./combat/stone-shield.js";
 import * as combat_strength_aura from "./combat/strength-aura.js";
 import * as combat_stun_stars from "./combat/stun-stars.js";
@@ -1439,11 +1441,17 @@ import * as combat_thunder_storm from "./combat/thunder-storm.js";
 import * as combat_tidal_wave from "./combat/tidal-wave.js";
 import * as combat_time_stop from "./combat/time-stop.js";
 import * as combat_tornado from "./combat/tornado.js";
+import * as combat_toxic_breath from "./combat/toxic-breath.js";
+import * as combat_toxin_detonation from "./combat/toxin-detonation.js";
 import * as combat_twin_shadow_nails from "./combat/twin-shadow-nails.js";
 import * as combat_umbral_field from "./combat/umbral-field.js";
 import * as combat_undead_assassin from "./combat/undead-assassin.js";
 import * as combat_undead_realm from "./combat/undead-realm.js";
 import * as combat_underworld_curse from "./combat/underworld-curse.js";
+import * as combat_venom_bomb from "./combat/venom-bomb.js";
+import * as combat_venom_fang from "./combat/venom-fang.js";
+import * as combat_venom_refining from "./combat/venom-refining.js";
+import * as combat_venom_transformation from "./combat/venom-transformation.js";
 import * as combat_vine_growth from "./combat/vine-growth.js";
 import * as combat_vine_snare from "./combat/vine-snare.js";
 import * as combat_wall_of_light from "./combat/wall-of-light.js";
@@ -1553,6 +1561,7 @@ import * as skills_active_myriad_grudges from "./skills/active/myriad-grudges.js
 import * as skills_active_netherworld_gate from "./skills/active/netherworld-gate.js";
 import * as skills_active_nightfall from "./skills/active/nightfall.js";
 import * as skills_active_nine_palace_fire from "./skills/active/nine-palace-fire.js";
+import * as skills_active_parasite_venom from "./skills/active/parasite-venom.js";
 import * as skills_active_petrify from "./skills/active/petrify.js";
 import * as skills_active_phantom_lurkers from "./skills/active/phantom-lurkers.js";
 import * as skills_active_phoenix_strike from "./skills/active/phoenix-strike.js";
@@ -1581,6 +1590,7 @@ import * as skills_active_soul_drain from "./skills/active/soul-drain.js";
 import * as skills_active_soul_puppeteer from "./skills/active/soul-puppeteer.js";
 import * as skills_active_soul_spider from "./skills/active/soul-spider.js";
 import * as skills_active_spirit_convergence from "./skills/active/spirit-convergence.js";
+import * as skills_active_spreading_infection from "./skills/active/spreading-infection.js";
 import * as skills_active_stone_shield from "./skills/active/stone-shield.js";
 import * as skills_active_swift_mending from "./skills/active/swift-mending.js";
 import * as skills_active_swift_wind from "./skills/active/swift-wind.js";
@@ -1596,11 +1606,17 @@ import * as skills_active_thunder_storm from "./skills/active/thunder-storm.js";
 import * as skills_active_tidal_wave from "./skills/active/tidal-wave.js";
 import * as skills_active_time_stop from "./skills/active/time-stop.js";
 import * as skills_active_tornado from "./skills/active/tornado.js";
+import * as skills_active_toxic_breath from "./skills/active/toxic-breath.js";
+import * as skills_active_toxin_detonation from "./skills/active/toxin-detonation.js";
 import * as skills_active_twin_shadow_nails from "./skills/active/twin-shadow-nails.js";
 import * as skills_active_umbral_field from "./skills/active/umbral-field.js";
 import * as skills_active_undead_assassin from "./skills/active/undead-assassin.js";
 import * as skills_active_undead_realm from "./skills/active/undead-realm.js";
 import * as skills_active_underworld_curse from "./skills/active/underworld-curse.js";
+import * as skills_active_venom_bomb from "./skills/active/venom-bomb.js";
+import * as skills_active_venom_fang from "./skills/active/venom-fang.js";
+import * as skills_active_venom_refining from "./skills/active/venom-refining.js";
+import * as skills_active_venom_transformation from "./skills/active/venom-transformation.js";
 import * as skills_active_vine_growth from "./skills/active/vine-growth.js";
 import * as skills_active_vine_snare from "./skills/active/vine-snare.js";
 import * as skills_active_wall_of_light from "./skills/active/wall-of-light.js";
@@ -3163,6 +3179,7 @@ export const effects = {
   "combat/netherworld-gate": combat_netherworld_gate,
   "combat/nightfall": combat_nightfall,
   "combat/nine-palace-fire": combat_nine_palace_fire,
+  "combat/parasite-venom": combat_parasite_venom,
   "combat/parry": combat_parry,
   "combat/petrify": combat_petrify,
   "combat/phantom-lurkers": combat_phantom_lurkers,
@@ -3202,6 +3219,7 @@ export const effects = {
   "combat/spear-thrust": combat_spear_thrust,
   "combat/speed-aura": combat_speed_aura,
   "combat/spirit-convergence": combat_spirit_convergence,
+  "combat/spreading-infection": combat_spreading_infection,
   "combat/stone-shield": combat_stone_shield,
   "combat/strength-aura": combat_strength_aura,
   "combat/stun-stars": combat_stun_stars,
@@ -3222,11 +3240,17 @@ export const effects = {
   "combat/tidal-wave": combat_tidal_wave,
   "combat/time-stop": combat_time_stop,
   "combat/tornado": combat_tornado,
+  "combat/toxic-breath": combat_toxic_breath,
+  "combat/toxin-detonation": combat_toxin_detonation,
   "combat/twin-shadow-nails": combat_twin_shadow_nails,
   "combat/umbral-field": combat_umbral_field,
   "combat/undead-assassin": combat_undead_assassin,
   "combat/undead-realm": combat_undead_realm,
   "combat/underworld-curse": combat_underworld_curse,
+  "combat/venom-bomb": combat_venom_bomb,
+  "combat/venom-fang": combat_venom_fang,
+  "combat/venom-refining": combat_venom_refining,
+  "combat/venom-transformation": combat_venom_transformation,
   "combat/vine-growth": combat_vine_growth,
   "combat/vine-snare": combat_vine_snare,
   "combat/wall-of-light": combat_wall_of_light,
@@ -3336,6 +3360,7 @@ export const effects = {
   "skills/active/netherworld-gate": skills_active_netherworld_gate,
   "skills/active/nightfall": skills_active_nightfall,
   "skills/active/nine-palace-fire": skills_active_nine_palace_fire,
+  "skills/active/parasite-venom": skills_active_parasite_venom,
   "skills/active/petrify": skills_active_petrify,
   "skills/active/phantom-lurkers": skills_active_phantom_lurkers,
   "skills/active/phoenix-strike": skills_active_phoenix_strike,
@@ -3364,6 +3389,7 @@ export const effects = {
   "skills/active/soul-puppeteer": skills_active_soul_puppeteer,
   "skills/active/soul-spider": skills_active_soul_spider,
   "skills/active/spirit-convergence": skills_active_spirit_convergence,
+  "skills/active/spreading-infection": skills_active_spreading_infection,
   "skills/active/stone-shield": skills_active_stone_shield,
   "skills/active/swift-mending": skills_active_swift_mending,
   "skills/active/swift-wind": skills_active_swift_wind,
@@ -3379,11 +3405,17 @@ export const effects = {
   "skills/active/tidal-wave": skills_active_tidal_wave,
   "skills/active/time-stop": skills_active_time_stop,
   "skills/active/tornado": skills_active_tornado,
+  "skills/active/toxic-breath": skills_active_toxic_breath,
+  "skills/active/toxin-detonation": skills_active_toxin_detonation,
   "skills/active/twin-shadow-nails": skills_active_twin_shadow_nails,
   "skills/active/umbral-field": skills_active_umbral_field,
   "skills/active/undead-assassin": skills_active_undead_assassin,
   "skills/active/undead-realm": skills_active_undead_realm,
   "skills/active/underworld-curse": skills_active_underworld_curse,
+  "skills/active/venom-bomb": skills_active_venom_bomb,
+  "skills/active/venom-fang": skills_active_venom_fang,
+  "skills/active/venom-refining": skills_active_venom_refining,
+  "skills/active/venom-transformation": skills_active_venom_transformation,
   "skills/active/vine-growth": skills_active_vine_growth,
   "skills/active/vine-snare": skills_active_vine_snare,
   "skills/active/wall-of-light": skills_active_wall_of_light,

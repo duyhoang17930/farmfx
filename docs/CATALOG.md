@@ -1,6 +1,6 @@
 # Catalog
 
-1779 effects in 30 categories. Every one is a file in
+1795 effects in 30 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## characters
@@ -1557,6 +1557,7 @@ animated combat hits, spells, projectiles and status effects.
 | netherworld gate | `combat/netherworld-gate` | one-shot 3s | 208×224 | A gate with a skull for a lintel grinds up out of the earth, its doors swing in, and the netherworld leans out. Tier 3 undead, Realm of the Dead. |
 | nightfall | `combat/nightfall` | one-shot 2.8s | 240×176 | Night comes down like a curtain from one point overhead until the whole field lies under a thin moon. Tier 3 shadow, Rule of Night. |
 | nine palace fire | `combat/nine-palace-fire` | one-shot 2s | 184×144 | Nine squares of the magic square light up in its order on the ground, then all erupt at once. Tier 2 fire, Fierce Fist. |
+| parasite venom | `combat/parasite-venom` | loop 2.4s | 96×104 | Something many-legged goes in at the shoulder, comes out at the hip, and is never seen whole. Tier 2 poison, Venom Pit. |
 | parry | `combat/parry` | one-shot 1s | 200×112 | Two blades clash: their edges flash in an X, a white four-point star rings out, a ring breaks into arcs and a fan of gold sparks sprays up and rains down. |
 | petrify | `combat/petrify` | one-shot 2.3s | 128×152 | The rock demon's eye opens overhead and stares; stone climbs the target from the feet until it is a statue. Tier 3 earth, Eye of the Rock Demon. |
 | phantom lurkers | `combat/phantom-lurkers` | loop 2.2s | 184×120 | Shapes wait in a low mist, step out with their eyes alight, and are gone when you look. Tier 4 psychic, Phantasm. |
@@ -1596,6 +1597,7 @@ animated combat hits, spells, projectiles and status effects.
 | spear thrust | `combat/spear-thrust` | one-shot 0.75s | 196×76 | A piercing stab: a bundle of streaks shoots out from the hand to a point, a long four-point star flares at the tip with a pierce ring, sparks and speed lines. |
 | speed aura | `combat/speed-aura` | loop 1s | 96×72 | Wind wraps a quick runner: streaks behind, bands round the body and kicked up dust. Faces right. |
 | spirit convergence | `combat/spirit-convergence` | one-shot 2.8s | 240×224 | Souls are drawn from every quarter into one skull of green fire, which swells until it cannot hold them. Tier 3 undead, Calamity of the Dead. |
+| spreading infection | `combat/spreading-infection` | one-shot 2.5s | 256×144 | It starts as one spot. Each spot throws out threads, each thread ends in a new spot, and soon there is no clean ground. Tier 2 poison, Venom Pit. |
 | stone shield | `combat/stone-shield` | loop 2s | 96×88 | A round shield of fitted stone hangs in front of the caster, its rune glowing, chips drifting about it. Faces right. Tier 2 earth, Rock Barrier. |
 | strength aura | `combat/strength-aura` | loop 1.2s | 80×80 | Seething: the body judders on every heartbeat, an anger mark throbs at the temple, eyes burn, steam jets off the head, stress lines flash out and the floor cracks hot underfoot. |
 | stun stars | `combat/stun-stars` | loop 2s | 60×64 | Seeing stars: three spinning stars and two little birds circle the head on a tilted ring, ducking behind it and sweeping round in front, trailing glitter. |
@@ -1616,11 +1618,17 @@ animated combat hits, spells, projectiles and status effects.
 | tidal wave | `combat/tidal-wave` | one-shot 1.7s | 224×104 | A wave rears up, curls over and rolls across to the right. |
 | time stop | `combat/time-stop` | one-shot 2.4s | 144×104 | A clock face opens on the ground, its hands race, slam to twelve and everything holds. |
 | tornado | `combat/tornado` | loop 1.2s | 112×124 | A whirlwind, wide at the top, that carries leaves and dust round with it. |
+| toxic breath | `combat/toxic-breath` | one-shot 2s | 216×128 | A long breath rolls out to the right, thicker as it goes; the front of it has a face. Tier 1 poison, Venom Marrow. |
+| toxin detonation | `combat/toxin-detonation` | one-shot 2.4s | 208×216 | Five drops of old venom light up over the target one by one, count down, and go off together as a skull of gas. Tier 3 poison, Venom Change. |
 | twin shadow nails | `combat/twin-shadow-nails` | one-shot 2s | 168×192 | Nails drop one after another round the target, each joined to the last by a thread of shadow, until the net is shut. Tier 2 shadow, Giant Shadow Nail. |
 | umbral field | `combat/umbral-field` | one-shot 2.6s | 208×168 | Black pillars stand up about a scaffold of shadow; each in turn lashes the one who is tried there. Tier 4 shadow, Corpse of Shadow. |
 | undead assassin | `combat/undead-assassin` | one-shot 1.7s | 232×96 | A hooded skeleton steps out of a crack in the air, crosses the ground in one breath and opens two crescents. Tier 1 undead, Undead. |
 | undead realm | `combat/undead-realm` | loop 3s | 224×160 | A graveyard of one's own: crooked stones, a low green moon, and its tenants walking the wall. Tier 1 undead, Undead. |
 | underworld curse | `combat/underworld-curse` | one-shot 2.8s | 208×216 | Paper charms rise in a ring and catch; the ground opens on the underworld, and its face comes up in green fire. Tier 4 curse, Grudge. |
+| venom bomb | `combat/venom-bomb` | one-shot 1.9s | 184×168 | A sac of venom swells, its veins light, it twitches twice, and goes. Tier 2 poison, Venom Pit. |
+| venom fang | `combat/venom-fang` | one-shot 1.6s | 120×152 | Two rows of fangs open round the target out of green mist and close; the venom keeps running from the holes. Tier 1 poison, Venom Marrow. |
+| venom refining | `combat/venom-refining` | loop 2.4s | 96×128 | Three poisons circle over a flask, drip into it, and come out as one drop worse than all of them. Tier 1 poison, Venom Marrow. |
+| venom transformation | `combat/venom-transformation` | one-shot 2.4s | 120×128 | Venom climbs the body from the feet, sets in a skin of scale and thorn, and the eyes open green. Tier 3 poison, Venom Change. |
 | vine growth | `combat/vine-growth` | one-shot 2s | 96×104 | A seed cracks the ground and a vine races upward, winding on nothing, leaf after leaf after flower. Tier 1 plant, Demon Vine. |
 | vine snare | `combat/vine-snare` | one-shot 2s | 104×96 | Thorned vines burst up round the target, coil shut and drag it down. |
 | wall of light | `combat/wall-of-light` | one-shot 2.4s | 184×144 | An unseen brush paints a mural on the air: a frame, a sun over hills and two cranes, and the picture hardens into a wall of light. Tier 2 light, Light's Blessing. |
@@ -1737,6 +1745,7 @@ skill icons grouped by progression branch.
 | netherworld gate | `skills/active/netherworld-gate` | loop 1s | 32×32 | The badge of a cast skill. A gate with a skull for a lintel grinds up out of the earth, its doors swing in, and the netherworld leans out. |
 | nightfall | `skills/active/nightfall` | loop 1s | 32×32 | The badge of a cast skill. Night comes down like a curtain from one point overhead until the whole field lies under a thin moon. |
 | nine palace fire | `skills/active/nine-palace-fire` | loop 1s | 32×32 | The badge of a cast skill. Nine squares of the magic square light up in its order on the ground, then all erupt at once. |
+| parasite venom | `skills/active/parasite-venom` | loop 1s | 32×32 | The badge of a cast skill. Something many-legged goes in at the shoulder, comes out at the hip, and is never seen whole. |
 | petrify | `skills/active/petrify` | loop 1s | 32×32 | The badge of a cast skill. The rock demon's eye opens overhead and stares; stone climbs the target from the feet until it is a statue. |
 | phantom lurkers | `skills/active/phantom-lurkers` | loop 1s | 32×32 | The badge of a cast skill. Shapes wait in a low mist, step out with their eyes alight, and are gone when you look. |
 | phoenix strike | `skills/active/phoenix-strike` | loop 1s | 32×32 | The badge of a cast skill. A firebird sweeps in from the left, trailing flame, and bursts on its target. |
@@ -1765,6 +1774,7 @@ skill icons grouped by progression branch.
 | soul puppeteer | `skills/active/soul-puppeteer` | loop 1s | 32×32 | The badge of a cast skill. A great hand opens overhead and lets down strings; they hook the target and it dances to the fingers. |
 | soul spider | `skills/active/soul-spider` | loop 1s | 32×32 | The badge of a cast skill. A pale spider lets itself down on one thread over a web, bites, and goes back up with a soul in its legs. |
 | spirit convergence | `skills/active/spirit-convergence` | loop 1s | 32×32 | The badge of a cast skill. Souls are drawn from every quarter into one skull of green fire, which swells until it cannot hold them. |
+| spreading infection | `skills/active/spreading-infection` | loop 1s | 32×32 | The badge of a cast skill. It starts as one spot. Each spot throws out threads, each thread ends in a new spot, and soon there is no clean ground. |
 | stone shield | `skills/active/stone-shield` | loop 1s | 32×32 | The badge of a cast skill. A round shield of fitted stone hangs in front of the caster, its rune glowing, chips drifting about it. Faces right. |
 | swift mending | `skills/active/swift-mending` | loop 1s | 32×32 | The badge of a cast skill. Threads of light stitch round and round the body at a run, a clock's hand racing behind them. |
 | swift wind | `skills/active/swift-wind` | loop 1s | 32×32 | The badge of a cast skill. A track of wind runs under a sprinter's feet, winged gusts at the ankles. Faces right. |
@@ -1780,11 +1790,17 @@ skill icons grouped by progression branch.
 | tidal wave | `skills/active/tidal-wave` | loop 1s | 32×32 | The badge of a cast skill. A wave rears up, curls over and rolls across to the right. |
 | time stop | `skills/active/time-stop` | loop 1s | 32×32 | The badge of a cast skill. A clock face opens on the ground, its hands race, slam to twelve and everything holds. |
 | tornado | `skills/active/tornado` | loop 1s | 32×32 | The badge of a cast skill. A whirlwind, wide at the top, that carries leaves and dust round with it. |
+| toxic breath | `skills/active/toxic-breath` | loop 1s | 32×32 | The badge of a cast skill. A long breath rolls out to the right, thicker as it goes; the front of it has a face. |
+| toxin detonation | `skills/active/toxin-detonation` | loop 1s | 32×32 | The badge of a cast skill. Five drops of old venom light up over the target one by one, count down, and go off together as a skull of gas. |
 | twin shadow nails | `skills/active/twin-shadow-nails` | loop 1s | 32×32 | The badge of a cast skill. Nails drop one after another round the target, each joined to the last by a thread of shadow, until the net is shut. |
 | umbral field | `skills/active/umbral-field` | loop 1s | 32×32 | The badge of a cast skill. Black pillars stand up about a scaffold of shadow; each in turn lashes the one who is tried there. |
 | undead assassin | `skills/active/undead-assassin` | loop 1s | 32×32 | The badge of a cast skill. A hooded skeleton steps out of a crack in the air, crosses the ground in one breath and opens two crescents. |
 | undead realm | `skills/active/undead-realm` | loop 1s | 32×32 | The badge of a cast skill. A graveyard of one's own: crooked stones, a low green moon, and its tenants walking the wall. |
 | underworld curse | `skills/active/underworld-curse` | loop 1s | 32×32 | The badge of a cast skill. Paper charms rise in a ring and catch; the ground opens on the underworld, and its face comes up in green fire. |
+| venom bomb | `skills/active/venom-bomb` | loop 1s | 32×32 | The badge of a cast skill. A sac of venom swells, its veins light, it twitches twice, and goes. |
+| venom fang | `skills/active/venom-fang` | loop 1s | 32×32 | The badge of a cast skill. Two rows of fangs open round the target out of green mist and close; the venom keeps running from the holes. |
+| venom refining | `skills/active/venom-refining` | loop 1s | 32×32 | The badge of a cast skill. Three poisons circle over a flask, drip into it, and come out as one drop worse than all of them. |
+| venom transformation | `skills/active/venom-transformation` | loop 1s | 32×32 | The badge of a cast skill. Venom climbs the body from the feet, sets in a skin of scale and thorn, and the eyes open green. |
 | vine growth | `skills/active/vine-growth` | loop 1s | 32×32 | The badge of a cast skill. A seed cracks the ground and a vine races upward, winding on nothing, leaf after leaf after flower. |
 | vine snare | `skills/active/vine-snare` | loop 1s | 32×32 | The badge of a cast skill. Thorned vines burst up round the target, coil shut and drag it down. |
 | wall of light | `skills/active/wall-of-light` | loop 1s | 32×32 | The badge of a cast skill. An unseen brush paints a mural on the air: a frame, a sun over hills and two cranes, and the picture hardens into a wall of light. |
