@@ -1,4 +1,4 @@
-// Shared parts of the 63 spells of the seven elements (see ../spells.js): thick lightning, layered fire, magic circles,
+// Shared parts of the spells (see ../spells.js): thick lightning, layered fire, magic circles,
 // translucent panes, chains, petals, wings. Same ground plane, light and scale as the skills in ../skill-art.js.
 import { ease, hex, noise2, ramp, rand, seg, TAU } from "../../../core/index.js";
 import { CREAM } from "../art.js";

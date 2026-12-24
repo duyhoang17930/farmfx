@@ -13,7 +13,12 @@ export const ELEMENTS = {
   earth: ["#3b2c2c", "#6a4d3d", "#98714f", "#c49c69", "#ead09a"], holy: ["#7a4a24", "#c98a35", "#f4c451", "#ffe994", "#ffffff"],
   dark: ["#1c1430", "#43276b", "#7a42ab", "#b974dc", "#f2c4ff"], arcane: ["#2c2266", "#5540b5", "#8a66ec", "#c3a0ff", "#ffffff"],
   blade: ["#33405e", "#5f7fa8", "#9cc4dc", "#d9f0f4", "#ffffff"], blood: ["#4a1730", "#96283f", "#dc4a4a", "#ff9670", "#fff0c8"],
-  poison: ["#2a1f3a", "#4c3566", "#6f5a7c", "#93a850", "#dcf47e"],
+  poison: ["#2a1f3a", "#4c3566", "#6f5a7c", "#93a850", "#dcf47e"], psychic: ["#3a2a68", "#7058b0", "#a88ae4", "#dcc4ff", "#ffffff"],
+  heal: ["#1f4a44", "#2f8a6c", "#5cc890", "#b4f4b0", "#fffff0"], bless: ["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"],
+  shadow: ["#120e20", "#2a2048", "#4c3a7c", "#8068b8", "#c8b8f0"], curse: ["#240f28", "#5a1c4c", "#a02c64", "#e0607c", "#ffc8b8"],
+  undead: ["#12302e", "#1f6458", "#3aa888", "#8ce8b8", "#f0fff0"], demon: ["#1a0c18", "#5c1424", "#b8242c", "#f86838", "#ffd890"],
+  summon: ["#1c2c58", "#34609c", "#4ca4c8", "#94e4dc", "#f8fff4"], space: ["#1a1a3c", "#3c4080", "#7480c8", "#b8c4f4", "#ffffff"],
+  sound: ["#4a2050", "#9c3c78", "#ec7c8c", "#ffc498", "#fffbe8"], chaos: ["#1c1628", "#4a3558", "#94487c", "#58b8a8", "#f0f4c8"],
 };
 const FIRE = ramp(ELEMENTS.fire), EARTH = ramp(ELEMENTS.earth), INK = hex("#1a1426");
 const K = 0.45, { cos, sin, PI, floor, min, max, abs, hypot } = Math;
