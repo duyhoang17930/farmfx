@@ -6,17 +6,17 @@ import { ball, gem, glint, shape, soft, tube, WHITE } from "./forge.js";
 import { leaf, nugget } from "./fx-bits.js";
 
 const { cos, sin, PI, abs } = Math, INK = hex("#1a1426");
-const ROCK = ramp(["#3b2c2c", "#6a4d3d", "#98714f", "#c49c69", "#ead09a"]);
-const crescent = (p, x, y, r, w, a0, a1, C) => p.arc(x, y, r, (u) => w * sin(PI * u) + 0.6, a0, a1, (u, v) => C[v > 0.6 ? 4 : v > 0.25 ? 3 : 2]);
-const bolt = (p, x, y, s, C) => shape(p, [[x + 2 * s, y - 8 * s], [x - 5 * s, y + 1 * s], [x - 0.6 * s, y + 1 * s], [x - 3 * s, y + 8 * s], [x + 5 * s, y - 1.6 * s], [x + 0.8 * s, y - 1.6 * s], [x + 4.4 * s, y - 8 * s]], (X, Y) => (X + Y * 0.3 < x - 0.4 ? C[4] : C[3]), C[0]);
-const spike = (p, x, y, h, w, l, C) => shape(p, [[x - w, y], [x + l - w * 0.4, y - h * 0.75], [x + l, y - h], [x + l + w * 0.5, y - h * 0.65], [x + w, y]], (X, Y) => (X - x - l * (y - Y) / h < 0 ? C[4] : X - x - l * (y - Y) / h < w * 0.5 ? C[3] : C[2]), C[0]);
-const sword = (p, x, y, s, C, H = GOLD) => { shape(p, [[x, y + 8 * s], [x - 1.9 * s, y + 5 * s], [x - 1.9 * s, y - 4 * s], [x + 1.9 * s, y - 4 * s], [x + 1.9 * s, y + 5 * s]], (X) => (X < x ? C[4] : C[2]), C[0]); tube(p, [[x - 3.6 * s, y - 4.6 * s], [x + 3.6 * s, y - 4.6 * s]], 1.1, H); tube(p, [[x, y - 5.5 * s], [x, y - 8 * s]], 0.9, H, { tone: 1 }); };
-const star = (p, x, y, r, r2, n, turn, C, ink = C[0]) => shape(p, Array.from({ length: n * 2 }, (_, i) => { const a = turn + i * PI / n, q = i % 2 ? r2 : r; return [x + cos(a) * q, y + sin(a) * q]; }), (X, Y) => (X + Y < x + y - 1 ? C[4] : X + Y < x + y + 3 ? C[3] : C[2]), ink);
-const swirl = (p, x, y, r, C, turn = 0) => { for (let i = 0; i < 40; i++) { const u = i / 40, a = turn + u * TAU * 1.35, q = 1 + r * u; p.rect(x + cos(a) * q, y + sin(a) * q, 2, u > 0.35 ? 2 : 1, C[u > 0.7 ? 2 : u > 0.3 ? 3 : 4]); } };
-const plus = (p, x, y, s, C) => shape(p, [[-1, -3], [1, -3], [1, -1], [3, -1], [3, 1], [1, 1], [1, 3], [-1, 3], [-1, 1], [-3, 1], [-3, -1], [-1, -1]].map(([a, b]) => [x + a * s, y + b * s]), (X, Y) => (X + Y < x + y - s ? C[4] : C[3]), C[0]);
-const heartShape = (p, x, y, s, C) => shape(p, soft([[0, 6], [-6, 0], [-6, -4], [-3, -6], [0, -3], [3, -6], [6, -4], [6, 0]].map(([a, b]) => [x + a * s, y + b * s]), 1), (X, Y) => (X + Y < x + y - 4 * s ? C[4] : X + Y < x + y + 2 * s ? C[3] : C[2]), C[0]);
-const drip = (p, x, y, s, C) => shape(p, soft([[x, y - 7 * s], [x + 4.4 * s, y + 0.5 * s], [x + 4 * s, y + 5 * s], [x, y + 7 * s], [x - 4 * s, y + 5 * s], [x - 4.4 * s, y + 0.5 * s]], 1), (X, Y) => (X < x - 1.4 * s && Y > y - 2 ? C[4] : X < x + 1.4 * s ? C[3] : C[2]), C[0]);
-const ringOn = (p, y, r, C) => p.ellipse(0, y, r, r * 0.42, (d) => (d > 0.72 ? C[3] : 0));
+export const ROCK = ramp(["#3b2c2c", "#6a4d3d", "#98714f", "#c49c69", "#ead09a"]);
+export const crescent = (p, x, y, r, w, a0, a1, C) => p.arc(x, y, r, (u) => w * sin(PI * u) + 0.6, a0, a1, (u, v) => C[v > 0.6 ? 4 : v > 0.25 ? 3 : 2]);
+export const bolt = (p, x, y, s, C) => shape(p, [[x + 2 * s, y - 8 * s], [x - 5 * s, y + 1 * s], [x - 0.6 * s, y + 1 * s], [x - 3 * s, y + 8 * s], [x + 5 * s, y - 1.6 * s], [x + 0.8 * s, y - 1.6 * s], [x + 4.4 * s, y - 8 * s]], (X, Y) => (X + Y * 0.3 < x - 0.4 ? C[4] : C[3]), C[0]);
+export const spike = (p, x, y, h, w, l, C) => shape(p, [[x - w, y], [x + l - w * 0.4, y - h * 0.75], [x + l, y - h], [x + l + w * 0.5, y - h * 0.65], [x + w, y]], (X, Y) => (X - x - l * (y - Y) / h < 0 ? C[4] : X - x - l * (y - Y) / h < w * 0.5 ? C[3] : C[2]), C[0]);
+export const sword = (p, x, y, s, C, H = GOLD) => { shape(p, [[x, y + 8 * s], [x - 1.9 * s, y + 5 * s], [x - 1.9 * s, y - 4 * s], [x + 1.9 * s, y - 4 * s], [x + 1.9 * s, y + 5 * s]], (X) => (X < x ? C[4] : C[2]), C[0]); tube(p, [[x - 3.6 * s, y - 4.6 * s], [x + 3.6 * s, y - 4.6 * s]], 1.1, H); tube(p, [[x, y - 5.5 * s], [x, y - 8 * s]], 0.9, H, { tone: 1 }); };
+export const star = (p, x, y, r, r2, n, turn, C, ink = C[0]) => shape(p, Array.from({ length: n * 2 }, (_, i) => { const a = turn + i * PI / n, q = i % 2 ? r2 : r; return [x + cos(a) * q, y + sin(a) * q]; }), (X, Y) => (X + Y < x + y - 1 ? C[4] : X + Y < x + y + 3 ? C[3] : C[2]), ink);
+export const swirl = (p, x, y, r, C, turn = 0) => { for (let i = 0; i < 40; i++) { const u = i / 40, a = turn + u * TAU * 1.35, q = 1 + r * u; p.rect(x + cos(a) * q, y + sin(a) * q, 2, u > 0.35 ? 2 : 1, C[u > 0.7 ? 2 : u > 0.3 ? 3 : 4]); } };
+export const plus = (p, x, y, s, C) => shape(p, [[-1, -3], [1, -3], [1, -1], [3, -1], [3, 1], [1, 1], [1, 3], [-1, 3], [-1, 1], [-3, 1], [-3, -1], [-1, -1]].map(([a, b]) => [x + a * s, y + b * s]), (X, Y) => (X + Y < x + y - s ? C[4] : C[3]), C[0]);
+export const heartShape = (p, x, y, s, C) => shape(p, soft([[0, 6], [-6, 0], [-6, -4], [-3, -6], [0, -3], [3, -6], [6, -4], [6, 0]].map(([a, b]) => [x + a * s, y + b * s]), 1), (X, Y) => (X + Y < x + y - 4 * s ? C[4] : X + Y < x + y + 2 * s ? C[3] : C[2]), C[0]);
+export const drip = (p, x, y, s, C) => shape(p, soft([[x, y - 7 * s], [x + 4.4 * s, y + 0.5 * s], [x + 4 * s, y + 5 * s], [x, y + 7 * s], [x - 4 * s, y + 5 * s], [x - 4.4 * s, y + 0.5 * s]], 1), (X, Y) => (X < x - 1.4 * s && Y > y - 2 ? C[4] : X < x + 1.4 * s ? C[3] : C[2]), C[0]);
+export const ringOn = (p, y, r, C) => p.ellipse(0, y, r, r * 0.42, (d) => (d > 0.72 ? C[3] : 0));
 
 export const GLYPHS = {
   "meteor-strike"(p, C) { for (const [k, c] of [[1, C[2]], [0.7, C[3]], [0.42, C[4]]]) p.poly([[-6, 2 - 3 * k], [3 + 5 * k, -9], [6, -6 + 2 * (1 - k)], [8, -4 - 3 * k], [-2 + 2 * k, 6]], c); nugget(p, -3, 3, 5.6, ROCK, 0.4); p.px(-3, 4, C[3]); p.px(-2, 5, C[3]); p.px(-5, 2, C[4]); },

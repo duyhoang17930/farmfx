@@ -3,6 +3,8 @@ import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD } from "./art
 import { icon } from "./farm-ui.js";
 import { ELEMENTS, SKILLS } from "./skill-art.js";
 import { GLYPHS } from "./skill-glyphs.js";
+import { SPELL_GLYPHS } from "./spell-glyphs.js";
+import { SPELLS } from "./spells.js";
 
 const families={
  gathering:[LEAF,{"woodcutting":"wood","mining":"@pickaxe","foraging":"berry","gathering-speed":"speed-potion","double-drop":"stone",
@@ -53,15 +55,17 @@ export function skillAsset(path){
 }
 
 /** The badge of a skill you cast (combat/<id>): a square one, where the passive skills have round ones. */
-export function activeSkill(id){
-  const {el,desc}=SKILLS[id];
-  return asset({name:id.replaceAll("-"," "),desc:`The badge of a cast skill. ${desc}`,size:[32,32],origin:[16,16],duration:1,fps:1,palette:ELEMENTS[el],bg:"dark",
-    tags:["skill","active",el,id],options:{unlocked:true}},(p,_t,C,o)=>{
+export const activeSkill=(id)=>badge(id,{...SKILLS[id],pal:ELEMENTS[SKILLS[id].el]},GLYPHS[id]);
+/** The same badge for a spell of the element schools (spells.js), with one to three pips for its tier. */
+export const spellBadge=(id)=>badge(id,{...SPELLS[id],pal:SPELLS[id].pal??ELEMENTS[SPELLS[id].el]},SPELL_GLYPHS[id]);
+function badge(id,{el,desc,pal,tier,school},glyph){
+  return asset({name:id.replaceAll("-"," "),desc:`The badge of a cast skill. ${desc}`,size:[32,32],origin:[16,16],duration:1,fps:1,palette:pal,bg:"dark",
+    tags:["skill","active",school??el,id],options:{unlocked:true}},(p,_t,C,o)=>{
     const L=o.unlocked,plate=(r,cut,c)=>p.poly([[-r+cut,-r],[r-cut,-r],[r,-r+cut],[r,r-cut],[r-cut,r],[-r+cut,r],[-r,r-cut],[-r,-r+cut]],c);
     plate(14,3,C[0]);plate(13,2.6,C[L?3:1]);plate(12,2.2,C[L?2:1]);plate(11,1.8,C[0]);
     p.line(-10,-13,10,-13,C[L?4:2]);p.line(-13,-10,-13,9,C[L?4:2]);
     p.shade(-10,-10,10,10,(x,y)=>{const d=Math.hypot(x+2,y+3);return d<7?mix(C[0],C[1],.75):d<11?mix(C[0],C[1],.4):C[0];});
-    if(L)GLYPHS[id](p,C);
+    if(L){glyph(p,C);if(tier)for(let i=0;i<tier;i++){const x=(i-(tier-1)/2)*4-1;p.rect(x-1,11,4,3,C[0]);p.rect(x,11,2,2,C[4]);}}
     else{p.arc(0,-1,4,1.4,Math.PI,Math.PI*2,C[3]);p.rect(-4,-1,9,6,C[2]);p.px(0,2,C[4]);}
   });
 }
