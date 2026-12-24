@@ -17,17 +17,17 @@ export const ELEMENTS = {
 };
 const FIRE = ramp(ELEMENTS.fire), EARTH = ramp(ELEMENTS.earth), INK = hex("#1a1426");
 const K = 0.45, { cos, sin, PI, floor, min, max, abs, hypot } = Math;
-const lerp = (a, b, u) => a + (b - a) * u;
+export const lerp = (a, b, u) => a + (b - a) * u;
 /** Up over a..b, held, down over c..d. */
-const hold = (t, a, b, c, d) => ease.outCubic(seg(t, a, b)) * (1 - ease.inQuad(seg(t, c, d)));
+export const hold = (t, a, b, c, d) => ease.outCubic(seg(t, a, b)) * (1 - ease.inQuad(seg(t, c, d)));
 
 /** A translucent patch lying on the ground. */
-function stain(p, x, y, r, c, a, squash = K) {
+export function stain(p, x, y, r, c, a, squash = K) {
   if (r < 1 || a <= 0) return;
   p.each(x - r, y - r * squash, x + r, y + r * squash, (X, Y, sx, sy) => { if (((X - x) / r) ** 2 + ((Y - y) / (r * squash)) ** 2 < 1) p.blendPx(sx, sy, c, a); });
 }
 /** Short streaks thrown out from a hit, thinning as they slow. */
-function sparks(p, x, y, u, n, r, C, seed = 1, squash = 0.8) {
+export function sparks(p, x, y, u, n, r, C, seed = 1, squash = 0.8) {
   if (u <= 0 || u >= 1) return;
   for (let i = 0; i < n; i++) {
     const a = (i + rand(i, 1, seed) * 0.8) * TAU / n, R = r * (0.55 + 0.45 * rand(i, 2, seed)), d = R * ease.outCubic(u), l = R * 0.4 * (1 - u), ca = cos(a), sa = sin(a) * squash;
@@ -35,7 +35,7 @@ function sparks(p, x, y, u, n, r, C, seed = 1, squash = 0.8) {
   }
 }
 /** Chips that hop off the ground and land. */
-function chips(p, x, y, u, n, r, C, seed = 1, h = 22, s = 2.6) {
+export function chips(p, x, y, u, n, r, C, seed = 1, h = 22, s = 2.6) {
   if (u <= 0 || u >= 1) return;
   for (let i = 0; i < n; i++) {
     const a = (i + rand(i, 3, seed)) * TAU / n, R = r * (0.5 + 0.5 * rand(i, 4, seed)) * ease.outQuad(u);
@@ -43,25 +43,25 @@ function chips(p, x, y, u, n, r, C, seed = 1, h = 22, s = 2.6) {
   }
 }
 /** A ring of dust that rolls out and thins. */
-function dust(p, x, y, u, r, C = CREAM, n = 11, s = 5) {
+export function dust(p, x, y, u, r, C = CREAM, n = 11, s = 5) {
   if (u <= 0 || u >= 1) return;
   cloud(p, Array.from({ length: n }, (_, i) => { const a = (i + 0.3) * TAU / n, R = r * ease.outCubic(u) * (0.82 + 0.3 * rand(i, 9, 2)); return [x + cos(a) * R, y + sin(a) * R * K - 7 * u * rand(i, 7, 2), s * (0.5 + rand(i, 8, 2)) * min(1, u * 9) * (1 - u) ** 0.7 * (1 + u)]; }), C, 0.85);
 }
 /** Motes that rise from the ground inside a circle, over and over. */
-function motes(p, ph, n, r, h, C, seed = 1, k = 1) {
+export function motes(p, ph, n, r, h, C, seed = 1, k = 1) {
   for (let i = 0; i < n; i++) {
     const v = (ph + i / n) % 1, a = i * 2.4, q = r * (0.3 + 0.7 * rand(i, 9, seed)), l = 3 * k * sin(PI * v);
     if (l > 0.7) p.line(cos(a) * q, sin(a) * q * K - h * v, cos(a) * q, sin(a) * q * K - h * v - l, C[v < 0.5 ? 4 : 3]);
   }
 }
 /** A crystal standing on the ground: two lit facets and a dark one. */
-function spike(p, x, y, h, w, lean, C) {
+export function spike(p, x, y, h, w, lean, C) {
   if (h < 2) return;
   const X = x + lean * h;
   shape(p, [[x - w, y], [X - w * 0.55, y - h * 0.7], [X, y - h], [X + w * 0.6, y - h * 0.62], [x + w, y], [x, y + w * 0.5]], (a, b) => { const q = a - x - lean * (y - b); return b < y - h * 0.72 ? C[4] : q < -w * 0.25 ? C[4] : q < w * 0.3 ? C[3] : C[2]; }, C[0]);
 }
 /** A blade arc: bright at its outer edge, tapering to both ends. u opens it, gone eats it from the tail. */
-function slash(p, x, y, r, w, a0, a1, u, gone, C, flat = 1) {
+export function slash(p, x, y, r, w, a0, a1, u, gone, C, flat = 1) {
   const b0 = lerp(a0, a1, gone), b1 = lerp(a0, a1, u); if (abs(b1 - b0) < 0.05) return;
   const lo = min(b0, b1), hi = max(b0, b1), fwd = a1 > a0;
   p.shade(x - r - 1, y - (r + 1) * flat, x + r + 1, y + (r + 1) * flat, (X, Y) => {
@@ -72,14 +72,14 @@ function slash(p, x, y, r, w, a0, a1, u, gone, C, flat = 1) {
   });
 }
 /** A cut: a straight stroke, fattest at the middle. */
-function cut(p, x, y, a, len, w, k, C) {
+export function cut(p, x, y, a, len, w, k, C) {
   if (k <= 0 || k >= 1) return; const go = ease.outQuart(min(1, k * 2.2)), W = w * (1 - ease.inQuad(k)); if (W < 0.4) return;
   const dx = cos(a), dy = sin(a), s = -len / 2, e = s + len * go, m = (s + e) / 2;
   for (const [q, c] of [[1, C[2]], [0.62, C[3]], [0.3, C[4]]]) p.poly([[x + dx * s, y + dy * s], [x + dx * m - dy * W * q, y + dy * m + dx * W * q], [x + dx * e, y + dy * e], [x + dx * m + dy * W * q, y + dy * m - dx * W * q]], c);
   p.glowLine(x + dx * s, y + dy * s, x + dx * e, y + dy * e, 7, C[3], 0.35 * (1 - k));
 }
 /** A column of moving stuff: w(v) its half width at height v 0..1, tone(q, v) a step of C or -1 for a hole. */
-function column(p, x, y, h, w, tone, C) {
+export function column(p, x, y, h, w, tone, C) {
   if (h < 2) return; let m = 0; for (let i = 0; i <= 8; i++) m = max(m, w(i / 8));
   p.shade(x - m, y - h, x + m, y + m * K, (X, Y) => {
     const W0 = w(0), v = max(0, (y - Y) / h), W = w(v), q = (X - x) / max(0.5, W);
@@ -473,11 +473,12 @@ function poison(p, t, C, o, front) {
 }
 
 /** The module of one skill: { meta, draw, drawBack }. */
-export function skillEffect(id) {
-  const S = SKILLS[id] ?? REDRAWN[id], fx = asset({ name: id.replaceAll("-", " "), desc: S.desc, tags: ["combat", "skill", S.el, S.loop ? "loop" : "one-shot"], size: S.size, origin: S.origin,
-    duration: S.d, fps: 30, loop: !!S.loop, bg: "field", palette: ELEMENTS[S.el], options: S.options ?? {} }, (p, t, C, o) => { if (S.loop || t < 1) S.paint(p, S.loop ? t % 1 : t, C, o); });
+export const skillEffect = (id) => effectOf(SKILLS[id] ?? REDRAWN[id], id.replaceAll("-", " "));
+export function effectOf(S, name, tags = []) {
+  const fx = asset({ name, desc: S.desc, tags: ["combat", "skill", S.el, S.loop ? "loop" : "one-shot", ...tags], size: S.size, origin: S.origin,
+    duration: S.d, fps: 30, loop: !!S.loop, bg: "field", palette: S.pal ?? ELEMENTS[S.el], options: S.options ?? {} }, (p, t, C, o) => { if (S.loop || t < 1) S.paint(p, S.loop ? t % 1 : t, C, o); });
   const hit = +((S.hit ?? 0) * S.d).toFixed(3), meta = S.loop ? fx.meta : { ...fx.meta, events: { contact: hit, damage: hit, completion: S.d } };
   if (!S.back) return { meta, draw: fx.draw };
-  const behind = asset({ palette: ELEMENTS[S.el], duration: S.d }, (p, t, C, o) => { if (S.loop || t < 1) S.back(p, S.loop ? t % 1 : t, C, o); });
+  const behind = asset({ palette: S.pal ?? ELEMENTS[S.el], duration: S.d }, (p, t, C, o) => { if (S.loop || t < 1) S.back(p, S.loop ? t % 1 : t, C, o); });
   return { meta, draw: fx.draw, drawBack: behind.draw };
 }

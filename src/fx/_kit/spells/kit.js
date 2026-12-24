@@ -1,0 +1,100 @@
+// Shared parts of the 63 spells of the seven elements (see ../spells.js): thick lightning, layered fire, magic circles,
+// translucent panes, chains, petals, wings. Same ground plane, light and scale as the skills in ../skill-art.js.
+import { ease, hex, noise2, ramp, rand, seg, TAU } from "../../../core/index.js";
+import { CREAM } from "../art.js";
+import { ball, gem, glint, shape, slab, soft, tube, WHITE } from "../forge.js";
+import { cloud, drop, flameLick, floorRing, nugget } from "../fx-bits.js";
+import { chips, column, cut, hold, lerp, motes, slash, sparks, spike, stain } from "../skill-art.js";
+
+export { CREAM, ball, chips, cloud, column, cut, drop, ease, flameLick, floorRing, gem, glint, hex, hold, lerp, motes, noise2, nugget, ramp, rand, seg, shape, slab, slash, soft, sparks, spike, stain, TAU, tube, WHITE };
+export const K = 0.45, INK = hex("#1a1426"), { cos, sin, PI, floor, min, max, abs, hypot, round, sqrt, atan2 } = Math;
+export const STONE = ramp(["#2e3040", "#565a6c", "#848a98", "#b4bab8", "#e4e6d6"]), EARTH = ramp(["#3b2c2c", "#6a4d3d", "#98714f", "#c49c69", "#ead09a"]);
+export const pulse = (t, n = 1, o = 0) => sin((t * n + o) * TAU);
+
+/** Whether a point is inside a polygon. */
+export const within = (pts, x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const a = pts[i], b = pts[j]; if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+/** A translucent pane: fn(x, y) returns [colour, sixths of opacity] or nothing. */
+export function veil(p, pts, fn) {
+  const X = pts.map((q) => q[0]), Y = pts.map((q) => q[1]);
+  p.each(min(...X), min(...Y), max(...X), max(...Y), (x, y, sx, sy) => { if (!within(pts, x, y)) return; const q = fn(x, y); if (q) q[1] >= 6 ? p.put(sx, sy, q[0]) : p.blendPx(sx, sy, q[0], q[1] / 6); });
+}
+/** Lightning with a body: a dark edge, a bright flesh and a white core, forking on the way. */
+export function bolt(p, x0, y0, x1, y1, C, seed, { w = 2.4, jag = 6, fork = 1 } = {}) {
+  const L = hypot(x1 - x0, y1 - y0) || 1, n = max(3, round(L / 10)), nx = -(y1 - y0) / L, ny = (x1 - x0) / L, pts = [[x0, y0]];
+  for (let i = 1; i < n; i++) { const u = i / n + (rand(i, seed, 5) - 0.5) * 0.4 / n, d = (rand(i, seed, 37) < 0.76 ? (i % 2 ? 1 : -1) : 0.3) * jag * (0.2 + 1.1 * rand(i, seed, 31)); pts.push([x0 + (x1 - x0) * u + nx * d, y0 + (y1 - y0) * u + ny * d]); }
+  pts.push([x1, y1]);
+  if (fork) for (let i = 1; i < n; i += 2) if (rand(i, seed, 7) < 0.55 * fork) { const [a, b] = pts[i], s = i % 4 === 1 ? 1 : -1, l = jag * (1.4 + 1.6 * rand(i, seed, 8)), ux = (x1 - x0) / L, uy = (y1 - y0) / L, m = [a + (ux * 0.6 + nx * s * 0.7) * l, b + (uy * 0.6 + ny * s * 0.7) * l]; p.polyline([[a, b], m, [m[0] + ux * l * 0.7, m[1] + uy * l * 0.7]], C[3]); }
+  for (const [k, c] of [[w + 2, C[1]], [w, C[3]], [max(1, w * 0.45), C[4]]]) for (let i = 1; i < pts.length; i++) p.beam(...pts[i - 1], ...pts[i], k, c);
+  p.glowLine(x0, y0, x1, y1, w * 4, C[2], 0.4); return pts;
+}
+/** Fire as one body in three nested tones. list: [[x, y, r], ...]. */
+export function blaze(p, list, C, up = 0) {
+  for (const [tone, s] of [[-1, 1], [0, 0.72], [1, 0.42]]) cloud(p, list.map(([x, y, r]) => [x, y + (1 - s) * up, r * s]).filter((q) => q[2] > 0.6), C, 1, { tone, rim: tone < 1 });
+}
+/** A fire standing on the ground: puffs that rise, narrow and tear off at the top, all one body. */
+export function pyre(p, t, x, y, w, h, C, k = 1, seed = 1) {
+  if (k <= 0.05) return; const n = max(9, round(h * 0.36)), L = [];
+  for (let i = 0; i < n; i++) { const v = (t * 5 + i / n) % 1, a = rand(i, seed, 1) * 2 - 1; L.push([x + a * w * 0.72 * k * (1 - v) + sin(v * 7 + t * 24 + i * 0.4 + seed) * w * 0.17 * v, y - v * h * k, w * 0.52 * k * (1 - v) ** 0.72 * (0.75 + 0.5 * rand(i, seed, 2))]); }
+  for (const s of [-1, 0, 1]) L.push([x + s * w * 0.5 * k, y - (s ? 1 : 2), w * 0.36 * k]); blaze(p, L, C, 3);
+}
+/** Dust that rolls out from a blow in a few torn clumps, each going at its own time. */
+export function dust(p, x, y, u, r, C = CREAM, n = 9, s = 5) {
+  if (u <= 0 || u >= 1) return; const L = [];
+  for (let i = 0; i < n; i++) { const a = (i + 0.6 * rand(i, 9, 2)) * TAU / n, v = min(1, u / (0.55 + 0.45 * rand(i, 6, 2))), R = r * ease.outCubic(v) * (0.7 + 0.35 * rand(i, 5, 2)), z = s * min(1, v * 9) * (1 - v) ** 0.8 * 1.5;
+    for (const [q, dy, m] of [[0, 0, 1], [0.13, 1, 0.72], [-0.14, 0.5, 0.8], [0.04, -0.7, 0.62]]) L.push([x + cos(a + q) * R, y + sin(a + q) * R * K + dy * s * 0.5 - 5 * v, z * m]); }
+  cloud(p, L, C, 5 / 6);
+}
+/** A patch of flames burning on the ground or on somebody. */
+export function burning(p, t, n, w, h, C, k = 1, y = 0) { for (let i = 0; i < n; i++) { const a = i * 2.4, r = w * sqrt((i + 0.5) / n), s = h * k * (0.65 + 0.35 * rand(i, 3, 4)) * (0.85 + 0.15 * pulse(t, 5, i * 0.37)); if (s > 1.5) flameLick(p, cos(a) * r, y + sin(a) * r * K, s, 2 * pulse(t, 4, i * 0.29), C, C); } }
+/** A magic circle on the ground: two rings and a star polygon between them. k draws it on; skip is the star's step. */
+export function sigil(p, x, y, r, C, turn, k = 1, n = 6, skip = 2) {
+  if (r < 3 || k <= 0) return; const at = (a, q) => [x + cos(a) * r * q, y + sin(a) * r * q * K], N = 40;
+  for (const [q, c] of [[1, C[3]], [0.8, C[2]]]) for (let i = 0; i < N * k; i++) p.line(...at(turn + (i / N) * TAU, q), ...at(turn + ((i + 1) / N) * TAU, q), c);
+  for (let i = 0; i < n; i++) { if (i / n > k) break; const a = -turn + (i / n) * TAU; p.line(...at(a, 0.8), ...at(a + (skip / n) * TAU, 0.8), C[2]); const [u, v] = at(a, 0.9); p.rect(round(u) - 1, round(v), 2, 1, C[4]); }
+  p.glow(x, y, r * 0.9, C[2], 0.22 * k);
+}
+/** The shape of a person about the hero's size, feet at (0, 0): for frost, stone and after-images. */
+export const person = (x, y) => (x / 6.6) ** 2 + ((y + 24) / 6.4) ** 2 < 1 || (abs(x) < 7.4 && y > -18.5 && y < -9 && abs(x) < 7.4 - max(0, -16 - y)) || (abs(x) < 5 && y >= -10 && y < 0 && (abs(x) > 0.7 || y < -6));
+export function ghost(p, x, y, fn) { p.each(x - 8, y - 32, x + 8, y + 1, (X, Y, sx, sy) => { if (!person(X - x, Y - y)) return; const q = fn(X - x, Y - y); if (q) q[1] >= 6 ? p.put(sx, sy, q[0]) : p.blendPx(sx, sy, q[0], q[1] / 6); }); }
+/** A chain along a path; k shows the first part of it. */
+export function chain(p, pts, C, k = 1) {
+  const seg2 = []; let L = 0; for (let i = 1; i < pts.length; i++) { const l = hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg2.push([L, l, pts[i - 1], pts[i]]); L += l; }
+  for (let d = 2, i = 0; d < L * k; d += 4.4, i++) { const s = seg2.find((q) => d <= q[0] + q[1]) ?? seg2.at(-1), u = (d - s[0]) / (s[1] || 1), x = lerp(s[2][0], s[3][0], u), y = lerp(s[2][1], s[3][1], u), a = atan2(s[3][1] - s[2][1], s[3][0] - s[2][0]);
+    if (i % 2) tube(p, [[x - cos(a) * 2.2, y - sin(a) * 2.2], [x + cos(a) * 2.2, y + sin(a) * 2.2]], 0.9, C, { tone: 3 }); else { p.ellipse(x, y, 3.2, 2.8, C[0]); p.ellipse(x, y, 2.4, 2, (q, b) => (q < 0.45 ? C[0] : sin(b) < 0 ? C[4] : C[3])); } }
+}
+/** A pointed petal from (x, y) along a, l long, w half wide. */
+export function petal(p, x, y, a, l, w, C, tone = 3) {
+  if (l < 1.5) return p.px(x, y, C[tone]); const u = cos(a), v = sin(a), at = (s, q) => [x + u * s - v * q, y + v * s + u * q];
+  shape(p, soft([at(0, 0), at(l * 0.35, -w), at(l * 0.75, -w * 0.7), at(l, 0), at(l * 0.75, w * 0.7), at(l * 0.35, w)], 1), (X, Y) => { const s = (X - x) * u + (Y - y) * v, q = -(X - x) * v + (Y - y) * u; return s > l * 0.72 ? C[min(4, tone + 1)] : q < 0 ? C[tone] : C[max(1, tone - 1)]; }, C[max(0, tone - 2)]);
+}
+/** One wing of side s: a bone that arches out from the shoulder with two rows of feathers hanging from it.
+ *  lift -1 (down) .. 1 (up); fold 0 spread .. 1 closed in front of the body. */
+export function windWing(p, s, x, y, size, lift, fold, C) {
+  const up = 0.5 + lift * 0.28, B = soft([[0, 0], [size * lerp(0.3, 0.3, fold), -size * lerp(up * 0.75, 0.24, fold)], [size * lerp(0.66, 0.42, fold), -size * lerp(up, 0.16, fold)], [size * lerp(0.94, 0.34, fold), -size * lerp(up * 0.82, 0.02, fold)]], 2, false);
+  const at = (v) => { const q = v * (B.length - 1), i = min(B.length - 2, floor(q)), u = q - i; return [lerp(B[i][0], B[i + 1][0], u), lerp(B[i][1], B[i + 1][1], u)]; };
+  const row = (n, long, w, tone, v0) => { for (let i = 0; i < n; i++) { const v = lerp(v0, 1, i / (n - 1)), [bx, by] = at(v), a = lerp(lerp(1.75, 0.12 - lift * 0.35, v ** 1.3), lerp(1.5, 1.95, v), fold), l = size * long * lerp(lerp(0.5, 1, v), lerp(0.75, 1.25, v), fold), W = w * size / 56, bend = lerp(0.22, -0.12, fold) * l, tx = bx + cos(a) * l, ty = by + sin(a) * l, mx = bx + cos(a) * l * 0.5 + sin(a) * bend * 0.6, my = by + sin(a) * l * 0.5 - cos(a) * bend * 0.6;
+    tube(p, soft([[bx, by], [mx, my], [tx, ty]], 1, false).map(([X, Y]) => [x + s * X, y + Y]), (q) => W * (q < 0.75 ? 0.75 + 0.35 * q : (1 - q) * 4 + 0.12), C, { tone, ink: C[1] }); } };
+  row(9, 0.62, 4.1, 2, 0.1); row(7, 0.34, 3.6, 3, 0.08); tube(p, B.map(([X, Y]) => [x + s * X, y + Y]), (v) => (3.4 - 1.6 * v) * size / 56, C, { tone: 3, ink: C[1] });
+}
+/** The flash of a hit: a jagged star with a white heart and long thin spikes, k 0 to 1. */
+export function hitStar(p, x, y, r, k, C, points = 8) {
+  if (k <= 0 || k >= 1) return; const out = r * ease.outCubic(min(1, k * 1.4)), body = 0.42 * (1 - ease.inQuad(k)), n = points * 2;
+  for (let i = 0; i < points; i++) { const a = i * TAU / points + 0.2, l = (i % 2 ? 0.66 : 1) * out, m = out * ease.inQuad(k) * (i % 2 ? 0.66 : 1); p.beam(x + cos(a) * m, y + sin(a) * m * 0.85, x + cos(a) * l, y + sin(a) * l * 0.85, k < 0.35 ? 2 : 1, C[i % 2 ? 3 : 4]); }
+  for (const [q, c] of [[1.25, C[2]], [1, C[3]], [0.7, C[4]]]) { const R = r * body * q; if (R > 2) p.poly(Array.from({ length: n }, (_, i) => { const a = i * PI / points + 0.2, w = R * (i % 2 ? 0.52 : 1.25 + 0.3 * sin(i * 2.6)); return [x + cos(a) * w, y + sin(a) * w * 0.85]; }), c); }
+  if (k < 0.5) p.glow(x, y, r, C[3], 0.5);
+}
+/** A dome or bubble of something clear: a thin fill, a bright rim, flowing bands; front only or the whole of it. */
+export function bubble(p, x, y, rx, ry, C, t, k = 1, bands = 3) {
+  if (rx < 3) return; p.each(x - rx, y - ry, x + rx, y + ry, (X, Y, sx, sy) => { const u = (X - x) / rx, v = (Y - y) / ry, q = u * u + v * v; if (q > 1) return; const e = (1 - sqrt(q)) * min(rx, ry);
+    if (e < 1.3) return p.put(sx, sy, u + v < 0.3 ? C[4] : C[3]); if (e < 3) return p.blendPx(sx, sy, C[3], 4 / 6);
+    const b = bands ? sin((v * bands + u * 0.6 + sin(u * 3 + t * TAU) * 0.18 - t * 2) * PI) : 0; p.blendPx(sx, sy, b > 0.86 ? C[4] : C[2], (b > 0.86 ? 4 : q > 0.6 ? 2 : 1) / 6 * k); });
+  p.arc(x, y, min(rx, ry) * 0.72, 1.6, PI * 1.08, PI * 1.38, C[4]);
+}
+/** A scar scorched or cracked into the ground: n crooked rays. */
+export function cracks(p, x, y, r, n, c, seed = 1) { if (r < 3) return; for (let i = 0; i < n; i++) { const a = (i + rand(i, 1, seed) * 0.6) * TAU / n, R = r * (0.6 + 0.4 * rand(i, 2, seed)); p.polyline([[x, y], [x + cos(a + 0.35) * R * 0.4, y + sin(a + 0.35) * R * 0.4 * K], [x + cos(a - 0.2) * R * 0.7, y + sin(a - 0.2) * R * 0.7 * K], [x + cos(a) * R, y + sin(a) * R * K]], c); } }
+/** Bits drawn in toward a point while power gathers. */
+export function gather(p, x, y, u, n, r, C, seed = 1) { if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const v = (u * 1.6 + rand(i, 1, seed)) % 1, a = rand(i, 2, seed) * TAU + v, q = r * (1 - v), l = 5 * sin(PI * v); if (l > 0.8) p.line(x + cos(a) * q, y + sin(a) * q * 0.8, x + cos(a) * (q + l), y + sin(a) * (q + l) * 0.8, C[v > 0.5 ? 4 : 3]); } }
+/** The frame of a flickering thing: a whole number that changes about n times a second. */
+export const beat = (t, d, n = 15) => floor(t * d * n);
+/** Draw with the origin moved to (x, y). */
+export function shift(p, x, y, fn) { const { tx, ty } = p, X = p.toX(x, y), Y = p.toY(x, y); p.tx = X; p.ty = Y; fn(p); p.tx = tx; p.ty = ty; }
