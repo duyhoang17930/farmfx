@@ -11,6 +11,7 @@ import { THO } from "./spells/tho.js";
 import { THUY } from "./spells/thuy.js";
 import { PSYCHIC } from "./spells/psychic.js";
 import { PLANT } from "./spells/plant.js";
+import { GRACE } from "./spells/grace.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -52,6 +53,9 @@ export const SCHOOLS = [
     ["Grove of Earth", [["Forest Prison", "Khôn Chi Lâm - Tù Lao"], ["Wild Growth", "Khôn Chi Lâm - Điên Trường"], ["Forest Bloom", "Khôn Chi Lâm - Trán Phóng"]]],
     ["Ghost Wood Hand", [["Wooden Grasp", "Quỷ Mộc Thủ - Ác Sát"], ["Root Cage", "Quỷ Mộc Thủ - Cấm Cố"], ["Wooden Execution", "Quỷ Mộc Thủ - Xử Hình"]]],
     ["Hundred Flowers", [["World Overgrowth", "Bách Hoa Trán Phóng - Vạn Vật Điên Trường"], ["Wood Impalement", "Bách Hoa Trán Phóng - Mộc Hình Xuyên Thứ"], ["Blossom Swap", "Bách Hoa Trán Phóng - Di Hoa Tiếp Mộc"]]]]],
+  ["healing", "heal", GRACE, [
+    ["Self Mending", [["Living Skin", "Bất Dược Nhi Dũ - Sinh Cơ Hoạt Phu"], ["Swift Mending", "Bất Dược Nhi Dũ - Gia Tốc Dũ Hợp"], ["Healing Light", "Bất Dược Nhi Dũ - Trị Liệu Chi Quang"]]],
+    ["Healing Spirits", [["Healing Spirit", "Trị Liệu Tinh Linh"]]], ["Star Seat", [["Aquarius Star Seat", "Bảo Bình Tinh Mang Tọa"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */

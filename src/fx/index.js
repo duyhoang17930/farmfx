@@ -1256,6 +1256,7 @@ import * as dungeons_spike_trap from "./dungeons/spike-trap.js";
 import * as dungeons_swinging_blade_trap from "./dungeons/swinging-blade-trap.js";
 import * as dungeons_wall_button from "./dungeons/wall-button.js";
 import * as combat_agitation from "./combat/agitation.js";
+import * as combat_aquarius_star_seat from "./combat/aquarius-star-seat.js";
 import * as combat_arcane_barrage from "./combat/arcane-barrage.js";
 import * as combat_armor_of_light from "./combat/armor-of-light.js";
 import * as combat_arrow_impact from "./combat/arrow-impact.js";
@@ -1319,6 +1320,8 @@ import * as combat_guardian_wings from "./combat/guardian-wings.js";
 import * as combat_hail_storm from "./combat/hail-storm.js";
 import * as combat_hallucination from "./combat/hallucination.js";
 import * as combat_healing_aura from "./combat/healing-aura.js";
+import * as combat_healing_light from "./combat/healing-light.js";
+import * as combat_healing_spirit from "./combat/healing-spirit.js";
 import * as combat_heaven_bolt from "./combat/heaven-bolt.js";
 import * as combat_heavenly_sand from "./combat/heavenly-sand.js";
 import * as combat_heavenly_water_dome from "./combat/heavenly-water-dome.js";
@@ -1347,6 +1350,7 @@ import * as combat_light_arrow from "./combat/light-arrow.js";
 import * as combat_lightning_bolt from "./combat/lightning-bolt.js";
 import * as combat_lightning_dance from "./combat/lightning-dance.js";
 import * as combat_lightning_fury from "./combat/lightning-fury.js";
+import * as combat_living_skin from "./combat/living-skin.js";
 import * as combat_magic_circle from "./combat/magic-circle.js";
 import * as combat_magic_explosion from "./combat/magic-explosion.js";
 import * as combat_magic_missile from "./combat/magic-missile.js";
@@ -1388,6 +1392,7 @@ import * as combat_speed_aura from "./combat/speed-aura.js";
 import * as combat_stone_shield from "./combat/stone-shield.js";
 import * as combat_strength_aura from "./combat/strength-aura.js";
 import * as combat_stun_stars from "./combat/stun-stars.js";
+import * as combat_swift_mending from "./combat/swift-mending.js";
 import * as combat_swift_wind from "./combat/swift-wind.js";
 import * as combat_sword_double_slash from "./combat/sword-double-slash.js";
 import * as combat_sword_slash from "./combat/sword-slash.js";
@@ -1422,6 +1427,7 @@ import * as combat_wooden_grasp from "./combat/wooden-grasp.js";
 import * as combat_world_overgrowth from "./combat/world-overgrowth.js";
 import * as combat_yaksha_thunder from "./combat/yaksha-thunder.js";
 import * as skills_active_agitation from "./skills/active/agitation.js";
+import * as skills_active_aquarius_star_seat from "./skills/active/aquarius-star-seat.js";
 import * as skills_active_arcane_barrage from "./skills/active/arcane-barrage.js";
 import * as skills_active_armor_of_light from "./skills/active/armor-of-light.js";
 import * as skills_active_arrow_rain from "./skills/active/arrow-rain.js";
@@ -1464,6 +1470,8 @@ import * as skills_active_gripping_mire from "./skills/active/gripping-mire.js";
 import * as skills_active_guardian_wings from "./skills/active/guardian-wings.js";
 import * as skills_active_hail_storm from "./skills/active/hail-storm.js";
 import * as skills_active_hallucination from "./skills/active/hallucination.js";
+import * as skills_active_healing_light from "./skills/active/healing-light.js";
+import * as skills_active_healing_spirit from "./skills/active/healing-spirit.js";
 import * as skills_active_heaven_bolt from "./skills/active/heaven-bolt.js";
 import * as skills_active_heavenly_sand from "./skills/active/heavenly-sand.js";
 import * as skills_active_heavenly_water_dome from "./skills/active/heavenly-water-dome.js";
@@ -1483,6 +1491,7 @@ import * as skills_active_leaf_storm from "./skills/active/leaf-storm.js";
 import * as skills_active_light_arrow from "./skills/active/light-arrow.js";
 import * as skills_active_lightning_dance from "./skills/active/lightning-dance.js";
 import * as skills_active_lightning_fury from "./skills/active/lightning-fury.js";
+import * as skills_active_living_skin from "./skills/active/living-skin.js";
 import * as skills_active_melancholy from "./skills/active/melancholy.js";
 import * as skills_active_meteor_strike from "./skills/active/meteor-strike.js";
 import * as skills_active_mind_crushing_movement from "./skills/active/mind-crushing-movement.js";
@@ -1506,6 +1515,7 @@ import * as skills_active_soaring_wings from "./skills/active/soaring-wings.js";
 import * as skills_active_soul_drain from "./skills/active/soul-drain.js";
 import * as skills_active_soul_puppeteer from "./skills/active/soul-puppeteer.js";
 import * as skills_active_stone_shield from "./skills/active/stone-shield.js";
+import * as skills_active_swift_mending from "./skills/active/swift-mending.js";
 import * as skills_active_swift_wind from "./skills/active/swift-wind.js";
 import * as skills_active_terror from "./skills/active/terror.js";
 import * as skills_active_thousand_petal_blaze from "./skills/active/thousand-petal-blaze.js";
@@ -2955,6 +2965,7 @@ export const effects = {
   "dungeons/swinging-blade-trap": dungeons_swinging_blade_trap,
   "dungeons/wall-button": dungeons_wall_button,
   "combat/agitation": combat_agitation,
+  "combat/aquarius-star-seat": combat_aquarius_star_seat,
   "combat/arcane-barrage": combat_arcane_barrage,
   "combat/armor-of-light": combat_armor_of_light,
   "combat/arrow-impact": combat_arrow_impact,
@@ -3018,6 +3029,8 @@ export const effects = {
   "combat/hail-storm": combat_hail_storm,
   "combat/hallucination": combat_hallucination,
   "combat/healing-aura": combat_healing_aura,
+  "combat/healing-light": combat_healing_light,
+  "combat/healing-spirit": combat_healing_spirit,
   "combat/heaven-bolt": combat_heaven_bolt,
   "combat/heavenly-sand": combat_heavenly_sand,
   "combat/heavenly-water-dome": combat_heavenly_water_dome,
@@ -3046,6 +3059,7 @@ export const effects = {
   "combat/lightning-bolt": combat_lightning_bolt,
   "combat/lightning-dance": combat_lightning_dance,
   "combat/lightning-fury": combat_lightning_fury,
+  "combat/living-skin": combat_living_skin,
   "combat/magic-circle": combat_magic_circle,
   "combat/magic-explosion": combat_magic_explosion,
   "combat/magic-missile": combat_magic_missile,
@@ -3087,6 +3101,7 @@ export const effects = {
   "combat/stone-shield": combat_stone_shield,
   "combat/strength-aura": combat_strength_aura,
   "combat/stun-stars": combat_stun_stars,
+  "combat/swift-mending": combat_swift_mending,
   "combat/swift-wind": combat_swift_wind,
   "combat/sword-double-slash": combat_sword_double_slash,
   "combat/sword-slash": combat_sword_slash,
@@ -3121,6 +3136,7 @@ export const effects = {
   "combat/world-overgrowth": combat_world_overgrowth,
   "combat/yaksha-thunder": combat_yaksha_thunder,
   "skills/active/agitation": skills_active_agitation,
+  "skills/active/aquarius-star-seat": skills_active_aquarius_star_seat,
   "skills/active/arcane-barrage": skills_active_arcane_barrage,
   "skills/active/armor-of-light": skills_active_armor_of_light,
   "skills/active/arrow-rain": skills_active_arrow_rain,
@@ -3163,6 +3179,8 @@ export const effects = {
   "skills/active/guardian-wings": skills_active_guardian_wings,
   "skills/active/hail-storm": skills_active_hail_storm,
   "skills/active/hallucination": skills_active_hallucination,
+  "skills/active/healing-light": skills_active_healing_light,
+  "skills/active/healing-spirit": skills_active_healing_spirit,
   "skills/active/heaven-bolt": skills_active_heaven_bolt,
   "skills/active/heavenly-sand": skills_active_heavenly_sand,
   "skills/active/heavenly-water-dome": skills_active_heavenly_water_dome,
@@ -3182,6 +3200,7 @@ export const effects = {
   "skills/active/light-arrow": skills_active_light_arrow,
   "skills/active/lightning-dance": skills_active_lightning_dance,
   "skills/active/lightning-fury": skills_active_lightning_fury,
+  "skills/active/living-skin": skills_active_living_skin,
   "skills/active/melancholy": skills_active_melancholy,
   "skills/active/meteor-strike": skills_active_meteor_strike,
   "skills/active/mind-crushing-movement": skills_active_mind_crushing_movement,
@@ -3205,6 +3224,7 @@ export const effects = {
   "skills/active/soul-drain": skills_active_soul_drain,
   "skills/active/soul-puppeteer": skills_active_soul_puppeteer,
   "skills/active/stone-shield": skills_active_stone_shield,
+  "skills/active/swift-mending": skills_active_swift_mending,
   "skills/active/swift-wind": skills_active_swift_wind,
   "skills/active/terror": skills_active_terror,
   "skills/active/thousand-petal-blaze": skills_active_thousand_petal_blaze,

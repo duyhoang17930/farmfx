@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1695 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1705 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,11 +1377,12 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (166)
+## Combat (171)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
 | agitation | [`combat/agitation`](src/fx/combat/agitation.js) | — |
+| aquarius star seat | [`combat/aquarius-star-seat`](src/fx/combat/aquarius-star-seat.js) | — |
 | arcane barrage | [`combat/arcane-barrage`](src/fx/combat/arcane-barrage.js) | — |
 | armor of light | [`combat/armor-of-light`](src/fx/combat/armor-of-light.js) | — |
 | arrow impact | [`combat/arrow-impact`](src/fx/combat/arrow-impact.js) | — |
@@ -1445,6 +1446,8 @@
 | hail storm | [`combat/hail-storm`](src/fx/combat/hail-storm.js) | — |
 | hallucination | [`combat/hallucination`](src/fx/combat/hallucination.js) | — |
 | healing aura | [`combat/healing-aura`](src/fx/combat/healing-aura.js) | — |
+| healing light | [`combat/healing-light`](src/fx/combat/healing-light.js) | — |
+| healing spirit | [`combat/healing-spirit`](src/fx/combat/healing-spirit.js) | — |
 | heaven bolt | [`combat/heaven-bolt`](src/fx/combat/heaven-bolt.js) | — |
 | heavenly sand | [`combat/heavenly-sand`](src/fx/combat/heavenly-sand.js) | — |
 | heavenly water dome | [`combat/heavenly-water-dome`](src/fx/combat/heavenly-water-dome.js) | — |
@@ -1473,6 +1476,7 @@
 | lightning bolt | [`combat/lightning-bolt`](src/fx/combat/lightning-bolt.js) | — |
 | lightning dance | [`combat/lightning-dance`](src/fx/combat/lightning-dance.js) | — |
 | lightning fury | [`combat/lightning-fury`](src/fx/combat/lightning-fury.js) | — |
+| living skin | [`combat/living-skin`](src/fx/combat/living-skin.js) | — |
 | magic circle | [`combat/magic-circle`](src/fx/combat/magic-circle.js) | — |
 | magic explosion | [`combat/magic-explosion`](src/fx/combat/magic-explosion.js) | — |
 | magic missile | [`combat/magic-missile`](src/fx/combat/magic-missile.js) | — |
@@ -1514,6 +1518,7 @@
 | stone shield | [`combat/stone-shield`](src/fx/combat/stone-shield.js) | — |
 | strength aura | [`combat/strength-aura`](src/fx/combat/strength-aura.js) | — |
 | stun stars | [`combat/stun-stars`](src/fx/combat/stun-stars.js) | — |
+| swift mending | [`combat/swift-mending`](src/fx/combat/swift-mending.js) | — |
 | swift wind | [`combat/swift-wind`](src/fx/combat/swift-wind.js) | — |
 | sword double slash | [`combat/sword-double-slash`](src/fx/combat/sword-double-slash.js) | — |
 | sword slash | [`combat/sword-slash`](src/fx/combat/sword-slash.js) | — |
@@ -1548,11 +1553,12 @@
 | world overgrowth | [`combat/world-overgrowth`](src/fx/combat/world-overgrowth.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (163)
+## Skills (168)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
 | agitation | [`skills/active/agitation`](src/fx/skills/active/agitation.js) | — |
+| aquarius star seat | [`skills/active/aquarius-star-seat`](src/fx/skills/active/aquarius-star-seat.js) | — |
 | arcane barrage | [`skills/active/arcane-barrage`](src/fx/skills/active/arcane-barrage.js) | — |
 | armor of light | [`skills/active/armor-of-light`](src/fx/skills/active/armor-of-light.js) | — |
 | arrow rain | [`skills/active/arrow-rain`](src/fx/skills/active/arrow-rain.js) | — |
@@ -1595,6 +1601,8 @@
 | guardian wings | [`skills/active/guardian-wings`](src/fx/skills/active/guardian-wings.js) | — |
 | hail storm | [`skills/active/hail-storm`](src/fx/skills/active/hail-storm.js) | — |
 | hallucination | [`skills/active/hallucination`](src/fx/skills/active/hallucination.js) | — |
+| healing light | [`skills/active/healing-light`](src/fx/skills/active/healing-light.js) | — |
+| healing spirit | [`skills/active/healing-spirit`](src/fx/skills/active/healing-spirit.js) | — |
 | heaven bolt | [`skills/active/heaven-bolt`](src/fx/skills/active/heaven-bolt.js) | — |
 | heavenly sand | [`skills/active/heavenly-sand`](src/fx/skills/active/heavenly-sand.js) | — |
 | heavenly water dome | [`skills/active/heavenly-water-dome`](src/fx/skills/active/heavenly-water-dome.js) | — |
@@ -1614,6 +1622,7 @@
 | light arrow | [`skills/active/light-arrow`](src/fx/skills/active/light-arrow.js) | — |
 | lightning dance | [`skills/active/lightning-dance`](src/fx/skills/active/lightning-dance.js) | — |
 | lightning fury | [`skills/active/lightning-fury`](src/fx/skills/active/lightning-fury.js) | — |
+| living skin | [`skills/active/living-skin`](src/fx/skills/active/living-skin.js) | — |
 | melancholy | [`skills/active/melancholy`](src/fx/skills/active/melancholy.js) | — |
 | meteor strike | [`skills/active/meteor-strike`](src/fx/skills/active/meteor-strike.js) | — |
 | mind crushing movement | [`skills/active/mind-crushing-movement`](src/fx/skills/active/mind-crushing-movement.js) | — |
@@ -1637,6 +1646,7 @@
 | soul drain | [`skills/active/soul-drain`](src/fx/skills/active/soul-drain.js) | — |
 | soul puppeteer | [`skills/active/soul-puppeteer`](src/fx/skills/active/soul-puppeteer.js) | — |
 | stone shield | [`skills/active/stone-shield`](src/fx/skills/active/stone-shield.js) | — |
+| swift mending | [`skills/active/swift-mending`](src/fx/skills/active/swift-mending.js) | — |
 | swift wind | [`skills/active/swift-wind`](src/fx/skills/active/swift-wind.js) | — |
 | terror | [`skills/active/terror`](src/fx/skills/active/terror.js) | — |
 | thousand petal blaze | [`skills/active/thousand-petal-blaze`](src/fx/skills/active/thousand-petal-blaze.js) | — |
