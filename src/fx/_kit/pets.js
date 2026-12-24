@@ -41,17 +41,18 @@ function dogSide({ bob = 0, legs = STILL, tail = 0, blink = false } = {}) {
   return m;
 }
 function dogFront({ bob = 0, lift = [0, 0], blink = false, back = false, tail = 0 } = {}) {
-  const m = canvas(11, 13), b = bob;
-  if (back) P(m, tail ? [[9, 5 + b], [9, 4 + b], [10, 3 + b]] : [[8, 4 + b], [8, 3 + b], [9, 2 + b]], "3");
-  R(m, 3, 6 + b, 5, 4, "3");
-  if (back) R(m, 3, 6 + b, 5, 2, "c"); else R(m, 4, 6 + b, 3, 3, "4");
-  [3, 6].forEach((x, k) => { R(m, x, 10 + b - lift[k], 2, 2 - b, "3"); R(m, x, 12 - lift[k], 2, 1, "e"); });
-  R(m, 1, 1 + b, 2, 4, "c"); R(m, 8, 1 + b, 2, 4, "c"); P(m, [[1, 4 + b], [9, 4 + b]], "b");
-  R(m, 3, b, 5, 1, "3"); R(m, 2, 1 + b, 7, 4, "3"); R(m, 3, 1 + b, 5, 1, "4");
-  if (!back) {
-    R(m, 4, 4 + b, 3, 2, "4"); P(m, [[5, 4 + b]], "a");
-    P(m, blink ? [] : [[3, 2 + b], [7, 2 + b]], "a");
-  }
+  const m = canvas(13, 15), b = bob;
+  // hind legs show either side of a deep chest; seen from the front the tail wags out past the flank
+  if (!back) P(m, tail ? [[11, 8 + b], [12, 7 + b], [12, 6 + b]] : [[11, 8 + b], [11, 7 + b], [12, 6 + b]], "3");
+  for (const x of [1, 10]) { R(m, x, 10 + b, 2, 4 - b, "2"); R(m, x, 14, 2, 1, "2"); }
+  R(m, 3, 6 + b, 7, 6, "3"); R(m, 2, 8 + b, 1, 3, "3"); R(m, 10, 8 + b, 1, 3, "2"); R(m, 9, 7 + b, 1, 4, "2");
+  if (back) { R(m, 4, 6 + b, 5, 4, "c"); R(m, 5, 6 + b, 3, 1, "d"); } else { R(m, 5, 6 + b, 3, 5, "4"); P(m, [[4, 7 + b], [8, 7 + b]], "4"); }
+  [3, 8].forEach((x, k) => { R(m, x, 11 + b - lift[k], 2, 3 - b, "3"); R(m, x, 14 - lift[k], 2, 1, "e"); }); P(m, [[6, 11 + b]], "2");
+  R(m, 2, 1 + b, 2, 4, "c"); R(m, 9, 1 + b, 2, 4, "c"); P(m, [[2, 5 + b], [10, 5 + b]], "b");
+  R(m, 4, b, 5, 1, "3"); R(m, 3, 1 + b, 7, 4, "3"); R(m, 4, 5 + b, 5, 1, "3"); R(m, 4, 1 + b, 5, 1, "4");
+  if (back) { P(m, tail ? [[7, 9 + b], [8, 8 + b], [9, 7 + b], [9, 6 + b]] : [[6, 9 + b], [6, 8 + b], [5, 7 + b], [5, 6 + b]], "4"); return m; }
+  R(m, 5, 4 + b, 3, 2, "4"); P(m, [[6, 4 + b]], "a"); P(m, [[6, 6 + b]], "b");
+  P(m, blink ? [] : [[4, 2 + b], [8, 2 + b], [4, 3 + b], [8, 3 + b]], "a");
   return m;
 }
 
@@ -115,8 +116,8 @@ function stamp(p, g, map, cx, colorOf, rim, flip) {
 const coat = (C, M) => (ch) => (ch <= "4" ? C[+ch] : M[ch.charCodeAt(0) - 97]);
 
 const VIEWS = {
-  dog: { side: dogSide, front: dogFront, idleSide: (k) => dogSide(k), cx: 10, w: 11 },
-  cat: { side: catSide, front: catFront, idleSide: (k) => catSit(k), cx: 8, w: 9 },
+  dog: { side: dogSide, front: dogFront, idleSide: (k) => dogSide(k), cx: 10, w: 11, mid: 6 },
+  cat: { side: catSide, front: catFront, idleSide: (k) => catSit(k), cx: 8, w: 9, mid: 5 },
 };
 
 /** A dog or cat walking or idling in four directions (left mirrors right). */
@@ -140,7 +141,7 @@ export function pet(id, name, desc, palette, marking) {
     else map = v.idleSide({ blink, tail });
     const C = fit(o.palette, 5), M = fit(o.marking, 5);
     groundShadow(p, 0, -1, ends ? 5 : v.w, 2);
-    stamp(p, g, map, ends ? 5 : v.cx, coat(C, M), C[0], o.facing === "left");
+    stamp(p, g, map, ends ? v.mid : v.cx, coat(C, M), C[0], o.facing === "left");
   }
   return { meta, draw };
 }

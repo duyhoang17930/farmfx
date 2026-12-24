@@ -32,7 +32,7 @@ export function biomeSprite(path){
   if(id.includes("shore"))return terrain(id,"shore",biome,biome==="volcanic"?"lava":biome==="snowland"?"ice":"water");
   if(id.includes("ground")||id==="cracked-sand"||id==="deep-snow"||id==="beach-sand"){
     const style=id==="ice-ground"?"ice":id==="beach-sand"?"sand":id==="dirt-ground"?"dirt":biome;
-    const bank=id==="ice-ground"?"snowland":id==="beach-sand"?"tropical":undefined;
+    const bank=id==="ice-ground"||id==="deep-snow"?"snowland":id==="beach-sand"?"tropical":id==="burnt-ground"?"volcanic":undefined;
     return terrain(id,id.includes("cracked")?"crack":"ground",style,bank);
   }
   if(/water|pond|river|lava-tile/.test(id)&&id!=="lava-waterfall"){

@@ -135,7 +135,7 @@ const painters={
     if(id==="starry-night"){
       // a milky way: a slanting band of close, faint stars
       for(let i=0;i<150;i++){const u=rand(i,21,o.seed)*2-1,d=(rand(i,22,o.seed)+rand(i,23,o.seed)-1)*15;p.dot(u*78,-u*30+d-4,C[1+i%3],.5+.5*(i%2));}
-      p.shade(38,-41,59,-19,(x,y)=>{const d=Math.hypot(x-48,y+30);if(d>9.4||Math.hypot(x-52.5,y+32.5)<8)return 0;return d>8.4?CREAM[2]:Math.hypot(x-41,y+27)<1.2||Math.hypot(x-46,y+23)<1?CREAM[3]:CREAM[4];});p.glow(46,-29,20,CREAM[3],.28);
+if(o.moon){p.shade(38,-41,59,-19,(x,y)=>{const d=Math.hypot(x-48,y+30);if(d>9.4||Math.hypot(x-52.5,y+32.5)<8)return 0;return d>8.4?CREAM[2]:Math.hypot(x-41,y+27)<1.2||Math.hypot(x-46,y+23)<1?CREAM[3]:CREAM[4];});p.glow(46,-29,20,CREAM[3],.28);}
     }
     if(id==="aurora")for(const [k,base,A] of[[0,-18,VIOLET],[1,-2,WATER],[2,12,LEAF]])for(let x=X0;x<=X1;x++){
       // curtains: a bright hem, rays of uneven height rising out of it and thinning upward
@@ -194,7 +194,7 @@ export function extraWeather(id){
   const intensity=id.includes("heavy")||id==="thunderstorm"||id==="sandstorm"||id==="blizzard"?1.55:id==="light-rain"?0.56:1;
   return asset({name:id.replaceAll("-"," "),desc:`A seeded, adjustable ${id.replaceAll("-"," ")} weather layer.`,
     tags:["weather",kind],size:[160,112],origin:[80,56],palette:skyColor(id,kind),duration:loop?5:1.65,fps:15,loop,bg:/rainbow|clouds$/.test(id)?"day":SKIES.test(id)?"sky":id==="falling-ash"?"dark":"field",
-    options:{intensity}},(p,t,C,o)=>{
+    options:{intensity,...(id==="starry-night"?{moon:true}:{})}},(p,t,C,o)=>{
     if(t>=1&&!loop)return;
     painters[kind](clipped(p,-80,-56,80,56),t,C,o,{id,loop,fade:loop?1:Math.sin(Math.PI*t),intensity:Math.max(.3,Math.min(3,o.intensity))});
   });

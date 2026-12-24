@@ -123,20 +123,55 @@ function drawHead(g, x,y,s,R,C,M,b,back=false) {
     if(!R.blink)g.set(ex,ey,C[4]);
   }
 }
+/** A horse's neck, head and mane: a long neck sloping up out of the shoulder, a long face, pointed ears. */
+function horseHead(g,f,y,R,C,M){
+  const G=R.graze,mix=(a,b)=>a+(b-a)*G,by=y;
+  if(f==="up"){
+    g.tube([[0,by-4],[0,by-11],[0,by-15]],u=>4.6-u*1.4,C[2]);
+    for(const d of [-1,1]){g.poly([[d*3.6,by-16],[d*3,by-21],[d*.8,by-17]],C[3]);}
+    g.tube([[0,by-17],[0,by-10],[0,by-4]],u=>1.7-u*.4,M[1]);g.line(-1,by-16,-1,by-7,M[2]);return;
+  }
+  if(f==="down"){
+    const hy=by-8+G*6;
+    g.tube([[0,by+2],[0,by-4],[0,hy]],u=>5-u*1.2,C[1]);
+    for(const d of [-1,1]){g.poly([[d*4,hy-3],[d*3.4,hy-9],[d*1,hy-5]],C[2]);g.line(d*3,hy-7,d*2.4,hy-5,M[3]);}
+    g.tube([[0,hy-3],[0,hy+2],[0,hy+9]],u=>4.3-u*1.5,C[0]);
+    g.tube([[0,hy-3],[0,hy+2],[0,hy+9]],u=>3.6-u*1.3,(C[2]));
+    g.tube([[-1.6,hy-3],[-1.4,hy+3],[-.8,hy+7]],.7,C[3]);
+    g.poly([[-1,hy-2],[1.2,hy-2],[.7,hy+6],[-.5,hy+6]],M[4]);
+    g.ellipse(0,hy+9.6,2.9,2,M[2]);for(const d of [-1,1])g.set(d*1.6,hy+9.4,M[0]);
+    for(const d of [-1,1]){g.line(d*3,hy,d*3,hy+(R.blink?0:1),M[0]);}
+    g.tube([[0,hy-6],[-.6,hy-3],[.6,hy]],u=>1.7-u*1.1,M[1]);g.set(-1,hy-5,M[2]);return;
+  }
+  // nape N and muzzle Z: up and forward at rest, both down at the grass when it grazes
+  const N=[mix(12.5,15),mix(by-13,by+1)],Z=[mix(20.5,18.5),mix(by-7,-3)],mid=[mix(9.5,12),mix(by-7,by-2)];
+  g.tube([[5.5,by-1],mid,N],u=>5.6-u*2.5,C[2]);g.tube([[8,by+1],[mid[0]+2,mid[1]+1.5],[N[0]+1,N[1]+3]],1,C[1]);
+  g.poly([[N[0]-2.6,N[1]-1],[N[0]-1.4,N[1]-6.4],[N[0]+1.4,N[1]-1.4]],C[1]);
+  g.tube([N,[(N[0]+Z[0])/2,(N[1]+Z[1])/2],Z],u=>3.5-u*1.5,C[2]);
+  g.poly([[N[0]-.6,N[1]-1.6],[N[0]+1,N[1]-6],[N[0]+2.8,N[1]-1.4]],C[3]);
+  g.line(N[0]+1.6,N[1]-2,Z[0]-.4,Z[1]-1.6,C[3]);
+  g.ellipse(Z[0]+.2,Z[1]+.4,2.2,1.9,M[2]);g.set(Z[0]+1.4,Z[1]-.4,M[0]);g.line(Z[0],Z[1]+1.6,Z[0]+1.6,Z[1]+1.4,M[1]);
+  g.line(N[0]+2.6,N[1]+.6,N[0]+2.6,N[1]+(R.blink?.6:1.6),M[0]);
+  // the mane falls along the crest in locks
+  for(let i=0;i<=6;i++){const u=i/6,x=N[0]-2.2+(2.4-N[0]+2.2)*u*.95,q=N[1]-2+(by-6-N[1]+2)*u-1.6*Math.sin(u*Math.PI);g.tube([[x,q],[x-1.2,q+2.4],[x-1.6+(i%2),q+4.6]],v=>1.6-v*.9,M[i%3===1?2:1]);}
+  g.line(N[0]-1,N[1]-3,N[0]+1.6,N[1]-1,M[1]);
+}
 export function quadruped(id,name,desc,palette,marking) {
   const b=builds[id], [bodyWidth,bodyHeight]=b.body;
   return livestock({name,desc,tags:[id,"animal"],size:[48,48],origin:[24,38],palette,marking,
     shadow:[bodyWidth*.83,bodyWidth+4,2.7],drawAnimal(g,f,R,C,M){
       const side=f!=="up"&&f!=="down",back=f==="up",x=side?-2:0;
       const y=-bodyHeight-b.leg+R.bob, width=side?bodyWidth:bodyWidth*.77, dx=width*.54;
-      const front=!side&&!back;
+      const front=!side&&!back,horse=id==="horse";
       // facing us the head rides high on the chest, its ears breaking the outline, so the face reads over the body
       const headX=side?width*.74:0,headY=y+(back?-bodyHeight-3:side?-bodyHeight+1:b.shell?bodyHeight*.55:-bodyHeight*.45-(b.face==="mane"||b.face==="horns"?b.head[1]*.5:0))+Math.round(R.graze*(side?5:3));
       for(const d of [-1,1])leg(g,x+d*dx,y+2,x+d*(dx+R.stride),-3-d*R.heel,1.2,C,M,true);
-      if(side)drawTail(g,x-width+1,y-2,R,C,M,b.tail);
+      if(side&&horse)g.tube([[x-width+2,y-4],[x-width-2,y-2],[x-width-3+R.tail*.5,y+6],[x-width-2+R.tail,y+12]],u=>1.4+Math.sin(u*Math.PI)*1.3,M[1]),g.line(x-width-2,y-1,x-width-3+R.tail*.5,y+8,M[2]);
+      else if(side)drawTail(g,x-width+1,y-2,R,C,M,b.tail);
+      if(horse&&front)g.tube([[width-1,y+1],[width+1,y+6],[width+R.tail*.4,y+11]],1.3,M[1]);
       if(front&&b.tail==="plume")drawTail(g,x+3,y+1,R,C,M,b.tail); // the plume shows up behind
-      if(back)drawHead(g,headX,headY,side,R,C,M,b,true);
-      if((id==="horse"||b.neck)&&side)g.tube([[4,y],[6,y-5],[headX,headY]],b.neck??3.5,C[2]);
+      if(back&&!horse)drawHead(g,headX,headY,side,R,C,M,b,true);
+      if(b.neck&&side)g.tube([[4,y],[6,y-5],[headX,headY]],b.neck,C[2]);
       if(b.shell){ // a domed shell with plates and a pale rim
         const sh=side?bodyHeight+1:bodyHeight+2;
         g.ellipse(x,y+sh*.55,width+.8,sh*.35,M[3]);
@@ -153,7 +188,8 @@ export function quadruped(id,name,desc,palette,marking) {
         g.ellipse(x+dx*width/7.4,y+dy,2.1,1.8,C[dy<-2?4:3]);g.set(x+dx*width/7.4-0.5,y+dy-0.8,C[4]);g.set(x+dx*width/7.4+1,y+dy+1,C[2]);
       }
       for(const d of [-1,1])leg(g,x+d*dx,y+bodyHeight*.65,x+d*(dx-R.stride),-Math.max(0,d*R.heel),1.4,C,M);
-      if(back)drawTail(g,0,y+1,R,C,M,b.tail);
+      if(horse){horseHead(g,f,y,R,C,M);if(back)g.tube([[0,y-3],[0,y+4],[R.tail*.6,y+12]],u=>1.6+Math.sin(u*Math.PI)*1.2,M[1]),g.line(-1,y-2,-1,y+7,M[2]);}
+      else if(back)drawTail(g,0,y+1,R,C,M,b.tail);
       else drawHead(g,headX,headY,side,R,C,M,b);
     }});
 }

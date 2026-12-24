@@ -13,7 +13,10 @@ export const terrainPalettes={
   "swamp-water":["#233833","#344a3f","#425d50","#607969","#91a585"],
   crystal:["#33324e","#4d5178","#6381a1","#8badd0","#c4dce3"],
   tropical:["#254f49","#386850","#57936a","#83b577","#d0d283"],
-  rock:STEEL, wood:WOOD, water:WATER,
+  rock:STEEL, wood:WOOD,
+  // one family of water, from the shallows down
+  water:["#2f6f86","#3d8296","#509bad","#74bfc2","#bfe6dc"], shallow:["#3d8296","#57a9b4","#74c3c2","#9cdcd0","#dff6e6"],
+  deep:["#1d3f63","#28587c","#347292","#4a90a8","#8fc4c8"],
   metal:["#263641","#435e65","#6f8b91","#a1babb","#d5e3d9"],
   rope:["#4e3c3a","#735746","#a17d5b","#c7a578","#e8d4aa"],
   dirt:["#513b36","#704d40","#96684c","#ad805c","#d1a171"],
@@ -149,7 +152,8 @@ function distance(x,y,edges,corners){
   return near;
 }
 
-function roundedDistance(x,y,edges,corners){
+/** How far a pixel is in from the outside of its material, the outer corners rounded. */
+export function roundedDistance(x,y,edges,corners){
   const d=[y,15-x,15-y,x];
   let near=16;
   for(let i=0;i<4;i++){
@@ -163,7 +167,13 @@ function roundedDistance(x,y,edges,corners){
   return near;
 }
 
-const transitionWidths={"snow-to-ice":6,"ice-ground":4,"frozen-pond":4,"grass-to-sand":7,"beach-sand":6,"lava-tile":4,"swamp-water":5};
+const transitionWidths={"snow-to-ice":6,"ice-ground":4,"frozen-pond":4,"grass-to-sand":7,"beach-sand":6,"lava-tile":4,"swamp-water":5,"deep-snow":5,"burnt-ground":5,"crystal-water":5};
+
+/** What the face of a cliff is cut from, where that isn't the ground on top of it. */
+const CLIFF_ROCK={grassland:"earth",tropical:"earth",swamp:"mud",desert:"sandstone",snowland:"iceface",crystal:"crystalface",graveyard:"slate",volcanic:"basalt"};
+const ROCKS={earth:["#3d2c33","#5c4340","#7d5c4b","#9c775b","#bf9a72"],mud:["#22302e","#38453c","#4f5b48","#697355","#8c9168"],sandstone:["#5c3f38","#84583f","#ab784e","#c99965","#e9bd80"],
+  iceface:["#35506e","#4f7898","#76a5bf","#a3cbd8","#d8eeee"],crystalface:["#2a2946","#454a76","#5f73a0","#829fc6","#b8d4e6"],slate:["#22212f","#3a3546","#544a5b","#706476","#94889a"],basalt:["#17171f","#2a2833","#3d3946","#544e5c","#756c7a"]};
+const ramp5=(k)=>fit(ROCKS[k]??terrainPalettes[k]??STEEL,5);
 
 export function terrain(id,kind,style,under,pattern=0){
   const palette=terrainPalettes[style]??terrainPalettes.grassland;
@@ -188,6 +198,7 @@ export function terrain(id,kind,style,under,pattern=0){
     const middle=mix(tones[1],background[1],.5);
     const border=style==="lava"?mix(B[0],C[1],.5):style==="swamp-water"?mix(B[1],C[1],.5):mix(tones[0],background[1],.26);
     const floorMortar=mix(C[2],C[1],.38), floorLip=mix(C[2],C[3],.23);
+    const rock=kind==="cliff"?ramp5(CLIFF_ROCK[style]??style):null;
     const lightWater=mix(C[2],C[3],.42), lava=style==="lava";
     for(let y=0;y<16;y++)for(let x=0;x<16;x++){
       const gx=x+o.tileX*16,gy=y+o.tileY*16;
@@ -228,7 +239,23 @@ export function terrain(id,kind,style,under,pattern=0){
         else if(dd<3.6+fleck)color=tones[0];
         else if(dd<4.6+fleck&&!south)color=mix(tones[0],color,.5);
       }
-      else if(kind==="cliff")color=d<1?C[0]:d<4?C[x%5===0?1:2]:d===4?C[4]:color;
+      else if(kind==="cliff"){
+        // the plateau's ground runs to a worn, lit lip; a side facing the camera drops away in a face of cut rock.
+        // Outside the rounded corners the tile is left clear, so the ground below shows
+        const S=edges.includes("S"),W=edges.includes("W"),E=edges.includes("E"),wob=noise2(gx/9,gy/9,o.seed+41);
+        const lip=2+Math.round(wob*1.2),end=Math.min(W?x:16,E?15-x:16),cut=S&&end<4?[3,2,1,0][Math.max(0,Math.floor(end))]:0;
+        if(S&&y>=lip){
+          if(end<1&&y>4||y>15-cut)continue;
+          const v=y-lip,row=Math.floor((v+rand(Math.floor(gx/6),7,o.seed)*3)/5),a=gx+row*3+Math.round(noise2(gx/7,row,o.seed)*2),u=((a%7)+7)%7,own=rand(Math.floor(a/7),row,o.seed+44);
+          color=y===15-cut||end<2?rock[0]:v===0?C[4]:v===1?rock[0]:u===0?rock[0]:(v+Math.round(own*3))%5===0?rock[1]:u===1?rock[4]:own<.3?rock[2]:own>.75&&u<4?rock[4]:rock[3];
+          if(y>12&&color===rock[4])color=rock[3];if(E&&x>11&&color!==rock[0])color=color===rock[4]?rock[2]:rock[1];
+        }else{
+          const dd=S?end-(end<16?.5+wob:0):roundedDistance(x,y,edges,corners)-.8-wob*1.3;
+          if(dd<0)continue;
+          const right=E&&15-x<4;
+          if(dd<1)color=right?mix(tones[1],rock[0],.75):mix(tones[1],rock[0],.42);else if(dd<2)color=right?mix(tones[1],rock[1],.45):C[3];else if(dd<3)color=mix(tones[1],right?rock[1]:C[3],right?.2:.4);
+        }
+      }
       else if(kind==="river"){
         const bend=lava&&edges==="NS"?Math.round(2*noise2(gy/19,0,o.seed+5)):0;
         const cx=Math.abs(x-7.5-bend),cy=Math.abs(y-7.5);
@@ -272,6 +299,25 @@ export function terrain(id,kind,style,under,pattern=0){
         if(!edges.includes("W")&&x<1||!edges.includes("E")&&x>14)color=C[0];
         else if(!edges.includes("W")&&x===1&&y>0)color=C[3];
       }
+      else if(id==="metal-floor"){
+        // riveted plates two tiles long, laid like bricks
+        const row=Math.floor(gy/16),a=gx+(row&1)*16,u=((a%32)+32)%32,v=gy-row*16,own=rand(Math.floor(a/32),row,o.seed),base=own<.3?mix(C[2],C[1],.22):own>.75?mix(C[2],C[3],.2):C[2];
+        const rivet=(u===3||u===28)&&(v===3||v===12),under=(u===4||u===29)&&(v===4||v===13);
+        color=d===0||u===0||v===0?C[1]:u===1||v===1?mix(base,C[3],.5):rivet?C[4]:under?C[1]:u===31||v===15?mix(base,C[1],.4):base;
+        if(own>.5&&v>4&&v<11&&(u*2+v*3+Math.floor(own*40))%37===0)color=mix(base,C[3],.35);
+      }
+      else if(id==="crystal-floor"){
+        // lozenges of cut crystal, each split into a lit and a shaded facet, some with a spark deep inside
+        const m=gx+gy*2,n=gx-gy*2,u=((m%32)+32)%32,v=((n%32)+32)%32,own=rand(Math.floor(m/32),Math.floor(n/32),o.seed),base=own<.3?mix(C[2],C[1],.35):own>.72?mix(C[2],C[3],.3):C[2];
+        color=d===0||u<2||v<2?C[1]:u<4||v>29?mix(base,C[3],.6):v<6?mix(base,C[1],.4):u+31-v<32?mix(base,C[3],.18):mix(base,C[1],.16);
+        if(own>.7&&Math.abs(u-13)+Math.abs(v-19)<3)color=C[4];
+      }
+      else if(id==="marble-floor"){
+        // large polished squares, two tones in turn, with a slow vein running on from one to the next
+        const u=((gx%16)+16)%16,v=((gy%16)+16)%16,chk=(Math.floor(gx/16)+Math.floor(gy/16))&1,base=mix(C[3],chk?C[2]:C[4],chk?.35:.45);
+        const vein=noise2((gx+gy*.6)/19,(gy-gx*.3)/13,o.seed+chk*9),k=Math.abs(vein);
+        color=d===0?C[1]:u===0||v===0?mix(C[2],C[3],.35):u===1||v===1?mix(base,C[4],.6):k<.03?mix(base,C[2],.55):k<.07?mix(base,C[2],.22):base;
+      }
       else if(kind==="floor"||kind==="wall"){
         const height=pattern===0?4:8, width=pattern===0?32:16;
         const row=Math.floor(gy/height), offset=gx+(row&1)*width/2;
@@ -283,7 +329,7 @@ export function terrain(id,kind,style,under,pattern=0){
           color=d===0?C[1]:d===1||seam?floorMortar:gy%height===1?floorLip:tones[wear<.2?0:wear>.8?2:1];
           if(d>1&&!seam&&gy%height!==1){const dec=groundDecal("floor",tones,C,gx,gy,o.seed+5);if(dec&&rand(Math.floor(gx/12),Math.floor(gy/12),o.seed+9)<.55)color=dec;}
         }
-        else color=d===0||y>13&&!edges.includes("S")?C[0]:d===1||gy%height===1?C[3]:seam?C[1]:C[2];
+        else color=d===0||y>13&&edges.includes("S")?C[0]:d===1||gy%height===1?C[3]:seam?C[1]:C[2];
       }else if(kind==="shadow"){
         const a=Math.max(0,1-y/12)*0.42;
         p.dot(x-8,y-12,C[0],a);continue;
@@ -302,10 +348,6 @@ export function terrain(id,kind,style,under,pattern=0){
           color=C[across<3||across>12?4:along%(id.includes("dock")?3:4)===0?1:value];
         }
         else {
-          if(kind==="fence"&&/N|S/.test(edges)&&!/[EW]/.test(edges)){
-            if(x<6||x>9)continue;
-            p.px(x-8,y-12,C[x===6?4:x===9?1:2]);continue;
-          }
           if(kind==="gate"&&!o.open&&x>=6&&x<=9&&y>=7&&y<=10){
             p.px(x-8,y-12,C[y===7?4:0]);continue;
           }
@@ -316,6 +358,6 @@ export function terrain(id,kind,style,under,pattern=0){
       p.px(x-8,y-12,color);
     }
   });
-  const collision=["wall","fence","cliff","gate"].includes(kind)?{width:16,height:kind==="cliff"?4:6}:undefined;
+  const collision=["wall","fence","cliff","gate"].includes(kind)?{width:16,height:kind==="cliff"?13:6}:undefined;
   return {...result,meta:{...result.meta,...(connected?{autotile:connectedTiles.has(kind)?kind:"blend"}:{}),...(collision?{collision}:{})}};
 }

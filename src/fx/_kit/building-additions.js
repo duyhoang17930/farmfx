@@ -38,6 +38,12 @@ function masonry(p,x,y,w,h,d,wall){
     p.line(x+w,yy,x+w+d-1,yy-d+1,wall[0]);
   }
 }
+/** Upright boards between heavy corner beams, tied by a rail every storey: for timber towers. */
+function boards(p,x,y,w,h,d,wall){
+  for(let X=x+3,i=0;X<x+w-3;X+=4,i++){p.line(X,y-h+2,X,y-2,wall[1]);p.line(X+1,y-h+2,X+1,y-2,wall[i%3===1?2:3]);}
+  for(let Y=y-h+18;Y<y-6;Y+=19){p.rect(x+1,Y,w-2,3,wall[1]);p.line(x+1,Y,x+w-2,Y,wall[4]);p.line(x+w,Y+1,x+w+d-2,Y-d+2,wall[0]);}
+  for(const X of[x,x+w-4]){p.rect(X,y-h+1,4,h-1,wall[0]);p.rect(X+1,y-h+1,2,h-2,wall[3]);p.line(X+1,y-h+1,X+1,y-2,wall[4]);}
+}
 /** Shingle courses over a roof polygon: a shadow row every three pixels, notched in a staggered pattern. */
 export function shingles(p,pts,C){
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
@@ -104,7 +110,7 @@ export function extraBuilding(id){
   const size=[96,112],origin=[48,96];
   const fx=asset({name:id.replaceAll("-"," "),desc:`A top-down ${id.replaceAll("-"," ")} with a selectable door and interior lights.`,
     tags:["building",mode,shape],size,origin,palette,duration:3,fps:12,
-    options:{open:false,active:true,...(id==="watchtower"?{snow:false}:id==="fishing-hut"?{thatch:false}:id==="potion-shop"?{weathered:false}:{})}},(p,t,C,o)=>{
+    options:{open:false,active:true,...(id==="watchtower"?{snow:false}:id==="fishing-hut"?{thatch:false,water:true}:id==="potion-shop"?{weathered:false}:{})}},(p,t,C,o)=>{
     groundShadow(p,0,0,W+5,6);
     const weathered=id==="potion-shop"&&o.weathered;
     const wall=weathered?rotwood:mode==="civic"?SAND:mode==="industry"?BRICK:mode==="gate"||id==="magic-tower"?STEEL:WOOD;
@@ -149,7 +155,7 @@ export function extraBuilding(id){
       }
     }else if(shape==="tower"){
       const mage=id==="magic-tower",watch=id==="watchtower";
-      box(p,-W,0,W*2,59,7,wall);
+      box(p,-W,0,W*2,59,7,wall);if(wall===WOOD)boards(p,-W,0,W*2,59,7,wall);
       if(watch){ // open lookout with battlements instead of a cone
         p.rect(-W-4,-66,W*2+8,8,wall[0]);p.rect(-W-3,-65,W*2+6,6,wall[3]);
         for(let x=-W-4;x<W+4;x+=6)p.rect(x,-71,4,5,wall[2]);
@@ -166,7 +172,7 @@ export function extraBuilding(id){
         const peak=mage?-89:-83;
         p.poly([[-W-5,-54],[-12,-68],[0,peak],[16,-66],[W+4,-54],[W,-50],[-W,-50]],C[0]);
         p.poly([[-W-3,-54],[-10,-68],[0,peak+2],[15,-65],[W+1,-54],[-W+1,-52]],C[2]);
-        p.line(-15,-58,0,peak+3,C[4]);
+        if(!mage)shingles(p,[[-W-3,-54],[-10,-68],[0,peak+2],[15,-65],[W+1,-54],[-W+1,-52]],C);p.line(-15,-58,0,peak+3,C[4]);
         if(mage){
           for(let i=0;i<3;i++)p.line(-W+4+i*6,-56-i*9,W-4-i*4,-58-i*10,GOLD[3]);
           const bob=Math.round(wave(t,1)*2);p.circle(0,peak+1+bob,3,VIOLET[3]);p.px(0,peak+bob,CREAM[4]);
@@ -174,7 +180,7 @@ export function extraBuilding(id){
           for(const x of [-11,11])p.polyline([[x,-29],[x-3,-24],[x,-20],[x+3,-24],[x,-29]],VIOLET[3]);
         }
       }
-      doorway(p,0,0,7,20,wall,o.open);
+      if(wall===WOOD){p.rect(-9,-23,18,23,WOOD[0]);p.rect(-8,-22,16,22,WOOD[3]);}doorway(p,0,0,7,20,wall===WOOD?[WOOD[0],WOOD[1],WOOD[1],WOOD[2],WOOD[3]]:wall,o.open);
       if(id==="clock-tower"){p.circle(0,-46,9,GOLD[2]);p.circle(0,-46,7,CREAM[3]);p.line(0,-46,3,-48,STEEL[0]);p.line(0,-46,0,-51,STEEL[0]);}
       else window(p,0,-40,C,o.active);
     }else if(shape==="store"){
@@ -245,8 +251,8 @@ export function extraBuilding(id){
       for(const x of [-W+9,W-9])post(p,x,-8,h-4,RED);
       doorway(p,0,-8,6,15,wall,o.open);signY=-h-10;
     }else if(shape==="steeple"){
-      const h=34;box(p,-W+8,0,W*2-8,h,8,wall);gable(p,W-4,h,-56,C);
-      box(p,-W,0,15,h+22,5,wall);
+      const h=34;box(p,-W+8,0,W*2-8,h,8,wall);masonry(p,-W+8,0,W*2-8,h,8,wall);gable(p,W-4,h,-56,C);
+      box(p,-W,0,15,h+22,5,wall);masonry(p,-W,0,15,h+22,5,wall);
       p.poly([[-W-2,-h-22],[-W+7,-h-48],[-W+16,-h-22]],C[0]);p.poly([[-W,-h-23],[-W+7,-h-45],[-W+14,-h-23]],C[2]);
       p.line(-W+7,-h-48,-W+7,-h-56,GOLD[3]);p.line(-W+4,-h-53,-W+10,-h-53,GOLD[3]);
       p.rect(-W+4,-h-12,7,9,STEEL[0]);p.line(-W+7,-h-12,-W+7,-h-4,GOLD[2]);
@@ -316,7 +322,7 @@ export function extraBuilding(id){
       if(!o.open){p.line(-12,-25,11,-1,CREAM[4]);p.line(11,-25,-12,-1,CREAM[4]);}signY=-h-3;
     }else if(shape==="stilts"){
       const fish=id==="fishing-hut", tropical=fish&&o.thatch, timber=tropical?thatch:WOOD;
-      if(fish){p.ellipse(0,2,W+8,8,WATER[2]);p.ellipse(0,2,W+5,6,WATER[3]);}
+      if(fish&&o.water){p.ellipse(0,2,W+8,8,WATER[2]);p.ellipse(0,2,W+5,6,WATER[3]);}
       for(let x=-W+4;x<W;x+=12)post(p,x,0,14,timber);
       box(p,-W+2,-12,(W-2)*2,24,7,timber);siding(p,W-2,24,timber);gable(p,W-2,36,-56,tropical?thatch:C);
       if(tropical){

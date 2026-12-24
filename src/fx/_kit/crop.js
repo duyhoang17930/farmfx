@@ -1,6 +1,7 @@
 import { clamp, ease, fit, hex, lerp, rand, seg, TAU, wrap } from "../../core/index.js";
 import { groundShadow, Layer, twinkle } from "./sprite.js";
 import { toss } from "./creature.js";
+import { leafy } from "./foliage.js";
 
 const LEAF = ["#1d3427", "#31552d", "#51843f", "#79a944", "#bbd564"];
 const SOIL = ["#3b2723", "#573727", "#74482d", "#8e5c36", "#ac7748"];
@@ -67,7 +68,7 @@ export function crop({
         drawPlant(brush(q, growth * stretch, lean + (picking ? 0 : tug * 0.045)), { C, F, W, ripe: stemRipe });
       }
       // a 1 px rim in a deep shade of whatever it borders, so the plant stands off the soil and the grass round it
-      if (rimmed && growth >= 0.25) store.outline(rim);
+      if (rimmed && growth >= 0.25) store.outline(orchard ? softRim : rim);
       store.draw(p, 0, -Math.round(uproot * 3), fade);
     }
 
@@ -91,8 +92,9 @@ export function crop({
   return { meta, draw };
 }
 
-const rim = (x, y, n) => {
-  const k = 0.34, c = n >>> 0;
+const rim = (x, y, n) => shade(n, 0.34), softRim = (x, y, n) => shade(n, 0.52);
+const shade = (n, k) => {
+  const c = n >>> 0;
   return ((0xff << 24) | (Math.round(((c >> 16) & 255) * k) << 16) | (Math.round(((c >> 8) & 255) * k) << 8) | Math.round((c & 255) * k)) >>> 0;
 };
 
@@ -198,6 +200,11 @@ function brush(p, scale, lean, ox = 0, oy = 0) {
       p.ellipse(cx - 0.3 * scale, cy - 0.4 * scale, rx * scale * 0.83, ry * scale * 0.79, C[2]);
       p.ellipse(cx - rx * scale * 0.22, cy - ry * scale * 0.30, rx * scale * 0.59, ry * scale * 0.50, C[3]);
       if (rx * scale > 2.5 && ry * scale > 2.1) p.px(cx - rx * scale * 0.34, cy - ry * scale * 0.45, C[4]);
+    },
+    /** The crown of a fruit tree: the same leaf masses as the trees of the woods. list: [[x, y, rx, ry], ...]. */
+    crown(list, C, seed = 1) {
+      if (scale < 0.5) { for (const [x, y, rx, ry] of list) api.orb(x, y, rx, ry, C); return; }
+      leafy(p, list.map(([x, y, rx, ry]) => [X(x, y), Y(y), rx * scale, ry * scale]), [C[1], C[1], C[2], C[3], C[4]], { seed });
     },
     // A full mound of foliage: a dark core, then leaves fanning out round it, shadowed below and lit up top-left.
     // Goes behind a plant's own leaves so a mature crop reads as a full, healthy plant instead of a few sprigs.

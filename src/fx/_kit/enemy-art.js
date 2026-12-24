@@ -218,7 +218,7 @@ function golem(g, id, C) {
   const seam = (pts, w = 1) => { for (let i = 1; i < pts.length; i++) { g.line(...pts[i - 1], ...pts[i], G[3]); if (w > 1) g.line(pts[i - 1][0], pts[i - 1][1] + 1, pts[i][0], pts[i][1] + 1, G[2]); } };
   if (ice || cry) for (const [x, h, w, dx] of cry ? [[-10, 15, 2.6, -5], [10, 14, 2.6, 5], [-4, 17, 2.8, -2], [4, 17, 2.8, 2]] : [[-11, 11, 2.4, -4], [11, 11, 2.4, 4], [-6, 12, 2.6, -2], [6, 12, 2.6, 2]]) g.shard(x, -26 + b, w, h, dx, cry ? G : C);
   if (lava) for (const [x, h, o] of [[-9, 9, 0], [0, 10, 0.5], [9, 8, 0.8]]) g.flame(x, -27 + b, 3, h, o);
-  for (const a of [-1, 1]) { const c = sin(w2) * a * go; g.rock((side ? a * 3 + c * 3 : a * 6.5), -4 - max(0, side ? cos(w2) * a * go : c) * 2.4, 4.6, 5, C, a + 4, { tone: a > 0 ? -1 : 0 }); }
+  for (const a of [-1, 1]) { const c = sin(w2) * a * go; g.rock((side ? a * 5 + c * 3 : a * 6.5), -4 - max(0, side ? cos(w2) * a * go : c) * 2.4, 4.6, 5, C, a + 4, { tone: a > 0 ? -1 : 0 }); }
   g.glow(0, -12 + b, 9, G[2], 0.45); g.rect(-3, -13 + b, 6, 4, G[2]); g.rect(-2, -12 + b, 4, 2, G[4]); // what holds it up shows between belly and chest
   g.rock(0, -10 + b * 0.5, 7, 4.4, C, 11, { tone: -1 }); g.rock(0, -20.5 + b, side ? 10.5 : 13, 8.6, C, 5, { n: 11 });
   if (!back) {
@@ -228,8 +228,8 @@ function golem(g, id, C) {
     if (cry) { g.gem(side ? 3 : 0, -19.5 + b, 5, G); g.glow(0, -19 + b, 13, G[3], 0.5); }
   }
   for (const a of side ? [1, -1] : [-1, 1]) {
-    const lead = side ? a < 0 : a > 0, hit = lead ? k : 0, x = side ? a * -3 : a * 13, sw = sin(w2) * a * go * (side ? 3 : 1), fx = x + (side ? 3.4 + sw : a * 3) + max(0, hit) * 5, fy = -8 + float(a * 0.2) - (hit < 0 ? -hit * 20 : 0) + max(0, hit) * 3;
-    g.glow((x + fx) / 2, -15 + b + (fy + 8) / 2, 6, G[2], 0.4); g.rock((x + fx) / 2 + (side ? 0 : a * 0.6), (-24 + b + fy) / 2 + 1, 3.2, 3.6, C, a + 20, { tone: -1 }); g.rock(x, -24 + b, 6, 5.4, C, a + 30); g.rock(fx, fy, 6, 6.4, C, a + 40, { n: 10 });
+    const lead = side ? a < 0 : a > 0, hit = lead ? k : 0, x = side ? (a < 0 ? -6 : 8) : a * 13, sw = sin(w2) * a * go * (side ? 3 : 1), fx = x + (side ? (a < 0 ? -1 : 4) + sw : a * 3) + max(0, hit) * 5, fy = (side ? (a < 0 ? -12.5 : -14) : -8) + float(a * 0.2) - (hit < 0 ? -hit * 20 : 0) + max(0, hit) * 3;
+    g.glow((x + fx) / 2, -15 + b + (fy + 8) / 2, 6, G[2], 0.4); g.rock((x + fx) / 2 + (side ? 0 : a * 0.6), (-24 + b + fy) / 2 + 1, 3.2, 3.6, C, a + 20, { tone: -1 }); g.rock(x, -24 + b, 6, 5.4, C, a + 30); g.rock(fx, fy, side ? 5 : 6, side ? 5.2 : 6.4, C, a + 40, { n: 10 });
     for (const j of [-1, 1]) g.line(fx + j * 2, fy + 2, fx + j * 2, fy + 5, C[0]);
     if (stone || ice) { const T = ice ? R("#5c86b4", "#a8cfe0", "#d8f0f4", "#ffffff", "#ffffff") : MOSS, y = -24 + b; g.shape([[x - 6, y], [x - 5, y - 4.6], [x, y - 6.4], [x + 5, y - 4.6], [x + 6, y], [x + 3.6, y - 1.4], [x + 1.6, y + 1.6], [x - 1, y - 1.6], [x - 3.6, y + 1.4]], (px, py) => (py < y - 4 ? T[4] : py < y - 1.6 ? T[3] : T[2]), T[0]); }
     if (lava) seam([[fx - 3, fy - 3], [fx, fy], [fx - 1, fy + 3]]); if (cry) { g.shard(x, -27 + b, 2.2, 8, a * (side ? -2 : 3), C); g.gem(fx, fy, 2.4, G); }

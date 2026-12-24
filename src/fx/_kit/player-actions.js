@@ -1,6 +1,7 @@
 import { ease, fit, Painter, seg } from "../../core/index.js";
 import { CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, wave } from "./art.js";
 import { icon } from "./farm-ui.js";
+import { clipped } from "./fx-bits.js";
 import { explorer, HOOD } from "./island-explorer.js";
 import { groundShadow, twinkle } from "./sprite.js";
 import * as gather from "../exploration/gather-swing.js";
@@ -25,6 +26,8 @@ const clips = {
   teleport:["vanish",16],
 };
 const loops = new Set(["stride","hold","wait","reel","carry","push","pull","swim","climb","stun","rest"]);
+/** Clips in which nobody would keep a scythe slung on their back. */
+const UNARMED = new Set(["eating","drinking","sleeping","waking-up","swimming"]);
 const cue = {gather:4/15, swing:0.5, sweep:0.39, combo:0.22, thrust:0.43, use:0.48, scatter:0.48,
   reach:0.51, shoot:0.46, cast:0.48, guard:0.32, land:0.18, down:0.62, vanish:0.73};
 
@@ -74,7 +77,7 @@ export function playerClip(id) {
     ...(mode==="combo"?{secondContact:duration*0.59}: {})};
   const meta={name:id.replaceAll("-"," "),desc:`Island explorer ${id.replaceAll("-"," ")} in four directions.`,
     size:[64,64],origin:[32,48],duration,fps:15,loop,bg:"field",tags:["player",mode],
-    options:{facing:"down",palette:HOOD,outfit:"standard",...(id==="harvesting"?{heldItem:item}:{})},
+    options:{facing:"down",palette:HOOD,outfit:"standard",scythe:!UNARMED.has(id),...(id==="harvesting"?{heldItem:item}:{})},
     collision:{width:12,height:8},...(events?{events,omitTerminalFrame:true}:{})};
   function draw(p,t,o){
     if(!loop&&t>=duration)return;
@@ -86,7 +89,7 @@ export function playerClip(id) {
     const swing=["swing","sweep","thrust","combo"].includes(mode);
     const moving=["rush","stride","carry","push","pull","climb","swim"].includes(mode)&&id!=="idle";
     const dip=mode==="land"?4*Math.sin(Math.PI*seg(phase,0,.72)):["reach","scatter","hurt","recoil"].includes(mode)?3*action:0;
-    const height=mode==="jump"?10*pulse:mode==="cheer"?4*pulse:mode==="climb"?5:mode==="swim"?-4:0;
+    const height=mode==="jump"?10*pulse:mode==="cheer"?4*pulse:mode==="climb"?5:mode==="swim"?-11-Math.round(wave(phase)):0;
     const x=side?direction*(mode==="rush"?12*phase:mode==="recoil"?-8*phase:0):0;
     const roll=mode==="roll"?phase*2*Math.PI:mode==="down"?ease.inQuad(seg(phase,0.15,0.76))*1.35:
       mode==="rest"?1.35:mode==="rise"?(1-ease.outCubic(phase))*1.35:0;
@@ -104,15 +107,28 @@ export function playerClip(id) {
     const body=new Painter(p.frame).place(p.toX(x,lift),p.toY(x,lift),p.fx<0,Math.atan2(p.sn,p.cs)+direction*roll*p.fx);
     body.fade=p.fade*(mode==="vanish"?1-seg(phase,0.6,1):mode==="appear"?seg(phase,0,0.64):1);
     const keeper = o.outfit === "windkeeper";
-    groundShadow(p,x,keeper?1:0,mode==="swim"?9:keeper?7:6.5,2,(keeper?0.75:0.9)-height*0.04);
-    explorer(body,fit(o.palette,5),facing,{shadow:false,step:moving?Math.min(3,Math.floor(4*phase)): -1,
-      bob:Math.round(dip+(id==="idle"?Math.max(0,wave(phase)):0)),lean,hand,tool:tip?item:undefined,tip,outfit:o.outfit});
+    if(mode!=="swim")groundShadow(p,x,keeper?1:0,keeper?7:6.5,2,(keeper?0.75:0.9)-height*0.04);
+    const water=mode==="swim";
+    if(water){ // chest deep: rings spreading from the body, a lit crescent where the water parts, arms sculling
+      for(const q of [0,.5]){const u=(phase+q)%1;for(let i=0;i<40;i++){const a=i*Math.PI/20;if((i+Math.floor(u*9))%7>4)continue;p.dot(Math.cos(a)*(9+9*u),Math.sin(a)*(3.4+3.4*u),WATER[u<.5?4:3],.85*(1-u));}}
+      p.ellipse(0,0,9,3.2,WATER[1],.55);
+    }
+    explorer(water?clipped(body,-40,-60,40,-lift):body,fit(o.palette,5),facing,{shadow:false,step:moving?Math.min(3,Math.floor(4*phase)): -1,
+      bob:Math.round(dip+(id==="idle"?Math.max(0,wave(phase)):0)),lean,hand,tool:tip?item:undefined,tip,outfit:o.outfit,scythe:o.scythe});
     if(prop){
       const propPainter=new Painter(body.frame).place(body.tx,body.ty,body.fx*direction<0,Math.atan2(body.sn,body.cs));
       propPainter.fade=body.fade;
       held(propPainter,o.heldItem ?? item,gripX,gripY,0,phase);
     }
-    if(mode==="swim")p.ellipse(0,-1,9+pulse*3,2,WATER[3],0.58);
+    if(water){
+      const S=fit(o.palette,5),push=.5+.5*wave(phase);
+      for(const s of side?[1]:[-1,1]){
+        const x0=side?direction*2:s*5,x1=side?direction*(6+5*push):s*(9+4*push),y1=side?1:2-2*push;
+        p.line(x0,-4,x1,y1-1,o.outfit==="windkeeper"?WATER[1]:WOOD[1]);p.line(x0,-3,x1,y1,S[3]);p.rect(Math.round(x1)-1,Math.round(y1)-1,2,2,S[4]);
+        p.line(x1-3,y1+1,x1+3,y1+1,WATER[4],.9);
+      }
+      for(let i=0;i<=16;i++){const a=i*Math.PI/16;p.px(Math.cos(a)*7,1+Math.sin(a)*1.6,WATER[i%5===2?3:4]);}
+    }
     if(["stun","cheer","appear","vanish","cast"].includes(mode))for(let i=0;i<4;i++){
       const a=(phase+i/4)*Math.PI*2;
       twinkle(p,Math.cos(a)*11,-23+Math.sin(a)*4,1.5+(i%2),mode==="cast"?VIOLET[3]:GOLD[3],GOLD[4]);

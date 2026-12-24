@@ -273,7 +273,8 @@ function winged(p, id, f, C, side, back, phase, wind, bite) {
       }
     }
     if (insect || bee) {
-      for (const dy of insect && !id.includes("lady") ? [-2, 3] : [0]) { p.ellipse(a * span * 0.55, y - 4 + dy + lift * 0.3, span * 0.5, 3, c$("#dff5ff"), 0.55); p.ellipse(a * span * 0.55, y - 4 + dy + lift * 0.3, span * 0.5, 3, (d) => (d > 0.8 ? c$("#9ec7d8") : 0)); }
+      if (id === "firefly") { p.ellipse(a * 4, y - 5 + lift * 0.2, 3.4, 1.8, c$("#8fa3ae"), 0.5); } // small smoky wings: the lamp is what shows
+      else for (const dy of insect && !id.includes("lady") ? [-2, 3] : [0]) { p.ellipse(a * span * 0.55, y - 4 + dy + lift * 0.3, span * 0.5, 3, c$("#dff5ff"), 0.55); p.ellipse(a * span * 0.55, y - 4 + dy + lift * 0.3, span * 0.5, 3, (d) => (d > 0.8 ? c$("#9ec7d8") : 0)); }
     } else if (f === "bird") {
       p.poly([root, [a * span, y - 3 + lift], [a * (span - 2), y + 3 + lift * 0.5], [a * 5, y + 4]], C[1]);
       for (let i = 1; i <= 3; i++) p.line(a * (5 + i * 2.5), y + 4 - i * 0.3, a * (span - 3 + i), y - 1 + lift * 0.8, C[i & 1 ? 0 : 3]);
@@ -352,7 +353,7 @@ function winged(p, id, f, C, side, back, phase, wind, bite) {
   } else if (insect) {
     const lady = id.includes("lady"), fly = id.includes("firefly");
     if (lady) { blob(p, 0, hy, 5, 4.5, RED); p.line(0, hy - 4, 0, hy + 4, c$("#1d1826")); for (const [x, yy] of [[-2.5, -1], [2.5, 1], [-2, 2], [2, -2]]) p.px(x, hy + yy, c$("#1d1826")); blob(p, 0, hy - 5, 2.6, 2, [c$("#141018"), c$("#1d1826"), c$("#2a2030"), c$("#3c3245"), c$("#6a5d70")]); }
-    else if (fly) { blob(p, 0, hy - 2, 2.5, 3, [c$("#2a2030"), c$("#3c3245"), c$("#564a5d"), c$("#6a5d70"), c$("#8a7c8e")]); p.ellipse(0, hy + 3, 2.8, 3, GOLD[4]); p.glow?.(0, hy + 3, 10, GLOW.green, 0.75); }
+    else if (fly) { blob(p, 0, hy - 2, 2.5, 3, [c$("#2a2030"), c$("#3c3245"), c$("#564a5d"), c$("#6a5d70"), c$("#8a7c8e")]); p.ellipse(0, hy + 3, 3.2, 3.4, GOLD[3]); p.ellipse(0, hy + 3, 2.2, 2.4, CREAM[4]); }
     else { for (let i = 0; i < 5; i++) p.ellipse(0, hy + 1 + i * 2.6, 1.8 - i * 0.2, 1.6, C[i & 1 ? 2 : 3]); blob(p, 0, hy - 3, 3.2, 3, C); for (const a of [-1, 1]) p.ellipse(a * 1.6, hy - 3.5, 1.2, 1.4, WATER[4]); }
   } else if (bat) {
     blob(p, 0, hy, 6.5, 6, C);
