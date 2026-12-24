@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1843 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1861 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1377,7 +1377,7 @@
 | swinging blade trap | [`dungeons/swinging-blade-trap`](src/fx/dungeons/swinging-blade-trap.js) | — |
 | wall button | [`dungeons/wall-button`](src/fx/dungeons/wall-button.js) | — |
 
-## Combat (240)
+## Combat (249)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1392,6 +1392,7 @@
 | ball lightning | [`combat/ball-lightning`](src/fx/combat/ball-lightning.js) | — |
 | beast tide | [`combat/beast-tide`](src/fx/combat/beast-tide.js) | — |
 | beast tombs | [`combat/beast-tombs`](src/fx/combat/beast-tombs.js) | — |
+| bewitching song | [`combat/bewitching-song`](src/fx/combat/bewitching-song.js) | — |
 | binding vines | [`combat/binding-vines`](src/fx/combat/binding-vines.js) | — |
 | black hole | [`combat/black-hole`](src/fx/combat/black-hole.js) | — |
 | black maw | [`combat/black-maw`](src/fx/combat/black-maw.js) | — |
@@ -1432,6 +1433,7 @@
 | earth dragon spikes | [`combat/earth-dragon-spikes`](src/fx/combat/earth-dragon-spikes.js) | — |
 | earth glide | [`combat/earth-glide`](src/fx/combat/earth-glide.js) | — |
 | earth shield | [`combat/earth-shield`](src/fx/combat/earth-shield.js) | — |
+| echo sounding | [`combat/echo-sounding`](src/fx/combat/echo-sounding.js) | — |
 | enemy death | [`combat/enemy-death`](src/fx/combat/enemy-death.js) | — |
 | enemy hit | [`combat/enemy-hit`](src/fx/combat/enemy-hit.js) | — |
 | eternal dream | [`combat/eternal-dream`](src/fx/combat/eternal-dream.js) | — |
@@ -1491,6 +1493,7 @@
 | ice spikes | [`combat/ice-spikes`](src/fx/combat/ice-spikes.js) | — |
 | instant shift | [`combat/instant-shift`](src/fx/combat/instant-shift.js) | — |
 | invulnerability | [`combat/invulnerability`](src/fx/combat/invulnerability.js) | — |
+| jamming wave | [`combat/jamming-wave`](src/fx/combat/jamming-wave.js) | — |
 | knockback | [`combat/knockback`](src/fx/combat/knockback.js) | — |
 | large explosion | [`combat/large-explosion`](src/fx/combat/large-explosion.js) | — |
 | leaf storm | [`combat/leaf-storm`](src/fx/combat/leaf-storm.js) | — |
@@ -1524,6 +1527,7 @@
 | phantom lurkers | [`combat/phantom-lurkers`](src/fx/combat/phantom-lurkers.js) | — |
 | phoenix strike | [`combat/phoenix-strike`](src/fx/combat/phoenix-strike.js) | — |
 | piercing icicle | [`combat/piercing-icicle`](src/fx/combat/piercing-icicle.js) | — |
+| piercing note | [`combat/piercing-note`](src/fx/combat/piercing-note.js) | — |
 | poison cloud | [`combat/poison-cloud`](src/fx/combat/poison-cloud.js) | — |
 | poison hit | [`combat/poison-hit`](src/fx/combat/poison-hit.js) | — |
 | purifying light | [`combat/purifying-light`](src/fx/combat/purifying-light.js) | — |
@@ -1539,6 +1543,7 @@
 | root cage | [`combat/root-cage`](src/fx/combat/root-cage.js) | — |
 | rotting curse | [`combat/rotting-curse`](src/fx/combat/rotting-curse.js) | — |
 | searing flame | [`combat/searing-flame`](src/fx/combat/searing-flame.js) | — |
+| severing requiem | [`combat/severing-requiem`](src/fx/combat/severing-requiem.js) | — |
 | shadow claws | [`combat/shadow-claws`](src/fx/combat/shadow-claws.js) | — |
 | shadow form | [`combat/shadow-form`](src/fx/combat/shadow-form.js) | — |
 | shadow nail | [`combat/shadow-nail`](src/fx/combat/shadow-nail.js) | — |
@@ -1551,11 +1556,15 @@
 | shuriken throw | [`combat/shuriken-throw`](src/fx/combat/shuriken-throw.js) | — |
 | sinkhole | [`combat/sinkhole`](src/fx/combat/sinkhole.js) | — |
 | soaring wings | [`combat/soaring-wings`](src/fx/combat/soaring-wings.js) | — |
+| sonic blast | [`combat/sonic-blast`](src/fx/combat/sonic-blast.js) | — |
+| sonic string | [`combat/sonic-string`](src/fx/combat/sonic-string.js) | — |
+| soothing song | [`combat/soothing-song`](src/fx/combat/soothing-song.js) | — |
 | soul breaker | [`combat/soul-breaker`](src/fx/combat/soul-breaker.js) | — |
 | soul calling | [`combat/soul-calling`](src/fx/combat/soul-calling.js) | — |
 | soul drain | [`combat/soul-drain`](src/fx/combat/soul-drain.js) | — |
 | soul puppeteer | [`combat/soul-puppeteer`](src/fx/combat/soul-puppeteer.js) | — |
 | soul spider | [`combat/soul-spider`](src/fx/combat/soul-spider.js) | — |
+| sound bow | [`combat/sound-bow`](src/fx/combat/sound-bow.js) | — |
 | space barrier | [`combat/space-barrier`](src/fx/combat/space-barrier.js) | — |
 | space compass | [`combat/space-compass`](src/fx/combat/space-compass.js) | — |
 | space compression | [`combat/space-compression`](src/fx/combat/space-compression.js) | — |
@@ -1622,7 +1631,7 @@
 | wounding curse | [`combat/wounding-curse`](src/fx/combat/wounding-curse.js) | — |
 | yaksha thunder | [`combat/yaksha-thunder`](src/fx/combat/yaksha-thunder.js) | — |
 
-## Skills (237)
+## Skills (246)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1634,6 +1643,7 @@
 | ball lightning | [`skills/active/ball-lightning`](src/fx/skills/active/ball-lightning.js) | — |
 | beast tide | [`skills/active/beast-tide`](src/fx/skills/active/beast-tide.js) | — |
 | beast tombs | [`skills/active/beast-tombs`](src/fx/skills/active/beast-tombs.js) | — |
+| bewitching song | [`skills/active/bewitching-song`](src/fx/skills/active/bewitching-song.js) | — |
 | binding vines | [`skills/active/binding-vines`](src/fx/skills/active/binding-vines.js) | — |
 | black hole | [`skills/active/black-hole`](src/fx/skills/active/black-hole.js) | — |
 | black maw | [`skills/active/black-maw`](src/fx/skills/active/black-maw.js) | — |
@@ -1666,6 +1676,7 @@
 | earth dragon spikes | [`skills/active/earth-dragon-spikes`](src/fx/skills/active/earth-dragon-spikes.js) | — |
 | earth glide | [`skills/active/earth-glide`](src/fx/skills/active/earth-glide.js) | — |
 | earth shield | [`skills/active/earth-shield`](src/fx/skills/active/earth-shield.js) | — |
+| echo sounding | [`skills/active/echo-sounding`](src/fx/skills/active/echo-sounding.js) | — |
 | eternal dream | [`skills/active/eternal-dream`](src/fx/skills/active/eternal-dream.js) | — |
 | falling ice coffin | [`skills/active/falling-ice-coffin`](src/fx/skills/active/falling-ice-coffin.js) | — |
 | far reaching curse | [`skills/active/far-reaching-curse`](src/fx/skills/active/far-reaching-curse.js) | — |
@@ -1709,6 +1720,7 @@
 | ice shell | [`skills/active/ice-shell`](src/fx/skills/active/ice-shell.js) | — |
 | ice spikes | [`skills/active/ice-spikes`](src/fx/skills/active/ice-spikes.js) | — |
 | instant shift | [`skills/active/instant-shift`](src/fx/skills/active/instant-shift.js) | — |
+| jamming wave | [`skills/active/jamming-wave`](src/fx/skills/active/jamming-wave.js) | — |
 | leaf storm | [`skills/active/leaf-storm`](src/fx/skills/active/leaf-storm.js) | — |
 | light arrow | [`skills/active/light-arrow`](src/fx/skills/active/light-arrow.js) | — |
 | lightning dance | [`skills/active/lightning-dance`](src/fx/skills/active/lightning-dance.js) | — |
@@ -1733,6 +1745,7 @@
 | phantom lurkers | [`skills/active/phantom-lurkers`](src/fx/skills/active/phantom-lurkers.js) | — |
 | phoenix strike | [`skills/active/phoenix-strike`](src/fx/skills/active/phoenix-strike.js) | — |
 | piercing icicle | [`skills/active/piercing-icicle`](src/fx/skills/active/piercing-icicle.js) | — |
+| piercing note | [`skills/active/piercing-note`](src/fx/skills/active/piercing-note.js) | — |
 | purifying light | [`skills/active/purifying-light`](src/fx/skills/active/purifying-light.js) | — |
 | raise undead | [`skills/active/raise-undead`](src/fx/skills/active/raise-undead.js) | — |
 | rending curse | [`skills/active/rending-curse`](src/fx/skills/active/rending-curse.js) | — |
@@ -1743,6 +1756,7 @@
 | root cage | [`skills/active/root-cage`](src/fx/skills/active/root-cage.js) | — |
 | rotting curse | [`skills/active/rotting-curse`](src/fx/skills/active/rotting-curse.js) | — |
 | searing flame | [`skills/active/searing-flame`](src/fx/skills/active/searing-flame.js) | — |
+| severing requiem | [`skills/active/severing-requiem`](src/fx/skills/active/severing-requiem.js) | — |
 | shadow claws | [`skills/active/shadow-claws`](src/fx/skills/active/shadow-claws.js) | — |
 | shadow form | [`skills/active/shadow-form`](src/fx/skills/active/shadow-form.js) | — |
 | shadow nail | [`skills/active/shadow-nail`](src/fx/skills/active/shadow-nail.js) | — |
@@ -1752,11 +1766,15 @@
 | shuriken throw | [`skills/active/shuriken-throw`](src/fx/skills/active/shuriken-throw.js) | — |
 | sinkhole | [`skills/active/sinkhole`](src/fx/skills/active/sinkhole.js) | — |
 | soaring wings | [`skills/active/soaring-wings`](src/fx/skills/active/soaring-wings.js) | — |
+| sonic blast | [`skills/active/sonic-blast`](src/fx/skills/active/sonic-blast.js) | — |
+| sonic string | [`skills/active/sonic-string`](src/fx/skills/active/sonic-string.js) | — |
+| soothing song | [`skills/active/soothing-song`](src/fx/skills/active/soothing-song.js) | — |
 | soul breaker | [`skills/active/soul-breaker`](src/fx/skills/active/soul-breaker.js) | — |
 | soul calling | [`skills/active/soul-calling`](src/fx/skills/active/soul-calling.js) | — |
 | soul drain | [`skills/active/soul-drain`](src/fx/skills/active/soul-drain.js) | — |
 | soul puppeteer | [`skills/active/soul-puppeteer`](src/fx/skills/active/soul-puppeteer.js) | — |
 | soul spider | [`skills/active/soul-spider`](src/fx/skills/active/soul-spider.js) | — |
+| sound bow | [`skills/active/sound-bow`](src/fx/skills/active/sound-bow.js) | — |
 | space barrier | [`skills/active/space-barrier`](src/fx/skills/active/space-barrier.js) | — |
 | space compass | [`skills/active/space-compass`](src/fx/skills/active/space-compass.js) | — |
 | space compression | [`skills/active/space-compression`](src/fx/skills/active/space-compression.js) | — |

@@ -121,4 +121,13 @@ export const SPELL_GLYPHS_2 = {
   "space-barrier"(p, C) { man(p, 0, 5, C); for (const s of [-1, 1]) { p.polyline([[s * 5, -8], [s * 10, -5], [s * 10, 5], [s * 5, 8], [s * 5, -8]], C[4]); p.line(s * 6, 2, s * 9, -3, C[3]); } },
   "space-prison"(p, C) { cube(p, 0, -1, 1.15, C); p.polyline([[0, -1], [0, 0]], C[0]); p.circle(-4, 2, 1.6, C[0]); p.circle(4, 2, 1.6, C[0]); },
   "mind-cannon"(p, C) { for (const [w, c] of [[5, C[2]], [3.4, C[3]], [1.6, C[4]]]) p.poly([[-4, -w * 0.6], [10, -w], [10, w], [-4, w * 0.6]], c); ball(p, -5, 0, 4.4, 4.4, C, { bias: 0.4 }); for (const x of [0, 4]) for (let i = 0; i < 9; i++) { const a = -PI / 2 + i * PI / 8; p.px(x + cos(a) * 2, sin(a) * 8, C[4]); } },
+  "sonic-string"(p, C) { for (const x of [-8, -5]) p.polyline([[x, -8], [x + 2, 0], [x, 8]], C[3]); for (const [x, r] of [[-7, 9], [-6, 14]]) crescent(p, x, 0, r, 3, -0.8, 0.8, C); },
+  "sonic-blast"(p, C) { star(p, 0, 0, 10, 6, 10, 0.1, [C[0], C[1], C[1], C[2], C[2]]); note(p, -4, 4, 1.1, [C[0], C[2], C[3], C[4], WHITE], 1); },
+  "piercing-note"(p, C) { shape(p, [[10, 0], [-1, -3.6], [-10, 0], [-1, 3.6]], (X, Y) => (Y < 0 ? C[4] : C[2]), C[0]); for (const [x, r] of [[-5, 6], [1, 8]]) p.ellipse(x, 0, 2.6, r, (d) => (d > 0.72 ? C[3] : 0)); },
+  "jamming-wave"(p, C) { for (let i = 0; i < 9; i++) { const h = [3, 6, 2, 8, 4, 9, 3, 6, 2][i]; p.rect(-9 + i * 2, -h, 1, h * 2, C[2 + (i % 3)]); } p.beam(-6, -6, 6, 6, 2.4, PINK[2]); p.beam(6, -6, -6, 6, 2.4, PINK[2]); },
+  "echo-sounding"(p, C) { for (const [r, c] of [[10, 2], [6.6, 3]]) p.arc(0, 0, r, 1.4, 0, TAU, C[c]); p.poly([[0, 0], [9, -4], [4, -9]], C[3]); ball(p, 0, 0, 2.4, 2.4, C, { bias: 0.6 }); p.circle(-5, 4, 1.6, GOLD[3]); },
+  "sound-bow"(p, C) { for (const y of [-6, 6]) p.line(-3, y * 1.3, -6, 0, C[4]); tube(p, soft([[-4, -9], [4, -6], [6, 0], [4, 6], [-4, 9]], 1, false), (v) => 1.4 + sin(PI * v), GOLD, { tone: 3 }); arrowR(p, 5, 0, 11, C); },
+  "severing-requiem"(p, C) { const V = ramp(["#120c18", "#281c34", "#54385c", "#8c6494", "#c8a0c8"]); tube(p, [[2, -3], [6, -10]], 1.2, V, { tone: 3 }); shape(p, soft([[2, -4], [-3, -3], [-3, 1], [-8, 3], [-7, 8], [-1, 9], [2, 5], [5, 4], [6, -1]], 1), (X, Y) => (X + Y < -2 ? V[4] : V[3]), V[0]); p.line(-9, -6, 9, 8, WHITE); },
+  "bewitching-song"(p, C) { tube(p, [[-9, 4], [9, -4]], 2, GOLD, { tone: 3 }); for (let i = 0; i < 4; i++) p.px(-2 + i * 2.6, 1 - i * 1.2, GOLD[0]); heartShape(p, -4, -5, 0.6, C); swirl(p, 4, 5, 4, C); },
+  "soothing-song"(p, C) { for (const x of [-3, 0, 3]) p.line(x, -6, x, 5, C[4]); for (const s of [-1, 1]) tube(p, soft([[s * 3, 8], [s * 8, 3], [s * 6, -4], [s * 9, -9]], 1, false), 1.6, GOLD, { tone: 3 }); tube(p, [[-7, -6], [7, -6]], 1, GOLD, { tone: 3 }); tube(p, [[-4, 7], [4, 7]], 1.8, GOLD, { tone: 3 }); },
 };

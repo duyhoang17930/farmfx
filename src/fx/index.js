@@ -1266,6 +1266,7 @@ import * as combat_axe_cleave from "./combat/axe-cleave.js";
 import * as combat_ball_lightning from "./combat/ball-lightning.js";
 import * as combat_beast_tide from "./combat/beast-tide.js";
 import * as combat_beast_tombs from "./combat/beast-tombs.js";
+import * as combat_bewitching_song from "./combat/bewitching-song.js";
 import * as combat_binding_vines from "./combat/binding-vines.js";
 import * as combat_black_hole from "./combat/black-hole.js";
 import * as combat_black_maw from "./combat/black-maw.js";
@@ -1306,6 +1307,7 @@ import * as combat_drifting_shadow from "./combat/drifting-shadow.js";
 import * as combat_earth_dragon_spikes from "./combat/earth-dragon-spikes.js";
 import * as combat_earth_glide from "./combat/earth-glide.js";
 import * as combat_earth_shield from "./combat/earth-shield.js";
+import * as combat_echo_sounding from "./combat/echo-sounding.js";
 import * as combat_enemy_death from "./combat/enemy-death.js";
 import * as combat_enemy_hit from "./combat/enemy-hit.js";
 import * as combat_eternal_dream from "./combat/eternal-dream.js";
@@ -1365,6 +1367,7 @@ import * as combat_ice_shell from "./combat/ice-shell.js";
 import * as combat_ice_spikes from "./combat/ice-spikes.js";
 import * as combat_instant_shift from "./combat/instant-shift.js";
 import * as combat_invulnerability from "./combat/invulnerability.js";
+import * as combat_jamming_wave from "./combat/jamming-wave.js";
 import * as combat_knockback from "./combat/knockback.js";
 import * as combat_large_explosion from "./combat/large-explosion.js";
 import * as combat_leaf_storm from "./combat/leaf-storm.js";
@@ -1398,6 +1401,7 @@ import * as combat_petrify from "./combat/petrify.js";
 import * as combat_phantom_lurkers from "./combat/phantom-lurkers.js";
 import * as combat_phoenix_strike from "./combat/phoenix-strike.js";
 import * as combat_piercing_icicle from "./combat/piercing-icicle.js";
+import * as combat_piercing_note from "./combat/piercing-note.js";
 import * as combat_poison_cloud from "./combat/poison-cloud.js";
 import * as combat_poison_hit from "./combat/poison-hit.js";
 import * as combat_purifying_light from "./combat/purifying-light.js";
@@ -1413,6 +1417,7 @@ import * as combat_rock_thorns from "./combat/rock-thorns.js";
 import * as combat_root_cage from "./combat/root-cage.js";
 import * as combat_rotting_curse from "./combat/rotting-curse.js";
 import * as combat_searing_flame from "./combat/searing-flame.js";
+import * as combat_severing_requiem from "./combat/severing-requiem.js";
 import * as combat_shadow_claws from "./combat/shadow-claws.js";
 import * as combat_shadow_form from "./combat/shadow-form.js";
 import * as combat_shadow_nail from "./combat/shadow-nail.js";
@@ -1425,11 +1430,15 @@ import * as combat_shockwave from "./combat/shockwave.js";
 import * as combat_shuriken_throw from "./combat/shuriken-throw.js";
 import * as combat_sinkhole from "./combat/sinkhole.js";
 import * as combat_soaring_wings from "./combat/soaring-wings.js";
+import * as combat_sonic_blast from "./combat/sonic-blast.js";
+import * as combat_sonic_string from "./combat/sonic-string.js";
+import * as combat_soothing_song from "./combat/soothing-song.js";
 import * as combat_soul_breaker from "./combat/soul-breaker.js";
 import * as combat_soul_calling from "./combat/soul-calling.js";
 import * as combat_soul_drain from "./combat/soul-drain.js";
 import * as combat_soul_puppeteer from "./combat/soul-puppeteer.js";
 import * as combat_soul_spider from "./combat/soul-spider.js";
+import * as combat_sound_bow from "./combat/sound-bow.js";
 import * as combat_space_barrier from "./combat/space-barrier.js";
 import * as combat_space_compass from "./combat/space-compass.js";
 import * as combat_space_compression from "./combat/space-compression.js";
@@ -1503,6 +1512,7 @@ import * as skills_active_arrow_rain from "./skills/active/arrow-rain.js";
 import * as skills_active_ball_lightning from "./skills/active/ball-lightning.js";
 import * as skills_active_beast_tide from "./skills/active/beast-tide.js";
 import * as skills_active_beast_tombs from "./skills/active/beast-tombs.js";
+import * as skills_active_bewitching_song from "./skills/active/bewitching-song.js";
 import * as skills_active_binding_vines from "./skills/active/binding-vines.js";
 import * as skills_active_black_hole from "./skills/active/black-hole.js";
 import * as skills_active_black_maw from "./skills/active/black-maw.js";
@@ -1535,6 +1545,7 @@ import * as skills_active_drifting_shadow from "./skills/active/drifting-shadow.
 import * as skills_active_earth_dragon_spikes from "./skills/active/earth-dragon-spikes.js";
 import * as skills_active_earth_glide from "./skills/active/earth-glide.js";
 import * as skills_active_earth_shield from "./skills/active/earth-shield.js";
+import * as skills_active_echo_sounding from "./skills/active/echo-sounding.js";
 import * as skills_active_eternal_dream from "./skills/active/eternal-dream.js";
 import * as skills_active_falling_ice_coffin from "./skills/active/falling-ice-coffin.js";
 import * as skills_active_far_reaching_curse from "./skills/active/far-reaching-curse.js";
@@ -1578,6 +1589,7 @@ import * as skills_active_ice_coffin from "./skills/active/ice-coffin.js";
 import * as skills_active_ice_shell from "./skills/active/ice-shell.js";
 import * as skills_active_ice_spikes from "./skills/active/ice-spikes.js";
 import * as skills_active_instant_shift from "./skills/active/instant-shift.js";
+import * as skills_active_jamming_wave from "./skills/active/jamming-wave.js";
 import * as skills_active_leaf_storm from "./skills/active/leaf-storm.js";
 import * as skills_active_light_arrow from "./skills/active/light-arrow.js";
 import * as skills_active_lightning_dance from "./skills/active/lightning-dance.js";
@@ -1602,6 +1614,7 @@ import * as skills_active_petrify from "./skills/active/petrify.js";
 import * as skills_active_phantom_lurkers from "./skills/active/phantom-lurkers.js";
 import * as skills_active_phoenix_strike from "./skills/active/phoenix-strike.js";
 import * as skills_active_piercing_icicle from "./skills/active/piercing-icicle.js";
+import * as skills_active_piercing_note from "./skills/active/piercing-note.js";
 import * as skills_active_purifying_light from "./skills/active/purifying-light.js";
 import * as skills_active_raise_undead from "./skills/active/raise-undead.js";
 import * as skills_active_rending_curse from "./skills/active/rending-curse.js";
@@ -1612,6 +1625,7 @@ import * as skills_active_rock_thorns from "./skills/active/rock-thorns.js";
 import * as skills_active_root_cage from "./skills/active/root-cage.js";
 import * as skills_active_rotting_curse from "./skills/active/rotting-curse.js";
 import * as skills_active_searing_flame from "./skills/active/searing-flame.js";
+import * as skills_active_severing_requiem from "./skills/active/severing-requiem.js";
 import * as skills_active_shadow_claws from "./skills/active/shadow-claws.js";
 import * as skills_active_shadow_form from "./skills/active/shadow-form.js";
 import * as skills_active_shadow_nail from "./skills/active/shadow-nail.js";
@@ -1621,11 +1635,15 @@ import * as skills_active_shapeshifting_shadow from "./skills/active/shapeshifti
 import * as skills_active_shuriken_throw from "./skills/active/shuriken-throw.js";
 import * as skills_active_sinkhole from "./skills/active/sinkhole.js";
 import * as skills_active_soaring_wings from "./skills/active/soaring-wings.js";
+import * as skills_active_sonic_blast from "./skills/active/sonic-blast.js";
+import * as skills_active_sonic_string from "./skills/active/sonic-string.js";
+import * as skills_active_soothing_song from "./skills/active/soothing-song.js";
 import * as skills_active_soul_breaker from "./skills/active/soul-breaker.js";
 import * as skills_active_soul_calling from "./skills/active/soul-calling.js";
 import * as skills_active_soul_drain from "./skills/active/soul-drain.js";
 import * as skills_active_soul_puppeteer from "./skills/active/soul-puppeteer.js";
 import * as skills_active_soul_spider from "./skills/active/soul-spider.js";
+import * as skills_active_sound_bow from "./skills/active/sound-bow.js";
 import * as skills_active_space_barrier from "./skills/active/space-barrier.js";
 import * as skills_active_space_compass from "./skills/active/space-compass.js";
 import * as skills_active_space_compression from "./skills/active/space-compression.js";
@@ -3113,6 +3131,7 @@ export const effects = {
   "combat/ball-lightning": combat_ball_lightning,
   "combat/beast-tide": combat_beast_tide,
   "combat/beast-tombs": combat_beast_tombs,
+  "combat/bewitching-song": combat_bewitching_song,
   "combat/binding-vines": combat_binding_vines,
   "combat/black-hole": combat_black_hole,
   "combat/black-maw": combat_black_maw,
@@ -3153,6 +3172,7 @@ export const effects = {
   "combat/earth-dragon-spikes": combat_earth_dragon_spikes,
   "combat/earth-glide": combat_earth_glide,
   "combat/earth-shield": combat_earth_shield,
+  "combat/echo-sounding": combat_echo_sounding,
   "combat/enemy-death": combat_enemy_death,
   "combat/enemy-hit": combat_enemy_hit,
   "combat/eternal-dream": combat_eternal_dream,
@@ -3212,6 +3232,7 @@ export const effects = {
   "combat/ice-spikes": combat_ice_spikes,
   "combat/instant-shift": combat_instant_shift,
   "combat/invulnerability": combat_invulnerability,
+  "combat/jamming-wave": combat_jamming_wave,
   "combat/knockback": combat_knockback,
   "combat/large-explosion": combat_large_explosion,
   "combat/leaf-storm": combat_leaf_storm,
@@ -3245,6 +3266,7 @@ export const effects = {
   "combat/phantom-lurkers": combat_phantom_lurkers,
   "combat/phoenix-strike": combat_phoenix_strike,
   "combat/piercing-icicle": combat_piercing_icicle,
+  "combat/piercing-note": combat_piercing_note,
   "combat/poison-cloud": combat_poison_cloud,
   "combat/poison-hit": combat_poison_hit,
   "combat/purifying-light": combat_purifying_light,
@@ -3260,6 +3282,7 @@ export const effects = {
   "combat/root-cage": combat_root_cage,
   "combat/rotting-curse": combat_rotting_curse,
   "combat/searing-flame": combat_searing_flame,
+  "combat/severing-requiem": combat_severing_requiem,
   "combat/shadow-claws": combat_shadow_claws,
   "combat/shadow-form": combat_shadow_form,
   "combat/shadow-nail": combat_shadow_nail,
@@ -3272,11 +3295,15 @@ export const effects = {
   "combat/shuriken-throw": combat_shuriken_throw,
   "combat/sinkhole": combat_sinkhole,
   "combat/soaring-wings": combat_soaring_wings,
+  "combat/sonic-blast": combat_sonic_blast,
+  "combat/sonic-string": combat_sonic_string,
+  "combat/soothing-song": combat_soothing_song,
   "combat/soul-breaker": combat_soul_breaker,
   "combat/soul-calling": combat_soul_calling,
   "combat/soul-drain": combat_soul_drain,
   "combat/soul-puppeteer": combat_soul_puppeteer,
   "combat/soul-spider": combat_soul_spider,
+  "combat/sound-bow": combat_sound_bow,
   "combat/space-barrier": combat_space_barrier,
   "combat/space-compass": combat_space_compass,
   "combat/space-compression": combat_space_compression,
@@ -3350,6 +3377,7 @@ export const effects = {
   "skills/active/ball-lightning": skills_active_ball_lightning,
   "skills/active/beast-tide": skills_active_beast_tide,
   "skills/active/beast-tombs": skills_active_beast_tombs,
+  "skills/active/bewitching-song": skills_active_bewitching_song,
   "skills/active/binding-vines": skills_active_binding_vines,
   "skills/active/black-hole": skills_active_black_hole,
   "skills/active/black-maw": skills_active_black_maw,
@@ -3382,6 +3410,7 @@ export const effects = {
   "skills/active/earth-dragon-spikes": skills_active_earth_dragon_spikes,
   "skills/active/earth-glide": skills_active_earth_glide,
   "skills/active/earth-shield": skills_active_earth_shield,
+  "skills/active/echo-sounding": skills_active_echo_sounding,
   "skills/active/eternal-dream": skills_active_eternal_dream,
   "skills/active/falling-ice-coffin": skills_active_falling_ice_coffin,
   "skills/active/far-reaching-curse": skills_active_far_reaching_curse,
@@ -3425,6 +3454,7 @@ export const effects = {
   "skills/active/ice-shell": skills_active_ice_shell,
   "skills/active/ice-spikes": skills_active_ice_spikes,
   "skills/active/instant-shift": skills_active_instant_shift,
+  "skills/active/jamming-wave": skills_active_jamming_wave,
   "skills/active/leaf-storm": skills_active_leaf_storm,
   "skills/active/light-arrow": skills_active_light_arrow,
   "skills/active/lightning-dance": skills_active_lightning_dance,
@@ -3449,6 +3479,7 @@ export const effects = {
   "skills/active/phantom-lurkers": skills_active_phantom_lurkers,
   "skills/active/phoenix-strike": skills_active_phoenix_strike,
   "skills/active/piercing-icicle": skills_active_piercing_icicle,
+  "skills/active/piercing-note": skills_active_piercing_note,
   "skills/active/purifying-light": skills_active_purifying_light,
   "skills/active/raise-undead": skills_active_raise_undead,
   "skills/active/rending-curse": skills_active_rending_curse,
@@ -3459,6 +3490,7 @@ export const effects = {
   "skills/active/root-cage": skills_active_root_cage,
   "skills/active/rotting-curse": skills_active_rotting_curse,
   "skills/active/searing-flame": skills_active_searing_flame,
+  "skills/active/severing-requiem": skills_active_severing_requiem,
   "skills/active/shadow-claws": skills_active_shadow_claws,
   "skills/active/shadow-form": skills_active_shadow_form,
   "skills/active/shadow-nail": skills_active_shadow_nail,
@@ -3468,11 +3500,15 @@ export const effects = {
   "skills/active/shuriken-throw": skills_active_shuriken_throw,
   "skills/active/sinkhole": skills_active_sinkhole,
   "skills/active/soaring-wings": skills_active_soaring_wings,
+  "skills/active/sonic-blast": skills_active_sonic_blast,
+  "skills/active/sonic-string": skills_active_sonic_string,
+  "skills/active/soothing-song": skills_active_soothing_song,
   "skills/active/soul-breaker": skills_active_soul_breaker,
   "skills/active/soul-calling": skills_active_soul_calling,
   "skills/active/soul-drain": skills_active_soul_drain,
   "skills/active/soul-puppeteer": skills_active_soul_puppeteer,
   "skills/active/soul-spider": skills_active_soul_spider,
+  "skills/active/sound-bow": skills_active_sound_bow,
   "skills/active/space-barrier": skills_active_space_barrier,
   "skills/active/space-compass": skills_active_space_compass,
   "skills/active/space-compression": skills_active_space_compression,
