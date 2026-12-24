@@ -18,6 +18,7 @@ import { CURSE } from "./spells/curse.js";
 import { UNDEAD } from "./spells/undead.js";
 import { POISON } from "./spells/poison.js";
 import { SUMMON } from "./spells/summon.js";
+import { SPACE } from "./spells/space.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -87,6 +88,10 @@ export const SCHOOLS = [
   ["summoning", "summon", SUMMON, [
     ["Summoning", [["Dimensional Summoning", "Thứ Nguyên Triệu Hoán"], ["Contract Summoning", "Khế Ước Triệu Hoán"]]], ["Beast Tide", [["Beast Tide", "Triệu Hoán Thú Triều"]]],
     ["Ancient Gates", [["Spirit Tower", "Thiên Tộc Tinh Linh Tháp"], ["Valley of Dragons", "Vạn Long Cốc"], ["Beast Tombs", "Vong Quốc Thú Trủng"]]]]],
+  ["space", "space", SPACE, [
+    ["Mind Control", [["Void Claw", "Niệm Khống - Hư Trảo"], ["Repulsion", "Niệm Khống - Thoái Tán"]]],
+    ["Rhythm of Space", [["Space Compression", "Không Gian Luật Động - Áp Súc"], ["Time Lag", "Không Gian Luật Động - Thời Trệ"], ["Spatial Scar", "Không Gian Luật Động - Liệt Ngân"], ["Gravity Well", "Không Gian Luật Động - Trọng Lực"], ["Spatial Blade", "Không Gian Luật Động - Kiếm Ngân"], ["Instant Shift", "Thuấn Tức Di Động"]]],
+    ["Ruler of Space", [["Giants Tread", "Cự Nhân Chi Đạp"], ["Space Compass", "Không Gian La Bàn - Tử Trục"], ["Void Rampart", "Hư Không Thành Tường"], ["Space Barrier", "Không Gian Chi Tường"], ["Space Prison", "Tù Chi Không Gian"], ["Mind Cannon", "Ý Niệm Trọng Pháo"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */

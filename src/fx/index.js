@@ -1327,6 +1327,8 @@ import * as combat_forest_prison from "./combat/forest-prison.js";
 import * as combat_frost_field from "./combat/frost-field.js";
 import * as combat_frozen from "./combat/frozen.js";
 import * as combat_frozen_seal from "./combat/frozen-seal.js";
+import * as combat_giants_tread from "./combat/giants-tread.js";
+import * as combat_gravity_well from "./combat/gravity-well.js";
 import * as combat_great_stone_wall from "./combat/great-stone-wall.js";
 import * as combat_great_wave from "./combat/great-wave.js";
 import * as combat_gripping_mire from "./combat/gripping-mire.js";
@@ -1361,6 +1363,7 @@ import * as combat_ice_explosion from "./combat/ice-explosion.js";
 import * as combat_ice_shard from "./combat/ice-shard.js";
 import * as combat_ice_shell from "./combat/ice-shell.js";
 import * as combat_ice_spikes from "./combat/ice-spikes.js";
+import * as combat_instant_shift from "./combat/instant-shift.js";
 import * as combat_invulnerability from "./combat/invulnerability.js";
 import * as combat_knockback from "./combat/knockback.js";
 import * as combat_large_explosion from "./combat/large-explosion.js";
@@ -1381,6 +1384,7 @@ import * as combat_medal_of_spirit from "./combat/medal-of-spirit.js";
 import * as combat_melancholy from "./combat/melancholy.js";
 import * as combat_melee_hit from "./combat/melee-hit.js";
 import * as combat_meteor_strike from "./combat/meteor-strike.js";
+import * as combat_mind_cannon from "./combat/mind-cannon.js";
 import * as combat_mind_crushing_movement from "./combat/mind-crushing-movement.js";
 import * as combat_mind_prison from "./combat/mind-prison.js";
 import * as combat_mind_wall from "./combat/mind-wall.js";
@@ -1403,6 +1407,7 @@ import * as combat_regeneration_aura from "./combat/regeneration-aura.js";
 import * as combat_rending_curse from "./combat/rending-curse.js";
 import * as combat_rending_gale from "./combat/rending-gale.js";
 import * as combat_repelling_wave from "./combat/repelling-wave.js";
+import * as combat_repulsion from "./combat/repulsion.js";
 import * as combat_rock_projectile from "./combat/rock-projectile.js";
 import * as combat_rock_thorns from "./combat/rock-thorns.js";
 import * as combat_root_cage from "./combat/root-cage.js";
@@ -1425,6 +1430,12 @@ import * as combat_soul_calling from "./combat/soul-calling.js";
 import * as combat_soul_drain from "./combat/soul-drain.js";
 import * as combat_soul_puppeteer from "./combat/soul-puppeteer.js";
 import * as combat_soul_spider from "./combat/soul-spider.js";
+import * as combat_space_barrier from "./combat/space-barrier.js";
+import * as combat_space_compass from "./combat/space-compass.js";
+import * as combat_space_compression from "./combat/space-compression.js";
+import * as combat_space_prison from "./combat/space-prison.js";
+import * as combat_spatial_blade from "./combat/spatial-blade.js";
+import * as combat_spatial_scar from "./combat/spatial-scar.js";
 import * as combat_spear_thrust from "./combat/spear-thrust.js";
 import * as combat_speed_aura from "./combat/speed-aura.js";
 import * as combat_spirit_convergence from "./combat/spirit-convergence.js";
@@ -1448,6 +1459,7 @@ import * as combat_thunder_judgment from "./combat/thunder-judgment.js";
 import * as combat_thunder_python from "./combat/thunder-python.js";
 import * as combat_thunder_storm from "./combat/thunder-storm.js";
 import * as combat_tidal_wave from "./combat/tidal-wave.js";
+import * as combat_time_lag from "./combat/time-lag.js";
 import * as combat_time_stop from "./combat/time-stop.js";
 import * as combat_tornado from "./combat/tornado.js";
 import * as combat_toxic_breath from "./combat/toxic-breath.js";
@@ -1464,6 +1476,8 @@ import * as combat_venom_refining from "./combat/venom-refining.js";
 import * as combat_venom_transformation from "./combat/venom-transformation.js";
 import * as combat_vine_growth from "./combat/vine-growth.js";
 import * as combat_vine_snare from "./combat/vine-snare.js";
+import * as combat_void_claw from "./combat/void-claw.js";
+import * as combat_void_rampart from "./combat/void-rampart.js";
 import * as combat_wall_of_light from "./combat/wall-of-light.js";
 import * as combat_war_cry from "./combat/war-cry.js";
 import * as combat_water_curtain from "./combat/water-curtain.js";
@@ -1536,6 +1550,8 @@ import * as skills_active_forest_bloom from "./skills/active/forest-bloom.js";
 import * as skills_active_forest_prison from "./skills/active/forest-prison.js";
 import * as skills_active_frost_field from "./skills/active/frost-field.js";
 import * as skills_active_frozen_seal from "./skills/active/frozen-seal.js";
+import * as skills_active_giants_tread from "./skills/active/giants-tread.js";
+import * as skills_active_gravity_well from "./skills/active/gravity-well.js";
 import * as skills_active_great_stone_wall from "./skills/active/great-stone-wall.js";
 import * as skills_active_great_wave from "./skills/active/great-wave.js";
 import * as skills_active_gripping_mire from "./skills/active/gripping-mire.js";
@@ -1561,6 +1577,7 @@ import * as skills_active_ice_chains from "./skills/active/ice-chains.js";
 import * as skills_active_ice_coffin from "./skills/active/ice-coffin.js";
 import * as skills_active_ice_shell from "./skills/active/ice-shell.js";
 import * as skills_active_ice_spikes from "./skills/active/ice-spikes.js";
+import * as skills_active_instant_shift from "./skills/active/instant-shift.js";
 import * as skills_active_leaf_storm from "./skills/active/leaf-storm.js";
 import * as skills_active_light_arrow from "./skills/active/light-arrow.js";
 import * as skills_active_lightning_dance from "./skills/active/lightning-dance.js";
@@ -1572,6 +1589,7 @@ import * as skills_active_medal_of_might from "./skills/active/medal-of-might.js
 import * as skills_active_medal_of_spirit from "./skills/active/medal-of-spirit.js";
 import * as skills_active_melancholy from "./skills/active/melancholy.js";
 import * as skills_active_meteor_strike from "./skills/active/meteor-strike.js";
+import * as skills_active_mind_cannon from "./skills/active/mind-cannon.js";
 import * as skills_active_mind_crushing_movement from "./skills/active/mind-crushing-movement.js";
 import * as skills_active_mind_prison from "./skills/active/mind-prison.js";
 import * as skills_active_mind_wall from "./skills/active/mind-wall.js";
@@ -1589,6 +1607,7 @@ import * as skills_active_raise_undead from "./skills/active/raise-undead.js";
 import * as skills_active_rending_curse from "./skills/active/rending-curse.js";
 import * as skills_active_rending_gale from "./skills/active/rending-gale.js";
 import * as skills_active_repelling_wave from "./skills/active/repelling-wave.js";
+import * as skills_active_repulsion from "./skills/active/repulsion.js";
 import * as skills_active_rock_thorns from "./skills/active/rock-thorns.js";
 import * as skills_active_root_cage from "./skills/active/root-cage.js";
 import * as skills_active_rotting_curse from "./skills/active/rotting-curse.js";
@@ -1607,6 +1626,12 @@ import * as skills_active_soul_calling from "./skills/active/soul-calling.js";
 import * as skills_active_soul_drain from "./skills/active/soul-drain.js";
 import * as skills_active_soul_puppeteer from "./skills/active/soul-puppeteer.js";
 import * as skills_active_soul_spider from "./skills/active/soul-spider.js";
+import * as skills_active_space_barrier from "./skills/active/space-barrier.js";
+import * as skills_active_space_compass from "./skills/active/space-compass.js";
+import * as skills_active_space_compression from "./skills/active/space-compression.js";
+import * as skills_active_space_prison from "./skills/active/space-prison.js";
+import * as skills_active_spatial_blade from "./skills/active/spatial-blade.js";
+import * as skills_active_spatial_scar from "./skills/active/spatial-scar.js";
 import * as skills_active_spirit_convergence from "./skills/active/spirit-convergence.js";
 import * as skills_active_spirit_tower from "./skills/active/spirit-tower.js";
 import * as skills_active_spreading_infection from "./skills/active/spreading-infection.js";
@@ -1623,6 +1648,7 @@ import * as skills_active_thunder_judgment from "./skills/active/thunder-judgmen
 import * as skills_active_thunder_python from "./skills/active/thunder-python.js";
 import * as skills_active_thunder_storm from "./skills/active/thunder-storm.js";
 import * as skills_active_tidal_wave from "./skills/active/tidal-wave.js";
+import * as skills_active_time_lag from "./skills/active/time-lag.js";
 import * as skills_active_time_stop from "./skills/active/time-stop.js";
 import * as skills_active_tornado from "./skills/active/tornado.js";
 import * as skills_active_toxic_breath from "./skills/active/toxic-breath.js";
@@ -1639,6 +1665,8 @@ import * as skills_active_venom_refining from "./skills/active/venom-refining.js
 import * as skills_active_venom_transformation from "./skills/active/venom-transformation.js";
 import * as skills_active_vine_growth from "./skills/active/vine-growth.js";
 import * as skills_active_vine_snare from "./skills/active/vine-snare.js";
+import * as skills_active_void_claw from "./skills/active/void-claw.js";
+import * as skills_active_void_rampart from "./skills/active/void-rampart.js";
 import * as skills_active_wall_of_light from "./skills/active/wall-of-light.js";
 import * as skills_active_war_cry from "./skills/active/war-cry.js";
 import * as skills_active_water_curtain from "./skills/active/water-curtain.js";
@@ -3146,6 +3174,8 @@ export const effects = {
   "combat/frost-field": combat_frost_field,
   "combat/frozen": combat_frozen,
   "combat/frozen-seal": combat_frozen_seal,
+  "combat/giants-tread": combat_giants_tread,
+  "combat/gravity-well": combat_gravity_well,
   "combat/great-stone-wall": combat_great_stone_wall,
   "combat/great-wave": combat_great_wave,
   "combat/gripping-mire": combat_gripping_mire,
@@ -3180,6 +3210,7 @@ export const effects = {
   "combat/ice-shard": combat_ice_shard,
   "combat/ice-shell": combat_ice_shell,
   "combat/ice-spikes": combat_ice_spikes,
+  "combat/instant-shift": combat_instant_shift,
   "combat/invulnerability": combat_invulnerability,
   "combat/knockback": combat_knockback,
   "combat/large-explosion": combat_large_explosion,
@@ -3200,6 +3231,7 @@ export const effects = {
   "combat/melancholy": combat_melancholy,
   "combat/melee-hit": combat_melee_hit,
   "combat/meteor-strike": combat_meteor_strike,
+  "combat/mind-cannon": combat_mind_cannon,
   "combat/mind-crushing-movement": combat_mind_crushing_movement,
   "combat/mind-prison": combat_mind_prison,
   "combat/mind-wall": combat_mind_wall,
@@ -3222,6 +3254,7 @@ export const effects = {
   "combat/rending-curse": combat_rending_curse,
   "combat/rending-gale": combat_rending_gale,
   "combat/repelling-wave": combat_repelling_wave,
+  "combat/repulsion": combat_repulsion,
   "combat/rock-projectile": combat_rock_projectile,
   "combat/rock-thorns": combat_rock_thorns,
   "combat/root-cage": combat_root_cage,
@@ -3244,6 +3277,12 @@ export const effects = {
   "combat/soul-drain": combat_soul_drain,
   "combat/soul-puppeteer": combat_soul_puppeteer,
   "combat/soul-spider": combat_soul_spider,
+  "combat/space-barrier": combat_space_barrier,
+  "combat/space-compass": combat_space_compass,
+  "combat/space-compression": combat_space_compression,
+  "combat/space-prison": combat_space_prison,
+  "combat/spatial-blade": combat_spatial_blade,
+  "combat/spatial-scar": combat_spatial_scar,
   "combat/spear-thrust": combat_spear_thrust,
   "combat/speed-aura": combat_speed_aura,
   "combat/spirit-convergence": combat_spirit_convergence,
@@ -3267,6 +3306,7 @@ export const effects = {
   "combat/thunder-python": combat_thunder_python,
   "combat/thunder-storm": combat_thunder_storm,
   "combat/tidal-wave": combat_tidal_wave,
+  "combat/time-lag": combat_time_lag,
   "combat/time-stop": combat_time_stop,
   "combat/tornado": combat_tornado,
   "combat/toxic-breath": combat_toxic_breath,
@@ -3283,6 +3323,8 @@ export const effects = {
   "combat/venom-transformation": combat_venom_transformation,
   "combat/vine-growth": combat_vine_growth,
   "combat/vine-snare": combat_vine_snare,
+  "combat/void-claw": combat_void_claw,
+  "combat/void-rampart": combat_void_rampart,
   "combat/wall-of-light": combat_wall_of_light,
   "combat/war-cry": combat_war_cry,
   "combat/water-curtain": combat_water_curtain,
@@ -3355,6 +3397,8 @@ export const effects = {
   "skills/active/forest-prison": skills_active_forest_prison,
   "skills/active/frost-field": skills_active_frost_field,
   "skills/active/frozen-seal": skills_active_frozen_seal,
+  "skills/active/giants-tread": skills_active_giants_tread,
+  "skills/active/gravity-well": skills_active_gravity_well,
   "skills/active/great-stone-wall": skills_active_great_stone_wall,
   "skills/active/great-wave": skills_active_great_wave,
   "skills/active/gripping-mire": skills_active_gripping_mire,
@@ -3380,6 +3424,7 @@ export const effects = {
   "skills/active/ice-coffin": skills_active_ice_coffin,
   "skills/active/ice-shell": skills_active_ice_shell,
   "skills/active/ice-spikes": skills_active_ice_spikes,
+  "skills/active/instant-shift": skills_active_instant_shift,
   "skills/active/leaf-storm": skills_active_leaf_storm,
   "skills/active/light-arrow": skills_active_light_arrow,
   "skills/active/lightning-dance": skills_active_lightning_dance,
@@ -3391,6 +3436,7 @@ export const effects = {
   "skills/active/medal-of-spirit": skills_active_medal_of_spirit,
   "skills/active/melancholy": skills_active_melancholy,
   "skills/active/meteor-strike": skills_active_meteor_strike,
+  "skills/active/mind-cannon": skills_active_mind_cannon,
   "skills/active/mind-crushing-movement": skills_active_mind_crushing_movement,
   "skills/active/mind-prison": skills_active_mind_prison,
   "skills/active/mind-wall": skills_active_mind_wall,
@@ -3408,6 +3454,7 @@ export const effects = {
   "skills/active/rending-curse": skills_active_rending_curse,
   "skills/active/rending-gale": skills_active_rending_gale,
   "skills/active/repelling-wave": skills_active_repelling_wave,
+  "skills/active/repulsion": skills_active_repulsion,
   "skills/active/rock-thorns": skills_active_rock_thorns,
   "skills/active/root-cage": skills_active_root_cage,
   "skills/active/rotting-curse": skills_active_rotting_curse,
@@ -3426,6 +3473,12 @@ export const effects = {
   "skills/active/soul-drain": skills_active_soul_drain,
   "skills/active/soul-puppeteer": skills_active_soul_puppeteer,
   "skills/active/soul-spider": skills_active_soul_spider,
+  "skills/active/space-barrier": skills_active_space_barrier,
+  "skills/active/space-compass": skills_active_space_compass,
+  "skills/active/space-compression": skills_active_space_compression,
+  "skills/active/space-prison": skills_active_space_prison,
+  "skills/active/spatial-blade": skills_active_spatial_blade,
+  "skills/active/spatial-scar": skills_active_spatial_scar,
   "skills/active/spirit-convergence": skills_active_spirit_convergence,
   "skills/active/spirit-tower": skills_active_spirit_tower,
   "skills/active/spreading-infection": skills_active_spreading_infection,
@@ -3442,6 +3495,7 @@ export const effects = {
   "skills/active/thunder-python": skills_active_thunder_python,
   "skills/active/thunder-storm": skills_active_thunder_storm,
   "skills/active/tidal-wave": skills_active_tidal_wave,
+  "skills/active/time-lag": skills_active_time_lag,
   "skills/active/time-stop": skills_active_time_stop,
   "skills/active/tornado": skills_active_tornado,
   "skills/active/toxic-breath": skills_active_toxic_breath,
@@ -3458,6 +3512,8 @@ export const effects = {
   "skills/active/venom-transformation": skills_active_venom_transformation,
   "skills/active/vine-growth": skills_active_vine_growth,
   "skills/active/vine-snare": skills_active_vine_snare,
+  "skills/active/void-claw": skills_active_void_claw,
+  "skills/active/void-rampart": skills_active_void_rampart,
   "skills/active/wall-of-light": skills_active_wall_of_light,
   "skills/active/war-cry": skills_active_war_cry,
   "skills/active/water-curtain": skills_active_water_curtain,
