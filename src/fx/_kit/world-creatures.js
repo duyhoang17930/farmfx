@@ -1,4 +1,5 @@
 import { ease, fit, hex, rand, TAU } from "../../core/index.js";
+import { bossBend, drawBoss, NATURAL } from "./boss-art.js";
 import { drawCreature, perched } from "./creature-art.js";
 import { CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, round, wave } from "./art.js";
 import { groundShadow, Layer, twinkle } from "./sprite.js";
@@ -66,20 +67,31 @@ export function worldCreature(id,kind,spec){
     const phase=t/duration,state=o.state,C=fit(o.palette,5), exit=state==="death", enter=state==="spawn"||state==="phase";
     const visibility=enter?ease.outCubic(phase):exit?1-ease.inQuad(phase):1;
     const attack=state.startsWith("attack"),side=o.facing==="left"?-1:1,scale=spec.scale*(kind==="boss"?1.9:1);
-    const shift=(state==="hurt"?3:attack?(state==="attack-heavy"?8:4):0)*Math.sin(phase*Math.PI)*side;
+    const shift=(state==="hurt"?3:attack?(state==="attack-heavy"?8:4)*(kind==="boss"?.4:1):0)*Math.sin(phase*Math.PI)*side;
     const depth=state==="sleep"?4:0;
     const flying=["bird","bat","bee","dragon","insect","ghost"].includes(spec.family)&&!(kind==="animal"&&perched(id,state));
-    groundShadow(p,shift,flying?2:0,Math.min(21,12*scale)*(flying?.86:1),flying?2.7:3.8,visibility*(flying?.58:.85));
+    groundShadow(p,shift,flying?2:0,Math.min(kind==="boss"?30:21,12*scale*(kind==="boss"?1.35:1))*(flying?.86:1),flying?2.7:3.8,visibility*(flying?.58:.85));
     const layer=layers[kind], L=layer.f.w;
-    drawCreature(new Scaled(layer.begin(-L/2,-L+12),scale),spec,id,C,{phase,state,facing:o.facing,tails,natural:!o.palette||o.palette===palettes[spec.palette]});
+    const natural=!o.palette||o.palette===palettes[spec.palette];
+    let bend=null;
+    if(kind==="boss"){
+      // bosses are drawn at their own size, detail and rim light included
+      const wind=wave(phase),step=["move","walk"].includes(state)?Math.round(2*wave(phase,2)):0;
+      // a blow draws back a little, lands fast and recovers slowly
+      const beat=!attack?0:phase<.18?-.18*Math.sin(phase/.18*Math.PI):phase<.4?ease.outCubic((phase-.18)/.22):1-ease.inOutQuad((phase-.4)/.6);
+      const pose={phase,side:o.facing==="left"?-1:o.facing==="right"?1:0,back:o.facing==="up",wind,step,beat:Math.max(0,beat)};
+      drawBoss(layer.begin(-L/2,-L+12),id,natural?NATURAL[id]:C,pose);
+      bend=Array.from({length:origin[1]+11},(_,i)=>bossBend(id,Math.max(0,i-10)/76,{...pose,beat}));
+    }else{
+    drawCreature(new Scaled(layer.begin(-L/2,-L+12),scale),spec,id,C,{phase,state,facing:o.facing,tails,natural});
     // a creature drawn big gets fills to match: 1 px material detail in every slab, so it has the texel density
     // of the small sprites round it
-    detailSlabs(layer.f,materialOf(spec,C),{min:kind==="boss"?36:scale>=1.1?56:80,seed:o.seed});
+    detailSlabs(layer.f,materialOf(spec,C),{min:scale>=1.1?56:80,seed:o.seed});
     // and a rim light on the lit edges, so it stands off dark floors
     if(kind!=="animal")rimLight(layer.f);
     // jelly bodies are translucent: the inner fill (the two middle tones, away from the rim) lets the ground show
     if(spec.family==="slime"||spec.family==="jelly"){
-      const f=layer.f,col=f.color,w=f.w,mids=new Set(id==="slime-king"?[C[1]>>>0,C[2]>>>0,C[3]>>>0]:[C[2]>>>0,C[3]>>>0]);
+      const f=layer.f,col=f.color,w=f.w,mids=new Set([C[2]>>>0,C[3]>>>0]);
       const keep=col.slice();
       for(let i=w;i<col.length-w;i++){
         const c=keep[i]>>>0;
@@ -88,9 +100,10 @@ export function worldCreature(id,kind,spec){
         col[i]=((c&0xffffff)|(170<<24))>>>0;
       }
     }
+    }
     const bounds=Math.min(L/2,size[0]/2)-1;
     p.shade(-bounds,-origin[1]+1,bounds,10,(x,y,v)=>{
-      const color=layer.get(x-shift,y-depth), al=color>>>24;
+      const color=layer.get(x-shift-(bend?bend[10-y]??0:0),y-depth), al=color>>>24;
       v.a=visibility;
       if(state==="hurt"&&phase<0.23&&color)return C[4];
       // translucent jelly is blended over what's below (a semi-transparent pixel in a sheet), not dithered
@@ -105,7 +118,11 @@ export function worldCreature(id,kind,spec){
     if(attack&&phase>0.28&&phase<0.58){
       const u=(phase-0.28)/0.3;
       if(state==="attack-ranged")p.ellipse(side*(17+19*u),-11,4,3,C[4],1-u);
-      else p.arc(shift,-10,Math.min(23,11*scale+9*u),2,-1.2,1.2,C[4],1-u);
+      else if(kind==="boss"){
+        // a broad crescent at chest height on the side the blow comes from
+        const m=side<0?Math.PI:0,s=side<0?-1:1,w=v=>1+4*Math.sin(v*Math.PI)*(1-u);
+        p.arc(shift+side*6,-34,28+9*u,w,m-s*1.15+(s<0?-2.1:0),m-s*1.15+(s<0?0:2.1),(natural?NATURAL[id]:C)[4],1-u*.8);
+      }else p.arc(shift,-10,Math.min(23,11*scale+9*u),2,-1.2,1.2,C[4],1-u);
     }
   }
   return {meta,draw};
