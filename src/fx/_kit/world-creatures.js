@@ -2,6 +2,7 @@ import { ease, fit, hex, rand, TAU } from "../../core/index.js";
 import { bossBend, drawBoss, NATURAL } from "./boss-art.js";
 import { drawCreature, perched } from "./creature-art.js";
 import { CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, round, wave } from "./art.js";
+import { Scaled } from "./scaled.js";
 import { groundShadow, Layer, twinkle } from "./sprite.js";
 import { detailSlabs, rimLight } from "./surface-detail.js";
 
@@ -25,24 +26,6 @@ const palettes={green:LEAF,blue:WATER,red:RED,poison:["#272d39","#435341","#83a0
   crystal:["#38445f","#526c99","#719cbe","#aae0dd","#eff4dc"],bone:CREAM,ghost:VIOLET,stone:STEEL,fire:RED,
   ice:WATER,lightning:GOLD,wood:WOOD,amber:GOLD,pink:["#5a3346","#93505f","#cf7d86","#f0a8a5","#ffd7c4"],dark:["#2d253e","#463651","#644c68","#8b6e8d","#d1a3b7"]};
 const layers={animal:new Layer(64,64),enemy:new Layer(64,64),boss:new Layer(112,112)};
-// Draws the creature's shapes at its own size instead of resampling a fixed-size sprite: a boss twice as big gets
-// twice the room for detail with 1 px lines, and a chick at half size stays crisp, never a resampled smear.
-class Scaled{
-  constructor(p,k){this.p=p;this.k=k;}
-  px(x,y,c){this.p.px(x*this.k,y*this.k,c);}
-  dot(x,y,c,a){this.p.dot(x*this.k,y*this.k,c,a);}
-  rect(x,y,w,h,c,a){const k=this.k;this.p.rect(Math.round(x*k),Math.round(y*k),Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)),c,a);}
-  line(x0,y0,x1,y1,c,a){const k=this.k;this.p.line(x0*k,y0*k,x1*k,y1*k,c,a);}
-  beam(x0,y0,x1,y1,w,c,a){const k=this.k;this.p.beam(x0*k,y0*k,x1*k,y1*k,Math.max(1,w*k),c,a);}
-  poly(pts,c,a){const k=this.k;this.p.poly(pts.map(([x,y])=>[x*k,y*k]),typeof c==="function"?(x,y)=>c(x/k,y/k):c,a);}
-  glow(x,y,r,c,a){const k=this.k;this.p.glow(x*k,y*k,r*k,c,a);}
-  tri(x0,y0,x1,y1,x2,y2,c,a){this.poly([[x0,y0],[x1,y1],[x2,y2]],c,a);}
-  polyline(pts,c,a){this.p.polyline(pts.map(([x,y])=>[x*this.k,y*this.k]),c,a);}
-  ellipse(x,y,rx,ry,c,a){const k=this.k;this.p.ellipse(x*k,y*k,rx*k,ry*k,c,a);}
-  circle(x,y,r,c,a){const k=this.k;this.p.circle(x*k,y*k,r*k,c,a);}
-  ring(x,y,r,w,c,a){const k=this.k;this.p.ring(x*k,y*k,r*k,Math.max(1,w*k),c,a);}
-  arc(x,y,r,w,a0,a1,c,a){const k=this.k;this.p.arc(x*k,y*k,r*k,typeof w==="function"?(u)=>Math.max(1,w(u)*k):Math.max(1,w*k),a0,a1,c,a);}
-}
 const lavaStone=fit(["#2c2933","#463f4c","#615463","#85707a","#b8958f"],5);
 const tails=new Set(["fox","squirrel","raccoon","wolf","snow-wolf","angry-boar","donkey","deer","mini-dragon","frost-dragon","fire-dragon"]);
 export function roster(source){

@@ -1,6 +1,7 @@
 import { ramp, TAU } from "../../core/index.js";
 import { metals as nature } from "./metals.js";
 import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD } from "./art.js";
+import { gear } from "./equipment.js";
 import { axis, ball, gem, glint, shape, slab, soft, solid, toEdge, tube } from "./forge.js";
 
 const groups = {
@@ -255,5 +256,5 @@ export function weaponSprite(id){
   const palette=id==="wooden-bow"||id==="longbow"||id==="boomerang"?nature.wooden:nature[id.split("-")[0]]??nature.steel;
   const painters={sword,pole,bow,shield,staff,arrow,thrown:(p,_id,C)=>boomerang(p,C)};
   return asset({name:id.replaceAll("-"," "),desc:details[kind],size:[48,48],origin:[24,38],palette,
-    tags:["weapon",kind],bg:"dark",duration:1,fps:1},(p,_phase,C)=>painters[kind](p,id,C));
+    tags:["weapon",kind],bg:"dark",duration:1,fps:1},(p,_phase,C)=>gear(p,false,q=>painters[kind](q,id,C)));
 }

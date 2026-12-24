@@ -10,6 +10,8 @@ const cells = new Uint32Array(CAP * CAP);
  * touch the shape take the ink colour (none if ink is 0).
  */
 export function solid(p, x0, y0, x1, y1, paint, ink) {
+  // through a Scaled painter the shape itself is worked out at the new size, so its outline is still one pixel
+  if (p.k) { const k = p.k; return solid(p.p, x0 * k, y0 * k, x1 * k, y1 * k, (x, y) => paint(x / k, y / k), ink); }
   const ax = Math.floor(x0) - 1, ay = Math.floor(y0) - 1;
   const w = Math.min(CAP, Math.ceil(x1) + 1 - ax), h = Math.min(CAP, Math.ceil(y1) + 1 - ay);
   for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) cells[k] = paint(ax + i + 0.5, ay + j + 0.5) >>> 0;
@@ -116,6 +118,7 @@ export function axis(ox, oy) {
 }
 /** A four-pointed glint. */
 export function glint(p, x, y, r, c, core = WHITE) {
+  if (p.k) return glint(p.p, Math.round(x * p.k), Math.round(y * p.k), r, c, core);
   for (let i = 1; i <= r; i++) for (const [dx, dy] of [[i, 0], [-i, 0], [0, i], [0, -i]]) p.px(x + dx, y + dy, c);
   p.px(x, y, core);
 }

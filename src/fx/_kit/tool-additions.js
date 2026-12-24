@@ -1,5 +1,6 @@
 import { asset, GOLD, WOOD } from "./art.js";
 import { metals } from "./metals.js";
+import { gear } from "./equipment.js";
 import { groundShadow } from "./sprite.js";
 import { toolArt } from "./tool-art.js";
 import { toolColors } from "./tool-tiers.js";
@@ -24,5 +25,5 @@ export function extraTool(id){
   const palette=gold||["lens","compass"].includes(kind)?GOLD:kind==="pack"?WOOD:metals.steel;
   return asset({name:id.replaceAll("-"," "),desc,tags:["tool",kind],size:[48,48],origin:[24,38],palette,
     fps:moving.has(kind)?12:1,duration:moving.has(kind)?2:1,bg:field?"field":"dark",options:id==="hoe"?{tier:0}:{}},
-    (p,t,C,o)=>{if(field)groundShadow(p,0,2,11,3);toolArt[id](p,toolColors(C,o.tier),t);});
+    (p,t,C,o)=>{if(field)groundShadow(p,0,1,9,2.6);gear(p,field,q=>toolArt[id](q,toolColors(C,o.tier),t));});
 }
