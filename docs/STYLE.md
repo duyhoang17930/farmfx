@@ -122,6 +122,10 @@ effects reads as one set.
   `_kit/metals.js`; each boss has its own colours and painter in `_kit/boss-art.js`. A tool is laid out along its handle
   (`axis()`), so a slanted tool has a slanted head; only what obeys gravity, a flame or a drip, stays upright. Bosses hang
   their weight to one side and sway from the ground up (`bossBend`), never the whole figure at once.
+- **Sizes are shared.** The farmer is about 30 px tall; armor, tools and weapons about 30 px, stations about 44 px wide,
+  houses about 70. Gear and stations are laid out larger and drawn through `Scaled` (`_kit/scaled.js`), which works the
+  shape out at its final size, so outlines stay one pixel. Machine parts (cabinets, drums, domes, fires, cogs) are in
+  `_kit/machine-art.js`.
 - **Windows are parchment in a honey-wood frame.** `_kit/farm-ui.js` has the frame, ribbon, slot, button and gauge. Text
   is dark ink on paper, light on a coloured button; green is the chosen or good answer, red closes or warns.
 - **Cooling fire leaves the fire ramp.** Flame puffs past orange turn translucent and drift into the smoke ramp;

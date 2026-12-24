@@ -1,169 +1,118 @@
+import { CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, wave } from "./art.js";
 import { TAU } from "../../core/index.js";
-import { CREAM, GOLD, RED, STEEL, VIOLET, WATER, WOOD, box, post, round, wave } from "./art.js";
-import { bench, boltHeads, BRASS, CERAMIC, exhaust, hot, INDUSTRIAL, lamp, machine, plinth, vapor, wheel } from "./machine.js";
+import { ball, shape, slab, solid, tube } from "./forge.js";
+import { CERAMIC, INDUSTRIAL, machine } from "./machine.js";
+import { blade, BRICK, bulb, cab, cog, drum, fire, footing, IRON, logEnd, mouth, rivets, smoke, spoked, stack, table } from "./machine-art.js";
+import { nugget } from "./fx-bits.js";
 
-export const forge = machine("Forge","An open hearth under a blackened hood with a bellows and hot coals.",CERAMIC,(p,C,t,o)=>{
-  box(p,-19,0,28,12,5,C);
-  p.poly([[-18,-13],[-18,-25],[-11,-33],[8,-33],[14,-25],[14,-13]],C[0]);
-  p.poly([[-16,-14],[-16,-25],[-10,-32],[7,-32],[13,-25],[13,-14]],C[2]);
-  p.line(-15,-25,-10,-31,C[4]);
-  hot(p,-12,-24,19,13,t,o.active);
-  p.line(-18,-12,12,-12,C[4]);
-  exhaust(p,-5,-40,10,9,STEEL);
-  p.poly([[13,-4],[25,-7],[23,-12],[13,-12]],WOOD[1]);
-  p.polyline([[13,-12],[23,-11],[25,-7]],WOOD[3]);
-  p.line(14,-13,22,-16+2*wave(t),WOOD[4]);
-  if(o.active) vapor(p,0,-38,t,o.seed);
+export const forge = machine("Forge","A brick hearth of hot coals under an iron hood, with a leather bellows at its side.",BRICK,(p,C,t,o)=>{
+  if(o.active)smoke(p,-3,-46,t,9,CREAM,4,8);
+  slab(p,[[-17,-28],[11,-28],[11,-15],[-17,-15]],IRON,{w:1,face:IRON[0]});
+  stack(p,-3,-36,5,10);
+  shape(p,[[-22,-26],[-9,-39],[3,-39],[16,-26]],(x,y)=>y>-28?IRON[4]:x+y*.4<-23?IRON[3]:x<4?IRON[2]:IRON[1],IRON[0]);rivets(p,[[-17,-27],[-3,-27],[10,-27]],IRON);
+  cab(p,-3,2,40,14,5,C,"brick");
+  if(o.active)fire(p,-3,-13,11,14,t,4);
+  for(const [x,k] of[[-13,0],[-8,1],[-3,2],[2,1],[7,0]])ball(p,x,-14+(x%2?1:0),3,2.4,o.active?RED:IRON,{bias:o.active?.1*k+.1*wave(t,2,x*.13):0});
+  const w=2.5+2.5*wave(t,2);tube(p,[[17,-5],[21,-3]],1.8,IRON);
+  shape(p,[[20,-4],[30,-9-w],[31,-6-w],[31,2],[29,3]],(x,y)=>Math.floor((y+9+w)/(13+w)*5)%2?RED[1]:RED[2],RED[0]);tube(p,[[21,-5],[30,-9-w]],1.6,WOOD);tube(p,[[21,-2],[30,3]],1.6,WOOD);
 });
 
 export const anvil = machine("Anvil","A steel anvil on an iron-banded stump, a glowing bar on its face and a hammer resting by the horn.",STEEL,(p,C)=>{
-  // the stump: a round of oak with two iron bands and its sawn top showing rings
-  p.poly([[-11,0],[-10,-12],[10,-12],[11,0]],WOOD[1]);p.poly([[-9,-1],[-8,-12],[8,-12],[9,-1]],WOOD[2]);
-  p.line(-6,-11,-6,-2,WOOD[3]);p.line(4,-11,5,-2,WOOD[1]);
-  for(const y of [-9,-4]){p.rect(-11,y,22,2,C[0]);p.line(-10,y,10,y,C[2]);}
-  p.ellipse(0,-12,10,2.6,WOOD[3]);p.ellipse(0,-12,6,1.4,WOOD[2]);
-  // the anvil: a splayed foot, a waisted body, a broad face with a hardy hole, a long tapering horn
-  p.poly([[-12,-13],[11,-13],[8,-16],[-9,-16]],C[0]);p.poly([[-11,-14],[10,-14],[7,-16],[-8,-16]],C[1]);
-  p.poly([[-6,-16],[6,-16],[4,-21],[-5,-21]],C[0]);p.poly([[-5,-16],[5,-16],[3,-21],[-4,-21]],C[2]);p.line(-4,-17,-3,-20,C[3]);
-  p.poly([[-14,-21],[10,-21],[22,-23],[12,-25],[-14,-26],[-16,-24]],C[0]);
-  p.poly([[-14,-22],[10,-22],[20,-23],[11,-24.5],[-13,-25]],C[2]);
-  p.line(-13,-25,11,-24.5,C[4]);p.line(11,-24,20,-23,C[3]);p.line(-13,-22,9,-22,C[1]);
-  p.rect(-11,-25,2,1,C[0]);
-  // a bar fresh from the forge, glowing, and the hammer
-  p.rect(-6,-28,9,2,RED[2]);p.line(-6,-28,2,-28,GOLD[4]);p.px(3,-27,RED[1]);p.glow(-2,-27,7,GOLD[3],.35);
-  p.beam(-12,-11,-18,-2,2,WOOD[3]);p.rect(-15,-14,5,4,C[0]);p.rect(-14,-13,3,2,C[3]);
+  drum(p,0,1,15,13,WOOD,{rings:[2,9],M:IRON,wood:true,lid:(nx,ny)=>{const d=Math.hypot(nx,ny);return d>.4&&d<.6?WOOD[2]:0;}});
+  // a splayed foot, a waist, a thick face with the horn drawn out of it
+  shape(p,[[-11,-12],[11,-12],[8,-17],[5,-18],[5,-23],[-5,-23],[-5,-18],[-8,-17]],(x,y)=>x<-3?C[3]:x>4||y>-14?C[1]:C[2],C[0]);
+  shape(p,[[-18,-32],[11,-32],[20,-31],[27,-28],[19,-25],[10,-22],[-13,-22],[-18,-26]],(x,y)=>y<-29.5?C[4]:y<-26.5?C[3]:y<-24?C[2]:C[1],C[0]);
+  p.rect(-15,-31,3,2,C[0]);
+  tube(p,[[-8,-33],[6,-33]],1.6,RED,{tone:3,band:(q,l)=>q>3&&q<12?(l>0?GOLD[4]:GOLD[3]):0});p.glow(-1,-33,11,GOLD[3],.35);
+  tube(p,[[-14,-8],[-21,4]],1.7,WOOD);slab(p,[[-21,-13],[-11,-9],[-13,-4],[-23,-8]],C,{w:1.2});
 },{moving:false});
 
-function saw(p,x,y,r,C,t) {
-  p.circle(x,y,r,C[1]);
-  p.circle(x,y,r-2,C[3]);
-  for (let i=0;i<10;i++) {
-    const a=TAU*(i/10+t);
-    const ax=x+Math.cos(a)*r,ay=y+Math.sin(a)*r;
-    p.line(x+Math.cos(a)*(r-2),y+Math.sin(a)*(r-2),ax,ay,C[4]);
-  }
-  p.circle(x,y,2,C[1]);
-  p.px(x,y,C[4]);
-}
-
-export const sawmill = machine("Sawmill","A rotating circular saw cuts a log on a compact slatted bench.",WOOD,(p,C,t,o)=>{
-  bench(p,C,37,13);
-  for(const x of [-12,-4,4,12]) p.line(x,-14,x+5,-19,C[1]);
-  p.poly([[-6,-14],[6,-14],[10,-18],[-2,-18]],C[0]);
-  saw(p,1,-19,8,STEEL,t);
-  const x = -13 + Math.round(2*wave(t));
-  p.beam(x,-15,12,-15,6,C[2]);
-  p.line(x,-17,12,-17,C[4]);
-  round(p,x,-15,3,3,C);
-  p.px(x,-15,C[1]);
-  if(o.active) for(let i=0;i<4;i++) {
-    const u=(t+i/4)%1;
-    p.dot(1+u*11,-17-u*6,GOLD[4],Math.sin(u*Math.PI)*0.7);
-  }
+export const sawmill = machine("Sawmill","A circular saw rises through a plank bench and bites into a log.",WOOD,(p,C,t,o)=>{
+  table(p,54,15,C,10);p.rect(-1,-21,22,2,C[0]);
+  blade(p,4,-20,12,t*2,-18);
+  const x=-15+Math.round(4*wave(t));
+  tube(p,[[x-6,-18],[x+6,-18]],5.4,C,{tone:1,band:(q,l)=>Math.floor(q*.5+l*3)%4===0?C[1]:0});logEnd(p,x+7,-18,5,C);
+  cog(p,-17,-3,4.4,STEEL,t);tube(p,[[-12,-3],[3,-9]],1,IRON);
+  p.ellipse(15,2,9,3,GOLD[1]);p.ellipse(14,1,7,2,GOLD[3]);
+  if(o.active)for(let i=0;i<7;i++){const u=(t*2+i/7)%1;p.rect(Math.round(8+u*13),Math.round(-22-Math.sin(u*2.6)*9+u*18),u<.5?2:1,1,GOLD[3+(i%2)]);}
 });
 
-export const lumberMill = machine("Lumber mill","A roofed timber frame with a reciprocating blade, feed rollers and stacked planks.",WOOD,(p,C,t)=>{
-  plinth(p,C,43,6);
-  for(const x of [-17,15]) post(p,x,-4,29,C);
-  p.poly([[-23,-33],[3,-43],[25,-34],[17,-28],[-18,-28]],C[0]);
-  p.poly([[-21,-33],[3,-42],[23,-34],[16,-30],[-17,-30]],C[2]);
-  p.line(-21,-33,3,-42,C[4]);
-  for(const x of [-12,-4,4,12]) p.ellipse(x,-11,4,2.3,STEEL[1]);
-  const stroke = Math.round(3*wave(t,2));
-  p.rect(-3,-29+stroke,5,16,STEEL[3]);
-  for(let y=-27;y<-15;y+=3) p.line(-4,y+stroke,-3,y+stroke+1,STEEL[4]);
-  for(let i=0;i<3;i++) p.line(0,-7-i*2,21,-7-i*2,C[i+2]);
-  p.line(-15,-12,-4,-11,C[4]);
+export const lumberMill = machine("Lumber mill","A shingled mill roof over an upright saw, a log on the carriage and stacked boards.",WOOD,(p,C,t,o)=>{
+  cab(p,0,2,56,6,10,C,"boards");
+  for(const a of[-1,1])cab(p,a*21,-8,5,26,3,C,"planks");
+  const s=Math.round(3*wave(t,2));
+  slab(p,[[-3,-34+s],[4,-34+s],[4,-9+s*.3],[-3,-9+s*.3]],STEEL,{w:1,tone:3});for(let y=-31;y<-12;y+=3)p.rect(-5,y+s,2,2,STEEL[4]);
+  const x=-9+Math.round(3*wave(t));tube(p,[[x-5,-10],[x+7,-10]],5,C,{tone:1,band:(q,l)=>Math.floor(q*.5+l*3)%4===0?C[1]:0});logEnd(p,x-6,-10,5,C);
+  for(let i=0;i<3;i++)cab(p,14,-4-i*4,18,3,2,i%2?GOLD:C);
+  // two slopes of shingles, the near one lit
+  shape(p,[[-29,-30],[-20,-45],[20,-45],[29,-30]],(X,Y)=>{const j=Math.floor((Y+45)/4),v=(Y+45)%4,u=Math.floor(X+60+(j%2)*3)%6;return Y<-44?RED[4]:v<1?RED[1]:u===0?RED[1]:v<2?RED[3]:RED[2];},RED[0]);
+  if(o.active)for(let i=0;i<4;i++){const u=(t*2+i/4)%1;p.rect(Math.round(-6-u*7),Math.round(-13+u*u*12),1,1,GOLD[4]);}
 });
 
-export const stoneCutter = machine("Stone cutter","A guided cutting blade crosses a pale stone block on a masonry bed.",STEEL,(p,C,t)=>{
-  plinth(p,C,39,7);
-  box(p,-17,-7,14,9,4,C);
-  box(p,-15,-17,24,5,4,C);
-  p.line(-12,-20,12,-20,C[4]);
-  const x=3+Math.round(7*wave(t));
-  p.rect(x-3,-18,7,7,C[1]);
-  saw(p,x,-11,5,C,t);
-  box(p,5,-1,12,6,2,CREAM);
-  p.line(10,-6,10,-2,CREAM[1]);
-  p.line(13,-6,13,-2,CREAM[1]);
+export const stoneCutter = machine("Stone cutter","A water-cooled blade runs along a rail through a block of pale stone.",STEEL,(p,C,t,o)=>{
+  footing(p,54,C,7,9);
+  cab(p,5,-7,26,11,7,CREAM,"stone");
+  for(const a of[-1,1])cab(p,a*22,-6,5,29,3,IRON);
+  const x=5+Math.round(8*wave(t));p.rect(x,-25,1,9,CREAM[0]);p.rect(-6,-25,x+6,1,CREAM[0]);
+  blade(p,x,-22,8,t*2,-19);
+  cab(p,0,-33,52,4,4,IRON);slab(p,[[x-6,-36],[x+6,-36],[x+6,-26],[x-6,-26]],GOLD,{w:1.3});rivets(p,[[x-4,-33],[x+3,-33]],GOLD);
+  nugget(p,-19,3,3,CREAM,1);nugget(p,-13,5,2,CREAM,2);
+  if(o.active)for(let i=0;i<6;i++){const u=(t*3+i/6)%1;p.rect(Math.round(x-6-u*9),Math.round(-18-Math.sin(u*2.8)*6+u*9),u<.5?2:1,1,i%2?WATER[4]:CREAM[4]);}
 });
 
-export const crusher = machine("Crusher","A heavy jaw press opens over a stone hopper and a short discharge chute.",INDUSTRIAL,(p,C,t,o)=>{
-  plinth(p,C,36,7);
-  box(p,-16,-7,29,23,5,C);
-  p.poly([[-20,-28],[-15,-33],[17,-33],[22,-28],[16,-23],[-15,-23]],C[1]);
-  p.poly([[-16,-28],[-12,-31],[15,-31],[18,-28],[14,-25],[-14,-25]],C[0]);
-  p.rect(-11,-24,21,15,C[0]);
-  const jaw=4+Math.round(wave(t,2)*3);
-  for(const x of [-8,-2,4]) {
-    p.tri(x,-22,x+2,-22+jaw,x+4,-22,C[3]);
-    p.tri(x,-10,x+2,-13,x+4,-10,C[2]);
-  }
-  p.poly([[-7,-9],[7,-9],[12,-3],[-10,-3]],C[3]);
-  boltHeads(p,[[-13,-15],[12,-16]]);
-  lamp(p,15,-20,o.active);
+export const crusher = machine("Crusher","Two toothed rollers chew ore from a hopper and spill gravel down a chute.",INDUSTRIAL,(p,C,t,o)=>{
+  footing(p,52,IRON,5,6);cab(p,0,-3,44,22,6,C,"plate");
+  slab(p,[[-16,-24],[16,-24],[16,-8],[-16,-8]],STEEL,{w:1.4,face:IRON[0]});
+  cog(p,-7,-16,5.6,STEEL,t,8);cog(p,7,-16,5.6,STEEL,t+.06,8,-1);
+  const j=o.active?Math.round(.6*wave(t,6)):0;
+  for(const [x,y,s] of[[-9,-39,3.6],[8,-39,3.8],[0,-41,4]])nugget(p,x+j,y,s,x?STEEL:GOLD,x);
+  shape(p,[[-23,-41+j],[-17,-38+j],[17,-38+j],[23,-41+j],[15,-27],[-15,-27]],(x,y)=>y<-36.5+j?C[4]:x<-9?C[3]:x>11?C[1]:Math.floor(x+60)%9===0?C[1]:C[2],C[0]);
+  shape(p,[[-7,-8],[7,-8],[11,3],[-11,3]],(x,y)=>Math.abs(x)>6.5+(y+8)*.3?STEEL[3]:IRON[1],STEEL[0]);
+  if(o.active)for(let i=0;i<6;i++){const u=(t*2+i/6)%1;p.rect(Math.round(-6+(i*5)%12),Math.round(-7+u*11),2,2,i%3?STEEL[3]:GOLD[3]);}
+  bulb(p,19,-19,o.active);rivets(p,[[-20,-22],[-20,-6],[19,-6]]);
 });
 
-export const grinder = machine("Grinder","A rotating millstone sits above a flour drawer and a brass feed funnel.",CERAMIC,(p,C,t,o)=>{
-  box(p,-16,0,31,13,5,C);
-  tankMill(p,C,t);
-  p.poly([[-8,-33],[8,-33],[5,-26],[-5,-26]],GOLD[1]);
-  p.ellipse(0,-33,8,2.6,GOLD[0]);
-  p.ellipse(0,-33,6,1.6,GOLD[3]);
-  p.rect(-5,-8,10,6,C[0]);
-  p.rect(-4,-4,8,2,CREAM[3]);
-  lamp(p,12,-8,o.active);
+export const grinder = machine("Grinder","Millstones turn under a grain hopper; flour gathers in a drawer.",CERAMIC,(p,C,t,o)=>{
+  cab(p,0,2,42,14,10,WOOD,"planks");
+  drum(p,0,-15,16,5,STEEL);
+  solid(p,-16,-31,16,-13,(x,y)=>{const nx=x/15,ny=(y+25)/5.6,d=nx*nx+ny*ny;if(d<1){const a=((Math.atan2(ny,nx)/TAU-t)*6%1+1)%1;return d<.1?IRON[0]:d>.8?STEEL[4]:a<.16?STEEL[1]:STEEL[3];}
+    if(Math.abs(nx)>=1||y<-25||y>-21+Math.sqrt(1-nx*nx)*5.6)return 0;return STEEL[nx<-.6?3:nx<-.2?4:nx<.4?3:2];},STEEL[0]);
+  tube(p,[[13,-25],[18,-29]],1.4,WOOD);ball(p,18,-30,2.4,2.4,RED);
+  drum(p,0,-29,5,11,GOLD,{taper:-1.1,rings:[8],M:WOOD,lid:(nx,ny)=>nx*nx+ny*ny<.74?(Math.sin(nx*17)*Math.cos(ny*9)>.2?GOLD[4]:GOLD[3]):0});
+  slab(p,[[-9,-9],[9,-9],[9,0],[-9,0]],WOOD,{w:1.2,tone:1});p.ellipse(0,-6,7,2.4,CREAM[4]);p.rect(-7,-5,14,2,CREAM[3]);p.rect(-2,-2,4,1,GOLD[3]);
+  if(o.active)for(let i=0;i<4;i++){const u=(t*2+i/4)%1;p.rect(-5+i*3,Math.round(-14+u*7),1,1,CREAM[4]);}
 });
 
-function tankMill(p,C,t) {
-  p.ellipse(0,-17,13,6,C[1]);
-  p.ellipse(0,-20,13,6,C[0]);
-  p.ellipse(0,-21,11.5,4.5,C[3]);
-  for(let i=0;i<5;i++){
-    const a=TAU*(t+i/5);
-    p.line(0,-21,Math.cos(a)*10,-21+Math.sin(a)*4,C[2]);
-  }
-  p.ellipse(0,-21,3.5,2.5,C[1]);
-}
-
-export const loom = machine("Loom","A tall wooden loom pulls a patterned teal cloth under a sliding shuttle.",WOOD,(p,C,t)=>{
-  bench(p,C,36,12);
-  for(const x of [-15,14]) post(p,x,-8,25,C);
-  box(p,-17,-30,34,4,3,C);
-  p.rect(-12,-27,24,17,STEEL[0]);
-  for(let x=-11;x<=11;x+=3) p.line(x,-28,x,-10,CREAM[3]);
-  p.rect(-12,-18,24,9,WATER[1]);
-  p.rect(-12,-15,24,4,WATER[3]);
-  for(let x=-10;x<12;x+=5) p.px(x,-13,GOLD[4]);
-  const shuttle=Math.round(8*wave(t));
-  p.beam(shuttle-3,-22,shuttle+3,-22,3,GOLD[2]);
-  p.line(shuttle-2,-23,shuttle+2,-23,GOLD[4]);
+export const loom = machine("Loom","An upright timber loom weaves a patterned teal cloth under a flying shuttle.",WOOD,(p,C,t)=>{
+  for(const a of[-1,1])cab(p,a*21,2,6,42,3,C,"planks");
+  tube(p,[[-19,-39],[19,-39]],3,C);tube(p,[[-19,-6],[19,-6]],3,C);
+  p.rect(-15,-36,30,28,C[0]);for(let x=-14;x<15;x+=2)p.line(x,-36,x,-8,CREAM[x%4?2:3]);
+  slab(p,[[-15,-21],[15,-21],[15,-4],[-15,-4]],WATER,{w:.8,face:(x,y)=>{const v=Math.floor(y+60)%8,u=Math.floor(x+60)%8;return v===0||v===7?WATER[4]:Math.abs(u-3.5)+Math.abs(v-3.5)<2.6?GOLD[3]:Math.abs(u-3.5)+Math.abs(v-3.5)<3.6?WATER[1]:WATER[2];}});
+  const h=Math.round(1.5*wave(t,2));cab(p,0,-26+h,36,3,2,C);
+  const x=Math.round(11*wave(t));shape(p,[[x-7,-22],[x-3,-24.5],[x+3,-24.5],[x+7,-22],[x+3,-19.5],[x-3,-19.5]],RED[3],RED[0]);p.rect(x-2,-23,4,2,CREAM[4]);
+  ball(p,-23,3,4,3.6,WATER);p.line(-25,2,-21,4,WATER[4]);ball(p,-16,4,3.4,3,RED);
 });
 
-export const sewingStation = machine("Sewing station","A treadle sewing machine stitches bright fabric on a narrow table.",VIOLET,(p,C,t,o)=>{
-  bench(p,WOOD,37,13);
-  p.rect(-9,-22,18,9,C[0]);
-  p.rect(-8,-22,15,4,C[2]);
-  p.rect(5,-24,7,13,C[0]);
-  p.line(6,-23,8,-23,C[4]);
-  p.line(7,-21,7,-13,C[3]);
-  p.rect(-13,-15,11,3,RED[3]);
-  p.line(-9,-18,-9,-15+Math.round(wave(t,3)*2),STEEL[4]);
-  p.rect(1,-26,4,4,GOLD[2]);
-  p.line(1,-26,4,-26,GOLD[4]);
-  lamp(p,13,-10,o.active,C);
-  p.line(-8,-4,8,-4+Math.round(wave(t)*2),C[2]);
+export const sewingStation = machine("Sewing station","A black and gold sewing machine stitches cloth on a treadle table.",VIOLET,(p,C,t,o)=>{
+  table(p,52,17,WOOD,10);
+  spoked(p,14,-5,6,IRON,t,5,1.8);slab(p,[[-10,-1+wave(t)],[4,-1-wave(t)],[4,1-wave(t)],[-10,1+wave(t)]],IRON,{w:.6});
+  shape(p,[[-25,-20],[-5,-20],[-3,-14],[-8,-5],[-14,-8],[-20,-3],[-27,-9]],(x,y)=>Math.floor((x+y*.3)/4+40)%2?RED[2]:RED[3],RED[0]);
+  cab(p,3,-17,28,3,4,C);
+  // the arm: a post at the right, a swelling beam, the needle head
+  tube(p,[[13,-21],[13,-34],[-6,-35]],u=>4.6-u*.6,C);tube(p,[[-7,-36],[-7,-27]],3.2,C);
+  p.line(-3,-35,9,-35,GOLD[3]);p.line(12,-31,12,-24,GOLD[3]);p.px(3,-33,GOLD[4]);
+  spoked(p,19,-33,5,GOLD,t*2,5,1.6);
+  const n=o.active?Math.round(2+2*wave(t,4)):0;p.rect(-8,-25+n,1,5,STEEL[4]);p.rect(-10,-21,5,1,STEEL[3]);
+  drum(p,3,-39,2.4,5,RED);drum(p,10,-39,2.4,4,LEAF);
 });
 
-export const spinningWheel = machine("Spinning wheel","A tall spoked wheel drives a small spindle wrapped in cream thread.",BRASS,(p,C,t)=>{
-  post(p,-14,0,18,WOOD);
-  post(p,14,0,11,WOOD);
-  p.beam(-17,-8,17,-6,5,WOOD[2]);
-  p.line(-15,-9,17,-7,WOOD[4]);
-  wheel(p,-7,-21,12,C,t,8);
-  p.beam(9,-13,20,-13,3,WOOD[2]);
-  p.ellipse(14,-13,4,2.4,CREAM[3]);
-  p.line(-4,-31,17,-15,CREAM[2]);
-  p.line(1,-13,17,-12,CREAM[3]);
+export const spinningWheel = machine("Spinning wheel","A tall spoked wheel spins wool from a distaff onto a bobbin.",GOLD,(p,C,t)=>{
+  for(const [x,y] of[[-18,3],[-6,3],[18,3]])tube(p,[[x*.8,-9],[x,y]],2,WOOD);
+  slab(p,[[-22,-12],[24,-9],[24,-5],[-22,-8]],WOOD,{w:1.2});
+  tube(p,[[-7,-9],[-7,-25]],2.2,WOOD);
+  spoked(p,-7,-25,16,WOOD,t,8,3);ball(p,-7,-25,2.6,2.6,C);
+  tube(p,[[13,-8],[13,-21]],1.8,WOOD);tube(p,[[21,-8],[21,-21]],1.8,WOOD);
+  p.line(-4,-40,16,-23,CREAM[3]);p.line(-3,-10,15,-17,CREAM[3]);
+  tube(p,[[11,-20],[24,-20]],1.3,C);tube(p,[[14,-20],[20,-20]],4,CREAM,{band:q=>Math.floor(q+t*8)%2?CREAM[3]:0});
+  tube(p,[[21,-21],[23,-38]],1.3,WOOD);ball(p,23,-38,5,6.6,CREAM,{mark:(nx,ny)=>Math.sin(nx*8+ny*5)>.75?CREAM[2]:0});
 });
