@@ -24,6 +24,16 @@ export const terrainPalettes={
 const sides="NESW", diagonals=["NE","SE","SW","NW"];
 const neighbors=[[0,-1],[1,0],[0,1],[-1,0]];
 
+/**
+ * Dungeon paving in world pixels: flags 16 px across, every other row half a flag over, some split in two. Gives
+ * [px in from the left, from the top, from the right, from the bottom, a number of its own] for the flag at (x, y).
+ */
+function flagstone(x,y,seed){
+  const row=Math.floor(y/16),a=x+(row&1)*8,col=Math.floor(a/16),r=rand(col,row,seed+51),u=a-col*16,v=y-row*16;
+  if(r<.34){const k=v<8?0:1;return [u,v-k*8,15-u,7-v+k*8,rand(col*2+k,row,seed+52)];}
+  if(r<.52){const k=u<8?0:1;return [u-k*8,v,7-u+k*8,15-v,rand(col,row*2+k,seed+53)];}
+  return [u,v,15-u,15-v,r];
+}
 /** Outside faces and missing diagonals of a tile in a connected material. */
 export function terrainRim(inside,x,y){
   const edges=neighbors.map(([dx,dy],i)=>inside(x+dx,y+dy)?"":sides[i]).join("");
@@ -236,7 +246,33 @@ export function terrain(id,kind,style,under,pattern=0){
         const seam=noise2((gx+gy*.38)/14,gy/11,o.seed);
         if(Math.abs(seam)<.038&&fleck>-.18)color=mix(tones[1],C[0],.32);
       }
-      else if(kind==="floor"||kind==="wall"||id==="cracked-floor"){
+      else if(id==="dungeon-floor"||id==="cracked-floor"){
+        const [l,t,r,b,own]=flagstone(gx,gy,o.seed),dark=mix(tones[0],C[0],.42),worn=own+noise2(gx/80,gy/64,o.seed+77)*.4;
+        const base=tones[worn<.3?0:worn>.86?2:1];
+        color=l===0||t===0||(r===0&&b===0)||(l===1&&t===1)?dark:t===1||l===1?mix(base,C[3],.3):r===0||b===0?mix(base,C[1],.4):base;
+        if(l>1&&t>1&&r>0&&b>0){const dec=groundDecal("floor",tones,C,gx,gy,o.seed+5);if(dec&&own>.45)color=dec;}
+        if(id==="cracked-floor"){
+          // cracks run on from flag to flag, lit along their lower lip; where they meet, a piece has gone
+          const k=noise2(gx/9,gy/8,o.seed+11),k2=noise2(gx/9,(gy-1)/8,o.seed+11),hole=noise2(gx/6,gy/5,o.seed+23);
+          if(hole>.62)color=hole>.7?C[0]:mix(C[0],C[1],.6);
+          else if(Math.abs(k)<.07)color=mix(C[0],C[1],.25);
+          else if(Math.abs(k2)<.07)color=mix(base,C[3],.45);
+        }
+        if(edges&&d===0)color=C[0];
+      }
+      else if(id==="dungeon-wall"||id==="dungeon-wall-corner"){
+        // coursed blocks. edges names the sides that join more wall: an open top shows the coping, an open foot its shadow
+        const row=Math.floor(gy/8),a=gx+(row&1)*8,col=Math.floor(a/16),u=a-col*16,v=gy-row*8,own=rand(col,row,o.seed+61);
+        const base=own<.22?mix(C[1],C[2],.55):own>.8?mix(C[2],C[3],.4):C[2];
+        color=u===0||v===0?C[0]:v===1?mix(base,C[3],.75):u===1?mix(base,C[3],.4):v===7||u===15?mix(base,C[1],.75):base;
+        if(own>.5&&v===3+Math.floor(own*3)&&u>4&&u<8)color=mix(base,C[1],.7);
+        const top=!edges.includes("N");
+        if(top&&y<5)color=y===0?C[0]:y===4?C[0]:y===1?C[4]:y===3?mix(C[2],C[3],.5):gx%16===7?C[1]:C[3];
+        if(!edges.includes("S")&&y>13)color=y===15?C[0]:mix(C[0],C[1],.5);
+        if(!edges.includes("W")&&x<1||!edges.includes("E")&&x>14)color=C[0];
+        else if(!edges.includes("W")&&x===1&&y>0)color=C[3];
+      }
+      else if(kind==="floor"||kind==="wall"){
         const height=pattern===0?4:8, width=pattern===0?32:16;
         const row=Math.floor(gy/height), offset=gx+(row&1)*width/2;
         const seam=gy%height===0||offset%width===0;
@@ -246,7 +282,6 @@ export function terrain(id,kind,style,under,pattern=0){
           const wear=tint+noise2(gx/80,gy/64,o.seed+77)*.4;
           color=d===0?C[1]:d===1||seam?floorMortar:gy%height===1?floorLip:tones[wear<.2?0:wear>.8?2:1];
           if(d>1&&!seam&&gy%height!==1){const dec=groundDecal("floor",tones,C,gx,gy,o.seed+5);if(dec&&rand(Math.floor(gx/12),Math.floor(gy/12),o.seed+9)<.55)color=dec;}
-          if(id==="cracked-floor"&&tint<.56&&Math.abs(noise2(gx/10,gy/8,o.seed+11))<.045)color=C[1];
         }
         else color=d===0||y>13&&!edges.includes("S")?C[0]:d===1||gy%height===1?C[3]:seam?C[1]:C[2];
       }else if(kind==="shadow"){
@@ -254,7 +289,13 @@ export function terrain(id,kind,style,under,pattern=0){
         p.dot(x-8,y-12,C[0],a);continue;
       }else if(kind==="bridge"||kind==="stairs"||kind==="fence"||kind==="gate"){
         const across=o.facing==="north-south"?x:y, along=o.facing==="north-south"?y:x;
-        if(kind==="stairs")color=C[across%4===0?1:across%4===1?4:value];
+        if(id==="dungeon-stairs"){
+          // each step a course of slabs: a pale nosing, a worn tread, a riser in shadow
+          const v=gy%8,joint=(gx+(Math.floor(gy/8)&1)*8)%16,own=rand(Math.floor((gx+(Math.floor(gy/8)&1)*8)/16),Math.floor(gy/8),o.seed+71);
+          const tread=own<.4?mix(C[2],C[3],.55):C[3];
+          color=v===7?C[0]:v>4?(joint===0?C[0]:C[1]):joint===0?C[1]:v===0||joint===1?C[4]:v===4?mix(tread,C[2],.6):rand(gx,gy,o.seed)<.05?C[2]:tread;
+        }
+        else if(kind==="stairs")color=C[across%4===0?1:across%4===1?4:value];
         else if(kind==="bridge"){
           if(across<1||across>14)continue;
           if(id.includes("rope")&&(across>2&&across<13)&&along%5===0)continue;

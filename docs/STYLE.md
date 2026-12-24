@@ -146,3 +146,12 @@ effects reads as one set.
 
 Render on the `field` backdrop (`bg: "field"`): grass seen from above with a faint dotted 16 px tile grid, so size and
 footing are easy to judge. Sprite sheets stay transparent: the game draws the ground.
+
+## Dungeon parts
+
+`_kit/dungeon-art.js` draws what stands in a dungeon from the forge and machine parts. Anything set in the floor starts
+from `bed`, a stone rim seen from above with a front lip, so traps, switches and rune floors read as lying flat. The
+parts are laid out a little large and drawn through `Scaled(p, .9)` to sit beside the doors and chests.
+
+`dungeon-floor`, `cracked-floor` and `dungeon-wall` lay their stones in world pixels: pass `tileX` and `tileY`. On a wall,
+`edges` names the sides that join more wall: leave out `N` for a coping on top, and `S` for a shadow at the foot.

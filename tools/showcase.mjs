@@ -126,7 +126,7 @@ function out(name, frame, W, H, bgKind, labels = []) {
   for (let r = 0; r < 12; r++) for (let c = 0; c < 20; c++) {
     const wall = r < 2, cracked = !wall && c >= 7 && c <= 13 && r >= 5 && r <= 9 && (c + r) % 3 !== 0;
     await put(frame, wall ? "dungeons/dungeon-wall" : cracked ? "dungeons/cracked-floor" : "dungeons/dungeon-floor", c * T + 8, r * T + 12,
-      { tileX: c, tileY: r, ...(wall ? {} : { palette: DUNGEON_STONE }), edges: wall ? "EW" : "", corners: [] }, 0);
+      { tileX: c, tileY: r, ...(wall ? {} : { palette: DUNGEON_STONE }), edges: wall ? (r ? "NEW" : "ESW") : "", corners: [] }, 0);
   }
   // loose bones on the floor: a shaft with a knob at each end, some snapped
   const pd = painterFor(frame), BONE_C = [0x5a4a4a, 0xa89a88, 0xd8ccb6, 0xf2ead8].map((v) => (0xff000000 | ((v & 255) << 16) | (v & 0xff00) | (v >>> 16)) >>> 0);
