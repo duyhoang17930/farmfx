@@ -1,6 +1,6 @@
 import { ease, seg } from "../../core/index.js";
-import { CREAM, GOLD, RED, WATER } from "./art.js";
-import { frame, icon, label, ui } from "./farm-ui.js";
+import { round } from "./art.js";
+import { CLOTH, HONEY, SKY, SUN, frame, icon, label, ui } from "./farm-ui.js";
 const markers={
   "level-up-toast":"experience-orb","skill-unlock-toast":"skill-point","recipe-unlock-toast":"paper",
   "achievement-toast":"golden-egg","quest-start-toast":"ancient-scroll","quest-complete-toast":"gold-key","inventory-full-toast":"wood",
@@ -14,9 +14,13 @@ export function uiMessage(id){
     192,72,{title:id.replace(/-(toast|popup)$/,"").replaceAll("-"," ").toUpperCase(),text:"",item:markers[id]},(p,t,C,o)=>{
     if(t>=.98)return;
     const y=Math.round((1-ease.outCubic(seg(t,0,.22)))*13+seg(t,.8,.98)*20);
-    frame(p,-90,-26+y,180,37,C);
-    p.rect(-83,-19+y,23,23,C[0]);icon(p,o.item,-71,-8+y,0);
-    p.line(-55,-17+y,80,-17+y,warning?RED[3]:id==="tutorial-popup"?WATER[4]:GOLD[3]);
-    label(p,o.title,-53,-12+y,30,warning?RED[4]:GOLD[4]);label(p,o.text,-53,-2+y,32,CREAM[4]);
+    // a strip of paper with a cloth flap down its left end: red for trouble, blue for a hint, gold for good news
+    const R=warning?CLOTH:id==="tutorial-popup"?SKY:SUN,Y=-26+y;
+    frame(p,-90,Y,180,37,C);
+    p.rect(-85,Y+5,30,27,R[0]);p.rect(-85,Y+5,29,27,R[2]);p.rect(-85,Y+5,29,2,R[3]);p.rect(-85,Y+30,29,2,R[1]);
+    for(let q=Y+8;q<Y+30;q+=4)p.rect(-58,q,1,2,R[4]);
+    round(p,-71.5,Y+18.5,10.5,10.5,HONEY);p.circle(-71.5,Y+18.5,8.4,C[4]);icon(p,o.item,-71,Y+19,0);
+    const two=String(o.text??"")!=="";
+    label(p,o.title,-48,Y+(two?10:16),30,warning?CLOTH[1]:C[0]);if(two)label(p,o.text,-48,Y+21,32,C[0]);
   },{duration:2.4,fps:16,loop:false});
 }
