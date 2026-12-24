@@ -1,33 +1,45 @@
 // A small scene builder for overview maps: ground layers with rims, ponds, roads and rooms, sprites that stand in
 // front of one another, night light, weather. A map is a function that lays a Scene out; see farm.mjs and the others.
-import { createFrame, createFx, painterFor, composite, ramp, stockActor, hex } from "../../src/core/index.js";
+import { createFrame, createFx, painterFor, composite, mix, noise2, ramp, stockActor, hex } from "../../src/core/index.js";
 import { allIds, loadEffect } from "../lib/fxlib.mjs";
 import { SEA_COLORS } from "../../src/fx/tiles/coastal-pond.js";
-import { terrainRim } from "../../src/fx/_kit/world-terrain.js";
+import { roundedDistance, terrainRim } from "../../src/fx/_kit/world-terrain.js";
 
 export const T = 16, ALL = allIds(), HAVE = new Set(ALL);
 export const ids = (prefix, not) => ALL.filter((id) => id.startsWith(prefix) && !not?.test(id));
 const mods = new Map(), bounds = new Map(), sea = ramp(SEA_COLORS), SIDES = [[0, -1, "N"], [1, 0, "E"], [0, 1, "S"], [-1, 0, "W"]];
+const DIAGONALS = [[1, -1, "NE"], [1, 1, "SE"], [-1, 1, "SW"], [-1, -1, "NW"]];
 export const mod = async (id) => { if (!HAVE.has(id)) throw new Error(`no asset ${id}`); if (!mods.has(id)) mods.set(id, (await loadEffect(id)).mod); return mods.get(id); };
 export const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
 
+/** Tools held in a hand are drawn as large as an item icon: beside people they go at half size. */
+const HAND = /^tools\/(?!.*(sprinkler|scarecrow|pipe))|^weapons\//;
+/** Ground without edges of its own: where it ends inside a map, its rim is worn away. */
+const SOFT = /deep-snow|crystal-water|ground|\/sand$|mud|\/grass|cracked-sand/;
 /** The options a still wants: idle, grown, switched on, one facing. */
 function still(m, id, extra = {}) {
   const o = { ...m.meta.options };
   if (["down", "all", "left", "right", "up"].includes(o.facing)) o.facing = "down";
   if ("anim" in o) o.anim = "idle"; if (typeof o.state === "string") o.state = "idle"; if ("stage" in o) o.stage = id.startsWith("crops/coastal") ? 2 : 4;
-  if ("active" in o) o.active = true; if ("unlocked" in o) o.unlocked = true; return { ...o, ...extra };
+  if (/^animals\/fish$|mangrove|fishing-hut/.test(id)) o.water = false; // the maps have water of their own
+  if ("active" in o) o.active = true; if ("unlocked" in o) o.unlocked = true; if (HAND.test(id) && o.drawScale === undefined) o.drawScale = 0.5; return { ...o, ...extra };
 }
 const when = (m, key, at) => { const { loop, duration: d } = m.meta; return at !== undefined ? (loop ? at % d : Math.min(at, d)) : loop ? (0.35 + hash(key) * 2.3) % d : d * 0.55; };
 function paint(frame, m, t, x, y, o, part) {
   if (!m.draw) { if (part === "back") return; const i = createFx(m, { ...o, x: Math.round(x), y: Math.round(y) }); for (let s = 0; s < t; s += 1 / 30) i.update(1 / 30); i.draw(frame); return; }
   const p = painterFor(frame); p.place(Math.round(x), Math.round(y), !!o.flip, 0, o.drawScale ?? 1); p.fade = o.fade ?? 1; p.lightK = o.light ?? 1; if (part !== "front") m.drawBack?.(p, t, o); if (part !== "back") m.draw(p, t, o);
 }
-/** The moment a one-shot effect fills the most of its picture. */
+/** The moment a one-shot effect fills the most of its picture, passing over the white flash of the hit itself. */
 const peaks = new Map();
+/** A frame's colour between its pixels, spread a little so that dither turns into an even veil. */
+function smooth(f, x, y) {
+  let a = 0, r = 0, g = 0, b = 0, n = 0; const X = Math.floor(x), Y = Math.floor(y);
+  for (let j = -1; j <= 2; j++) for (let i = -1; i <= 2; i++) { const u = Math.max(0, Math.min(f.w - 1, X + i)), v = Math.max(0, Math.min(f.h - 1, Y + j)), c = f.color[v * f.w + u], k = Math.max(0, 1 - Math.abs(X + i + 0.5 - x) / 2) * Math.max(0, 1 - Math.abs(Y + j + 0.5 - y) / 2), q = (c >>> 24) * k; n += k; a += q; r += (c & 255) * q; g += ((c >>> 8) & 255) * q; b += ((c >>> 16) & 255) * q; }
+  return a ? ((Math.round(a / n) << 24) | (Math.round(b / a) << 16) | (Math.round(g / a) << 8) | Math.round(r / a)) >>> 0 : 0;
+}
 export async function peak(id) {
   if (peaks.has(id)) return peaks.get(id); const m = await mod(id), { duration: d, loop, size: [w, h], origin: [ox, oy], events } = m.meta; if (loop) return hash(id) * d;
-  let best = d * 0.5, most = -1; const from = Math.max(0.12 * d, events?.contact ?? 0); for (let i = 0; i <= 9; i++) { const t = from + (d * 0.85 - from) * (i / 9), f = createFrame(w, h); paint(f, m, t, ox, oy, { ...still(m, id), actor: stockActor(m.meta.actor === 2 ? 2 : 1) }); let n = 0; for (let k = 0; k < f.color.length; k++) n += (f.color[k] >>> 24) / 255; if (n > most) { most = n; best = t; } } peaks.set(id, best); return best;
+  let best = d * 0.5, most = -1; const from = Math.max(0.12 * d, events?.contact ?? 0); for (let i = 0; i <= 9; i++) { const t = from + (d * 0.85 - from) * (i / 9), f = createFrame(w, h); paint(f, m, t, ox, oy, { ...still(m, id), actor: stockActor(m.meta.actor === 2 ? 2 : 1) }); let n = 0; for (let k = 0; k < f.color.length; k++) { const c = f.color[k], l = f.light[k]; if (c >>> 24) n += Math.min(c & 255, (c >>> 8) & 255, (c >>> 16) & 255) > 215 || Math.min(l & 255, (l >>> 8) & 255, (l >>> 16) & 255) > 150 ? -1.5 : (c >>> 24) / 255; } if (n > most) { most = n; best = t; } } peaks.set(id, best); return best;
 }
 /** Opaque bounds of one still round the point it is placed at. */
 async function boundsOf(id, o, t) {
@@ -37,12 +49,13 @@ async function boundsOf(id, o, t) {
   const b = x1 < 0 ? null : { x0: x0 - ox - pad, y0: y0 - oy - pad, x1: x1 - ox - pad + 1, y1: y1 - oy - pad + 1, shade }; bounds.set(key, b); return b;
 }
 const SHADOW = [[/^trees/, "lighting/tree-shadow"], [/^(buildings|machines)/, "lighting/building-shadow"], [/^(characters|enemies|animals|player)/, "lighting/character-shadow"], [/^(objects|resources|dungeons|exploration)/, "lighting/soft-shadow"]];
+const BROAD = /sun-rays|moonlight|aurora|sunset|sunrise/, MIRROR = /mist|fog|smoke|cloud|sandstorm/;
 const THICK = /fog|mist|sandstorm|blizzard|cloud|smoke|thunder/;
 const FLAT = /rug|carpet|painting|window|wall-clock|track|door|marker|waypoint|fog|border|highlight|spot|floor|button|plate|fish|jelly|octopus|puffer|salmon|tuna|lobster|koi|butterfly|bee$|dragonfly|firefly|eagle|owl|crow|parrot|bat$|ghost|spirit|swimming|lily|boat|raft|sailing|dock|cobweb|circle|regrowth|falling|grave$|songbird/;
 const UNDER = /objects\/(rug|carpet|minecart-track)|summoning-circle|floor-button|pressure-plate|rune-floor|collapsing-floor|lily-pad|ground-telegraph|fishing-spot|cobweb|items\//;
 export const GLOW = { "objects/campfire": "campfire-light", "objects/street-lamp": "street-light", "objects/torch": "torch-light", "objects/lamp": "lantern-light", "objects/brazier": "torch-light", "machines/blast-furnace": "furnace-light", "objects/furnace": "furnace-light",
   "machines/forge": "furnace-light", "objects/fireplace": "furnace-light", "biomes/volcanic/lava-waterfall": "lava-light", "trees/crystal-tree": "crystal-light", "biomes/crystal/crystal-cluster": "crystal-light", "exploration/magical-portal": "magic-light", "objects/mist-beacon": "light-pulse",
-  "dungeons/dungeon-torch": "torch-light", "dungeons/dungeon-brazier": "torch-light", "dungeons/magic-crystal": "magic-light", "buildings/tavern": "window-light", "buildings/farmhouse": "window-light", "buildings/church": "window-light", "buildings/magic-tower": "magic-light" };
+  "dungeons/dungeon-torch": "torch-light", "dungeons/dungeon-brazier": "torch-light", "dungeons/magic-crystal": "magic-light", "buildings/tavern": "lantern-light", "buildings/farmhouse": "lantern-light", "buildings/church": "lantern-light", "buildings/magic-tower": "magic-light" };
 
 // ---- masks: functions of a tile (x, y)
 export const box = (x0, y0, x1, y1) => (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
@@ -60,7 +73,9 @@ export class Scene {
   /** A layer of tiles. mode: rim (border faces out), links, joins, banks, or none. block: nothing stands on it. */
   lay(id, mask, { mode = "", tile = {}, block = false, wet = false, over = false, ...o } = {}) { const inside = (x, y) => (x < 0 || y < 0 || x >= this.w || y >= this.h ? mask(Math.max(0, Math.min(this.w - 1, x)), Math.max(0, Math.min(this.h - 1, y))) : mask(x, y)); (over ? this.over : this.layers).push({ id, mask: inside, mode, o: { ...o, ...tile } }); this.each(mask, (x, y, i) => { if (block || wet) this.blocked[i] = 1; if (wet) this.wet[i] = 1; if (over && !block) this.blocked[i] = 0; }); return this; }
   /** A room: floor with walls along its top; everything outside the rooms is dark. */
-  room(x0, y0, x1, y1, floor, wall, o = {}) { this.lay(floor, box(x0, y0, x1, y1), { mode: "rim", ...o }); if (wall) this.lay(wall, box(x0, y0, x1, y0), { mode: "links", block: true }); return this; }
+  room(x0, y0, x1, y1, floor, wall, o = {}) { this.lay(floor, box(x0, y0, x1, y1), { mode: "rim", ...o }); if (wall) this.lay(wall, box(x0, y0, x1, y0), { mode: /^tiles/.test(wall) ? "rim" : "links", block: true }); return this; }
+  /** Raised ground: a block of cliff tiles with a lit rim and a face towards the camera. */
+  plateau(id, x0, y0, x1, y1) { const k = Math.round((x1 - x0) / 3), m = any(box(x0, y0 + 1, x1, y1), box(x0 + 1, y0, x1 - k, y0), box(x0 + k, y1, x1 - 1, y1 + 1)); this.lay(id, m, { mode: "rim" }); this.each((x, y) => m(x, y) && !(m(x, y + 1) && m(x, y - 1) && m(x - 1, y) && m(x + 1, y)), (x, y, i) => (this.blocked[i] = 1)); return this; }
   /** One sprite with its feet at tile (x, y); fractions are fine. */
   put(id, x, y, o = {}, at) { this.jobs.push({ kind: "put", id, x: x * T, y: y * T, o, at }); return this; }
   /** Sprites side by side on one line, spread from x0 to x1. */
@@ -101,7 +116,13 @@ export class Scene {
       }
     }
   }
-  async tiles(frame, L) { for (const { id, mask, mode, o } of L) { const m = await mod(id); this.used.add(id); for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) { if (!mask(x, y)) continue; const links = SIDES.filter(([a, b]) => mask(x + a, y + b)).map((s) => s[2]).join(""), r = mode === "rim" || mode === "banks" ? terrainRim(mask, x, y) : null; const q = mode === "rim" ? r : mode === "banks" ? { banks: r.edges, corners: r.corners } : mode === "links" ? { edges: links } : mode === "joins" ? { joins: links } : "edges" in (m.meta.options ?? {}) ? { edges: "", corners: [] } : {}; const facing = o.facing ?? m.meta.options?.facing; paint(frame, m, when(m, id, 0.3), x * T + 8, y * T + 12, { ...m.meta.options, tileX: x, tileY: y, tileOffset: facing === "east-west" ? x : y, ...q, ...o }); } } }
+  async tiles(frame, L) { for (const { id, mask, mode: asked, o } of L) { let rimOf; const mode = asked; const m = await mod(id); this.used.add(id); for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) { if (!mask(x, y)) continue; const links = SIDES.filter(([a, b]) => mask(x + a, y + b)).map((s) => s[2]).join(""), r = mode === "rim" || mode === "banks" ? terrainRim(mask, x, y) : null; const q = mode === "rim" ? r : mode === "banks" ? { banks: r.edges, corners: r.corners } : mode === "links" ? { edges: links, ...("corners" in (m.meta.options ?? {}) ? { corners: DIAGONALS.filter(([a, b]) => !mask(x + a, y + b)).map((s) => s[2]) } : {}) } : mode === "joins" ? { joins: links } : "edges" in (m.meta.options ?? {}) ? { edges: "", corners: [] } : {}; const facing = o.facing ?? m.meta.options?.facing; const O = { ...m.meta.options, tileX: x, tileY: y, tileOffset: facing === "east-west" ? x : y, ...q, ...o };
+      if (!mode && SOFT.test(id) && (rimOf = terrainRim(mask, x, y)) && (rimOf.edges || rimOf.corners.length)) {
+        const f = createFrame(T, T); paint(f, m, when(m, id, 0.3), 8, 12, O);
+        for (let v = 0; v < T; v++) for (let u = 0; u < T; u++) { const X = x * T + u, Y = y * T + v, d = roundedDistance(u, v, rimOf.edges, rimOf.corners) - 2.5 - noise2(X / 13, Y / 11, 31) * 3, c = f.color[v * T + u], k = Y * frame.w + X; if (d >= 0 && c >>> 24) frame.color[k] = d < 1.3 ? mix(c, frame.color[k], 0.5) : d < 2.6 ? mix(c, 0xff2a2230, 0.12) : c; }
+        continue;
+      }
+      paint(frame, m, when(m, id, 0.3), x * T + 8, y * T + 12, O); } } }
   ocean(f) {
     const { w, h, color } = f, d = new Uint8Array(w * h); for (let i = 0; i < d.length; i++) d[i] = color[i] >>> 24 ? 0 : 60; const see = (i, j, k) => { if (d[j] + k < d[i]) d[i] = d[j] + k; };
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (x) see(i, i - 1, 3); if (y) { see(i, i - w, 3); if (x) see(i, i - w - 1, 4); if (x < w - 1) see(i, i - w + 1, 4); } }
@@ -117,9 +138,11 @@ export class Scene {
     for (const e of S) { const s = SHADOW.find(([r]) => r.test(e.id)); if (s && !e.b.shade && !FLAT.test(e.id) && !this.ok(e.x, e.y, "water")) await this.effect(f, s[1], e.x, e.y, { radius: Math.max(5, (e.b.x1 - e.b.x0) * 0.4), light: 1 }); }
     for (const e of S) { if (e.actors) { paint(f, e.m, e.t, e.x, e.y, e.o, "back"); for (const a of e.actors) paint(f, a.m, a.t, a.x, a.y, a.o); paint(f, e.m, e.t, e.x, e.y, e.o, "front"); } else paint(f, e.m, e.t, e.x, e.y, e.o); }
     for (const q of this.fx) { if (!q.anchor) { await this.effect(f, q.id, q.x, q.y, q.o, q.at); continue; } const e = this.sprites.find((s) => s.id === q.anchor); if (e) await this.effect(f, q.id, e.x + q.dx, e.y + q.dy, q.o); }
-    for (const id of this.sky) { const m = await mod(id), [w, h] = m.meta.size, [ox, oy] = m.meta.origin; this.used.add(id); const sub = createFrame(w, h); paint(sub, m, when(m, id), ox, oy, { ...still(m, id), fade: THICK.test(id) ? 0.42 : 0.85 }); for (let y = 0; y < H; y += h) for (let x = 0; x < W; x += w) { for (let j = 0; j < h && y + j < H; j++) for (let i = Math.max(0, -x); i < w && x + i < W; i++) { const c = sub.color[j * w + i], l = sub.light[j * w + i], k = (y + j) * W + x + i, a = c >>> 24; if (a) { const d = f.color[k], u = a / 255, q = (s) => Math.round(((c >>> s) & 255) * u + ((d >>> s) & 255) * (1 - u)) << s; f.color[k] = (0xff000000 | q(0) | q(8) | q(16)) >>> 0; } if (l & 0xffffff) { const d = f.light[k], q = (s) => Math.min(255, ((l >>> s) & 255) * 0.6 + ((d >>> s) & 255)) << s; f.light[k] = (0xff000000 | q(0) | q(8) | q(16)) >>> 0; } } } }
+    for (const id of this.sky) { const m = await mod(id), [w, h] = m.meta.size, [ox, oy] = m.meta.origin; this.used.add(id); const sub = createFrame(w, h); paint(sub, m, when(m, id), ox, oy, { ...still(m, id), fade: THICK.test(id) ? 0.42 : 0.85 }); const big = BROAD.test(id) ? Math.ceil(Math.max(W / w, H / h)) : 1, turn = MIRROR.test(id), ow = Math.round((w * big - W) / 2), oh = Math.round((h * big - H) / 2);
+      // light from the sky is one picture over the whole map; mist and smoke meet their mirror image, so no seam shows
+      for (let y = 0; y < H; y += h) for (let x = 0; x < W; x += w) { for (let j = 0; j < h && y + j < H; j++) for (let i = 0; i < w && x + i < W; i++) { const at = big > 1 ? Math.floor((y + j + oh) / big) * w + Math.floor((x + i + ow) / big) : (turn && (y / h) & 1 ? h - 1 - j : j) * w + (turn && (x / w) & 1 ? w - 1 - i : i), c = big > 1 ? smooth(sub, (x + i + ow) / big, (y + j + oh) / big) : sub.color[at], l = sub.light[at], k = (y + j) * W + x + i, a = c >>> 24; if (a) { const d = f.color[k], u = a / 255, q = (s) => Math.round(((c >>> s) & 255) * u + ((d >>> s) & 255) * (1 - u)) << s; f.color[k] = (0xff000000 | q(0) | q(8) | q(16)) >>> 0; } if (l & 0xffffff) { const d = f.light[k], q = (s) => Math.min(255, ((l >>> s) & 255) * 0.6 + ((d >>> s) & 255)) << s; f.light[k] = (0xff000000 | q(0) | q(8) | q(16)) >>> 0; } } } }
     if (this.tint) { const [r, g, b] = this.tint; for (let i = 0; i < f.color.length; i++) { const c = f.color[i]; f.color[i] = ((c & 0xff000000) | (((c >>> 16) & 255) * b << 16) | (((c >>> 8) & 255) * g << 8) | ((c & 255) * r)) >>> 0; } }
-    for (const e of this.sprites) if (GLOW[e.id] && (this.tint || /camp|lava|brazier|torch|furnace|forge|fireplace/.test(e.id))) await this.effect(f, "lighting/" + GLOW[e.id], e.x, e.y, { light: (this.tint ? 1 : 0.4) * (/crystal/.test(e.id) ? 0.45 : 1) });
+    for (const e of this.sprites) if (GLOW[e.id] && (this.tint || /camp|lava|brazier|torch|furnace|forge|fireplace/.test(e.id))) await this.effect(f, "lighting/" + GLOW[e.id], e.x, e.y, { light: (this.tint ? 1 : 0.4) * (/crystal/.test(e.id) ? 0.45 : /tavern|farmhouse|church/.test(e.id) ? 0.55 : 1) });
     const rgba = composite(f, new Uint8ClampedArray(W * H * 4), null), v = hex(this.back); for (let i = 0; i < W * H; i++) if (rgba[i * 4 + 3] < 255) { const a = rgba[i * 4 + 3] / 255; for (let k = 0; k < 3; k++) rgba[i * 4 + k] = rgba[i * 4 + k] * a + ((v >>> (k * 8)) & 255) * (1 - a); rgba[i * 4 + 3] = 255; } return { W, H, rgba };
   }
 }
