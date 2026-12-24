@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1501 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1515 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -93,18 +93,25 @@
 | Wheat | [`crops/wheat`](src/fx/crops/wheat.js) | [GIF](docs/preview/crops-wheat.gif) |
 | Yams | [`crops/yams`](src/fx/crops/yams.js) | [GIF](docs/preview/crops-yams.gif) |
 
-## Trees (19)
+## Trees (27)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
+| Acacia | [`trees/acacia`](src/fx/trees/acacia.js) | — |
+| Apple tree | [`trees/apple-tree`](src/fx/trees/apple-tree.js) | — |
 | Bamboo tree | [`trees/bamboo-tree`](src/fx/trees/bamboo-tree.js) | [GIF](docs/preview/trees-bamboo-tree.gif) |
+| Baobab | [`trees/baobab`](src/fx/trees/baobab.js) | — |
 | Birch | [`trees/birch`](src/fx/trees/birch.js) | [GIF](docs/preview/trees-birch.gif) |
 | Burnt tree | [`trees/burnt-tree`](src/fx/trees/burnt-tree.js) | [GIF](docs/preview/trees-burnt-tree.gif) |
 | Crystal tree | [`trees/crystal-tree`](src/fx/trees/crystal-tree.js) | [GIF](docs/preview/trees-crystal-tree.gif) |
+| Cypress | [`trees/cypress`](src/fx/trees/cypress.js) | — |
 | Dead tree | [`trees/dead-tree`](src/fx/trees/dead-tree.js) | [GIF](docs/preview/trees-dead-tree.gif) |
 | Falling tree | [`trees/falling-tree`](src/fx/trees/falling-tree.js) | [GIF](docs/preview/trees-falling-tree.gif) |
 | Cherry tree | [`trees/fruit-tree`](src/fx/trees/fruit-tree.js) | [GIF](docs/preview/trees-fruit-tree.gif) |
+| Ginkgo | [`trees/ginkgo`](src/fx/trees/ginkgo.js) | — |
+| Hollow oak | [`trees/hollow-oak`](src/fx/trees/hollow-oak.js) | — |
 | Magical tree | [`trees/magical-tree`](src/fx/trees/magical-tree.js) | [GIF](docs/preview/trees-magical-tree.gif) |
+| Mangrove | [`trees/mangrove`](src/fx/trees/mangrove.js) | — |
 | Maple | [`trees/maple`](src/fx/trees/maple.js) | [GIF](docs/preview/trees-maple.gif) |
 | Mushroom tree | [`trees/mushroom-tree`](src/fx/trees/mushroom-tree.js) | [GIF](docs/preview/trees-mushroom-tree.gif) |
 | Oak | [`trees/oak`](src/fx/trees/oak.js) | [GIF](docs/preview/trees-oak.gif) |
@@ -116,6 +123,7 @@
 | Willow | [`trees/willow`](src/fx/trees/willow.js) | [GIF](docs/preview/trees-willow.gif) |
 | Wind pine | [`trees/wind-pine`](src/fx/trees/wind-pine.js) | — |
 | Wind pine fall | [`trees/wind-pine-fall`](src/fx/trees/wind-pine-fall.js) | — |
+| Wisteria | [`trees/wisteria`](src/fx/trees/wisteria.js) | — |
 
 ## Animals (47)
 
@@ -1629,21 +1637,25 @@
 | water caustics | [`lighting/water-caustics`](src/fx/lighting/water-caustics.js) | — |
 | window light | [`lighting/window-light`](src/fx/lighting/window-light.js) | — |
 
-## Transitions (19)
+## Transitions (25)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
 | biome transition | [`transitions/biome-transition`](src/fx/transitions/biome-transition.js) | — |
+| blinds | [`transitions/blinds`](src/fx/transitions/blinds.js) | — |
 | boss defeated | [`transitions/boss-defeated`](src/fx/transitions/boss-defeated.js) | — |
 | boss introduction | [`transitions/boss-introduction`](src/fx/transitions/boss-introduction.js) | — |
 | circle close | [`transitions/circle-close`](src/fx/transitions/circle-close.js) | — |
 | circle open | [`transitions/circle-open`](src/fx/transitions/circle-open.js) | — |
 | crossfade | [`transitions/crossfade`](src/fx/transitions/crossfade.js) | — |
+| curtain | [`transitions/curtain`](src/fx/transitions/curtain.js) | — |
 | day transition | [`transitions/day-transition`](src/fx/transitions/day-transition.js) | — |
+| diamond tiles | [`transitions/diamond-tiles`](src/fx/transitions/diamond-tiles.js) | — |
 | dungeon enter | [`transitions/dungeon-enter`](src/fx/transitions/dungeon-enter.js) | — |
 | dungeon exit | [`transitions/dungeon-exit`](src/fx/transitions/dungeon-exit.js) | — |
 | fade in | [`transitions/fade-in`](src/fx/transitions/fade-in.js) | — |
 | fade out | [`transitions/fade-out`](src/fx/transitions/fade-out.js) | — |
+| ink spill | [`transitions/ink-spill`](src/fx/transitions/ink-spill.js) | — |
 | island unlock transition | [`transitions/island-unlock-transition`](src/fx/transitions/island-unlock-transition.js) | — |
 | night transition | [`transitions/night-transition`](src/fx/transitions/night-transition.js) | — |
 | pixel dissolve | [`transitions/pixel-dissolve`](src/fx/transitions/pixel-dissolve.js) | — |
@@ -1651,4 +1663,6 @@
 | player death | [`transitions/player-death`](src/fx/transitions/player-death.js) | — |
 | player respawn | [`transitions/player-respawn`](src/fx/transitions/player-respawn.js) | — |
 | season transition | [`transitions/season-transition`](src/fx/transitions/season-transition.js) | — |
+| sleep | [`transitions/sleep`](src/fx/transitions/sleep.js) | — |
 | teleport transition | [`transitions/teleport-transition`](src/fx/transitions/teleport-transition.js) | — |
+| tide | [`transitions/tide`](src/fx/transitions/tide.js) | — |

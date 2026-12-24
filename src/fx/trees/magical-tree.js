@@ -1,18 +1,18 @@
 import { rand } from "../../core/index.js";
 import { GOLD, round, wave } from "../_kit/art.js";
 import { twinkle } from "../_kit/sprite.js";
-import { branch, crown, tree, trunk } from "../_kit/tree-crowns.js";
+import { leafy } from "../_kit/foliage.js";
+import { branch, tree, trunk } from "../_kit/tree-crowns.js";
 
 export const { meta, draw } = tree("Magical tree", "A violet crown with golden lantern fruit and looping motes of light.",
-  ["#392e55","#58436f","#775a94","#ad80ad","#d9aecf"], (p, phase, C, bark, seed) => {
+  ["#33285a","#54408a","#7c58b4","#ac80d4","#e0b4ec"], (p, phase, C, bark, seed) => {
     const sway = Math.round(wave(phase));
     branch(p, [[0,-8],[10,-20],[8+sway,-31],[18+sway,-36]], 7, bark);
     branch(p, [[-1,-12],[-10,-21],[-17+sway,-25],[-15+sway,-35]], 6, bark);
     trunk(p,bark,{ top:-39,bend:-1,width:5 });
     p.polyline([[1,-9],[4,-15],[3,-21],[-1,-25]],C[3]);
-    for (const [x,y,rx,ry] of [[-15,-34,13,10],[15,-34,13,11],[0,-45,16,10],[2,-35,12,9]]) {
-      crown(p,x+sway,y,rx,ry,C,seed+x);
-    }
+    leafy(p, [[-18,-32,9,7],[18,-33,9,7],[-11,-42,12,9],[12,-42,12,9],[0,-48,11,6],[-5,-34,11,7],[8,-35,10,7]], C, { seed, dx: sway,
+      dots: [[-19,-34],[-9,-44],[2,-49],[14,-43],[5,-36],[-6,-36],[20,-33]], dotColor: C[4], dotLight: GOLD[4] });
     for (const [i,[x,y]] of [[-19,-25],[-9,-26],[5,-27],[17,-24]].entries()) {
       const drift = Math.round(wave(phase,1,i*0.13)*1.2);
       p.line(x+sway,y-3,x+sway+drift,y+2,C[1]);

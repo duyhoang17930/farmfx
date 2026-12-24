@@ -219,8 +219,8 @@ zone([2, 51, 8, 56], ["animals/koi-fish", "animals/frog", "animals/turtle", ["bi
 zone([2, 32, 25, 63], [
   "bosses/ancient-tree-guardian", "bosses/goblin-king", "buildings/cave-entrance", "buildings/hunter-hut",
   "buildings/lumber-house", "trees/falling-tree", "trees/wind-pine-fall", "trees/oak", "trees/pine", "trees/birch",
-  "trees/maple", "trees/willow", "trees/wind-pine", "trees/mushroom-tree", "trees/fruit-tree", "trees/sapling",
-  "trees/tree-regrowth", ["trees/oak", {}, 3], ["trees/pine", {}, 3], "tiles/stump", "tiles/fallen-log",
+  "trees/maple", "trees/hollow-oak", "trees/apple-tree", "trees/ginkgo", "trees/cypress", "trees/wisteria", "trees/willow", "trees/wind-pine", "trees/mushroom-tree", "trees/fruit-tree", "trees/sapling",
+  "trees/tree-regrowth", "trees/oak", "trees/pine", "tiles/stump", "tiles/fallen-log",
   "tiles/berry-bush", "tiles/weeds", "tiles/wildflowers", "tiles/coastal-wildflowers", ["biomes/grassland/tall-grass", {}, 3],
   "tiles/rock", "resources/mushroom", "resources/red-mushroom", "resources/fiber-bush", "resources/cotton-bush",
   "resources/bamboo", "animals/deer", "animals/fox", "animals/rabbit", "animals/squirrel", "animals/raccoon",
@@ -302,7 +302,7 @@ patch("biomes/tropical/beach-sand", 2, 83, 20, 97, {},
 patch("biomes/tropical/tropical-cliff", 4, 79, 9, 79, { edges: "S", corners: [] }, { block: true });
 patch("tiles/wooden-dock", 20, 80, 22, 80, { facing: "east-west" });
 zone([3, 69, 19, 82], ["buildings/fish-farm", ["buildings/fishing-hut", { thatch: true }], "trees/palm", ["trees/palm", {}, 2],
-  "trees/bamboo-tree", "biomes/tropical/tropical-flower", ["biomes/tropical/tropical-grass", {}, 2],
+  "trees/bamboo-tree", "trees/mangrove", "biomes/tropical/tropical-flower", ["biomes/tropical/tropical-grass", {}, 2],
   "biomes/tropical/tropical-rock", "animals/parrot", "objects/coastal-waypost", "objects/coastal-bench",
   "machines/fish-trap"]);
 zone([3, 84, 19, 96], ["biomes/tropical/coral", "resources/seashell", "resources/seaweed", "resources/driftwood",
@@ -316,7 +316,7 @@ zone([0, 64, 27, 100], ["animals/fish", "animals/jellyfish", "animals/octopus", 
 // ---- Desert
 patch("biomes/desert/cracked-sand", 27, 86, 34, 92);
 patch("biomes/desert/desert-cliff", 29, 76, 38, 76, { edges: "S", corners: [] }, { block: true });
-zone([25, 70, 42, 96], ["bosses/desert-pharaoh", "bosses/sand-worm-queen", "buildings/temple", "biomes/desert/oasis",
+zone([25, 70, 42, 96], ["bosses/desert-pharaoh", "bosses/sand-worm-queen", "buildings/temple", "biomes/desert/oasis", "trees/acacia", "trees/baobab",
   ["biomes/desert/sand-dune", {}, 3], ["biomes/desert/dried-bush", {}, 3], "biomes/desert/sandstone-rock",
   ["resources/cactus", {}, 4], "resources/fossil-deposit", "resources/bone-pile", "resources/meteorite",
   "exploration/fossil-discovery", "exploration/artifact-discovery", "exploration/cave-discovery", "exploration/secret-door",

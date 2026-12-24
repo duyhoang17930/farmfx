@@ -1,6 +1,7 @@
 import { clamp, fit } from "../../core/index.js";
 import { asset, LEAF, WOOD } from "../_kit/art.js";
-import { branch, crown, MAPLE, maple, sprout, trunk } from "../_kit/tree-crowns.js";
+import { leafy, limb, stem } from "../_kit/foliage.js";
+import { MAPLE, maple, sprout } from "../_kit/tree-crowns.js";
 import { groundShadow } from "../_kit/sprite.js";
 import { draw as drawStump } from "../tiles/stump.js";
 
@@ -17,12 +18,10 @@ export const { meta, draw } = asset({
   } else if (stage === 2) {
     const leaves = fit(o.leaves,5);
     groundShadow(p,0,0,9,2.8);
-    branch(p,[[0,-8],[-7,-17],[-8,-21]],4,WOOD);
-    branch(p,[[1,-10],[6,-18],[8,-21]],4,WOOD);
-    trunk(p,WOOD,{ top:-26,bend:0,width:3 });
-    crown(p,-7,-23,9,8,leaves,o.seed);
-    crown(p,7,-24,9,9,leaves,o.seed+1);
-    crown(p,0,-30,10,8,leaves,o.seed+2);
+    stem(p,WOOD,{ top:-18,w:5 });
+    limb(p,WOOD,0,-9,-7,-18,2);
+    limb(p,WOOD,1,-11,7,-20,2);
+    leafy(p,[[-8,-21,7,6],[8,-22,7,6],[0,-29,8,7],[0,-22,8,6]],leaves,{ seed:o.seed });
   } else {
     groundShadow(p,0,-1,13,3.6);
     maple(p,C,WOOD,0,o.seed);

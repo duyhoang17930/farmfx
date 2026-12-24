@@ -1,14 +1,15 @@
 import { fit, rand } from "../../core/index.js";
+import { leafy, limb, stem } from "./foliage.js";
 import { asset, LEAF, WOOD, wave } from "./art.js";
-import { groundShadow, Layer } from "./sprite.js";
+import { groundShadow } from "./sprite.js";
 
-export function tree(name, desc, palette, paint, { bark = WOOD, duration = 3, still = false } = {}) {
+export function tree(name, desc, palette, paint, { bark = WOOD, duration = 3, still = false, shadow = true, options = {} } = {}) {
   return asset({
     name, desc, tags: ["tree", "nature", "wood"], size: [64, 64], origin: [32, 56],
-    palette, duration: still ? 1 : duration, fps: still ? 1 : 12, options: { bark },
+    palette, duration: still ? 1 : duration, fps: still ? 1 : 12, options: { bark, ...options },
   }, (p, phase, C, o) => {
-    groundShadow(p, 0, -1, 13, 3.6);
-    paint(p, phase, C, fit(o.bark, 5), o.seed);
+    if (shadow) groundShadow(p, 0, -1, 13, 3.6);
+    paint(p, phase, C, fit(o.bark, 5), o.seed, o);
   });
 }
 
@@ -33,49 +34,22 @@ export function branch(p, points, width, C) {
   }
 }
 
-// Cache the pixel art for a crown so swaying only changes where it's stamped.
-const crowns = new Map();
-const crownCacheLimit = 96;
-export function crown(p, x, y, rx, ry, C, seed = 1) {
-  const key = [rx,ry,seed,...C].join(",");
-  let sprite = crowns.get(key);
-  if (!sprite) {
-    const w = Math.ceil(rx)+2, h = Math.ceil(ry)+2;
-    sprite = new Layer(w*2,h*2);
-    paintCrown(sprite.begin(-w,-h),0,0,rx,ry,C,seed);
-    if (crowns.size >= crownCacheLimit) crowns.delete(crowns.keys().next().value);
-    crowns.set(key,sprite);
-  }
-  sprite.draw(p,x,y);
-}
-
-// A faceted leaf mass with an uneven rim, a shaded underside and lit clusters.
-function paintCrown(p, x, y, rx, ry, C, seed) {
-  const vertices = [[-1,-0.10],[-0.88,-0.58],[-0.60,-0.66],[-0.36,-0.94],
-    [0.03,-1],[0.30,-0.85],[0.54,-0.87],[0.81,-0.62],[0.94,-0.46],[1,0.06],
-    [0.86,0.45],[0.65,0.50],[0.39,0.84],[0.10,0.74],[-0.18,0.92],
-    [-0.43,0.75],[-0.67,0.69],[-0.90,0.40]];
-  const rim = vertices.map(([a,b],i) => [x+a*rx, y+b*ry+(rand(i,11,seed)-0.5)*2]);
-  p.poly(rim,C[0]);
-  p.poly(rim.map(([a,b]) => [x+(a-x)*0.92,y+(b-y)*0.88]),C[2]);
-  p.poly([rim[1],rim[3],rim[4],rim[6],[x+rx*0.51,y-ry*0.27],
-    [x+rx*0.16,y-ry*0.06],[x-rx*0.32,y+ry*0.12],[x-rx*0.69,y+ry*0.02]],C[3]);
-  p.poly([rim[11],rim[12],rim[14],rim[16],rim[17],[x-rx*0.43,y+ry*0.40],
-    [x-rx*0.13,y+ry*0.50],[x+rx*0.15,y+ry*0.26],[x+rx*0.48,y+ry*0.40]],C[1]);
-  p.line(x-rx*0.51,y-ry*0.52,x-rx*0.31,y-ry*0.68,C[4]);
-  p.line(x-rx*0.15,y-ry*0.46,x+rx*0.08,y-ry*0.56,C[4]);
-  p.line(x+rx*0.45,y-ry*0.43,x+rx*0.61,y-ry*0.30,C[3]);
-}
-
 export const MAPLE = ["#4b2f39","#773b43","#ac4d43","#db7350","#f4a764"];
 
 export function maple(p, C, bark, sway, seed) {
-  branch(p, [[-1,-13],[-10+sway,-24],[-15+sway,-29]], 5, bark);
-  branch(p, [[2,-16],[11+sway,-26],[17+sway,-28]], 5, bark);
-  trunk(p, bark, { top: -36, bend: -1 });
-  for (const [i, [x,y,rx,ry]] of [[-16,-31,12,11],[15,-31,13,11],[-8,-42,14,12],
-    [11,-41,14,11],[0,-34,15,11]].entries()) {
-    crown(p, x+sway, y, rx, ry, C, seed+i);
+  stem(p, bark, { top: -30, w: 9 });
+  limb(p, bark, -1, -14, -15 + sway, -28, 4);
+  limb(p, bark, 2, -17, 16 + sway, -29, 4);
+  leafy(p, [[-17,-30,10,8],[17,-30,10,8],[-11,-41,12,9],[12,-41,12,9],[0,-47,11,7],[-6,-32,11,8],[8,-33,11,8]], C, { seed, dx: sway });
+}
+
+/** n leaves let go of the crown one after another and rock down to the ground, each a whole number of times a loop. */
+export function shed(p, phase, n, C, seed, { from = -30, wide = 40, tones = [3, 4, 2] } = {}) {
+  for (let i = 0; i < n; i++) {
+    const u = (phase + i / n + rand(i, 1, seed) * 0.2) % 1, a = u * 15 + i * 2;
+    if (u > 0.94) continue;
+    const x = (rand(i, 2, seed) - 0.5) * wide + 4 * Math.sin(a), y = from + u * (2 - from), c = C[tones[i % tones.length]];
+    p.px(x, y, c); p.px(x + (Math.cos(a) > 0 ? 1 : -1), y + (Math.sin(a) > 0.4 ? 1 : 0), c); if (Math.cos(a) > 0.5) p.px(x, y - 1, C[1]);
   }
 }
 
@@ -92,12 +66,23 @@ export function bare(p, C, { burnt = false } = {}) {
   p.line(-3,-8,-3,-18,C[3]);
 }
 
+/** One pointed leaf from its stalk at (x, y): lit above the midrib, dark below, inked round. */
+function blade(p, x, y, dx, dy, C) {
+  const l = Math.hypot(dx, dy) || 1, w = l * 0.32, nx = -dy / l * w, ny = dx / l * w, mx = x + dx * 0.45, my = y + dy * 0.45, s = dx < 0 ? -1 : 1, e = [x + dx, y + dy];
+  p.poly([[x, y], [mx + nx, my + ny], e, [mx - nx, my - ny]], C[2]);
+  p.poly([[x, y], [mx - nx * s, my - ny * s], e], C[3]);
+  p.polyline([[x, y], [mx + nx, my + ny], e, [mx - nx, my - ny], [x, y]], C[1]);
+  p.poly([[x + dx * 0.1, y + dy * 0.1], [mx + nx * 0.5, my + ny * 0.5], [x + dx * 0.85, y + dy * 0.85], [mx - nx * 0.5, my - ny * 0.5]], C[3]);
+  p.line(x + dx * 0.3, y + dy * 0.3 - 1, mx + dx * 0.1, my + dy * 0.1 - 1, C[4]);
+}
+
+/** A young shoot: pairs of real leaves up a thin stem, the top pair the freshest. */
 export function sprout(p, phase, C = LEAF, bark = WOOD, size = 1) {
-  const sway = Math.round(wave(phase) * 1.15), top = Math.round(-15 * size);
+  const sway = wave(phase) * 1.2, top = -15 * size, at = (u) => sway * u * u;
   groundShadow(p, 0, 0, 6 * size, 2);
-  p.beam(0,0,sway,top,2 * size,bark[0]);
-  p.line(-1,-1,sway-1,top,bark[3]);
-  const spread = Math.round(7*size);
-  crown(p,-spread+sway,top+3,spread,4*size,C,3);
-  crown(p,spread-2+sway,top,spread,5*size,C,8);
+  for (let y = 0; y > top; y--) { const x = Math.round(at(y / top)); p.px(x - 1, y, bark[0]); p.px(x, y, bark[3]); p.px(x + 1, y, bark[1]); }
+  for (const [u, dx, dy] of [[0.42, 8, -3], [0.5, -8, -4], [0.72, -9, -5], [0.78, 9, -5], [0.98, -5, -7], [0.98, 5, -7]]) {
+    const flap = wave(phase, 1, u + (dx > 0 ? 0.1 : 0.3)) * 0.8;
+    blade(p, at(u) + Math.sign(dx), top * u, dx * size, dy * size + flap, C);
+  }
 }

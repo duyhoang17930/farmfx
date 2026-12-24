@@ -51,7 +51,8 @@ function write(name, rgba, W, H) {
 // ---------------------------------------------------------------- the tree pack
 {
   const trees = ["oak", "birch", "maple", "willow", "pine", "palm", "fruit-tree", "bamboo-tree", "dead-tree", "snow-covered-tree",
-    "burnt-tree", "mushroom-tree", "crystal-tree", "magical-tree", "sapling"];
+    "burnt-tree", "mushroom-tree", "crystal-tree", "magical-tree", "sapling", "apple-tree", "acacia", "baobab", "cypress", "ginkgo",
+    "wisteria", "mangrove", "hollow-oak", "wind-pine"];
   const C = 64, GAP = 10, COLS = 5, X0 = 10, Y0 = 22, W = X0 * 2 + COLS * C + (COLS - 1) * GAP;
   const rowsT = Math.ceil(trees.length / COLS), fallY = Y0 + rowsT * (C + 14) + 6, FW = 86, FH = 78;
   const growY = fallY + 14 + FH + 20, H = growY + 14 + C + 16;

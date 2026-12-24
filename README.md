@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/License-MIT-C08C46?style=flat-square" alt="License MIT">
 </p>
 
-**<!-- count -->1501<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
+**<!-- count -->1515<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
 code.** Crops that grow from seed to harvest, animals going about their day, tilled and watered soil, weather and
 seasons, and a farmer who hoes, waters, sows and harvests. Play them live, recolor them for another season, drop
 them into a browser game, or export sprite sheets for any engine.
@@ -45,7 +45,7 @@ system, with a library made for farms instead of fights..
 | **portraits** | 20 | arlo portrait, ash portrait, bram portrait, clove portrait, cog portrait, farmer portrait… |
 | **farming** | 4 | harvest, hoe, sow, water |
 | **crops** | 27 | apples, bananas, barley, cabbages, carrot, cassava… |
-| **trees** | 19 | bamboo tree, birch, burnt tree, crystal tree, dead tree, falling tree… |
+| **trees** | 27 | acacia, apple tree, bamboo tree, baobab, birch, burnt tree… |
 | **animals** | 47 | bee, butterfly, calf, cat, chick, chicken… |
 | **tiles** | 72 | berry bush, brick floor, brick wall, footbridge, cliff wall, cliff corner… |
 | **buildings** | 56 | abandoned house, animal shelter, bakery, bank building, barn, blacksmith… |
@@ -70,7 +70,7 @@ system, with a library made for farms instead of fights..
 | **emotes** | 25 | angry, annoyed, broken heart, celebration, confused, crying… |
 | **particles** | 35 | ash, coin, crystal shard, dust, electric arc, ember… |
 | **lighting** | 26 | ambient light, building shadow, campfire light, canopy light, cave darkness, character shadow… |
-| **transitions** | 19 | biome transition, boss defeated, boss introduction, circle close, circle open, crossfade… |
+| **transitions** | 25 | biome transition, blinds, boss defeated, boss introduction, circle close, circle open… |
 <!-- /catalog -->
 
 The [asset index](ASSETS.md) links to every source file and available GIF preview. The [catalog](docs/CATALOG.md)
@@ -217,8 +217,9 @@ node tools/sheets.mjs trees --release --out sheets/trees
 ```
 
 - `trees/falling-tree` exports left and right one-shot clips. In code, set `flip: true` for a leftward fall.
-  Replace the standing tree with the animation, place `tiles/stump` at the same map position on the `tip` cue,
-  and sync the ground hit to the `impact` cue. Both cues are in the sheet metadata.
+  Replace the standing tree with the animation and sync the ground hit to the `impact` cue. The clip leaves its own
+  stump until the tree fades; to place `tiles/stump` yourself on the `tip` cue, pass `stump: false`. Both cues are in
+  the sheet metadata.
 - `trees/tree-regrowth` exports four single-frame sheets. Set `stage` to `0` for a stump, `1` for a sapling,
   `2` for a young tree, or `3` for a mature maple. The default animation previews the sequence.
 

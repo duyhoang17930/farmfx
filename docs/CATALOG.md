@@ -1,6 +1,6 @@
 # Catalog
 
-1501 effects in 30 categories. Every one is a file in
+1515 effects in 30 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## characters
@@ -108,15 +108,22 @@ woodland and fantasy trees, saplings, regrowth stages and a chopping animation.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
-| Bamboo tree | `trees/bamboo-tree` | loop 3s | 64×64 | A stand of six segmented bamboo culms with fans of drooping leaves. |
+| Acacia | `trees/acacia` | loop 3s | 64×64 | A savanna acacia: thin forking limbs under flat plates of leaf. |
+| Apple tree | `trees/apple-tree` | loop 3s | 64×64 | A low, spreading orchard tree hung with red apples; fruit: 0 to 7 of them. |
+| Bamboo tree | `trees/bamboo-tree` | loop 3s | 64×64 | A stand of segmented bamboo culms with sprays of long hanging leaves. |
+| Baobab | `trees/baobab` | loop 3s | 64×64 | A huge bottle-shaped trunk with a few stubby limbs and small tufts of leaf. |
 | Birch | `trees/birch` | loop 3s | 64×64 | A slender pale trunk with broken dark bark marks and a light, airy crown. |
 | Burnt tree | `trees/burnt-tree` | loop 3s | 64×64 | A blackened snag with cracked bark and faint embers down at the roots. |
 | Crystal tree | `trees/crystal-tree` | loop 3s | 64×64 | A faceted mineral trunk branching into cyan prisms with occasional glints. |
+| Cypress | `trees/cypress` | loop 3s | 64×64 | A tall, narrow evergreen like a dark green flame. |
 | Dead tree | `trees/dead-tree` | loop 1s | 64×64 | A bare weathered snag with a broken crown and crooked branches. |
-| Falling tree | `trees/falling-tree` | one-shot 1.24s | 144×96 | A maple leans, falls sideways and settles in a puff of dust and leaf litter. |
+| Falling tree | `trees/falling-tree` | one-shot 1.24s | 144×96 | A maple tips off its stump, its crown dragging behind, and bursts into leaves as it lands. |
 | Cherry tree | `trees/fruit-tree` | loop 2s | 48×64 | A cherry tree with spring blossoms or ripe fruit in its swaying canopy. |
+| Ginkgo | `trees/ginkgo` | loop 3s | 64×64 | A golden autumn ginkgo on a carpet of its own leaves. |
+| Hollow oak | `trees/hollow-oak` | loop 4s | 64×64 | An ancient mossy oak with someone at home: two eyes blink in the hollow. |
 | Magical tree | `trees/magical-tree` | loop 4s | 64×64 | A violet crown with golden lantern fruit and looping motes of light. |
-| Maple | `trees/maple` | loop 3s | 64×64 | A broad autumn maple with a forked trunk and copper-red foliage. |
+| Mangrove | `trees/mangrove` | loop 3s | 64×64 | A swamp tree standing in shallow water on a cage of arching roots. |
+| Maple | `trees/maple` | loop 3s | 64×64 | A broad autumn maple with a forked trunk and copper-red foliage, letting a few leaves go. |
 | Mushroom tree | `trees/mushroom-tree` | loop 3s | 64×64 | A giant speckled mushroom cap with a branching smaller shelf cap. |
 | Oak | `trees/oak` | loop 2s | 48×64 | A broad oak with a forked trunk and swaying clustered foliage, lit from the top left. |
 | Palm | `trees/palm` | loop 3s | 64×64 | A leaning tropical palm with a ringed trunk, combed fronds and coconuts. |
@@ -127,6 +134,7 @@ woodland and fantasy trees, saplings, regrowth stages and a chopping animation.
 | Willow | `trees/willow` | loop 3s | 64×64 | A leaning trunk under a broad dome with a curtain of hanging green fronds. |
 | Wind pine | `trees/wind-pine` | loop 2.5s | 64×80 | A coastal conifer with sunlit needle clusters, a flexible crown and a cut stump. |
 | Wind pine fall | `trees/wind-pine-fall` | one-shot 0.78s | 144×96 | The wind pine tips from its cut base, settles near the ground and fades into a dust puff. |
+| Wisteria | `trees/wisteria` | loop 3s | 64×64 | A twisted vine tree with long tails of lilac flowers swinging under its leaves. |
 
 ## animals
 
@@ -1694,22 +1702,28 @@ screen fades, iris masks and scene changes.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
-| biome transition | `transitions/biome-transition` | one-shot 1.6s | 160×96 | A pixel-art biome transition transition with a midpoint scene-swap cue. |
-| boss defeated | `transitions/boss-defeated` | one-shot 1.6s | 160×96 | A pixel-art boss defeated transition with a midpoint scene-swap cue. |
-| boss introduction | `transitions/boss-introduction` | one-shot 1.6s | 160×96 | A pixel-art boss introduction transition with a midpoint scene-swap cue. |
-| circle close | `transitions/circle-close` | one-shot 1.6s | 160×96 | A pixel-art circle close transition with a midpoint scene-swap cue. |
-| circle open | `transitions/circle-open` | one-shot 1.6s | 160×96 | A pixel-art circle open transition with a midpoint scene-swap cue. |
-| crossfade | `transitions/crossfade` | one-shot 1.6s | 160×96 | A pixel-art crossfade transition with a midpoint scene-swap cue. |
-| day transition | `transitions/day-transition` | one-shot 1.6s | 160×96 | A pixel-art day transition transition with a midpoint scene-swap cue. |
-| dungeon enter | `transitions/dungeon-enter` | one-shot 1.6s | 160×96 | A pixel-art dungeon enter transition with a midpoint scene-swap cue. |
-| dungeon exit | `transitions/dungeon-exit` | one-shot 1.6s | 160×96 | A pixel-art dungeon exit transition with a midpoint scene-swap cue. |
-| fade in | `transitions/fade-in` | one-shot 1.6s | 160×96 | A pixel-art fade in transition with a midpoint scene-swap cue. |
-| fade out | `transitions/fade-out` | one-shot 1.6s | 160×96 | A pixel-art fade out transition with a midpoint scene-swap cue. |
-| island unlock transition | `transitions/island-unlock-transition` | one-shot 1.6s | 160×96 | A pixel-art island unlock transition transition with a midpoint scene-swap cue. |
-| night transition | `transitions/night-transition` | one-shot 1.6s | 160×96 | A pixel-art night transition transition with a midpoint scene-swap cue. |
-| pixel dissolve | `transitions/pixel-dissolve` | one-shot 1.6s | 160×96 | A pixel-art pixel dissolve transition with a midpoint scene-swap cue. |
-| pixel wipe | `transitions/pixel-wipe` | one-shot 1.6s | 160×96 | A pixel-art pixel wipe transition with a midpoint scene-swap cue. |
-| player death | `transitions/player-death` | one-shot 1.6s | 160×96 | A pixel-art player death transition with a midpoint scene-swap cue. |
-| player respawn | `transitions/player-respawn` | one-shot 1.6s | 160×96 | A pixel-art player respawn transition with a midpoint scene-swap cue. |
-| season transition | `transitions/season-transition` | one-shot 1.6s | 160×96 | A pixel-art season transition transition with a midpoint scene-swap cue. |
-| teleport transition | `transitions/teleport-transition` | one-shot 1.6s | 160×96 | A pixel-art teleport transition transition with a midpoint scene-swap cue. |
+| biome transition | `transitions/biome-transition` | one-shot 2s | 160×96 | Ground tiles of every biome pop up outward from the focus and drop away again. |
+| blinds | `transitions/blinds` | one-shot 1.6s | 160×96 | Wooden slats turn shut from the top down, then open. |
+| boss defeated | `transitions/boss-defeated` | one-shot 2.4s | 160×96 | Turning rays burst outward behind a title, with confetti. |
+| boss introduction | `transitions/boss-introduction` | one-shot 2.4s | 160×96 | Jaws of red slam shut on a title, with speed lines, then tear open. |
+| circle close | `transitions/circle-close` | one-shot 1.6s | 160×96 | An iris closes, holds a beat on the focus and snaps shut. |
+| circle open | `transitions/circle-open` | one-shot 1.6s | 160×96 | An iris opens, with a beat on the focus. |
+| crossfade | `transitions/crossfade` | one-shot 1.6s | 160×96 | Drifting mist thickens over one scene and thins off the next. |
+| curtain | `transitions/curtain` | one-shot 2.2s | 160×96 | Stage curtains with a gold fringe swing together and part. |
+| day transition | `transitions/day-transition` | one-shot 2.4s | 160×96 | Dawn slides up the screen, band by band, with the sun coming up through it. |
+| diamond tiles | `transitions/diamond-tiles` | one-shot 1.6s | 160×96 | Diamonds swell corner by corner into a chequered floor and shrink away. |
+| dungeon enter | `transitions/dungeon-enter` | one-shot 1.8s | 160×96 | Stone doors grind in from both sides, slam in a puff of dust and go dark. |
+| dungeon exit | `transitions/dungeon-exit` | one-shot 1.8s | 160×96 | Stone doors part on a line of daylight. |
+| fade in | `transitions/fade-in` | one-shot 1.6s | 160×96 | The dark lifts in even steps, from the middle first. |
+| fade out | `transitions/fade-out` | one-shot 1.6s | 160×96 | The dark comes down in even steps, from the edges first. |
+| ink spill | `transitions/ink-spill` | one-shot 1.8s | 160×96 | Blots of ink spread until they join, then draw back in. |
+| island unlock transition | `transitions/island-unlock-transition` | one-shot 2s | 160×96 | Two banks of cloud meet, then blow open round the new island. |
+| night transition | `transitions/night-transition` | one-shot 2.4s | 160×96 | Dusk slides down the screen, turning to night with a crescent moon and stars. |
+| pixel dissolve | `transitions/pixel-dissolve` | one-shot 1.6s | 160×96 | Squares swell in no order until they meet. |
+| pixel wipe | `transitions/pixel-wipe` | one-shot 1.6s | 160×96 | A stepped edge of blocks crosses from left to right and off again. |
+| player death | `transitions/player-death` | one-shot 2s | 160×96 | The view closes to a heart, which cracks in two and falls. |
+| player respawn | `transitions/player-respawn` | one-shot 1.8s | 160×96 | A heart beats twice in the dark and opens onto the world. |
+| season transition | `transitions/season-transition` | one-shot 2.4s | 160×96 | Spring, summer, autumn and winter cross the screen as four bands with their own emblems. |
+| sleep | `transitions/sleep` | one-shot 2.8s | 160×96 | Heavy eyelids: a blink, sleep, and waking up again. |
+| teleport transition | `transitions/teleport-transition` | one-shot 1.6s | 160×96 | Five arms of light wind shut round the focus and unwind somewhere else. |
+| tide | `transitions/tide` | one-shot 2s | 160×96 | A wave washes up the whole screen and drains back, leaving foam. |

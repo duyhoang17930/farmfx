@@ -71,14 +71,21 @@ import * as crops_tomatoes from "./crops/tomatoes.js";
 import * as crops_watermelons from "./crops/watermelons.js";
 import * as crops_wheat from "./crops/wheat.js";
 import * as crops_yams from "./crops/yams.js";
+import * as trees_acacia from "./trees/acacia.js";
+import * as trees_apple_tree from "./trees/apple-tree.js";
 import * as trees_bamboo_tree from "./trees/bamboo-tree.js";
+import * as trees_baobab from "./trees/baobab.js";
 import * as trees_birch from "./trees/birch.js";
 import * as trees_burnt_tree from "./trees/burnt-tree.js";
 import * as trees_crystal_tree from "./trees/crystal-tree.js";
+import * as trees_cypress from "./trees/cypress.js";
 import * as trees_dead_tree from "./trees/dead-tree.js";
 import * as trees_falling_tree from "./trees/falling-tree.js";
 import * as trees_fruit_tree from "./trees/fruit-tree.js";
+import * as trees_ginkgo from "./trees/ginkgo.js";
+import * as trees_hollow_oak from "./trees/hollow-oak.js";
 import * as trees_magical_tree from "./trees/magical-tree.js";
+import * as trees_mangrove from "./trees/mangrove.js";
 import * as trees_maple from "./trees/maple.js";
 import * as trees_mushroom_tree from "./trees/mushroom-tree.js";
 import * as trees_oak from "./trees/oak.js";
@@ -90,6 +97,7 @@ import * as trees_tree_regrowth from "./trees/tree-regrowth.js";
 import * as trees_willow from "./trees/willow.js";
 import * as trees_wind_pine from "./trees/wind-pine.js";
 import * as trees_wind_pine_fall from "./trees/wind-pine-fall.js";
+import * as trees_wisteria from "./trees/wisteria.js";
 import * as animals_bee from "./animals/bee.js";
 import * as animals_butterfly from "./animals/butterfly.js";
 import * as animals_calf from "./animals/calf.js";
@@ -1483,16 +1491,20 @@ import * as lighting_tree_shadow from "./lighting/tree-shadow.js";
 import * as lighting_water_caustics from "./lighting/water-caustics.js";
 import * as lighting_window_light from "./lighting/window-light.js";
 import * as transitions_biome_transition from "./transitions/biome-transition.js";
+import * as transitions_blinds from "./transitions/blinds.js";
 import * as transitions_boss_defeated from "./transitions/boss-defeated.js";
 import * as transitions_boss_introduction from "./transitions/boss-introduction.js";
 import * as transitions_circle_close from "./transitions/circle-close.js";
 import * as transitions_circle_open from "./transitions/circle-open.js";
 import * as transitions_crossfade from "./transitions/crossfade.js";
+import * as transitions_curtain from "./transitions/curtain.js";
 import * as transitions_day_transition from "./transitions/day-transition.js";
+import * as transitions_diamond_tiles from "./transitions/diamond-tiles.js";
 import * as transitions_dungeon_enter from "./transitions/dungeon-enter.js";
 import * as transitions_dungeon_exit from "./transitions/dungeon-exit.js";
 import * as transitions_fade_in from "./transitions/fade-in.js";
 import * as transitions_fade_out from "./transitions/fade-out.js";
+import * as transitions_ink_spill from "./transitions/ink-spill.js";
 import * as transitions_island_unlock_transition from "./transitions/island-unlock-transition.js";
 import * as transitions_night_transition from "./transitions/night-transition.js";
 import * as transitions_pixel_dissolve from "./transitions/pixel-dissolve.js";
@@ -1500,7 +1512,9 @@ import * as transitions_pixel_wipe from "./transitions/pixel-wipe.js";
 import * as transitions_player_death from "./transitions/player-death.js";
 import * as transitions_player_respawn from "./transitions/player-respawn.js";
 import * as transitions_season_transition from "./transitions/season-transition.js";
+import * as transitions_sleep from "./transitions/sleep.js";
 import * as transitions_teleport_transition from "./transitions/teleport-transition.js";
+import * as transitions_tide from "./transitions/tide.js";
 
 export { categories } from "./categories.js";
 
@@ -1576,14 +1590,21 @@ export const effects = {
   "crops/watermelons": crops_watermelons,
   "crops/wheat": crops_wheat,
   "crops/yams": crops_yams,
+  "trees/acacia": trees_acacia,
+  "trees/apple-tree": trees_apple_tree,
   "trees/bamboo-tree": trees_bamboo_tree,
+  "trees/baobab": trees_baobab,
   "trees/birch": trees_birch,
   "trees/burnt-tree": trees_burnt_tree,
   "trees/crystal-tree": trees_crystal_tree,
+  "trees/cypress": trees_cypress,
   "trees/dead-tree": trees_dead_tree,
   "trees/falling-tree": trees_falling_tree,
   "trees/fruit-tree": trees_fruit_tree,
+  "trees/ginkgo": trees_ginkgo,
+  "trees/hollow-oak": trees_hollow_oak,
   "trees/magical-tree": trees_magical_tree,
+  "trees/mangrove": trees_mangrove,
   "trees/maple": trees_maple,
   "trees/mushroom-tree": trees_mushroom_tree,
   "trees/oak": trees_oak,
@@ -1595,6 +1616,7 @@ export const effects = {
   "trees/willow": trees_willow,
   "trees/wind-pine": trees_wind_pine,
   "trees/wind-pine-fall": trees_wind_pine_fall,
+  "trees/wisteria": trees_wisteria,
   "animals/bee": animals_bee,
   "animals/butterfly": animals_butterfly,
   "animals/calf": animals_calf,
@@ -2988,16 +3010,20 @@ export const effects = {
   "lighting/water-caustics": lighting_water_caustics,
   "lighting/window-light": lighting_window_light,
   "transitions/biome-transition": transitions_biome_transition,
+  "transitions/blinds": transitions_blinds,
   "transitions/boss-defeated": transitions_boss_defeated,
   "transitions/boss-introduction": transitions_boss_introduction,
   "transitions/circle-close": transitions_circle_close,
   "transitions/circle-open": transitions_circle_open,
   "transitions/crossfade": transitions_crossfade,
+  "transitions/curtain": transitions_curtain,
   "transitions/day-transition": transitions_day_transition,
+  "transitions/diamond-tiles": transitions_diamond_tiles,
   "transitions/dungeon-enter": transitions_dungeon_enter,
   "transitions/dungeon-exit": transitions_dungeon_exit,
   "transitions/fade-in": transitions_fade_in,
   "transitions/fade-out": transitions_fade_out,
+  "transitions/ink-spill": transitions_ink_spill,
   "transitions/island-unlock-transition": transitions_island_unlock_transition,
   "transitions/night-transition": transitions_night_transition,
   "transitions/pixel-dissolve": transitions_pixel_dissolve,
@@ -3005,5 +3031,7 @@ export const effects = {
   "transitions/player-death": transitions_player_death,
   "transitions/player-respawn": transitions_player_respawn,
   "transitions/season-transition": transitions_season_transition,
+  "transitions/sleep": transitions_sleep,
   "transitions/teleport-transition": transitions_teleport_transition,
+  "transitions/tide": transitions_tide,
 };

@@ -166,6 +166,12 @@ mirror it with `flip`. `ELEMENTS` has a ramp per element, which the skill and it
 Every cast skill has a badge under `skills/active/` with the same name, drawn in `_kit/skill-glyphs.js`. Cast skills get
 square badges, passive ones round badges.
 
+## Transitions
+
+A transition in `_kit/screen-transitions.js` is solid colour or one of six even steps of translucency, never a dithered
+fade. A two-way one covers every pixel from 42% to 58% of its length, so the scene can be swapped on the `sceneSwap` cue.
+Pass `width` and `height` for the game's own screen size.
+
 ## Light
 
 A light in `_kit/lighting-additions.js` is a halo round its source plus the pool it throws on the ground. Place it at the

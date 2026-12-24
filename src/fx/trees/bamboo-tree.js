@@ -1,40 +1,38 @@
 import { hex } from "../../core/index.js";
 import { wave } from "../_kit/art.js";
+import { Layer } from "../_kit/sprite.js";
 import { tree } from "../_kit/tree-crowns.js";
 
-// A stand of bamboo: six culms of differing age (the young ones greener, the old ones yellowed), each lit on the
-// left with a swollen node every few pixels, and fans of lance-shaped leaves drooping out from the upper nodes.
-const OLD = ["#2f3a28", "#5e6a3a", "#8f9a4e", "#bcc26a", "#e2e2a0"].map(hex);
-const CULMS = [[-9, -14, 38, 0], [9, 15, 35, 1], [-4, -8, 48, 0], [4, 7, 51, 0], [0, 2, 30, 1], [-12, -16, 26, 1]];
+// A stand of bamboo: five culms of differing age (the young ones greener, the old ones yellowed), lit on the left,
+// with a swollen node every few pixels. The leaves hang in sprays off the upper nodes, a few long ones to a spray
+// with air between the sprays, and one dark rim runs round everything.
+const OLD = ["#3a3a24", "#767a3c", "#a8a850", "#d0ca70", "#f0e8a8"].map(hex), layer = new Layer(76, 72);
+const CULMS = [[8, 13, 34, 1, 1], [-3, -8, 47, 0, 1], [-9, -16, 36, 1, 0], [4, 6, 49, 0, 0], [0, 0, 27, 0, 0]]; // root x, tip x, height, old, behind
 
-function blade(p, x, y, dir, len, C, lift) {
-  // a lance leaf: narrow at the node, widest a third along, tapering to a drooping tip
-  const ex = x + dir * len, ey = y + lift, mx = x + dir * len * 0.35, my = y + lift * 0.3;
-  p.poly([[x, y], [mx, my - 1.6], [ex, ey], [mx, my + 1.6]], C[0]);
-  p.poly([[x + dir * 0.6, y], [mx, my - 0.8], [ex - dir, ey], [mx, my + 0.6]], C[3]);
-  p.line(x + dir, y, ex - dir * 2, ey, C[2]);
-}
-
-export const { meta, draw } = tree("Bamboo tree", "A stand of six segmented bamboo culms with fans of drooping leaves.",
-  ["#203a2a", "#356040", "#56894c", "#86b25e", "#c4d987"], (p, phase, C) => {
-    for (const [x, tip, h, old] of CULMS) {
-      const K = old ? OLD : C, sway = wave(phase, 1, x * 0.04) * 1.4 * (h / 48);
-      const at = (y) => x + (tip + sway - x) * y / h;
-      p.beam(x, 0, at(h), -h, 5, K[0]);
-      p.beam(x, -1, at(h), -h + 1, 3, K[2]);
-      p.line(x - 1, -1, at(h) - 1, -h + 1, K[3]);
-      for (let y = 6; y < h - 1; y += 6) { // nodes
-        p.line(at(y) - 2, -y, at(y) + 2, -y, K[0]);
-        p.px(at(y) - 1, -y - 1, K[4]);
+export const { meta, draw } = tree("Bamboo tree", "A stand of segmented bamboo culms with sprays of long hanging leaves.",
+  ["#1f3a2c", "#33683c", "#54964a", "#8cc25c", "#d4ea90"], (p, phase, C) => {
+    const q = layer.begin(-38, -66);
+    for (const [x, tip, h, old, back] of CULMS) {
+      const K = old ? OLD : C, sway = wave(phase, 1, x * 0.03) * 1.6 * (h / 50), at = (y) => x + (tip - x + sway) * (y / h) ** 1.4;
+      for (let y = 0; y <= h; y++) {
+        const X = Math.round(at(y)), n = y % 8, d = back ? 1 : 0;
+        q.px(X - 2, -y, K[0]); q.px(X + 2, -y, K[0]);
+        q.px(X - 1, -y, K[n === 0 ? 1 : 4 - d]); q.px(X, -y, K[n === 0 ? 1 : 3 - d]); q.px(X + 1, -y, K[n === 0 ? 1 : 2 - d]);
+        if (n === 1) { q.px(X - 1, -y, K[4]); q.px(X, -y, K[4 - d]); }
       }
-      // leaf fans at the top and at two nodes below it
-      for (const [k, n] of [[h - 1, 4], [h - 7, 3], [h - 13, 2]]) {
-        if (k < 14) continue;
-        const nx = at(k), ny = -k;
+      for (let i = 1; i < 5; i++) q.px(at(h) + (tip > 0 ? 0.3 : -0.3) * i, -h - i, C[i > 2 ? 4 : 3]); // the furled tip
+      for (const [k, dir, n] of [[h, 1, 3], [h, -1, 3], [h - 13, x < 2 ? -1 : 1, 3]]) {
+        if (k < 18) continue;
         for (let j = 0; j < n; j++) {
-          const dir = (j + x) % 2 ? 1 : -1, len = 7 + (j % 2) * 3 + n;
-          blade(p, nx, ny, dir, len, C, 2 + j * 1.5 + Math.round(wave(phase, 1, x + j) * 1));
+          // each leaf leaves the node flat and droops, three px deep at its widest
+          const len = 9 + ((j * 5 + k) % 4), fall = 1 + j * 4 + wave(phase, 1, x * 0.05 + j * 0.12), X0 = at(k) + dir, Y0 = -k + 1;
+          for (let i = 0; i <= len; i++) {
+            const u = i / len, X = X0 + dir * i * (1 - j * 0.17), Y = Y0 + fall * u * u + j * 0.6 - (k === h ? [5, 3, 1][j] : 2 - j) * Math.sin(Math.PI * u * 0.75), w = u < 0.15 || u > 0.8 ? 0 : 1;
+            q.px(X, Y, C[back ? 2 : u > 0.75 ? 2 : j === 0 ? 4 : 3]); if (w) q.px(X, Y + 1, C[back ? 1 : 2]);
+          }
         }
       }
     }
+    layer.outline(C[0]);
+    layer.draw(p, 0, 0);
   });
