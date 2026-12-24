@@ -39,5 +39,9 @@ golem dark 1 dark-knight
 demon red 1.15 demon
 dragon fire 1.17 mini-dragon
 treant wood 1.2 corrupted-tree
+folk green 1 goblin-shaman orc
+bone bone 1 skeleton-mage
+beast dark 1 hell-hound giant-rat
+worm amber 1 cobra
 `);
 export const enemySprite=id=>worldCreature(id,"enemy",species[id]);

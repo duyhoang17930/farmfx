@@ -1086,6 +1086,7 @@ import * as enemies_angry_boar from "./enemies/angry-boar.js";
 import * as enemies_bat from "./enemies/bat.js";
 import * as enemies_blue_slime from "./enemies/blue-slime.js";
 import * as enemies_carnivorous_plant from "./enemies/carnivorous-plant.js";
+import * as enemies_cobra from "./enemies/cobra.js";
 import * as enemies_corrupted_tree from "./enemies/corrupted-tree.js";
 import * as enemies_crystal_guardian from "./enemies/crystal-guardian.js";
 import * as enemies_crystal_slime from "./enemies/crystal-slime.js";
@@ -1095,10 +1096,13 @@ import * as enemies_demon from "./enemies/demon.js";
 import * as enemies_fire_elemental from "./enemies/fire-elemental.js";
 import * as enemies_ghost from "./enemies/ghost.js";
 import * as enemies_giant_bee from "./enemies/giant-bee.js";
+import * as enemies_giant_rat from "./enemies/giant-rat.js";
 import * as enemies_goblin from "./enemies/goblin.js";
 import * as enemies_goblin_archer from "./enemies/goblin-archer.js";
+import * as enemies_goblin_shaman from "./enemies/goblin-shaman.js";
 import * as enemies_goblin_warrior from "./enemies/goblin-warrior.js";
 import * as enemies_green_slime from "./enemies/green-slime.js";
+import * as enemies_hell_hound from "./enemies/hell-hound.js";
 import * as enemies_ice_elemental from "./enemies/ice-elemental.js";
 import * as enemies_ice_golem from "./enemies/ice-golem.js";
 import * as enemies_lava_golem from "./enemies/lava-golem.js";
@@ -1107,6 +1111,7 @@ import * as enemies_mimic_chest from "./enemies/mimic-chest.js";
 import * as enemies_mini_dragon from "./enemies/mini-dragon.js";
 import * as enemies_mummy from "./enemies/mummy.js";
 import * as enemies_mushroom_monster from "./enemies/mushroom-monster.js";
+import * as enemies_orc from "./enemies/orc.js";
 import * as enemies_poison_slime from "./enemies/poison-slime.js";
 import * as enemies_poison_spider from "./enemies/poison-spider.js";
 import * as enemies_red_slime from "./enemies/red-slime.js";
@@ -1115,6 +1120,7 @@ import * as enemies_scorpion from "./enemies/scorpion.js";
 import * as enemies_skeleton from "./enemies/skeleton.js";
 import * as enemies_skeleton_archer from "./enemies/skeleton-archer.js";
 import * as enemies_skeleton_knight from "./enemies/skeleton-knight.js";
+import * as enemies_skeleton_mage from "./enemies/skeleton-mage.js";
 import * as enemies_snow_wolf from "./enemies/snow-wolf.js";
 import * as enemies_spider from "./enemies/spider.js";
 import * as enemies_stone_golem from "./enemies/stone-golem.js";
@@ -2605,6 +2611,7 @@ export const effects = {
   "enemies/bat": enemies_bat,
   "enemies/blue-slime": enemies_blue_slime,
   "enemies/carnivorous-plant": enemies_carnivorous_plant,
+  "enemies/cobra": enemies_cobra,
   "enemies/corrupted-tree": enemies_corrupted_tree,
   "enemies/crystal-guardian": enemies_crystal_guardian,
   "enemies/crystal-slime": enemies_crystal_slime,
@@ -2614,10 +2621,13 @@ export const effects = {
   "enemies/fire-elemental": enemies_fire_elemental,
   "enemies/ghost": enemies_ghost,
   "enemies/giant-bee": enemies_giant_bee,
+  "enemies/giant-rat": enemies_giant_rat,
   "enemies/goblin": enemies_goblin,
   "enemies/goblin-archer": enemies_goblin_archer,
+  "enemies/goblin-shaman": enemies_goblin_shaman,
   "enemies/goblin-warrior": enemies_goblin_warrior,
   "enemies/green-slime": enemies_green_slime,
+  "enemies/hell-hound": enemies_hell_hound,
   "enemies/ice-elemental": enemies_ice_elemental,
   "enemies/ice-golem": enemies_ice_golem,
   "enemies/lava-golem": enemies_lava_golem,
@@ -2626,6 +2636,7 @@ export const effects = {
   "enemies/mini-dragon": enemies_mini_dragon,
   "enemies/mummy": enemies_mummy,
   "enemies/mushroom-monster": enemies_mushroom_monster,
+  "enemies/orc": enemies_orc,
   "enemies/poison-slime": enemies_poison_slime,
   "enemies/poison-spider": enemies_poison_spider,
   "enemies/red-slime": enemies_red_slime,
@@ -2634,6 +2645,7 @@ export const effects = {
   "enemies/skeleton": enemies_skeleton,
   "enemies/skeleton-archer": enemies_skeleton_archer,
   "enemies/skeleton-knight": enemies_skeleton_knight,
+  "enemies/skeleton-mage": enemies_skeleton_mage,
   "enemies/snow-wolf": enemies_snow_wolf,
   "enemies/spider": enemies_spider,
   "enemies/stone-golem": enemies_stone_golem,

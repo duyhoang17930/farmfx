@@ -1,6 +1,6 @@
 # FarmFX assets
 
-1515 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
+1521 assets grouped by category. See the [catalog](docs/CATALOG.md) for dimensions, timing, and descriptions.
 
 ## Characters (20)
 
@@ -1184,7 +1184,7 @@
 | strength ring | [`equipment/strength-ring`](src/fx/equipment/strength-ring.js) | — |
 | wooden backpack | [`equipment/wooden-backpack`](src/fx/equipment/wooden-backpack.js) | — |
 
-## Enemies (40)
+## Enemies (46)
 
 | Asset | ID | Preview |
 | --- | --- | --- |
@@ -1192,6 +1192,7 @@
 | bat | [`enemies/bat`](src/fx/enemies/bat.js) | — |
 | blue slime | [`enemies/blue-slime`](src/fx/enemies/blue-slime.js) | — |
 | carnivorous plant | [`enemies/carnivorous-plant`](src/fx/enemies/carnivorous-plant.js) | — |
+| cobra | [`enemies/cobra`](src/fx/enemies/cobra.js) | — |
 | corrupted tree | [`enemies/corrupted-tree`](src/fx/enemies/corrupted-tree.js) | — |
 | crystal guardian | [`enemies/crystal-guardian`](src/fx/enemies/crystal-guardian.js) | — |
 | crystal slime | [`enemies/crystal-slime`](src/fx/enemies/crystal-slime.js) | — |
@@ -1201,10 +1202,13 @@
 | fire elemental | [`enemies/fire-elemental`](src/fx/enemies/fire-elemental.js) | — |
 | ghost | [`enemies/ghost`](src/fx/enemies/ghost.js) | — |
 | giant bee | [`enemies/giant-bee`](src/fx/enemies/giant-bee.js) | — |
+| giant rat | [`enemies/giant-rat`](src/fx/enemies/giant-rat.js) | — |
 | goblin | [`enemies/goblin`](src/fx/enemies/goblin.js) | — |
 | goblin archer | [`enemies/goblin-archer`](src/fx/enemies/goblin-archer.js) | — |
+| goblin shaman | [`enemies/goblin-shaman`](src/fx/enemies/goblin-shaman.js) | — |
 | goblin warrior | [`enemies/goblin-warrior`](src/fx/enemies/goblin-warrior.js) | — |
 | green slime | [`enemies/green-slime`](src/fx/enemies/green-slime.js) | — |
+| hell hound | [`enemies/hell-hound`](src/fx/enemies/hell-hound.js) | — |
 | ice elemental | [`enemies/ice-elemental`](src/fx/enemies/ice-elemental.js) | — |
 | ice golem | [`enemies/ice-golem`](src/fx/enemies/ice-golem.js) | — |
 | lava golem | [`enemies/lava-golem`](src/fx/enemies/lava-golem.js) | — |
@@ -1213,6 +1217,7 @@
 | mini dragon | [`enemies/mini-dragon`](src/fx/enemies/mini-dragon.js) | — |
 | mummy | [`enemies/mummy`](src/fx/enemies/mummy.js) | — |
 | mushroom monster | [`enemies/mushroom-monster`](src/fx/enemies/mushroom-monster.js) | — |
+| orc | [`enemies/orc`](src/fx/enemies/orc.js) | — |
 | poison slime | [`enemies/poison-slime`](src/fx/enemies/poison-slime.js) | — |
 | poison spider | [`enemies/poison-spider`](src/fx/enemies/poison-spider.js) | — |
 | red slime | [`enemies/red-slime`](src/fx/enemies/red-slime.js) | — |
@@ -1221,6 +1226,7 @@
 | skeleton | [`enemies/skeleton`](src/fx/enemies/skeleton.js) | — |
 | skeleton archer | [`enemies/skeleton-archer`](src/fx/enemies/skeleton-archer.js) | — |
 | skeleton knight | [`enemies/skeleton-knight`](src/fx/enemies/skeleton-knight.js) | — |
+| skeleton mage | [`enemies/skeleton-mage`](src/fx/enemies/skeleton-mage.js) | — |
 | snow wolf | [`enemies/snow-wolf`](src/fx/enemies/snow-wolf.js) | — |
 | spider | [`enemies/spider`](src/fx/enemies/spider.js) | — |
 | stone golem | [`enemies/stone-golem`](src/fx/enemies/stone-golem.js) | — |

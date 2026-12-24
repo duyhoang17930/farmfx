@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/License-MIT-C08C46?style=flat-square" alt="License MIT">
 </p>
 
-**<!-- count -->1515<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
+**<!-- count -->1521<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
 code.** Crops that grow from seed to harvest, animals going about their day, tilled and watered soil, weather and
 seasons, and a farmer who hoes, waters, sows and harvests. Play them live, recolor them for another season, drop
 them into a browser game, or export sprite sheets for any engine.
@@ -61,7 +61,7 @@ system, with a library made for farms instead of fights..
 | **player** | 50 | axe swing, bow aim, bow shoot, building, celebration, climbing… |
 | **weapons** | 31 | arrow, battle axe, boomerang, copper sword, crossbow, crystal shield… |
 | **equipment** | 30 | crystal armor, crystal helmet, defense ring, energy ring, explorer cape, farming gloves… |
-| **enemies** | 40 | angry boar, bat, blue slime, carnivorous plant, corrupted tree, crystal guardian… |
+| **enemies** | 46 | angry boar, bat, blue slime, carnivorous plant, cobra, corrupted tree… |
 | **bosses** | 15 | ancient demon, ancient tree guardian, crystal golem, dark wizard, desert pharaoh, fire dragon… |
 | **biomes** | 62 | crystal cliff, crystal cluster, crystal grass, crystal ground, crystal rock, crystal shore… |
 | **dungeons** | 50 | ancient altar, ancient statue, arrow trap, boss chest, boss door, boss summoning circle… |
