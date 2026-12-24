@@ -5,6 +5,7 @@ import { CREAM, GOLD, STEEL } from "./art.js";
 import { ball, gem, glint, shape, soft, tube, WHITE } from "./forge.js";
 import { arrowR, dome, eye, lick, man, pane } from "./spell-glyphs.js";
 import { crescent, drip, heartShape, plus, ringOn, spike, star, swirl } from "./skill-glyphs.js";
+import { spider } from "./spells/curse.js";
 import { beast, BONE, drake, flower, hand, LEAF, medal, note, PINK, skull, WOOD, wraith } from "./spells/figures.js";
 import { abs, chain, cos, INK, PI, petal, sin, STONE, TAU } from "./spells/kit.js";
 
@@ -68,4 +69,16 @@ export const SPELL_GLYPHS_2 = {
   "umbral-field"(p, C) { ringOn(p, 6, 10, C); for (const x of [-7, 0, 7]) { spike(p, x, 7 - abs(x) * 0.2, 14, 2.6, 0, [C[0], C[1], C[1], C[2], C[4]]); } },
   "shapeshifting-shadow"(p, C) { shape(p, soft([[-9, 7], [-8, -2], [-3, -1], [-2, -8], [2, -3], [6, -9], [7, -1], [9, 7], [0, 5]], 1), (X, Y) => (X < -4 ? C[2] : C[1]), C[4]); eyes(p, 2, 1, 0.9, WHITE); p.arc(-4, -5, 4, 1, PI, PI * 1.8, C[4]); },
   "dark-judgment"(p, C) { tube(p, [[-6, 9], [3, -8]], 1.2, WOOD, { tone: 3 }); shape(p, soft([[4, -9], [-2, -10], [-9, -6], [-10, 1], [-6, -3], [2, -6]], 1), (X, Y) => (Y < -6 ? C[4] : C[3]), C[0]); eyes(p, 5, 3, 0.8, C[4]); },
+  "chilling-curse"(p, C) { wisp(p, 2, -3, 0.9, C, 0.5, 0.9); for (const [x, y] of [[-6, -3], [-7, 2], [-4, 6]]) glint(p, x, y, 2, C[4]); },
+  "crushing-dread"(p, C) { skull(p, 0, -2, 0.92, CREAM, 0.1, C[3]); p.beam(-9, 9, 9, 9, 2, C[3]); for (const x of [-9, 9]) p.tri(x - 2, 2, x + 2, 2, x, 6, C[4]); },
+  "wounding-curse"(p, C) { const S = ramp(["#5a3a24", "#94682c", "#c89c48", "#ecd080", "#fff4c0"]); for (const s of [-1, 1]) { tube(p, [[s * 2, 0], [s * 6, -2]], 1.6, S); tube(p, [[s * 1.6, 5], [s * 3, 9]], 1.8, S); } tube(p, [[0, 0], [0, 5]], 2.8, S); ball(p, 0, -5, 4, 3.8, S); p.px(-2, -5, INK); p.px(1, -5, INK); p.line(1, 2, 9, -7, STEEL[4]); ball(p, 9, -8, 1.8, 1.8, C, { bias: 0.3 }); p.circle(0, 2, 1.2, C[2]); },
+  "soul-spider"(p, C) { p.line(0, -10, 0, -4, C[4]); spider(p, 0, 2, 0.46, C); },
+  "far-reaching-curse"(p, C) { web(p, 10, C); eye(p, 0, 0, 4.6, C, ramp(["#280c1c", "#701c34", "#c03444", "#f47c60", "#ffe4c0"])); },
+  "soul-breaker"(p, C) { spider(p, 0, -3, 0.42, C); p.poly([[-3, 4], [0, 2], [3, 4], [1, 6], [3, 9], [-2, 9], [0, 7]], WHITE); for (const [x, y] of [[-7, 7], [6, 8], [8, 4]]) p.rect(x, y, 2, 2, C[4]); },
+  "rending-curse"(p, C) { for (const [x, y] of [[-10, -8], [10, -8], [-10, 8], [10, 8]]) chain(p, [[0, 0], [x, y]], C); star(p, 0, 0, 5, 2.4, 6, 0, C); },
+  "husk-curse"(p, C) { man(p, 0, 6, [C[0], C[1], C[1], C[2], C[3]]); for (const s of [-1, 1]) for (const y of [-6, 0, 6]) tube(p, soft([[s * 2, y], [s * 6, y - 1], [s * 9, y - 5]], 1, false), (v) => 1.8 - v, C, { tone: 3 }); p.line(0, -9, 0, 7, WHITE); },
+  "thousand-cuts-curse"(p, C) { for (const [a, b, c, d] of [[-9, -3, 7, -8], [-8, 6, 9, -4], [-5, -9, 3, 9], [-9, 2, 9, 5], [4, -9, -3, 8], [0, 9, 9, 1]]) { p.line(a, b + 1, c, d + 1, C[2]); p.line(a, b, c, d, C[4]); } },
+  "myriad-grudges"(p, C) { wisp(p, 1, -5, 0.62, C, 0.9, 0.4); wisp(p, -5, 3, 0.62, C, -0.5, 0.9); wisp(p, 5, 4, 0.62, ramp(["#280c1c", "#701c34", "#c03444", "#f47c60", "#ffe4c0"]), 0.4, 0.9); },
+  "rotting-curse"(p, C) { shape(p, soft([[-7, 8], [-8, 0], [-4, -6], [4, -7], [8, 0], [7, 8]], 1), (X, Y) => (sin(X * 1.3) + sin(Y * 1.1 + X) > 0.9 ? C[1] : X < -2 ? C[3] : C[2]), C[0]); p.circle(2, 1, 3, C[0]); for (const [x, y] of [[-7, -8], [7, -9], [0, -9]]) { p.rect(x, y, 2, 2, C[4]); p.px(x - 1, y - 1, WHITE); } },
+  "underworld-curse"(p, C) { shape(p, [[-5, -9], [5, -9], [5, 9], [-5, 9]], (X) => (X < -2 ? GOLD[4] : GOLD[3]), GOLD[0]); p.line(0, -7, 0, 7, C[1]); for (const y of [-5, -1, 4]) p.line(-3, y, 3, y - 1, C[1]); lick(p, -7, 8, 9, C); lick(p, 7, 8, 9, C); },
 };

@@ -1281,8 +1281,10 @@ import * as combat_burning from "./combat/burning.js";
 import * as combat_calming_ripple from "./combat/calming-ripple.js";
 import * as combat_chain_lightning from "./combat/chain-lightning.js";
 import * as combat_chasing_lightning from "./combat/chasing-lightning.js";
+import * as combat_chilling_curse from "./combat/chilling-curse.js";
 import * as combat_critical_hit from "./combat/critical-hit.js";
 import * as combat_critical_number from "./combat/critical-number.js";
+import * as combat_crushing_dread from "./combat/crushing-dread.js";
 import * as combat_damage_number from "./combat/damage-number.js";
 import * as combat_dark_judgment from "./combat/dark-judgment.js";
 import * as combat_dash_strike from "./combat/dash-strike.js";
@@ -1298,6 +1300,7 @@ import * as combat_enemy_death from "./combat/enemy-death.js";
 import * as combat_enemy_hit from "./combat/enemy-hit.js";
 import * as combat_eternal_dream from "./combat/eternal-dream.js";
 import * as combat_falling_ice_coffin from "./combat/falling-ice-coffin.js";
+import * as combat_far_reaching_curse from "./combat/far-reaching-curse.js";
 import * as combat_fearless from "./combat/fearless.js";
 import * as combat_fire_arrow_impact from "./combat/fire-arrow-impact.js";
 import * as combat_fire_breath from "./combat/fire-breath.js";
@@ -1338,6 +1341,7 @@ import * as combat_holy_sanctuary from "./combat/holy-sanctuary.js";
 import * as combat_holy_shield from "./combat/holy-shield.js";
 import * as combat_holy_swords from "./combat/holy-swords.js";
 import * as combat_hunting_vine from "./combat/hunting-vine.js";
+import * as combat_husk_curse from "./combat/husk-curse.js";
 import * as combat_hymn_of_renewal from "./combat/hymn-of-renewal.js";
 import * as combat_ice_arrow_impact from "./combat/ice-arrow-impact.js";
 import * as combat_ice_ball from "./combat/ice-ball.js";
@@ -1370,6 +1374,7 @@ import * as combat_meteor_strike from "./combat/meteor-strike.js";
 import * as combat_mind_crushing_movement from "./combat/mind-crushing-movement.js";
 import * as combat_mind_prison from "./combat/mind-prison.js";
 import * as combat_mind_wall from "./combat/mind-wall.js";
+import * as combat_myriad_grudges from "./combat/myriad-grudges.js";
 import * as combat_nightfall from "./combat/nightfall.js";
 import * as combat_nine_palace_fire from "./combat/nine-palace-fire.js";
 import * as combat_parry from "./combat/parry.js";
@@ -1382,11 +1387,13 @@ import * as combat_poison_hit from "./combat/poison-hit.js";
 import * as combat_purifying_light from "./combat/purifying-light.js";
 import * as combat_ranged_hit from "./combat/ranged-hit.js";
 import * as combat_regeneration_aura from "./combat/regeneration-aura.js";
+import * as combat_rending_curse from "./combat/rending-curse.js";
 import * as combat_rending_gale from "./combat/rending-gale.js";
 import * as combat_repelling_wave from "./combat/repelling-wave.js";
 import * as combat_rock_projectile from "./combat/rock-projectile.js";
 import * as combat_rock_thorns from "./combat/rock-thorns.js";
 import * as combat_root_cage from "./combat/root-cage.js";
+import * as combat_rotting_curse from "./combat/rotting-curse.js";
 import * as combat_searing_flame from "./combat/searing-flame.js";
 import * as combat_shadow_claws from "./combat/shadow-claws.js";
 import * as combat_shadow_form from "./combat/shadow-form.js";
@@ -1400,8 +1407,10 @@ import * as combat_shockwave from "./combat/shockwave.js";
 import * as combat_shuriken_throw from "./combat/shuriken-throw.js";
 import * as combat_sinkhole from "./combat/sinkhole.js";
 import * as combat_soaring_wings from "./combat/soaring-wings.js";
+import * as combat_soul_breaker from "./combat/soul-breaker.js";
 import * as combat_soul_drain from "./combat/soul-drain.js";
 import * as combat_soul_puppeteer from "./combat/soul-puppeteer.js";
+import * as combat_soul_spider from "./combat/soul-spider.js";
 import * as combat_spear_thrust from "./combat/spear-thrust.js";
 import * as combat_speed_aura from "./combat/speed-aura.js";
 import * as combat_stone_shield from "./combat/stone-shield.js";
@@ -1413,6 +1422,7 @@ import * as combat_sword_double_slash from "./combat/sword-double-slash.js";
 import * as combat_sword_slash from "./combat/sword-slash.js";
 import * as combat_sword_spin from "./combat/sword-spin.js";
 import * as combat_terror from "./combat/terror.js";
+import * as combat_thousand_cuts_curse from "./combat/thousand-cuts-curse.js";
 import * as combat_thousand_petal_blaze from "./combat/thousand-petal-blaze.js";
 import * as combat_thousand_wind_spikes from "./combat/thousand-wind-spikes.js";
 import * as combat_thunder_arm from "./combat/thunder-arm.js";
@@ -1425,6 +1435,7 @@ import * as combat_time_stop from "./combat/time-stop.js";
 import * as combat_tornado from "./combat/tornado.js";
 import * as combat_twin_shadow_nails from "./combat/twin-shadow-nails.js";
 import * as combat_umbral_field from "./combat/umbral-field.js";
+import * as combat_underworld_curse from "./combat/underworld-curse.js";
 import * as combat_vine_growth from "./combat/vine-growth.js";
 import * as combat_vine_snare from "./combat/vine-snare.js";
 import * as combat_wall_of_light from "./combat/wall-of-light.js";
@@ -1442,6 +1453,7 @@ import * as combat_wood_impalement from "./combat/wood-impalement.js";
 import * as combat_wooden_execution from "./combat/wooden-execution.js";
 import * as combat_wooden_grasp from "./combat/wooden-grasp.js";
 import * as combat_world_overgrowth from "./combat/world-overgrowth.js";
+import * as combat_wounding_curse from "./combat/wounding-curse.js";
 import * as combat_yaksha_thunder from "./combat/yaksha-thunder.js";
 import * as skills_active_agitation from "./skills/active/agitation.js";
 import * as skills_active_aquarius_star_seat from "./skills/active/aquarius-star-seat.js";
@@ -1461,6 +1473,8 @@ import * as skills_active_bone_crushing_chains from "./skills/active/bone-crushi
 import * as skills_active_bubble_trap from "./skills/active/bubble-trap.js";
 import * as skills_active_calming_ripple from "./skills/active/calming-ripple.js";
 import * as skills_active_chasing_lightning from "./skills/active/chasing-lightning.js";
+import * as skills_active_chilling_curse from "./skills/active/chilling-curse.js";
+import * as skills_active_crushing_dread from "./skills/active/crushing-dread.js";
 import * as skills_active_dark_judgment from "./skills/active/dark-judgment.js";
 import * as skills_active_dash_strike from "./skills/active/dash-strike.js";
 import * as skills_active_dazzling_flash from "./skills/active/dazzling-flash.js";
@@ -1473,6 +1487,7 @@ import * as skills_active_earth_glide from "./skills/active/earth-glide.js";
 import * as skills_active_earth_shield from "./skills/active/earth-shield.js";
 import * as skills_active_eternal_dream from "./skills/active/eternal-dream.js";
 import * as skills_active_falling_ice_coffin from "./skills/active/falling-ice-coffin.js";
+import * as skills_active_far_reaching_curse from "./skills/active/far-reaching-curse.js";
 import * as skills_active_fearless from "./skills/active/fearless.js";
 import * as skills_active_fire_breath from "./skills/active/fire-breath.js";
 import * as skills_active_fire_fissure from "./skills/active/fire-fissure.js";
@@ -1504,6 +1519,7 @@ import * as skills_active_holy_sanctuary from "./skills/active/holy-sanctuary.js
 import * as skills_active_holy_shield from "./skills/active/holy-shield.js";
 import * as skills_active_holy_swords from "./skills/active/holy-swords.js";
 import * as skills_active_hunting_vine from "./skills/active/hunting-vine.js";
+import * as skills_active_husk_curse from "./skills/active/husk-curse.js";
 import * as skills_active_hymn_of_renewal from "./skills/active/hymn-of-renewal.js";
 import * as skills_active_ice_chains from "./skills/active/ice-chains.js";
 import * as skills_active_ice_coffin from "./skills/active/ice-coffin.js";
@@ -1523,6 +1539,7 @@ import * as skills_active_meteor_strike from "./skills/active/meteor-strike.js";
 import * as skills_active_mind_crushing_movement from "./skills/active/mind-crushing-movement.js";
 import * as skills_active_mind_prison from "./skills/active/mind-prison.js";
 import * as skills_active_mind_wall from "./skills/active/mind-wall.js";
+import * as skills_active_myriad_grudges from "./skills/active/myriad-grudges.js";
 import * as skills_active_nightfall from "./skills/active/nightfall.js";
 import * as skills_active_nine_palace_fire from "./skills/active/nine-palace-fire.js";
 import * as skills_active_petrify from "./skills/active/petrify.js";
@@ -1530,10 +1547,12 @@ import * as skills_active_phantom_lurkers from "./skills/active/phantom-lurkers.
 import * as skills_active_phoenix_strike from "./skills/active/phoenix-strike.js";
 import * as skills_active_piercing_icicle from "./skills/active/piercing-icicle.js";
 import * as skills_active_purifying_light from "./skills/active/purifying-light.js";
+import * as skills_active_rending_curse from "./skills/active/rending-curse.js";
 import * as skills_active_rending_gale from "./skills/active/rending-gale.js";
 import * as skills_active_repelling_wave from "./skills/active/repelling-wave.js";
 import * as skills_active_rock_thorns from "./skills/active/rock-thorns.js";
 import * as skills_active_root_cage from "./skills/active/root-cage.js";
+import * as skills_active_rotting_curse from "./skills/active/rotting-curse.js";
 import * as skills_active_searing_flame from "./skills/active/searing-flame.js";
 import * as skills_active_shadow_claws from "./skills/active/shadow-claws.js";
 import * as skills_active_shadow_form from "./skills/active/shadow-form.js";
@@ -1544,12 +1563,15 @@ import * as skills_active_shapeshifting_shadow from "./skills/active/shapeshifti
 import * as skills_active_shuriken_throw from "./skills/active/shuriken-throw.js";
 import * as skills_active_sinkhole from "./skills/active/sinkhole.js";
 import * as skills_active_soaring_wings from "./skills/active/soaring-wings.js";
+import * as skills_active_soul_breaker from "./skills/active/soul-breaker.js";
 import * as skills_active_soul_drain from "./skills/active/soul-drain.js";
 import * as skills_active_soul_puppeteer from "./skills/active/soul-puppeteer.js";
+import * as skills_active_soul_spider from "./skills/active/soul-spider.js";
 import * as skills_active_stone_shield from "./skills/active/stone-shield.js";
 import * as skills_active_swift_mending from "./skills/active/swift-mending.js";
 import * as skills_active_swift_wind from "./skills/active/swift-wind.js";
 import * as skills_active_terror from "./skills/active/terror.js";
+import * as skills_active_thousand_cuts_curse from "./skills/active/thousand-cuts-curse.js";
 import * as skills_active_thousand_petal_blaze from "./skills/active/thousand-petal-blaze.js";
 import * as skills_active_thousand_wind_spikes from "./skills/active/thousand-wind-spikes.js";
 import * as skills_active_thunder_arm from "./skills/active/thunder-arm.js";
@@ -1562,6 +1584,7 @@ import * as skills_active_time_stop from "./skills/active/time-stop.js";
 import * as skills_active_tornado from "./skills/active/tornado.js";
 import * as skills_active_twin_shadow_nails from "./skills/active/twin-shadow-nails.js";
 import * as skills_active_umbral_field from "./skills/active/umbral-field.js";
+import * as skills_active_underworld_curse from "./skills/active/underworld-curse.js";
 import * as skills_active_vine_growth from "./skills/active/vine-growth.js";
 import * as skills_active_vine_snare from "./skills/active/vine-snare.js";
 import * as skills_active_wall_of_light from "./skills/active/wall-of-light.js";
@@ -1579,6 +1602,7 @@ import * as skills_active_wood_impalement from "./skills/active/wood-impalement.
 import * as skills_active_wooden_execution from "./skills/active/wooden-execution.js";
 import * as skills_active_wooden_grasp from "./skills/active/wooden-grasp.js";
 import * as skills_active_world_overgrowth from "./skills/active/world-overgrowth.js";
+import * as skills_active_wounding_curse from "./skills/active/wounding-curse.js";
 import * as skills_active_yaksha_thunder from "./skills/active/yaksha-thunder.js";
 import * as skills_combat_archery from "./skills/combat/archery.js";
 import * as skills_combat_attack_speed from "./skills/combat/attack-speed.js";
@@ -3024,8 +3048,10 @@ export const effects = {
   "combat/calming-ripple": combat_calming_ripple,
   "combat/chain-lightning": combat_chain_lightning,
   "combat/chasing-lightning": combat_chasing_lightning,
+  "combat/chilling-curse": combat_chilling_curse,
   "combat/critical-hit": combat_critical_hit,
   "combat/critical-number": combat_critical_number,
+  "combat/crushing-dread": combat_crushing_dread,
   "combat/damage-number": combat_damage_number,
   "combat/dark-judgment": combat_dark_judgment,
   "combat/dash-strike": combat_dash_strike,
@@ -3041,6 +3067,7 @@ export const effects = {
   "combat/enemy-hit": combat_enemy_hit,
   "combat/eternal-dream": combat_eternal_dream,
   "combat/falling-ice-coffin": combat_falling_ice_coffin,
+  "combat/far-reaching-curse": combat_far_reaching_curse,
   "combat/fearless": combat_fearless,
   "combat/fire-arrow-impact": combat_fire_arrow_impact,
   "combat/fire-breath": combat_fire_breath,
@@ -3081,6 +3108,7 @@ export const effects = {
   "combat/holy-shield": combat_holy_shield,
   "combat/holy-swords": combat_holy_swords,
   "combat/hunting-vine": combat_hunting_vine,
+  "combat/husk-curse": combat_husk_curse,
   "combat/hymn-of-renewal": combat_hymn_of_renewal,
   "combat/ice-arrow-impact": combat_ice_arrow_impact,
   "combat/ice-ball": combat_ice_ball,
@@ -3113,6 +3141,7 @@ export const effects = {
   "combat/mind-crushing-movement": combat_mind_crushing_movement,
   "combat/mind-prison": combat_mind_prison,
   "combat/mind-wall": combat_mind_wall,
+  "combat/myriad-grudges": combat_myriad_grudges,
   "combat/nightfall": combat_nightfall,
   "combat/nine-palace-fire": combat_nine_palace_fire,
   "combat/parry": combat_parry,
@@ -3125,11 +3154,13 @@ export const effects = {
   "combat/purifying-light": combat_purifying_light,
   "combat/ranged-hit": combat_ranged_hit,
   "combat/regeneration-aura": combat_regeneration_aura,
+  "combat/rending-curse": combat_rending_curse,
   "combat/rending-gale": combat_rending_gale,
   "combat/repelling-wave": combat_repelling_wave,
   "combat/rock-projectile": combat_rock_projectile,
   "combat/rock-thorns": combat_rock_thorns,
   "combat/root-cage": combat_root_cage,
+  "combat/rotting-curse": combat_rotting_curse,
   "combat/searing-flame": combat_searing_flame,
   "combat/shadow-claws": combat_shadow_claws,
   "combat/shadow-form": combat_shadow_form,
@@ -3143,8 +3174,10 @@ export const effects = {
   "combat/shuriken-throw": combat_shuriken_throw,
   "combat/sinkhole": combat_sinkhole,
   "combat/soaring-wings": combat_soaring_wings,
+  "combat/soul-breaker": combat_soul_breaker,
   "combat/soul-drain": combat_soul_drain,
   "combat/soul-puppeteer": combat_soul_puppeteer,
+  "combat/soul-spider": combat_soul_spider,
   "combat/spear-thrust": combat_spear_thrust,
   "combat/speed-aura": combat_speed_aura,
   "combat/stone-shield": combat_stone_shield,
@@ -3156,6 +3189,7 @@ export const effects = {
   "combat/sword-slash": combat_sword_slash,
   "combat/sword-spin": combat_sword_spin,
   "combat/terror": combat_terror,
+  "combat/thousand-cuts-curse": combat_thousand_cuts_curse,
   "combat/thousand-petal-blaze": combat_thousand_petal_blaze,
   "combat/thousand-wind-spikes": combat_thousand_wind_spikes,
   "combat/thunder-arm": combat_thunder_arm,
@@ -3168,6 +3202,7 @@ export const effects = {
   "combat/tornado": combat_tornado,
   "combat/twin-shadow-nails": combat_twin_shadow_nails,
   "combat/umbral-field": combat_umbral_field,
+  "combat/underworld-curse": combat_underworld_curse,
   "combat/vine-growth": combat_vine_growth,
   "combat/vine-snare": combat_vine_snare,
   "combat/wall-of-light": combat_wall_of_light,
@@ -3185,6 +3220,7 @@ export const effects = {
   "combat/wooden-execution": combat_wooden_execution,
   "combat/wooden-grasp": combat_wooden_grasp,
   "combat/world-overgrowth": combat_world_overgrowth,
+  "combat/wounding-curse": combat_wounding_curse,
   "combat/yaksha-thunder": combat_yaksha_thunder,
   "skills/active/agitation": skills_active_agitation,
   "skills/active/aquarius-star-seat": skills_active_aquarius_star_seat,
@@ -3204,6 +3240,8 @@ export const effects = {
   "skills/active/bubble-trap": skills_active_bubble_trap,
   "skills/active/calming-ripple": skills_active_calming_ripple,
   "skills/active/chasing-lightning": skills_active_chasing_lightning,
+  "skills/active/chilling-curse": skills_active_chilling_curse,
+  "skills/active/crushing-dread": skills_active_crushing_dread,
   "skills/active/dark-judgment": skills_active_dark_judgment,
   "skills/active/dash-strike": skills_active_dash_strike,
   "skills/active/dazzling-flash": skills_active_dazzling_flash,
@@ -3216,6 +3254,7 @@ export const effects = {
   "skills/active/earth-shield": skills_active_earth_shield,
   "skills/active/eternal-dream": skills_active_eternal_dream,
   "skills/active/falling-ice-coffin": skills_active_falling_ice_coffin,
+  "skills/active/far-reaching-curse": skills_active_far_reaching_curse,
   "skills/active/fearless": skills_active_fearless,
   "skills/active/fire-breath": skills_active_fire_breath,
   "skills/active/fire-fissure": skills_active_fire_fissure,
@@ -3247,6 +3286,7 @@ export const effects = {
   "skills/active/holy-shield": skills_active_holy_shield,
   "skills/active/holy-swords": skills_active_holy_swords,
   "skills/active/hunting-vine": skills_active_hunting_vine,
+  "skills/active/husk-curse": skills_active_husk_curse,
   "skills/active/hymn-of-renewal": skills_active_hymn_of_renewal,
   "skills/active/ice-chains": skills_active_ice_chains,
   "skills/active/ice-coffin": skills_active_ice_coffin,
@@ -3266,6 +3306,7 @@ export const effects = {
   "skills/active/mind-crushing-movement": skills_active_mind_crushing_movement,
   "skills/active/mind-prison": skills_active_mind_prison,
   "skills/active/mind-wall": skills_active_mind_wall,
+  "skills/active/myriad-grudges": skills_active_myriad_grudges,
   "skills/active/nightfall": skills_active_nightfall,
   "skills/active/nine-palace-fire": skills_active_nine_palace_fire,
   "skills/active/petrify": skills_active_petrify,
@@ -3273,10 +3314,12 @@ export const effects = {
   "skills/active/phoenix-strike": skills_active_phoenix_strike,
   "skills/active/piercing-icicle": skills_active_piercing_icicle,
   "skills/active/purifying-light": skills_active_purifying_light,
+  "skills/active/rending-curse": skills_active_rending_curse,
   "skills/active/rending-gale": skills_active_rending_gale,
   "skills/active/repelling-wave": skills_active_repelling_wave,
   "skills/active/rock-thorns": skills_active_rock_thorns,
   "skills/active/root-cage": skills_active_root_cage,
+  "skills/active/rotting-curse": skills_active_rotting_curse,
   "skills/active/searing-flame": skills_active_searing_flame,
   "skills/active/shadow-claws": skills_active_shadow_claws,
   "skills/active/shadow-form": skills_active_shadow_form,
@@ -3287,12 +3330,15 @@ export const effects = {
   "skills/active/shuriken-throw": skills_active_shuriken_throw,
   "skills/active/sinkhole": skills_active_sinkhole,
   "skills/active/soaring-wings": skills_active_soaring_wings,
+  "skills/active/soul-breaker": skills_active_soul_breaker,
   "skills/active/soul-drain": skills_active_soul_drain,
   "skills/active/soul-puppeteer": skills_active_soul_puppeteer,
+  "skills/active/soul-spider": skills_active_soul_spider,
   "skills/active/stone-shield": skills_active_stone_shield,
   "skills/active/swift-mending": skills_active_swift_mending,
   "skills/active/swift-wind": skills_active_swift_wind,
   "skills/active/terror": skills_active_terror,
+  "skills/active/thousand-cuts-curse": skills_active_thousand_cuts_curse,
   "skills/active/thousand-petal-blaze": skills_active_thousand_petal_blaze,
   "skills/active/thousand-wind-spikes": skills_active_thousand_wind_spikes,
   "skills/active/thunder-arm": skills_active_thunder_arm,
@@ -3305,6 +3351,7 @@ export const effects = {
   "skills/active/tornado": skills_active_tornado,
   "skills/active/twin-shadow-nails": skills_active_twin_shadow_nails,
   "skills/active/umbral-field": skills_active_umbral_field,
+  "skills/active/underworld-curse": skills_active_underworld_curse,
   "skills/active/vine-growth": skills_active_vine_growth,
   "skills/active/vine-snare": skills_active_vine_snare,
   "skills/active/wall-of-light": skills_active_wall_of_light,
@@ -3322,6 +3369,7 @@ export const effects = {
   "skills/active/wooden-execution": skills_active_wooden_execution,
   "skills/active/wooden-grasp": skills_active_wooden_grasp,
   "skills/active/world-overgrowth": skills_active_world_overgrowth,
+  "skills/active/wounding-curse": skills_active_wounding_curse,
   "skills/active/yaksha-thunder": skills_active_yaksha_thunder,
   "skills/combat/archery": skills_combat_archery,
   "skills/combat/attack-speed": skills_combat_attack_speed,

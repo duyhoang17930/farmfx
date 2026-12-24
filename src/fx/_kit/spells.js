@@ -13,6 +13,7 @@ import { PSYCHIC } from "./spells/psychic.js";
 import { PLANT } from "./spells/plant.js";
 import { GRACE } from "./spells/grace.js";
 import { SHADOW } from "./spells/shadow.js";
+import { CURSE } from "./spells/curse.js";
 
 /** [school, ramp, painters, [[branch, [[spell, the name it was asked for by], ...], tier (or its place in the list)], ...]] */
 export const SCHOOLS = [
@@ -65,6 +66,11 @@ export const SCHOOLS = [
     ["Giant Shadow Nail", [["Shadow Nail", "Cự Ảnh Đinh - Cấm Cố"], ["Twin Shadow Nails", "Cự Ảnh Đinh - Song Tử"], ["Shadow Thorns", "Cự Ảnh Đinh - Lê Thích"]]],
     ["Rule of Night", [["Nightfall", "Tư Dạ Thống Trị - Hắc Ám Giáng Lâm"], ["Black Maw", "Tư Dạ Thống Trị - Hắc Ma Đàm"], ["Lost in Black Fog", "Tư Dạ Thống Trị - Mê Thất Hắc Vụ"]]],
     ["Corpse of Shadow", [["Umbral Field", "Ảnh Chi Thi - Hư Ám Hình Trường"], ["Shapeshifting Shadow", "Ảnh Chi Thi - Thiên Biến Vạn Hóa"], ["Dark Judgment", "Ảnh Chi Thi - Hắc Ám Thẩm Phán"]]]]],
+  ["curse", "curse", CURSE, [
+    ["Medium of Fear", [["Chilling Curse", "Khủng Cụ Chi Môi - Hàn"], ["Crushing Dread", "Khủng Cụ Chi Môi - Áp"], ["Wounding Curse", "Khủng Cụ Chi Môi - Thương"]]],
+    ["Evil Spider", [["Soul Spider", "Tà Chu Chi Hãm - Hồn Chu"], ["Far Reaching Curse", "Tà Chu Chi Hãm - Thiên Nhai"], ["Soul Breaker", "Tà Chu Chi Hãm - Diệt Hồn"]]],
+    ["Ghostly Torment", [["Rending Curse", "Quỷ Hình - Xa Liệt"], ["Husk Curse", "Quỷ Hình - Bác Bì"], ["Thousand Cuts Curse", "Quỷ Hình - Lăng Trì"]]],
+    ["Grudge", [["Myriad Grudges", "Chú Oán - Vạn Niệm Oán"], ["Rotting Curse", "Chú Oán - Hủ Lạn Nguyền Rủa"], ["Underworld Curse", "Chú Oán - Minh Chú"]]]]],
 ];
 const slug = (s) => s.toLowerCase().replace(/'/g, "").replace(/ /g, "-");
 /** id: { name, school, branch, vi: the name it was asked for by, tier 1..4, ...painter entry }. */
