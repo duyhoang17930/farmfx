@@ -26,8 +26,6 @@ const clips = {
   teleport:["vanish",16],
 };
 const loops = new Set(["stride","hold","wait","reel","carry","push","pull","swim","climb","stun","rest"]);
-/** Clips in which nobody would keep a scythe slung on their back. */
-const UNARMED = new Set(["eating","drinking","sleeping","waking-up","swimming"]);
 const cue = {gather:4/15, swing:0.5, sweep:0.39, combo:0.22, thrust:0.43, use:0.48, scatter:0.48,
   reach:0.51, shoot:0.46, cast:0.48, guard:0.32, land:0.18, down:0.62, vanish:0.73};
 
@@ -77,7 +75,7 @@ export function playerClip(id) {
     ...(mode==="combo"?{secondContact:duration*0.59}: {})};
   const meta={name:id.replaceAll("-"," "),desc:`Island explorer ${id.replaceAll("-"," ")} in four directions.`,
     size:[64,64],origin:[32,48],duration,fps:15,loop,bg:"field",tags:["player",mode],
-    options:{facing:"down",palette:HOOD,outfit:"standard",scythe:!UNARMED.has(id),...(id==="harvesting"?{heldItem:item}:{})},
+    options:{facing:"down",palette:HOOD,outfit:"standard",...(id==="harvesting"?{heldItem:item}:{})},
     collision:{width:12,height:8},...(events?{events,omitTerminalFrame:true}:{})};
   function draw(p,t,o){
     if(!loop&&t>=duration)return;
@@ -114,7 +112,7 @@ export function playerClip(id) {
       p.ellipse(0,0,9,3.2,WATER[1],.55);
     }
     explorer(water?clipped(body,-40,-60,40,-lift):body,fit(o.palette,5),facing,{shadow:false,step:moving?Math.min(3,Math.floor(4*phase)): -1,
-      bob:Math.round(dip+(id==="idle"?Math.max(0,wave(phase)):0)),lean,hand,tool:tip?item:undefined,tip,outfit:o.outfit,scythe:o.scythe});
+      bob:Math.round(dip+(id==="idle"?Math.max(0,wave(phase)):0)),lean,hand,tool:tip?item:undefined,tip,outfit:o.outfit});
     if(prop){
       const propPainter=new Painter(body.frame).place(body.tx,body.ty,body.fx*direction<0,Math.atan2(body.sn,body.cs));
       propPainter.fade=body.fade;

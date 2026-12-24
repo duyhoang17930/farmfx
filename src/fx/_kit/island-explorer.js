@@ -69,7 +69,7 @@ const WALK = [
 ];
 const STAND = { feet: [0, 0], sideFeet: [0, 0], arms: 0, bob: 0 };
 
-export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, hand, tool, tip, shadow = true, outfit, scythe = true } = {}) {
+export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, hand, tool, tip, shadow = true, outfit } = {}) {
   const keeper = outfit === "windkeeper";
   const coat = keeper ? KEEPER_COAT : COAT;
   const pants = keeper ? KEEPER_PANTS : PANTS;
@@ -148,15 +148,6 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
       line([lean - 6, yy - 9], [lean - 6, yy - 5], CAPE[2]);
     }
   }
-  if (scythe && !keeper && !side && !back) { // the big scythe carried on the back over the right shoulder: the snath rises past
-    // the side of the head and the blade curls back over the crown of the hat
-    line([lean + 5, yy - 6], [lean + 8, yy - 23], WOOD[0]); line([lean + 6, yy - 6], [lean + 9, yy - 23], WOOD[0]);
-    line([lean + 6, yy - 7], [lean + 8, yy - 22], WOOD[3]);
-    rect(lean + 7, yy - 25, 3, 2, STEEL[1]); p.px(x(lean + 9), yy - 25, STEEL[3]);
-    poly([[lean + 10, yy - 25], [lean + 7, yy - 28], [lean + 2, yy - 29], [lean - 3, yy - 27.5], [lean - 6, yy - 24], [lean - 2, yy - 26], [lean + 3, yy - 26.5], [lean + 8, yy - 24]], STEEL[0]);
-    poly([[lean + 8, yy - 25.5], [lean + 6, yy - 27.4], [lean + 2, yy - 28], [lean - 3, yy - 26.6], [lean + 2, yy - 27], [lean + 6, yy - 26]], STEEL[2]);
-    line([lean + 5, yy - 28], [lean - 1, yy - 27.8], STEEL[4]);
-  }
   arm(far, [far[0] - (side ? motion.arms : 1), yy - 6 + (side ? 0 : motion.arms)], false);
   for (let i = 0; i < 2; i++) {
     const foot = side ? -2 + i * 3 + motion.sideFeet[i] : -4 + i * 5;
@@ -215,15 +206,6 @@ export function explorer(p, palette, facing, { step = -1, bob = 0, lean = 0, han
       line([lean - 1, upper - 9], [lean - 2, yy - 3], CAPE[1]); line([lean + 2, upper - 9], [lean + 3, yy - 3], CAPE[1]);
       line([lean - 3, upper - 11], [lean - 4, yy - 4], CAPE[3]);
     }
-    if (scythe && (back || side)) { // a sickle slung across the back, its blade showing past the head
-      const d = side ? -1 : 1, hx = lean + (side ? 2 : -3), tx = lean + d * 7;
-      line([hx, yy - 4], [tx, yy - 16], WOOD[0]);
-      line([hx + d, yy - 5], [tx + d, yy - 15], WOOD[3]);
-      const bl = (a, b) => [tx + d * a, yy - 16 + b];
-      poly([bl(-1, 1), bl(0, -3), bl(3, -5), bl(6, -4), bl(7, -2), bl(5, -2), bl(3, -3), bl(1, -1)], STEEL[0]);
-      poly([bl(0, -1), bl(1, -3), bl(3, -4), bl(5, -3), bl(3, -3), bl(1, -2)], STEEL[2]);
-      line(bl(1, -3), bl(4, -4), STEEL[4]);
-    } else if (scythe) line([lean - 3, upper - 11], [lean + 3, yy - 6], WOOD[2]); // its strap across the chest
   } else if (back || side) {
     rect(lean - (side ? 5 : 3), yy - 11, 5, 6, WOOD[0]);
     rect(lean - (side ? 4 : 2), yy - 10, 3, 4, WOOD[2]);
