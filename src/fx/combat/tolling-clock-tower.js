@@ -1,3 +1,3 @@
 import { spellEffect } from "../_kit/spells.js";
 
-export const { meta, draw } = spellEffect("tolling-clock-tower");
+export const { meta, draw, drawBack } = spellEffect("tolling-clock-tower");
