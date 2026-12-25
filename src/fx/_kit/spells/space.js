@@ -1,14 +1,15 @@
 // Space: indigo with a white edge, and see-through wherever it can be. Mind Control pushes and grips, Rhythm of Space
 // folds, slows and cuts, Ruler of Space builds: walls, boxes, a compass, a giant's foot. The matter it is all made of,
 // deep sky, crystal, black holes, is in cosmos.js.
+import { slash, stream } from "./forces.js";
 import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { GOLD, waver } from "./figures.js";
 import { voidBay } from "./builds.js";
 import { giantFoot } from "./giants.js";
-import { claws } from "./haunts.js";
+
 import { airCracks, splinters, tear } from "./summoned.js";
 import { shockRing } from "../fx-bits.js";
-import { blackHole, cube, deep, dome, fill, fragments, gash, gear, hexSphere, hourglass, infall, pane, ring3, runeRing, sag, slabJaw, starry, tesseract, upheaval } from "./cosmos.js";
+import { blackHole, cube, deep, dome, fill, fragments, gash, gear, hexSphere, hourglass, infall, pane, ring3, runeRing, sag, slabJaw, tesseract, upheaval } from "./cosmos.js";
 import { abs, atan2, ball, bubble, chain, chips, comet, cos, cracks, CREAM, dust, EARTH, ease, floor, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, person, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, soft, sparks, stain, STONE, TAU, WHITE } from "./kit.js";
 
 const MIND = ["#2c2c58", "#5c60a0", "#98a4dc", "#d0dcfc", "#ffffff"], FOLD = ["#141838", "#30408c", "#5c80d8", "#a0d0fc", "#ffffff"], RULER = ["#1c1438", "#482c88", "#8058d0", "#c0a0fc", "#ffffff"], TIME = ["#1c3048", "#346488", "#5ca4b8", "#a8e0d8", "#ffffff"];
@@ -19,14 +20,14 @@ const shock = (p, h, r, C, y = 2) => { for (const d of [0, 0.1]) { const v = seg
 const world = (x, y, r, G, C) => { const u = x / r, v = y / r, e = hypot(u + v * 0.35, (v - u * 0.35) / 0.26), d = hypot(u, v), front = v - u * 0.35 > 0; if (e > 1.35 && e < 1.9 && (front || d > 1)) return e > 1.7 ? C[3] : C[4]; if (d > 1) return 0; const l = u + v; return (floor(v * 5 + u * 1.5 + 40) % 3 === 0 ? -1 : 0) + (l < -0.7 ? 4 : l < 0.1 ? 3 : l < 0.75 ? 2 : 1) >= 4 ? G[4] : G[max(0, min(4, (floor(v * 5 + u * 1.5 + 40) % 3 === 0 ? -1 : 0) + (l < -0.7 ? 4 : l < 0.1 ? 3 : l < 0.75 ? 2 : 1)))]; };
 
 export const SPACE = {
-  "void-claw": { pal: MIND, d: 2.2, size: [240, 200], origin: [144, 150], hit: 0.42, aim: "target", desc: "The air cracks open on the night sky, a clawed hand of stars reaches out, shuts on the target and drags its catch back in.",
+  "void-claw": { pal: MIND, d: 2.2, size: [240, 200], origin: [144, 150], hit: 0.42, aim: "target", desc: "The air cracks open on the night sky, and out of it three talons of void rake down across the target and drag the light back in.",
     paint(p, t, C, o) {
       const k = ease.outBack(seg(t, 0.1, 0.2)) * (1 - ease.inQuad(seg(t, 0.78, 0.9))), out = ease.outCubic(seg(t, 0.18, 0.32)) * (1 - ease.inQuad(seg(t, 0.62, 0.78))), c = ease.inQuad(seg(t, 0.34, 0.42)), h = seg(t, 0.42, 1), j = h > 0 && h < 0.3 ? 1.6 * pulse(t, 34) : 0, tx = -82, ty = -76, pull = 9 * seg(t, 0.28, 0.35) * (1 - c);
       stain(p, 0, 2, 42 * hold(t, 0.2, 0.34, 0.6, 0.76), INK, 0.5); if (t < 0.14) airCracks(p, tx, ty, 40, 44, C, seg(t, 0, 0.1));
       tear(p, tx, ty, 32 * k, 46 * k, SKY, 3, (u, v) => deep(SKY, u * 32, v * 46, t * 40)); splinters(p, tx, ty, 26, 40, C, seg(t, 0.1, 0.4), 14, 36); if (k > 0.5) infall(p, tx, ty, 58, C, t * 3, 14, 1, 1);
-      if (out > 0.05) { const wx = lerp(tx, -36, out) + j - pull * 0.8, wy = lerp(ty, -48, out) - pull * 0.5, A = atan2(4 - wx, -(-22 - wy)), s = 2.5 * (0.3 + 0.7 * out); claws(p, wx, wy, s, NIGHT, { a: A, grip: 0.95 * c, arm: hypot(wx - tx, wy - ty) / s + 2, nail: C, ink: C[3], dress: (T) => starry(T, NIGHT, t * 30) }); p.glow(wx, wy, 60, SKY[2], 0.35 * out); }
+      if (out > 0.05) { const N = ramp(C), w = ease.inQuad(seg(t, 0.24, 0.42)), g = 1 - seg(t, 0.62, 0.78); for (let i = 0; i < 3; i++) { const d = (i - 1) * 17, f = (v) => [lerp(tx, 46, v) + d * 0.9 * sin(PI * v * 0.8) + j, lerp(ty, 12, v ** 1.5) - 34 * sin(PI * v) - d * 1.1 * v], v1 = lerp(0.12, 1, w) * out; if (v1 > 0.05) { const P = Array.from({ length: 30 }, (_, n) => f(lerp(0, v1, n / 29))); stream(p, P, (v) => 11 * sin(PI * min(1, v * 0.94 + 0.03)) ** 0.8 * out, NIGHT, t * 9, { tear: 0.25, foam: 2.4, gap: 0.02 }); for (let n = 0; n < 9; n++) { const [x, y] = f(v1 * (n + 0.5) / 9); if ((n + i + floor(t * 20)) % 3 === 0) glint(p, x, y, 2, C[4]); } const [x, y] = f(v1); p.glow(x, y, 26, N[3], 0.5 * out); } } }
       if (t > 0.3 && t < 0.42) for (let i = 0; i < 7; i++) { const b = i * 0.9, r = 46 * (1 - seg(t, 0.3, 0.42)); p.line(4 + cos(b) * r, -22 + sin(b) * r, 4 + cos(b) * (r + 12), -22 + sin(b) * (r + 12), C[4]); }
-      if (h > 0) { hitStar(p, 4, -20, 74, seg(h, 0, 0.18), C, 12); airCracks(p, 4, -20, 62, 50, C, h < 0.34 ? seg(h, 0, 0.1) : 0, 5); fragments(p, 4, -20, 78, SKY, seg(h, 0.06, 0.7), 24, 2, { size: 1.2 }); shock(p, h, 66, C); chips(p, 0, 2, seg(h, 0, 0.5), 12, 60, EARTH, o.seed, 26, 3); }
+      if (h > 0 && h < 0.45) for (let i = 0; i < 3; i++) slash(p, 4 + (i - 1) * 16, -20 - (i - 1) * 7, 1.05, 52, 13, ramp(C), 1 - seg(h, 0.1, 0.45), -9); if (h > 0) { hitStar(p, 4, -20, 74, seg(h, 0, 0.18), C, 12); airCracks(p, 4, -20, 62, 50, C, h < 0.34 ? seg(h, 0, 0.1) : 0, 5); fragments(p, 4, -20, 78, SKY, seg(h, 0.06, 0.7), 24, 2, { size: 1.2 }); shock(p, h, 66, C); chips(p, 0, 2, seg(h, 0, 0.5), 12, 60, EARTH, o.seed, 26, 3); }
       if (t > 0.86) hitStar(p, tx, ty, 26, seg(t, 0.88, 0.96), C, 8);
     } },
   "repulsion": { pal: MIND, d: 1.6, size: [252, 204], origin: [126, 126], hit: 0.26, aim: "self", desc: "Everything is breathed in to one black point; then it is let go, and a dome of bare force ploughs the ground up in a ring.",

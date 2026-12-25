@@ -1,13 +1,11 @@
 // Curse: dried-blood red and bruise purple. Medium of Fear works on the nerves, Evil Spider in silk, Ghostly Torment
 // with old punishments worked on the soul's outline, Grudge with the angry dead and their paper charms.
-import { eclipse, helix, lumen, murk, plasmaBall, stream, wisp } from "./forces.js";
+import { eclipse, helix, murk, plasmaBall, stream, wisp } from "./forces.js";
 import { RITES } from "./rites.js";
-import { GOLD, shards, spider, turned, wraith } from "./figures.js";
-import { lich } from "./giants.js";
-import { brute, claws, doll, steed, widow } from "./haunts.js";
+import { GOLD, shards, spider, wraith } from "./figures.js";
 
-import { limb, mass, orb, sculpt } from "./sculpt.js";
-import { abs, ball, chain, cloud, cos, CREAM, cut, drop, ease, flameLick, floor, floorRing, ghost, glint, hitStar, hold, INK, K, lerp, max, min, motes, noise2, petal, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, soft, sparks, stain, TAU, tube, WHITE, gas, flames, bolt, hypot } from "./kit.js";
+import { limb, sculpt } from "./sculpt.js";
+import { abs, ball, chain, cloud, cos, CREAM, cut, drop, ease, flameLick, floor, floorRing, ghost, glint, hitStar, hold, INK, K, lerp, max, min, motes, noise2, petal, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, soft, sparks, stain, TAU, WHITE, gas, flames, hypot } from "./kit.js";
 
 const GRUDGES = (...a) => RITES["myriad-grudges"].burst(...a);
 const COLD = ["#141c3c", "#2c4478", "#5078b4", "#98c8e4", "#f0fcff"], SILK = ["#24142c", "#543058", "#94608c", "#d8a8c4", "#fff0f8"], PAIN = ["#280c1c", "#701c34", "#c03444", "#f47c60", "#ffe4c0"], GRUDGE = ["#101c28", "#1c4c50", "#308c78", "#80dca8", "#f0ffd8"], ROT = ["#221c1c", "#4a4028", "#7c7434", "#b4b44c", "#e8ec90"], BLACK = ramp(["#0c0812", "#1c1226", "#30203c", "#4c3458", "#80608c"]);

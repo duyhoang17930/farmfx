@@ -24,6 +24,13 @@ export function harlequin(p, x, y, s, { hands = [[-20, 26], [20, 26]], tool = []
   arm(1, hands[1]); T.push(mass(soft(M([[-10, 11], [10, 11], [9, 24], [14 + sway * 3, 40], [0 + sway * 3, 46], [-14 + sway * 3, 40], [-9, 24]]), 1), DUSK, { tone: 2, w: 6 * s, tex: quilt }), limb(M([[-9, 25], [9, 25]]), 1.7 * s, GOLD, { tone: 3 }), orb(...at(0, 25), 2.8 * s, 2.8 * s, GOLD, { tone: 3 }));
   for (let i = 0; i < 9; i++) { const g = PI * (0.02 + 0.96 * i / 8), m = cos(g), n = sin(g); T.push(mass(M([[m * 4 - n * 3, 10 + n * 2 - m * 0], [m * 4 + n * 3, 10 + n * 2], [m * 15, 11 + n * 8]]), i % 2 ? CREAM : i < 4 ? TEAL : PLUM, { tone: 3, w: 2 * s })); } T.push(...mask(x, y, s, a, grin, ph), ...tool); arm(-1, hands[0]); sculpt(p, T, ink);
 }
+/** A prism of both colours, 32 px tall at s = 1, turning about its upright axis; ph in turns. */
+export function prism(p, x, y, s, ph) {
+  if (s < 0.15) return; const H = 16 * s, R = 9.5 * s, F = []; p.glow(x, y, 26 * s, PLUM[3], 0.45);
+  for (let i = 0; i < 4; i++) { const a = (ph + i / 4) * TAU, b = a + PI / 2, m = a + PI / 4; if (sin(m) <= 0) continue; F.push([i, [x + cos(a) * R, y + sin(a) * R * 0.34], [x + cos(b) * R, y + sin(b) * R * 0.34], cos(m)]); }
+  for (const [i, A, B, c] of F) for (const e of [-1, 1]) { const Q = (i + (e > 0 ? 1 : 0)) % 2 ? PLUM : TEAL; p.poly([A, B, [x, y + e * H]], Q[max(0, min(4, floor(2.6 - 1.4 * c - e * 0.7)))]); }
+  for (const [, A, B] of F) { p.line(...A, ...B, WHITE); for (const q of [A, B]) for (const e of [-1, 1]) p.line(...q, x, y + e * H, PLUM[0]); }
+}
 /** A great scythe, 100 px of shaft with its middle at (x, y) along a (0 is up), blade at the top towards side e. */
 export function scytheOf(x, y, s, a, e = 1) {
   const at = placer(x, y, s, a), M = (L) => at.all(L.map(([m, n]) => [m * e, n])); return [limb(soft(M([[0, 50], [2, 20], [-2, -14], [2, -50]]), 2, false), 1.9 * s, DUSK, { tone: 3, tex: (t, d) => (floor(d / (9 * s)) % 3 ? t : min(4, t + 1)) }), orb(...M([[0, 51]])[0], 3 * s, 3 * s, GOLD, { tone: 3 }), mass(soft(M([[-4, -46], [14, -58], [36, -58], [56, -44], [66, -24], [50, -38], [32, -45], [14, -44], [2, -38]]), 1), PLUM, { tone: 2, w: 6 * s, tex: (t, X, Y, d) => (d < 1.7 * s ? 4 : t) }), mass(soft(M([[-2, -44], [14, -51], [34, -51], [52, -41], [66, -24], [50, -38], [32, -45], [14, -44], [2, -38]]), 1), TEAL, { tone: 3, w: 3 * s }), orb(...M([[2, -46]])[0], 6 * s, 6 * s, GOLD, { tone: 2 }), orb(...M([[2, -46]])[0], 3 * s, 3 * s, PLUM, { tone: 3 })];
@@ -43,7 +50,7 @@ export function readingEye(p, x, y, R, open, lx, ly, ph, { lash = 9, lid = PLUM 
  *  squares going down for ever. s: which way it turns. */
 export function maskedGate(p, x, y, k, Q, s, t) {
   if (k < 0.08) return; const rx = 25 * k, ry = 44 * k; p.glow(x, y, 66 * k, Q[2], 0.45); const T = []; for (let i = 0; i < 16; i++) { const a = (i + 0.5) * TAU / 16, h = 1.5 * sin(t * 24 + i * 2) + 1.5, c = cos(a), n = sin(a), r = 1.12 + 0.02 * h, z = (6.6 + 1.6 * (i % 2)) * k, X = x + c * rx * r, Y = y + n * ry * r, ta = atan2(cos(a) * ry, -sin(a) * rx), C = cos(ta), N = sin(ta); T.push(mass([[-1.1, -0.8], [1.1, -0.9], [1, 0.8], [-1, 0.9]].map(([m, q]) => [X + (m * C - q * N) * z, Y + (m * N + q * C) * z]), i % 3 ? DUSK : Q, { tone: 2 + (i % 2), w: 3 * k })); }
-  p.each(x - rx * 1.1, y - ry * 1.1, x + rx * 1.1, y + ry * 1.1, (X, Y, sx, sy) => { const u = (X - x) / rx, v = (Y - y) / ry, d = hypot(u, v); if (d > 1.08) return; const a = atan2(v, u), l = Math.log(d + 0.02), q = (floor((a / TAU + 1) * 12 + l * 2 * s) + floor(l * 5 - t * 11 * s + 90)) % 2; p.put(sx, sy, d < 0.14 ? WHITE : d < 0.2 ? Q[4] : q ? Q[d > 0.6 ? 3 : d > 0.34 ? 2 : 1] : Q[0]); }); sculpt(p, [...T, ...mask(x, y - ry * 1.2, 0.72 * k, 0.06 * sin(t * 20), 0.5, t * 4)], INK);
+  p.each(x - rx * 1.1, y - ry * 1.1, x + rx * 1.1, y + ry * 1.1, (X, Y, sx, sy) => { const u = (X - x) / rx, v = (Y - y) / ry, d = hypot(u, v); if (d > 1.08) return; const a = atan2(v, u), l = Math.log(d + 0.02), q = (floor((a / TAU + 1) * 12 + l * 2 * s) + floor(l * 5 - t * 11 * s + 90)) % 2; p.put(sx, sy, d < 0.14 ? WHITE : d < 0.2 ? Q[4] : q ? Q[d > 0.6 ? 3 : d > 0.34 ? 2 : 1] : Q[0]); }); sculpt(p, T, INK); prism(p, x, y - ry * 1.32, 0.9 * k, t * 4);
 }
 /** The two colours wound together, going down into the ground in steps: a funnel rx across. */
 export function funnel(p, x, y, rx, turn, C0 = PLUM, C1 = TEAL) {
