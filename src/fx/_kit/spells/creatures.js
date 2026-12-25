@@ -68,8 +68,6 @@ export function drake(p, x, y, s, C, ph, { eye = hex("#fff4a0"), jaw = 0.25, bel
   if (!small) for (const [m, l] of [[38, 3.4], [34.6, 2.4], [31, 2.6]]) T.push(flat(N([[m - 1, -19.4], [m + 1.2, -19.6], [m, -19.2 + l]]), BONE[4])); if (!small) T.push(flat(N([[27, -26], [34, -24.4], [31, -21.4], [28, -22]]), NIGHT)); const E = N([[28.6, -24.4], [32.6, -23.6], [29.6, -22.4]]); T.push(flat(small ? [[E[0][0], E[0][1]], [E[0][0] + 1.4, E[0][1]], [E[0][0] + 1.4, E[0][1] + 1.4], [E[0][0], E[0][1] + 1.4]] : E, eye)); if (!small) T.push(flat(N([[38, -22.6], [39.6, -22.2], [38.4, -21]]), C[0])); sculpt(p, T, C[0]);
   dragonWing(p, at, s, C, wing, ph, true);
 }
-/** Where a drake's mouth is, for its breath. */
-export const drakeMouth = (x, y, s, ph) => [x + 38 * s, y + (-17 - 2 * sin(ph * TAU)) * s];
 
 /** A skull. jaw drops it; glow lights the sockets; crack splits the crown. */
 export function skull(p, x, y, s, C, jaw = 0, glow = 0) {

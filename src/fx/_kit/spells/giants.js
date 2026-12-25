@@ -1,6 +1,6 @@
 // The one-off figures: the demon self, the hooded judge, a healing sprite, ghost steeds, the raven, the
 // heads of serpents and dragons, a giant's armoured foot. Same rig as creatures.js.
-import { BONE, skull } from "./creatures.js";
+import { BONE } from "./creatures.js";
 import { abs, CREAM, flames, floor, hex, lerp, max, min, PI, ramp, sin, soft, TAU } from "./kit.js";
 import { claws } from "./haunts.js";
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
@@ -70,34 +70,12 @@ export function raven(p, x, y, s, C, a, f, { eye = C[4], ink = C[0], fold = 0 } 
   sculpt(p, wing(6, 1), ink); sculpt(p, [...[-4, 0, 4].map((q, i) => limb(M([[-10, 1], [-24, 2 + q]]), (u) => (2.6 - 0.8 * u) * s, C, { tone: 1 + (i % 2) })), mass(soft(M([[14, -4], [6, -7], [-5, -4], [-14, 1], [-5, 6], [6, 6], [13, 2]]), 1), C, { w: 4 * s, tone: 2 }), mass(M([[10, 3], [7, 8], [5, 4], [2, 8], [1, 4]]), C, { tone: 1, w: 0 }), mass(soft(M([[9, -7], [15, -9], [20, -6], [20, -2], [14, 1], [9, 0]]), 1), C, { w: 3 * s, tone: 2 }), mass(M([[18.6, -6], [24, -5], [29, -1.6], [24, -1.4], [18.6, -1.6]]), C, { tone: 3, w: 1.6 * s }), flat(M([[19, -3.4], [28, -1.8], [24, -1.2], [19, -1.6]]), C[1]), orb(...at(15.8, -4.8), max(1.6, 2.3 * s), max(1.5, 2.1 * s), [NIGHT, NIGHT, NIGHT, NIGHT, NIGHT]), orb(...at(16, -4.8), max(1, 1.3 * s), max(1, 1.2 * s), [eye, eye, eye, eye, eye], { edge: 0 })], ink); sculpt(p, wing(0, 3), ink);
 }
 
-/** A viper's head from the neck at (x, y): two wedges hinged at the back, swollen where the venom sits, the eye near the
- *  snout under a hard brow. bite 0..1 swings them apart and stands the fangs up. */
-export function pythonHead(p, x, y, s, C, bite, eye) {
-  const h = [x - 3 * s, y + 1 * s], up = placer(...h, s, -0.5 * bite), lo = placer(...h, s, 0.46 * bite), U = up.all, L = lo.all, FL = ramp(["#3a0f28", "#7c1f44", "#c4486c", "#f08c98", "#ffd0c8"]), T = [], fang = 3 + 6 * bite, white = [CREAM[1], CREAM[2], CREAM[3], CREAM[4], CREAM[4]];
-  if (bite > 0.12) { T.push(flat([up(0, 0), up(23, -0.6), lo(21, 2), lo(0, 2)], FL[0]), mass([up(2, -1), up(21, -1), up(17, 2.4), up(4, 3)], FL, { tone: 2, w: 2 * s }), mass([lo(3, 2.4), lo(19, 2), lo(15, 0), lo(5, -0.6)], FL, { tone: 3, w: 2 * s })); }
-  const tip = lo(23, -1), a = lo(9, 0); T.push(limb(soft([a, lo(17, -1.4), tip], 1, false), 0.7 * s, FL, { tone: 3, edge: 0 }), ...[-1, 1].map((e) => limb([tip, lo(28, -1 + e * 2.4)], 0.6 * s, FL, { tone: 3, edge: 0 })));
-  T.push(mass(soft(L([[-6, 1], [4, 1.4], [14, 1.6], [21, 1], [22, 2.8], [15, 5.4], [5, 7], [-6, 6.4]]), 1), C, { tone: 2, w: 3 * s, tex: (t, X, Y) => ((Y - y) / s > 5 + 5 * bite ? min(4, t + 1) : t) })); for (const m of [19, 15.6, 12]) T.push(flat(L([[m - 0.8, 1.4], [m + 0.8, 1.4], [m, -1]]), CREAM[4]));
-  T.push(mass(soft(U([[-9, 5], [-11, -1], [-7, -7], [0, -9.4], [8, -8.6], [15, -6.8], [22, -4.6], [24.4, -2.2], [23.4, 0.4], [14, 0.4], [6, 2], [-1, 5.4]]), 1), C, { tone: 2, w: 4.4 * s, tex: (t, X, Y) => { const m = (X - x) / s; return m < 11 && (floor((X - x) / (2 * s)) + floor((Y - y) / (2 * s)) * 2 + 99) % 4 === 0 ? max(0, t - 1) : t; } }), orb(...up(-2, 0), 6.4 * s, 4.8 * s, C, { tone: 2, edge: 0 }), limb(soft(U([[23, -0.6], [14, -0.8], [6, 0.8], [0, 3.6]]), 1, false), 0.8 * s, C, { tone: 4, edge: 0 }));
-  T.push(limb(soft(U([[19, 0], [19.4, fang * 0.6], [17.6, fang]]), 1, false), (u) => max(0.5, (1.3 - u) * s), white, { tone: 4 })); if (bite > 0.4) T.push(limb(soft(U([[15.4, 0], [15.6, fang * 0.45], [14.2, fang * 0.75]]), 1, false), (u) => max(0.5, (1.1 - 0.9 * u) * s), white, { tone: 3 }));
-  T.push(orb(...up(12, -4.4), 3.3 * s, 2.7 * s, [NIGHT, NIGHT, NIGHT, NIGHT, NIGHT]), orb(...up(12.4, -4.2), 2.3 * s, 1.9 * s, [eye, eye, eye, eye, eye], { edge: 0 }), limb(U([[12.8, -5.8], [12.6, -2.6]]), 0.6 * s, [NIGHT, NIGHT, NIGHT, NIGHT, NIGHT], { edge: 0 }), mass(U([[6, -7.6], [9, -9.4], [16.6, -5.6], [15.6, -4.8]]), C, { tone: 4, w: 0 }), flat(U([[21, -3.2], [22.6, -2.8], [21.4, -2]]), NIGHT)); sculpt(p, T, C[0]);
-}
 /** A giant's armoured foot, sole at y, heel at x - 34; 108 px to the cuff. stars: the colour of the sky in its plates. */
 export function giantFoot(p, x, y, k, C, trim) {
   if (k < 0.05) return; const M = placer(x, y, k).all, T = [], star = (t, X, Y) => { const a = floor(X), b = floor(Y), r = abs(Math.sin(a * 12.9898 + b * 78.233) * 43758.5453) % 1; return r > 0.988 ? 4 : t; };
   T.push(mass(M([[-28, -30], [-27, -52], [-35, -84], [-37, -104], [23, -104], [21, -84], [12, -52], [13, -30]]), C, { w: 13 * k, tex: star })); for (const [n, w, h] of [[-46, 21, 9], [-60, 24, 10], [-75, 27, 11]]) T.push(mass(M([[-7 - w, n - h], [-7 + w, n - h], [-5 + w, n + 2], [4, n + 7], [-18, n + 7], [-9 - w, n + 2]]), C, { w: 5 * k, tex: star }));
   T.push(mass(M([[-43, -108], [29, -108], [25, -88], [-8, -82], [-39, -88]]), C, { w: 6 * k, tone: 2, tex: star }), limb(M([[-39, -88], [-8, -82], [25, -88]]), 2 * k, trim, { tone: 2 }), limb(M([[-43, -107], [29, -107]]), 2.4 * k, trim, { tone: 2 }), mass(M([[-14, -97], [-8, -104], [-2, -97], [-8, -88]]), trim, { w: 2 * k, tone: 3 }));
   T.push(mass(M([[-34, 0], [-36, -14], [-31, -32], [-14, -40], [12, -40], [26, -28], [48, -18], [60, -9], [61, 0]]), C, { w: 11 * k, tex: star })); for (const [a, b, c, d] of [[8, -40, 20, -3], [22, -32, 33, -3], [35, -24, 45, -3]]) T.push(limb(soft(M([[a, b], [c + 2, (b + d) / 2], [c, d]]), 1, false), 1.7 * k, trim, { tone: 2 })); T.push(orb(...M([[-9, -30]])[0], 8 * k, 8 * k, C, { tone: 2 }), orb(...M([[-9, -30]])[0], 3.4 * k, 3.4 * k, trim, { tone: 3 }), mass(M([[-34, -20], [-52, -27], [-36, -9]]), trim, { w: 3 * k }), mass(M([[-37, 0], [-37, -6], [60, -6], [63, 0]]), trim, { w: 2.4 * k, tone: 1 })); for (const m of [50, 40]) T.push(mass(M([[m + 2, -5], [m + 12, -5], [m + 14, 3], [m + 6, 1]]), BONE, { w: 2 * k, tone: 3 })); sculpt(p, T, C[0]);
-}
-/** The lord of the underworld from the chest up, 130 px at k = 1: crowned skull, bare ribs, a mantle, hands on the brink. */
-export function lich(p, x, y, k, C, hot, ph, jaw = 0.4) {
-  if (k < 0.06) return; const M = placer(x, y, k).all, w = (o) => 2 * sin(ph * TAU + o), T = [], D = [C[0], C[0], C[1], C[1], C[2]];
-  T.push(mass(M([[-50, 4], [-54, -30], [-44, -58], [-26, -70], [0, -66], [26, -70], [44, -58], [54, -30], [50, 4]]), D, { w: 10 * k, tone: 2, tex: (t, X, Y) => (sin((X - x) / k * 0.34 + sin((Y - y) / k * 0.06) * 2) > 0.6 ? max(0, t - 1) : t) }));
-  T.push(mass(soft(M([[-21, -62], [21, -62], [26, -44], [21, -22], [12, -4], [-12, -4], [-21, -22], [-26, -44]]), 1), C, { w: 7 * k, tone: 2, tex: (t, X, Y) => { const n = (Y - y) / k, m = abs(X - x) / k; return m < 3 ? (floor(n + 200) % 7 < 2 ? 0 : min(4, t + 1)) : (n - m * 0.34 + 200) % 9 < 3.6 ? 0 : t; } }), orb(...M([[0, -36]])[0], 5 * k, 6 * k, hot, { tone: 3 }));
-  for (const s of both) { for (let i = 0; i < 3; i++) T.push(mass(M([[s * (34 + i * 7), -58 + i * 9], [s * (47 + i * 8), -84 + i * 15 + w(i)], [s * (46 + i * 6), -44 + i * 10]]), C, { tone: 2, w: 3 * k })); T.push(mass(M([[s * 14, -72], [s * 34, -68], [s * 53, -48], [s * 56, -26], [s * 47, -33], [s * 43, -20], [s * 35, -32], [s * 29, -20], [s * 24, -38], [s * 14, -52]]), D, { w: 6 * k, tone: 4 }), limb(M([[s * 13, -67], [s * 34, -56]]), 2.4 * k, GOLD, { tone: 2 }), orb(...M([[s * 35, -56]])[0], 4 * k, 4 * k, GOLD, { tone: 2 })); }
-  T.push(limb(M([[0, -58], [0, -72]]), 5 * k, C, { tone: 1 })); sculpt(p, T, C[0]); skull(p, x, y - 86 * k, 2.35 * k, C, jaw, hot[3]);
-  // no jeweller made this crown: a black band with crooked horns grown out of it, one stone lit in the middle
-  const Q = placer(x, y - 109 * k, k), H = [[-17, 1, -27, -15, -23, -34, 4], [-11, -3, -16, -18, -13, -33, 3.6], [-4.6, -5, -7, -22, -4, -41, 3.8], [4.6, -5, 7, -22, 4, -41, 3.8], [11, -3, 16, -18, 13, -33, 3.6], [17, 1, 27, -15, 23, -34, 4]].map(([a, b, c, d, e, f, r]) => limb(soft([Q(a, b), Q(c, d), Q(e, f)], 2, false), (u) => max(0.6, r * (1 - u) ** 0.8 * k), D, { tone: 3, tex: (t, d) => (floor(d / (3 * k)) % 3 ? t : max(0, t - 1)) }));
-  sculpt(p, [...H, limb(soft([Q(-20, 3), Q(-10, -3), Q(0, -5), Q(10, -3), Q(20, 3)], 1, false), 3.4 * k, GOLD, { tone: 1 }), ...[-14, -7, 7, 14].map((m) => orb(...Q(m, -4.4 + abs(m) * 0.32), 1.5 * k, 1.5 * k, GOLD, { tone: 3 })), orb(...Q(0, -5), 3.6 * k, 4.4 * k, hot, { tone: 3 })], C[0]); p.glow(...Q(0, -5), 10 * k, hot[3], 0.6);
 }
 /** The target's worst fear, 100 px tall at k = 1: a shaggy bulk that is all mouth. open 0..1 drops its jaw. */
 export function dread(p, x, y, k, C, open, ph) {

@@ -1,8 +1,7 @@
 // What the cold is made of, for the ice spells: clear prisms and the clusters they grow in, the great snowflake, a lotus of
 // ice that can shut, the casket with somebody asleep on its lid, the snow queen, the frost giant, the lance.
-import { abs, cos, floor, hypot, K, lerp, max, min, PI, ramp, rand, shape, sin, soft, TAU, veil, WHITE } from "./kit.js";
+import { cos, floor, K, lerp, max, min, PI, ramp, rand, shape, sin, soft, TAU, veil, WHITE } from "./kit.js";
 import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
-import { muse } from "./music.js";
 
 const both = [-1, 1], one = (c) => [c, c, c, c, c], taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.4, lerp(r0, r1, u)), C, o);
 export const RIME = ramp(["#24386c", "#4c80b8", "#8cc4e4", "#d0f0f8", "#ffffff"]), DEEPICE = ramp(["#1a2050", "#2c4c94", "#4c88cc", "#94d4f0", "#f0ffff"]), GOWN = ramp(["#2c3c78", "#5c88c4", "#a0d0ec", "#e0f6fc", "#ffffff"]), FAIR = ramp(["#5c6090", "#a4b0d4", "#dce4f4", "#f8faff", "#ffffff"]);
@@ -42,27 +41,6 @@ export function casket(p, x, y, s, C, { a = 0, lid = true, clear = false, dx = 0
   if (bare) { sculpt(p, T, C[0]); flake(p, ...d(0, -42), 16 * s, a + 0.52, C, { w: 1.4 }); for (const m of [-22, -16, -10]) p.line(...d(-9, m), ...d(9, m), C[3]); for (const [m, n] of [[-18, -51], [18, -51], [0, -67], [-12, -3], [12, -3]]) p.circle(...d(m, n), 2.2 * s, C[4]); return; }
   // the sleeper: hair, gown, folded arms
   for (const e of both) T.push(taper(D([[e * 3, -58], [e * 8, -48], [e * 7, -34]]), 3.4 * s, 1 * s, C, { tone: 2 })); T.push(mass(soft(D([[-6, -46], [6, -46], [6, -30], [9, -6], [-9, -6], [-6, -30]]), 1), C, { tone: 3, w: 4 * s, tex: (t, X, Y) => ((Y - y) / s > -26 && floor((X - x) / s / 3 + 30) % 2 ? max(0, t - 1) : t) }), orb(...d(0, -53.4), 5 * s, 6 * s, C, { tone: 3 })); for (const e of both) T.push(limb(D([[e * 4.4, -54], [e * 1.6, -53.6]]), 0.55 * s, one(C[0]), { edge: 0 }), taper(D([[e * 7, -44], [e * 8, -36], [-e * 1.5, -37]]), 2.4 * s, 1.7 * s, C, { tone: 3 })); T.push(limb(D([[-1.2, -49.6], [1.2, -49.6]]), 0.5 * s, one(C[1]), { edge: 0 }), limb(D([[-5, -58], [0, -60.6], [5, -58]]), 1 * s, C, { tone: 4 })); for (const [m, n] of [[-18, -51], [18, -51], [0, -67], [-12, -3], [12, -3]]) T.push(orb(...d(m, n), 2.2 * s, 2.2 * s, C, { tone: 4 })); sculpt(p, T, C[0]);
-}
-
-/** The snow queen, head at (x, y), 75 px: the muse's body in a gown of rime, a crown of long prisms, a cape of cold. */
-export function snowQueen(p, x, y, s, o = {}) {
-  if (s < 0.15) return; const ph = o.ph ?? 0, at = placer(x, y, s, o.lean ?? 0), M = at.all, T = []; for (const e of both) for (const [i, [m, n]] of [[34, 66], [26, 72], [17, 76]].entries()) T.push(limb(Array.from({ length: 8 }, (_, j) => { const u = j / 7; return at(e * (7 + (m - 7) * u ** 1.3) + 3 * u * sin(u * 4 - ph * TAU + i), 9 + (n - 9) * u); }), (u) => max(0.5, (4 + 8 * u) * (1 - u ** 6) * s), DEEPICE, { tone: 1 + i, tex: (t, d) => (d > 58 * s ? min(4, t + 1) : t) })); sculpt(p, T, DEEPICE[0]);
-  for (const [m, h, g] of [[-6, 13, -0.95], [6, 13, 0.95], [-5, 19, -0.55], [5, 19, 0.55], [-2.4, 24, -0.2], [2.4, 24, 0.2], [0, 29, 0]]) prism(p, ...at(m, -5), h * s, 2.2 * s, (o.lean ?? 0) + g, RIME);
-  muse(p, x, y, s, { D: GOWN, H: FAIR, V: DEEPICE, F: FAIR, ...o }); sculpt(p, [limb(M([[-5.4, -5.6], [0, -8.4], [5.4, -5.6]]), 1.3 * s, RIME, { tone: 4 }), orb(...at(0, -7.6), 1.7 * s, 1.9 * s, DEEPICE, { tone: 3 })], RIME[0]);
-}
-
-/** The frost giant from the front, down to his chest at y; 100 px across the shoulders at s = 1. fists in his own px. */
-export function jotun(p, x, y, s, { hands = [[-40, 0], [40, 0]], ph = 0, roar = 0, C = DEEPICE, clip = 1e9 } = {}) {
-  if (s < 0.1) return; const at = placer(x, y, s), M = at.all, T = [], j = roar * 6, ink = one(C[0]);
-  for (const e of both) for (const [m, n, h, g] of [[40, -50, 24, 0.7], [31, -57, 30, 0.42], [22, -58, 22, 0.2]]) prism(p, ...at(e * m, n), h * s, 5 * s, e * g, RIME);
-  const crag = (t, X, Y) => { const m = (X - x) / s, n = (Y - y) / s; return abs(sin(m * 0.19 + 1.6 * sin(n * 0.17))) < 0.07 ? max(0, t - 1) : t; };
-  T.push(mass(soft(M([[-44, -50], [-22, -60], [0, -56], [22, -60], [44, -50], [40, -20], [28, 8], [-28, 8], [-40, -20]]), 1), C, { tone: 2, w: 13 * s, tex: crag })); for (const e of both) T.push(mass(soft(M([[e * 2, -44], [e * 27, -46], [e * 25, -28], [e * 3, -25]]), 1), C, { tone: 2, w: 7 * s })); for (const n of [-19, -9]) for (const e of both) T.push(mass(soft(M([[e * 1.6, n], [e * 13, n - 1], [e * 12, n + 7], [e * 1.6, n + 8]]), 1), C, { tone: 2, w: 3 * s }));
-  // horns, head, brow, beard of icicles
-  for (const e of both) T.push(limb(soft(M([[e * 9, -84], [e * 22, -88], [e * 29, -99], [e * 25, -112]]), 2, false), (u) => max(0.6, 5.4 * (1 - u) ** 0.8 * s), RIME, { tone: 2, tex: (t, d) => (floor(d / (3.4 * s)) % 3 ? t : max(0, t - 1)) }));
-  T.push(mass(soft(M([[-12, -88], [0, -95], [12, -88], [14, -74], [9, -60 + j], [-9, -60 + j], [-14, -74]]), 1), C, { tone: 2, w: 6 * s }), mass(M([[-6.4, -68], [6.4, -68], [5, -62 + j], [-5, -62 + j]]), ink, { w: 0 })); for (const m of [-4, 0, 4]) T.push(mass(M([[m - 1.5, -68], [m + 1.5, -68], [m, -64]]), RIME, { tone: 4, w: 0 }));
-  for (const [m, l] of [[-12, 17], [12, 17], [-8, 27], [8, 27], [-4, 21], [4, 23], [0, 34]]) T.push(taper(M([[m, -65 + j + abs(m) * -0.5], [m * 1.05 + sin(ph * TAU + m) * 0.8, -60 + l + j]]), 3.4 * s, 0.5 * s, RIME, { tone: abs(m) > 9 ? 2 : 3 })); for (const e of both) T.push(taper(M([[e * 1, -70], [e * 7, -70.6], [e * 12, -65]]), 2.4 * s, 1 * s, RIME, { tone: 3 }), mass(M([[e * 2.2, -78], [e * 10, -81], [e * 9.6, -76], [e * 3.4, -74.6]]), ink, { w: 0 }), orb(...at(e * 6.2, -77.4), 2 * s, 1.4 * s, one(WHITE), { edge: 0 }), mass(M([[e * 0.4, -77], [e * 12.6, -86], [e * 14, -81], [e * 9, -80.4], [e * 1, -75]]), RIME, { tone: 3, w: 2 * s })); T.push(mass(M([[-1.6, -80], [1.6, -80], [3, -71], [0, -69.6], [-3, -71]]), C, { tone: 3, w: 2 * s }));
-  sculpt(p, T, C[0], { clip }); for (const e of both) p.glow(...at(e * 6.2, -77.4), 9 * s, C[4], 0.6);
-  for (const e of both) { const [m, n] = hands[e < 0 ? 0 : 1], A = [e * 42, -42], d = hypot(m - A[0], n - A[1]), b = [(A[0] + m) / 2 + e * max(3, 22 - d * 0.2), (A[1] + n) / 2 + max(0, 14 - d * 0.16)], Q = [taper(M([A, b]), 11 * s, 9 * s, C, { tone: 2, tex: crag }, 0), taper(M([b, [m, n]]), 10 * s, 7 * s, C, { tone: 2 }, 0), limb(M([[lerp(b[0], m, 0.5), lerp(b[1], n, 0.5)], [lerp(b[0], m, 0.82), lerp(b[1], n, 0.82)]]), 9.4 * s, RIME, { tone: 2 }), orb(...at(e * 43, -45), 14 * s, 12 * s, C, { tone: 2 }), mass(soft(M([[m - 9, n - 8], [m + 9, n - 8], [m + 10, n + 6], [m - 10, n + 6]]), 1), C, { tone: 2, w: 4 * s })]; for (const i of [-1.5, -0.5, 0.5, 1.5]) Q.push(orb(...at(m + i * 4.8, n + 2), 3 * s, 5.4 * s, C, { tone: 3 })); sculpt(p, Q, C[0], { clip }); }
 }
 
 /** A lance of ice pointing right, its point at (x, y), 104 px long at s = 1: a twisted blade, a flake for a guard, a tail of prisms. */

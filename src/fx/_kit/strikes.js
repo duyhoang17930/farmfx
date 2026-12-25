@@ -1,8 +1,8 @@
 // Blows with a weapon. The weapon itself is drawn, larger than life, and swings through its own light: it winds up in a
 // few frames, lands early (a basic attack must not feel late), and the ground or the target answers. Same entry format
 // as skill-art.js; the origin is the feet of whoever strikes, aimed things go right.
-import { gas } from "./spells/kit.js";
-import { helix } from "./spells/forces.js";
+import { gas, floor } from "./spells/kit.js";
+import { helix, stream, plasmaBall } from "./spells/forces.js";
 import { rubble } from "./blasts.js";
 import { effectOf } from "./skill-art.js";
 import { axe, bow, BRONZE, maw, shaftOf, spear, star4, STEEL, sword } from "./spells/arms.js";
@@ -145,11 +145,11 @@ export const STRIKES = {
     bands(p, t, C, near) { helix(p, 0, 2, 104, (v) => 50 - 16 * v, (v) => 4.5 * sin(PI * v) + 1, [C[0], C[1], C[2], C[3], C[4]], t * 3, { turns: 1.4, n: 2, turn: t, near, tear: 0.6, gap: 0.5, foam: 0.6, core: 0.8 }); },
     back(p, t, C) { stain(p, 0, 0, 56, INK, 0.45); cracks(p, 0, 0, 62, 10, C[1 + (round(t * 8) & 1)], 3); flames(p, [-3, -2, -1, 0, 1, 2, 3].map((i) => [i * 11, 2, (104 - 15 * abs(i)) * (0.94 + 0.1 * pulse(t, 2, i * 0.37)), 13, i * 0.31, i * 0.16]), [C[0], C[1], C[1], C[2], C[3]], t * 2); this.bands(p, t, C, false); },
     paint(p, t, C) { this.bands(p, t, C, true); gas(p, Array.from({ length: 26 }, (_, i) => { const v = (t * 2 + rand(i, 3, 1)) % 1, a = i * TAU / 26; return [cos(a) * (50 - 12 * v), sin(a) * 46 * K - 26 * v, 9 * (1 - v) + 2, 1.1 - 0.7 * v]; }), C, { ph: t * 4, cell: 8, amp: 7 }); for (let i = 0; i < 9; i++) { const v = (t * 2 + i / 9) % 1, a = i * 2.4, r = 3.6 * sin(PI * v); p.rect(round(cos(a) * 52 - r / 2), round(sin(a) * 22 - 66 * v), round(r) + 1, round(r) + 1, EARTH[1 + (i % 3)]); } motes(p, t * 2, 14, 44, 90, C, 4); } },
-  "melee-hit": { el: "blade", pal: HOT, d: 0.9, size: [228, 168], origin: [124, 120], hit: 0.08, tags: ["impact", "hit", "blunt", "punch"], desc: "A fist as big as the target comes in from the left and lands: a star, a ring of dust, and small stars going round after.",
+  "melee-hit": { el: "blade", pal: HOT, d: 0.9, size: [228, 168], origin: [124, 120], hit: 0.08, tags: ["impact", "hit", "blunt", "punch"], desc: "A blow with the whole weight behind it comes in from the left and lands: a star, a ring of dust, and small stars going round after.",
     paint(p, t, C, o) {
       const Y = -36, u = ease.inQuad(seg(t, 0, 0.08)), h = seg(t, 0.08, 1), r = ease.inOutQuad(seg(h, 0.12, 0.4)), g = 1 - seg(h, 0.26, 0.48), X = lerp(-52, -12, u) - 46 * r; stain(p, 0, 2, 36 * (1 - seg(h, 0.5, 0.9)), INK, 0.35);
       for (let i = 0; i < 5; i++) if (h < 0.12) p.line(-96, Y - 16 + i * 8, X - 40, Y - 16 + i * 8, C[i % 2 ? 3 : 4]); dust(p, 6, 2, seg(h, 0, 0.8), 70, CREAM, 14, 7); if (h > 0) { hitStar(p, 10, Y, 78, seg(h, 0, 0.26) || 0.01, C, 9); const v = seg(h, 0, 0.4); if (v < 1) p.ring(10, Y, 14 + 58 * ease.outCubic(v), 5 * (1 - v), C[4]); }
-      if (g > 0.05) hand(p, X - 26, Y, 1.75 * g, [C[0], C[1], C[2], C[3], C[4]], { a: PI / 2, grip: 1, arm: 18, ink: C[0] }); sparks(p, 10, Y, seg(h, 0, 0.5), 18, 74, C, o.seed); for (let i = 0; i < 4; i++) { const k = hold(h, 0.24, 0.36, 0.7, 0.92), a = i * TAU / 4 + h * 9; if (k > 0.1) draw(p, star4(10 + cos(a) * 30, Y - 30 + sin(a) * 9, 7 * k, h * 6, ramp(GOLDEN), 5), ramp(GOLDEN)[0]); }
+      if (g > 0.05) { const H = ramp(C); for (const [y, l, w] of [[0, 78, 15], [-13, 54, 7], [13, 54, 7]]) stream(p, Array.from({ length: 18 }, (_, j) => { const v = j / 17; return [X + 14 - l * (1 - v) * g, Y + y * (1 - v * 0.6)]; }), (v) => w * g * v ** 0.9 * min(1, (1 - v) * 6 + 0.3), H, t * 12, { tear: 0.5, foam: 0.6, gap: 0.12 }); plasmaBall(p, X + 8, Y, 13 * g, H, t * 2, floor(t * 30), { arcs: 0 }); } sparks(p, 10, Y, seg(h, 0, 0.5), 18, 74, C, o.seed); for (let i = 0; i < 4; i++) { const k = hold(h, 0.24, 0.36, 0.7, 0.92), a = i * TAU / 4 + h * 9; if (k > 0.1) draw(p, star4(10 + cos(a) * 30, Y - 30 + sin(a) * 9, 7 * k, h * 6, ramp(GOLDEN), 5), ramp(GOLDEN)[0]); }
     } },
   "shuriken-throw": { el: "blade", pal: AIR, d: 1.3, size: [368, 192], origin: [52, 132], hit: 0.42, desc: "Three throwing stars fan out to the right and bite; behind them comes one as wide as a cartwheel, and it goes through.",
     paint(p, t, C, o) {

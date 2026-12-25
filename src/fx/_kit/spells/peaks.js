@@ -3,14 +3,9 @@
 import { abs, cos, floor, hypot, lerp, max, min, ramp, sin, soft, TAU } from "./kit.js";
 import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { GOLD, LEAF } from "./figures.js";
-import { wing } from "./hours.js";
-import { muse } from "./music.js";
 
 const both = [-1, 1], one = (c) => [c, c, c, c, c], taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.4, lerp(r0, r1, u)), C, o);
 export const GALE = ramp(["#2b4a78", "#5c94c0", "#9cd0e4", "#dcf6f4", "#ffffff"]), MISTY = ramp(["#5c7ca0", "#94bcd0", "#c8e6e8", "#f0fcf8", "#ffffff"]), GRANITE = ramp(["#2c2e3e", "#50566a", "#7c8394", "#a9afb2", "#e0e2d4"]), OCHRE = ramp(["#3a2430", "#7a4c38", "#b87c40", "#e4b45c", "#fff0b0"]), RUNE = ramp(["#5c1c20", "#c04a20", "#f49a28", "#ffd860", "#fffbd8"]), SCALE = ramp(["#1c3830", "#34684c", "#64a058", "#b0d470", "#f4ffc0"]), LAPIS = ramp(["#182050", "#284c94", "#4488d0", "#90ccf0", "#ecfcff"]), WORM = ramp(["#201a30", "#43385a", "#705e78", "#a8948c", "#ecdcb8"]), TUSK = ramp(["#5c4038", "#a88c68", "#e4d0a0", "#fff4d4", "#ffffff"]);
-
-/** The sylph, head at (x, y), 75 px: the muse in blowing gauze between two feathered wings, up -1..1 their beat. */
-export function sylph(p, x, y, s, up = 0, o = {}) { if (s < 0.15) return; sculpt(p, both.flatMap((e) => wing(x + e * 4 * s, y + 13 * s, 1.35 * s, e, up, GALE, MISTY)), GALE[0]); muse(p, x, y, s, { D: MISTY, H: ramp(["#6a5a88", "#b0a0c8", "#e4d8f0", "#fff8ff", "#ffffff"]), V: GALE, ...o }); }
 
 /** The golem from the front, down to his hips at y, 100 px across and 96 tall at s = 1. hands in his own px; lit 0..1 his runes. */
 export function golem(p, x, y, s, { hands = [[-44, -6], [44, -6]], C = GRANITE, E = RUNE, G = LEAF, lit = 1, ph = 0, clip = 1e9, jaw = 0 } = {}) {
@@ -21,13 +16,6 @@ export function golem(p, x, y, s, { hands = [[-44, -6], [44, -6]], C = GRANITE, 
   if (lit > 0.2) { p.glow(...at(0, -57), 22 * s, E[2], 0.5 * lit); for (const e of both) p.glow(...at(e * 7, -83), 8 * s, E[3], 0.6 * lit); }
   for (const e of both) { const [m, n] = hands[e < 0 ? 0 : 1], A = [e * 37, -58], d = hypot(m - A[0], n - A[1]), b = [(A[0] + m) / 2 + e * max(3, 20 - d * 0.2), (A[1] + n) / 2 + max(-4, 10 - d * 0.14)], q = (a, c, r0, r1) => limb(M([a, c]), (u) => lerp(r0, r1, u) * s, C, { tone: 2, tex: (t, D, l) => (l > 0.55 ? min(4, t + 1) : sin(D / s * 0.5 + l * 2) > 0.92 ? max(0, t - 1) : t) }), Q = [q(A, b, 8, 7), q(b, [m, n], 9, 10.4), limb(M([[lerp(b[0], m, 0.3), lerp(b[1], n, 0.3)], [lerp(b[0], m, 0.7), lerp(b[1], n, 0.7)]]), 1.2 * s, one(glowC), { edge: 0 }), B([[e * 25, -74], [e * 38, -80], [e * 53, -72], [e * 56, -56], [e * 46, -46], [e * 31, -49]], 2, 6), B([[m - 11, n - 9], [m + 11, n - 9], [m + 13, n + 5], [m + 8, n + 11], [m - 8, n + 11], [m - 13, n + 5]], 2, 4)];
     for (const i of [-1.5, -0.5, 0.5, 1.5]) Q.push(B([[m + i * 5.6 - 2.6, n], [m + i * 5.6 + 2.6, n], [m + i * 5.6 + 2.6, n + 11], [m + i * 5.6 - 2.6, n + 11]], 3, 1.6)); sculpt(p, Q, C[0], { clip }); sculpt(p, [mass(soft(M([[e * 28, -74], [e * 38, -81], [e * 52, -73], [e * 49, -69], [e * 45, -72], [e * 41, -66], [e * 36, -73], [e * 32, -69]]), 1), G, { tone: 2, w: 2 * s })], G[0], { clip }); }
-}
-
-/** The gorgon, head at (x, y), 75 px: the muse in scales, living snakes for hair, eyes of amber; stare 0..1 lights them. */
-export function gorgon(p, x, y, s, { stare = 1, ph = 0, ...o } = {}) {
-  if (s < 0.15) return; const at = placer(x, y, s, o.lean ?? 0); muse(p, x, y, s, { D: SCALE, H: SCALE, V: GOLD, F: ramp(["#4c4c5c", "#8ca08c", "#c4d8a8", "#eef6cc", "#ffffff"]), ph, ...o }); const T = [];
-  for (const [i, a] of [-1.9, 1.9, -1.45, 1.45, -1, 1, -0.55, 0.55, 0].entries()) { const l = 24 + 5 * (i % 3), w = (u) => 5 * sin(u * 5 - ph * TAU + i * 1.4) * u, P = Array.from({ length: 9 }, (_, j) => { const u = j / 8, r = 5 + l * u; return at(sin(a) * r + cos(a) * w(u), -3 - cos(a) * r + sin(a) * w(u) + 8 * u * u * abs(sin(a))); }), [ex, ey] = P[8], [qx, qy] = P[7], n = hypot(ex - qx, ey - qy) || 1, ux = (ex - qx) / n, uy = (ey - qy) / n; T.push(limb(P, (u) => max(0.8, (2.7 - 1 * u) * s), SCALE, { tone: 1 + (i % 2), tex: (t, d) => (floor(d / (2.4 * s)) % 2 ? t : min(4, t + 1)) }), limb([[ex, ey], [ex + ux * 5 * s, ey + uy * 5 * s]], 2.6 * s, SCALE, { tone: 3 }), orb(ex + ux * 3 * s + uy * 1.2 * s, ey + uy * 3 * s - ux * 1.2 * s, 0.9 * s, 0.9 * s, RUNE, { tone: 3, edge: 0 }), limb([[ex + ux * 7 * s, ey + uy * 7 * s], [ex + ux * 11 * s, ey + uy * 11 * s]], 0.5 * s, one(RUNE[1]), { edge: 0 })); }
-  T.push(limb(at.all([[-5.4, -4.4], [0, -7], [5.4, -4.4]]), 1.3 * s, GOLD, { tone: 3 })); sculpt(p, T, SCALE[0]); if (stare > 0.1) for (const e of both) { const [X, Y] = at(e * 2.5, -0.8); p.rect(floor(X), floor(Y), max(1, floor(2 * s)), max(1, floor(1.6 * s)), RUNE[4]); p.glow(X, Y, 11 * s * stare, RUNE[3], 0.8); }
 }
 
 /** The worm of the deep, body standing h px out of its hole at (x, y), 40 px thick at s = 1; open 0..1 its three jaws. */

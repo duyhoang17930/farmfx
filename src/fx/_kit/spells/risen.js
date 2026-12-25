@@ -1,7 +1,8 @@
 // The risen dead, on the sculpt.js rig: a skeleton with real joints, the colossus built of bones, the hooded reaper, souls
 // of ghost fire, long arms out of the dark, and what stands in their graveyard: stones, dead trees, the lantern of souls.
+import { stream, wisp } from "./forces.js";
 import { claws, direSkull } from "./haunts.js";
-import { abs, cos, EARTH, flames, floor, hex, hypot, lerp, max, min, noise2, PI, ramp, rand, sin, soft, STONE, TAU } from "./kit.js";
+import { abs, cos, EARTH, flames, floor, hex, hypot, lerp, max, min, noise2, PI, ramp, rand, sin, soft, STONE, TAU, WHITE } from "./kit.js";
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 
 const BONE = ramp(["#3c2e3c", "#84706c", "#c0ac8c", "#eadcb4", "#fffbe6"]), RAG = ramp(["#1a1428", "#30264a", "#4c3c68", "#74608c", "#a890b8"]), IRON = ramp(["#1c1a28", "#3a3c4c", "#646a78", "#98a0a4", "#dce0d4"]), GOLD = ramp(["#4c2c24", "#8c5a2c", "#cc9440", "#f4d078", "#fffbe0"]);
@@ -68,8 +69,8 @@ export function reaper(p, x, y, s, C, { lean = 0.1, a = 0.3, b = 2.4, stride = 0
 
 /** A soul as ghost fire: a burning head with hollow eyes and an open mouth, its tail of flame streaming behind. */
 export function soul(p, x, y, r, dx, dy, C, ph) {
-  if (r < 1.4) return; const a = Math.atan2(dy, dx) - PI / 2, d = [cos(a + PI / 2), sin(a + PI / 2)], l = r * 5; flames(p, [[x, y, l, r * 1.1, 0], [x - d[1] * r * 0.5, y + d[0] * r * 0.5, l * 0.66, r * 0.7, 0.4], [x + d[1] * r * 0.5, y - d[0] * r * 0.5, l * 0.74, r * 0.7, 0.75]].map(([X, Y, L, w, o]) => [X, Y, L, w, o + ph, a]), [C[0], C[1], C[2], C[3], C[3]], ph);
-  const T = [mass(soft([[-0.9, -0.2], [-0.62, -0.92], [0.62, -0.92], [0.9, -0.2], [0.5, 0.7], [0, 1.1], [-0.5, 0.7]].map(([m, n]) => [x + m * r, y + n * r]), 1), C, { tone: 3, w: r * 0.7 })]; for (const e of both) T.push(orb(x + e * r * 0.42, y - r * 0.22, max(0.8, r * 0.26), max(1, r * 0.34), one(C[0]), { edge: 0 })); T.push(orb(x, y + r * 0.56, max(0.7, r * 0.2), max(0.9, r * 0.36), one(C[0]), { edge: 0 })); sculpt(p, T, r > 3 ? C[1] : 0);
+  if (r < 1.4) return; const l = r * 6, m = hypot(dx, dy) || 1, X = dx / m, Y = dy / m; stream(p, Array.from({ length: 12 }, (_, i) => { const v = 1 - i / 11, s = r * 0.8 * sin(v * 5 - ph * TAU) * v; return [x - X * l * v - Y * s, y - Y * l * v + X * s]; }), (v) => r * 0.95 * v ** 0.8, C, ph * 2, { tear: 0.7, gap: 0.2, foam: 0.5 });
+  wisp(p, x, y + r * 0.9, r * 3.6, C, ph, 1, { sway: -0.5 * X, w: 0.36, heat: 1.15, ph: 1, n: 9 }); p.glow(x, y, r * 3, C[3], 0.35);
 }
 
 /** An arm that reaches out of the dark along P (px, from its root to the wrist), ending in a clawed hand. */
@@ -98,7 +99,7 @@ export function deadTree(p, x, y, h, f, C, seed = 1) {
 /** The staff of the soul caller: a spine planted at (x, y), 104 px tall, bent over like a crook, a horned skull at the bend. */
 export function boneStaff(p, x, y, k, C, glow) {
   if (k < 0.05) return; const P = soft([[0, 0], [-1.6, -34], [1.4, -68], [-1, -90], [7, -106], [21, -109], [30, -101]].map(([m, n]) => [x + m, y + n * k]), 3, false), T = [limb(P, (u) => 1.6 - 0.5 * u, C, { tone: 1 })]; let d = 0; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], n = hypot(b[0] - a[0], b[1] - a[1]), h = Math.atan2(b[1] - a[1], b[0] - a[0]); for (; d < n; d += 5) { const u = d / n, X = lerp(a[0], b[0], u), Y = lerp(a[1], b[1], u), v = (i - 1 + u) / P.length, z = lerp(1, 0.55, v), q = placer(X, Y, z, h + PI / 2); T.push(taper(q.all([[-6.4, 1.6], [0, 0], [6.4, 1.6]]), 1, 1, C, { tone: 2 }, 0), orb(X, Y, 3 * z, 2.5 * z, C, { tone: 3 })); } d -= n; }
-  sculpt(p, T, C[0]); if (k > 0.6) { const X = x + 1, Y = y - 93 * k; sculpt(p, both.map((e) => taper([[X + e * 6, Y - 8], [X + e * 14, Y - 9], [X + e * 17, Y - 17], [X + e * 13, Y - 24]], 2.8, 0.5, C, { tone: 2 }, 2)), C[0]); direSkull(p, X, Y, 0.92, C, 0.2, glow); }
+  sculpt(p, T, C[0]); if (k > 0.6) { const X = x + 1, Y = y - 93 * k; p.glow(X, Y, 22, glow, 0.6); sculpt(p, [orb(X, Y, 8.5, 8.5, C, { tone: 2 }), orb(X, Y, 5, 5, [glow, glow, glow, glow, WHITE], { tone: 3, edge: 0 })], C[0]); }
 }
 /** The lantern of souls, hung by its ring at (x, y), 44 px long: an iron cage with a gabled roof, ghost fire inside. */
 export function lantern(p, x, y, s, a, C, ph) {

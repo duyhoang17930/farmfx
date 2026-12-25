@@ -1,32 +1,13 @@
 // Creatures that are made of what they bring: beasts of ember and of storm, a bird of flame, a lotus that burns, a giant of
 // cloud. A dark body with light breaking out along its upper edge (aglow() of sculpt.js), and fire or current coming off it
 // as gas() and bolt(), so nothing of them has a drawn outline.
-import { beast, BONE } from "./creatures.js";
-import { loongBody, loongHead } from "./dragons.js";
+import { BONE } from "./creatures.js";
+
 import { aglow, limb, mass, orb, placer, sculpt } from "./sculpt.js";
-import { bolt, cos, ease, floor, flames, gas, hypot, K, lerp, max, min, PI, pulse, ramp, rand, sin, soft, TAU, turb, WHITE } from "./kit.js";
+import { bolt, cos, ease, floor, flames, gas, hypot, K, lerp, max, min, PI, pulse, ramp, rand, sin, soft, TAU, turb } from "./kit.js";
 
 export const COAL = ramp(["#1c0a16", "#43101e", "#7c1c22", "#c03c20", "#f07c28"]), NIGHTBLUE = ramp(["#090a26", "#141b52", "#213a92", "#3a70d0", "#90dcff"]), DUSK = ramp(["#130a2c", "#2a1560", "#4c2a9c", "#7c4cd4", "#c49cff"]);
 const STORM = ramp(["#171a34", "#2b3258", "#475282", "#7484b0", "#b4c4e0"]);
-
-/** A wolf of fire, feet at (x, y): coal under a coat of flame that streams off neck, back and tail. C the fire. */
-export function emberWolf(p, x, y, s, C, ph, t, jaw = 0.4) {
-  const w = ph * TAU, r = 2 * sin(w), at = (m, n) => [x + m * s, y + n * s], back = (k, seed) => flames(p, [[13, -27, 26, 5.4, 0.1, -1.0], [9, -24, 30, 6, 0.5, -1.15], [4, -21, 27, 5.6, 0.8, -1.2], [-2, -19, 24, 5, 0.25, -1.3], [-8, -19, 24, 4.6, 0.6, -1.35], [-14, -17, 46, 6.4, 0.35, -1.45 + 0.1 * sin(w - 0.8)]].map(([m, n, l, h, o, a]) => [...at(m, n + (m > 5 ? r * 0.4 : 0)), l * s * k, h * s * k, o + seed, a]), C, t);
-  back(1, 0); aglow({ C, ph: t, amp: 1.6, up: 3.6, vein: 0.025 }, () => beast(p, x, y, s, COAL, ph, { mane: false, eye: WHITE, jaw })); back(0.42, 0.3);
-}
-/** The same wolf as a storm: night blue, its veins and its edge alight, current for a coat. b picks the state of the sparks. */
-export function stormWolf(p, x, y, s, C, ph, t, b, jaw = 0.4) {
-  const at = (m, n) => [x + m * s, y + n * s], fur = [[13, -28], [8, -24], [2, -20], [-5, -19], [-12, -18]]; gas(p, Array.from({ length: 16 }, (_, i) => { const v = i / 15; return [...at(12 - 46 * v, -20 + 3 * sin(v * 6 - t * TAU) + 4 * v), (9 - 7 * v) * s, 0.85 - 0.5 * v]; }), C, { ph: t, cell: 7, amp: 5 });
-  aglow({ C, ph: t, amp: 1.2, up: 2.4, vein: 0.09 }, () => beast(p, x, y, s, NIGHTBLUE, ph, { eye: C[4], jaw }));
-  for (const [i, [m, n]] of fur.entries()) { const a = PI + 0.55 + 0.5 * (rand(i, b, 3) - 0.5), l = (13 + 15 * rand(i, b, 4)) * s; bolt(p, ...at(m, n), x + m * s + cos(a) * l, y + n * s + sin(a) * l, C, b * 5 + i, { w: 2.2, jag: 4, fork: 0.6, end: 0.1 }); } for (let i = 0; i < 2; i++) { const m = -9 + 18 * i + 9 * (rand(i, b, 6) - 0.5); bolt(p, ...at(m, -8), ...at(m - 6 + 12 * rand(i, b, 7), 2), C, b + i * 9, { w: 1.6, jag: 3, fork: 0.7, end: 0.2 }); }
-}
-
-/** A loong along pts, tail first, alive with fire or current. body its own dark ramp, C the light of it. coat(p, k) 0 draws
- *  what streams off behind it, 1 what plays in front. */
-export function loong(p, pts, r, body, C, ph, { bite = 0.6, legs = [0.35, 0.68], up = 2.6, vein = 0.05, head = r / 7.4, coat } = {}) {
-  const n = pts.length - 1, [x, y] = pts[n], [u, v] = pts[max(0, n - 2)], f = x >= u ? 1 : -1, a = max(-1.35, min(1.35, Math.atan2(y - v, Math.abs(x - u)))), R = (q) => max(1, r * min(1, q * 3.4 + 0.1) * (1 - 0.18 * max(0, q - 0.7)));
-  coat?.(0); aglow({ C, ph, amp: 1.1, up, vein }, () => { loongBody(p, pts, 0, 1, R, body, ph, { plate: [body[1], body[2], body[3], body[3], C[3]], mane: [body[1], body[2], C[2], C[3], C[4]], legs }); coat?.(1); loongHead(p, x, y, head, f, body, ph, { bite, a, mane: [body[1], C[1], C[2], C[3], C[4]] }); });
-}
 
 /** A bird of fire flying right, its breast at (x, y): about 130 px from bill to tail and as much across the wings at s = 1.
  *  up -1..1 the beat, ph the wind in its feathers in whole turns. */

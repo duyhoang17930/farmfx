@@ -17,7 +17,6 @@ const pane = (p, pts, C, a = 2, fn) => { veil(p, pts, (x, y) => fn?.(x, y) ?? [C
 const shaft = (p, x, y, h, w, C, k = 1) => { if (w * k < 1) return; veil(p, [[x - w * 0.7 * k, y - h], [x + w * 0.7 * k, y - h], [x + w * k, y], [x - w * k, y]], (X) => { const q = abs(X - x) / (w * k); return q < 0.22 ? [C[4], 5] : q < 0.5 ? [C[3], 4] : [C[3], 2]; }); };
 const feather = (p, x, y, a, C, s = 1) => { const u = cos(a), v = sin(a); p.beam(x - u * 3 * s, y - v * 3 * s, x + u * 3 * s, y + v * 3 * s, 2.4 * s, C[3]); p.line(x - u * 3 * s, y - v * 3 * s, x + u * 3 * s, y + v * 3 * s, C[4]); };
 const cross = (p, x, y, s, C) => shape(p, [[-1.4, -7], [1.4, -7], [1.4, -3.6], [4.6, -3.6], [4.6, -0.8], [1.4, -0.8], [1.4, 7], [-1.4, 7], [-1.4, -0.8], [-4.6, -0.8], [-4.6, -3.6], [-1.4, -3.6]].map(([a, b]) => [x + a * s, y + b * s]), (X) => (X < x ? C[4] : C[3]), C[1]);
-const SHIELD = [[-15, -20], [0, -25], [15, -20], [15, 2], [9, 14], [0, 22], [-9, 14], [-15, 2]];
 
 const GLASS = ramp(["#4c94d8", "#ec6464", "#ffe08a", "#5cb464", "#c4ecff"]), SUN = ramp(["#7c4420", "#d8902c", "#ffd048", "#fff09c", "#ffffff"]), ROSE = ramp(DAWN), GOLDEN = ramp(BLESS);
 /** A sun drawn in points about (x, y): n long rays and n short ones, R px, turning by a. */

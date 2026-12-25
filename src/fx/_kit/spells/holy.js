@@ -4,17 +4,12 @@ import { abs, atan2, cos, floor, hypot, K, lerp, max, min, PI, ramp, rand, sin, 
 import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { WOOD } from "./figures.js";
 import { wing } from "./hours.js";
-import { muse } from "./music.js";
 
 const both = [-1, 1], one = (c) => [c, c, c, c, c], taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.4, lerp(r0, r1, u)), C, o);
 export const PLUME = ramp(["#6c6488", "#a8a4c4", "#dcdcec", "#fafaff", "#ffffff"]), GILT = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]), STEEL = ramp(["#3a3c60", "#6c749c", "#a8b4d0", "#dce6f0", "#ffffff"]), MARBLE = ramp(["#6a5c78", "#a898ac", "#d8ccd0", "#f6f0ea", "#ffffff"]), BLOND = ramp(["#6a3c2c", "#b87c3c", "#ecbc5c", "#ffe89c", "#fffbe0"]);
 
 /** A ring of light standing behind a head at (x, y): two hoops and rays that turn by a. */
 export function halo(p, x, y, r, C, a = 0, k = 1) { if (r * k < 4) return; for (let i = 0; i < 16; i++) { const g = a + i * TAU / 16, l = r * k * (i % 2 ? 1.36 : 1.66); p.tri(x + cos(g - 0.09) * r * k, y + sin(g - 0.09) * r * k, x + cos(g + 0.09) * r * k, y + sin(g + 0.09) * r * k, x + cos(g) * l, y + sin(g) * l, C[i % 2 ? 2 : 3]); } p.ring(x, y, r * k + 1, 3, C[1]); p.ring(x, y, r * k, 1.8, C[4]); p.ring(x, y, r * k * 0.78, 1, C[3]); }
-/** An angel, head at (x, y): the muse's body (o goes to it), white wings of beat -1..1, a halo. */
-export function angel(p, x, y, s, beat, { W = PLUME, G = GILT, ring = 25, turn = 0, wings = 1.5, ...o } = {}) {
-  if (s < 0.15) return; sculpt(p, both.flatMap((e) => wing(x + e * 5 * s, y + 14 * s, wings * s, e, beat, W, G)), W[0]); if (ring) halo(p, x, y - 3 * s, ring * s, G, turn); muse(p, x, y, s, o);
-}
 
 /** A two-handed sword, 74 px, its guard at (x, y), pointing along a (0 is up): its parts. */
 export function greatsword(x, y, s, a, C = STEEL, G = GILT) { const at = placer(x, y, s, a), M = at.all; return [limb(M([[0, 14], [0, 0]]), 1.7 * s, WOOD, { tone: 2, tex: (t, d) => (floor(d / (2 * s)) % 2 ? t : max(0, t - 1)) }), orb(...at(0, 16), 2.8 * s, 2.8 * s, G, { tone: 3 }), mass(M([[-4, 0], [-3.4, -48], [0, -58], [3.4, -48], [4, 0]]), C, { tone: 3, w: 3 * s, tex: (t, X, Y) => { const m = (X - x) * cos(a) + (Y - y) * sin(a); return abs(m) < 0.8 * s ? 1 : t; } }), limb(soft(M([[-13, -4], [-8, 0.6], [0, -1], [8, 0.6], [13, -4]]), 1, false), 2.2 * s, G, { tone: 3 }), orb(...at(0, -0.6), 2.6 * s, 2.6 * s, C, { tone: 4 })]; }
@@ -34,9 +29,6 @@ export function paladin(p, x, y, s, { hands = [[-6, 34], [6, 34]], held = [], C 
   const arm = (e, [m, n]) => { const A = [e * 14, 15], d = hypot(m - A[0], n - A[1]), b = [(A[0] + m) / 2 + e * max(1, 11 - d * 0.25), (A[1] + n) / 2 + max(0, 8 - d * 0.2)]; T.push(taper(M([A, b]), 4 * s, 3.4 * s, C, { tone: 2 }, 0), taper(M([b, [m, n]]), 3.8 * s, 2.8 * s, C, { tone: 3 }, 0), orb(...at(...b), 3.8 * s, 3.8 * s, G, { tone: 2 }), orb(...at(m, n), 3.2 * s, 3 * s, C, { tone: 2 })); for (const [r, k] of [[8.4, 0], [6.4, -2.6]]) T.push(orb(...at(e * 15.4, 13 + k), r * s, r * 0.78 * s, k ? G : C, { tone: 3 })); };
   T.push(...held); arm(1, hands[1]); arm(-1, hands[0]); sculpt(p, T, ink);
 }
-
-/** A white dove from the front, wings up (beat 1) or down (-1), 60 px across at s = 1. */
-export function dove(p, x, y, s, beat, C = PLUME, G = GILT) { if (s < 0.1) return; const at = placer(x, y, s), M = at.all, T = [...both.flatMap((e) => wing(x + e * 4 * s, y - 1 * s, 0.86 * s, e, beat, C, C))]; for (const m of [-6, -3, 0, 3, 6]) T.push(taper(M([[m * 0.3, 8], [m * 0.8, 15], [m * 1.3, 21 - abs(m) * 0.5]]), 2 * s, 1.4 * s, C, { tone: m % 2 ? 2 : 3 })); T.push(orb(...at(0, 3), 6 * s, 9 * s, C, { tone: 3 }), orb(...at(0, -7), 4.6 * s, 4.6 * s, C, { tone: 3 }), mass(M([[-1.4, -6.6], [1.4, -6.6], [0, -3.4]]), G, { tone: 3, w: 1 }), orb(...at(-2.4, -8), 0.9 * s, 0.9 * s, one(C[0]), { edge: 0 }), orb(...at(2.4, -8), 0.9 * s, 0.9 * s, one(C[0]), { edge: 0 })); sculpt(p, T, C[0]); }
 
 /** The water bearer's urn, 40 px tall, middle at (x, y), tipped by a; its mouth is at at(0, -20): the parts. */
 export function urn(x, y, s, a, G = GILT, C) { const at = placer(x, y, s, a), M = at.all, T = both.map((e) => limb(soft(M([[e * 6, -15], [e * 15, -15], [e * 16, -6], [e * 11, 0]]), 2, false), 1.7 * s, G, { tone: 3 })); T.push(mass(soft(M([[-5, -18], [5, -18], [5, -13], [12, -5], [13, 3], [8, 12], [5, 16], [-5, 16], [-8, 12], [-13, 3], [-12, -5], [-5, -13]]), 1), G, { tone: 2, w: 7 * s, tex: (t, X, Y) => { const n = -(X - x) * Math.sin(a) / s + (Y - y) * cos(a) / s, m = (X - x) * cos(a) / s + (Y - y) * Math.sin(a) / s; if (n > -3 && n < 4) return n < -2 || n > 3 ? 1 : sin(m * 1.1) > 2 * abs(n - 0.5) / 3.5 - 0.6 ? C[3] : C[1]; return t; } }), limb(M([[-7, -18.6], [7, -18.6]]), 1.8 * s, G, { tone: 4 }), limb(M([[-6, 17], [6, 17]]), 2 * s, G, { tone: 3 })); return T; }

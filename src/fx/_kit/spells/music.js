@@ -8,27 +8,6 @@ const taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) =>
 const both = [-1, 1], one = (c) => [c, c, c, c, c];
 export const SKIN = ramp(["#7a4a5c", "#c08488", "#f0c0a8", "#ffe4c8", "#fffaf0"]), LACQUER = ramp(["#2a1020", "#5c1c30", "#983040", "#d06050", "#f8b088"]), BRONZE = ramp(["#2c2a30", "#5c4c3c", "#94783c", "#d0ac54", "#fff0a8"]);
 
-/** A muse in the air, head at (x, y), 75 px to her hem at s = 1. D gown, H hair, V scarf, F skin. hands: where they are,
- *  in her own px; held: parts of what she plays, in front of the gown and behind her near sleeve. lean tips her. */
-export function muse(p, x, y, s, { D, H, V, F = SKIN, hands = [[-12, 20], [12, 20]], held = [], lean = 0, ph = 0, sway = 0, ink = D[0], sing = 0, veil = false } = {}) {
-  if (s < 0.15) return; const at = placer(x, y, s, lean), M = at.all, T = [], w = (u, o, q = 4) => q * u * sin(u * 4.6 - ph * TAU + o);
-  // the scarf that stands round her like a hoop, its two ends loose
-  T.push(limb(soft(M([[-15, 17], [-23, 4 + w(1, 1, 2)], [-19, -14], [0, -23 + w(1, 0, 1.5)], [19, -14], [23, 4 - w(1, 1, 2)], [15, 17]]), 2, false), (u) => (1.5 + 1.1 * sin(u * 9 + ph * TAU)) * s, V, { tone: 2 }));
-  for (const e of both) T.push(limb(Array.from({ length: 10 }, (_, i) => { const u = i / 9; return at(e * (15 + 17 * sin(u * 2.2)) + sway * u * u * 16 + w(u, e, 5), 17 + 44 * u); }), (u) => max(0.5, (2.8 * (1 - u) + 1.3 * abs(sin(u * 7 - ph * TAU))) * s), V, { tone: e < 0 ? 3 : 2 }));
-  for (const [i, [o, l, r]] of [[-6, 40, 2.8], [6, 42, 2.8], [-3, 48, 3.2], [3, 46, 3.2]].entries()) T.push(limb(Array.from({ length: 9 }, (_, j) => { const u = j / 8; return at(o * (1 + 0.9 * u) + sway * u * 12 + w(u, i * 1.3, 4), -3 + l * u); }), (u) => max(0.4, r * (0.8 + 0.5 * sin(PI * u)) * (1 - u) ** 0.5 * s), H, { tone: 1 + (i % 2) }));
-  // the gown: long tongues of cloth, the middle ones in front
-  for (const [i, [o, l, r]] of [[-15, 36, 4], [15, 35, 4], [-9, 43, 5], [9, 42, 5], [0, 49, 6.4]].entries()) T.push(limb(Array.from({ length: 9 }, (_, j) => { const u = j / 8; return at(o * u ** 0.8 + sway * u * u * 20 + w(u, i * 0.9, 4), 24 + l * u); }), (u) => max(0.4, r * (0.8 + 0.7 * sin(PI * min(1, u * 1.1))) * (1 - u) ** 0.55 * s), D, { tone: i < 2 ? 1 : 2, tex: (t, d, k) => (abs(k) > 0.62 ? min(4, t + 1) : t) }));
-  T.push(mass(soft(M([[-8, 9.6], [-3, 7.6], [3, 7.6], [8, 9.6], [6, 16], [4.4, 22], [7, 29], [0, 33], [-7, 29], [-4.4, 22], [-6, 16]]), 1), D, { tone: 2, w: 4 * s }), mass(M([[-3, 7.4], [3, 7.4], [0, 14.4]]), F, { tone: 2, w: 1.5 * s }), limb(M([[-4, 8], [0, 15], [4, 8]]), 1 * s, V, { tone: 3 }), limb(M([[-4.8, 21.6], [4.8, 21.6]]), 1.9 * s, V, { tone: 3 }), limb(M([[0.6, 22], [2 + w(1, 2, 1.4), 32], [1 + w(1, 3, 2.4), 41]]), (u) => (1.5 - 0.6 * u) * s, V, { tone: 3 }), limb(M([[0, 4], [0, 9]]), 2.1 * s, F, { tone: 1 }));
-  T.push(mass(soft(M([[-5.4, -2.6], [-5, -6.6], [0, -8.6], [5, -6.6], [5.4, -2.6], [4.2, 2], [1.6, 5], [0, 5.8], [-1.6, 5], [-4.2, 2]]), 1), F, { tone: 3, w: 3.4 * s }));
-  for (const e of both) T.push(limb(M([[e * 1.2, -0.7], [e * 2.4, -0.1], [e * 3.8, -1]]), 0.62 * s, one(H[0]), { edge: 0 }), limb(M([[e * 1.3, -3.2], [e * 3.8, -3.4]]), 0.4 * s, one(H[1]), { edge: 0 }), orb(...at(e * 3.4, 1.6), 1.1 * s, 0.7 * s, one(F[2]), { edge: 0 }));
-  T.push(sing ? orb(...at(0, 3), 1.1 * s, (0.7 + 0.8 * sing) * s, one(F[0]), { edge: 0 }) : limb(M([[-0.9, 3.1], [0.9, 3.1]]), 0.6 * s, one(F[0]), { edge: 0 }));
-  if (veil) T.push(mass(soft(M([[-5.2, 0.6], [5.2, 0.6], [4, 7], [0, 9.4 + w(1, 0, 0.8)], [-4, 7]]), 1), V, { tone: 2, w: 2 * s }));
-  for (const e of both) T.push(taper(M([[0, -9], [e * 4.4, -7], [e * 6.2, -1], [e * 6.4 + w(1, e, 1), 9]]), 2 * s, 0.5 * s, H, { tone: 2 }));
-  T.push(orb(...at(0, -11.6), 4.2 * s, 3.6 * s, H, { tone: 2 }), limb(M([[-7, -12.6], [7, -10.6]]), 0.7 * s, GOLD, { tone: 3 }), orb(...at(-7.4, -12.7), 1.5 * s, 1.5 * s, V, { tone: 4 }), mass(M([[-3.4, -7.8], [-1.6, -10.4], [0, -8.8], [1.6, -10.4], [3.4, -7.8], [0, -6.8]]), GOLD, { tone: 3, w: 1.2 * s }));
-  const arm = (e, [m, n]) => { const a = [e * 7, 10.6], d = hypot(m - a[0], n - a[1]), b = [(a[0] + m) / 2 + e * max(1, 9 - d * 0.25), (a[1] + n) / 2 + max(1, 8 - d * 0.2)], q = [lerp(b[0], m, 0.7), lerp(b[1], n, 0.7)]; T.push(limb(soft(M([a, b, q]), 1, false), (u) => (2.5 + 2 * u) * s, D, { tone: e < 0 ? 3 : 2 }), mass(soft(M([[q[0] - 3, q[1] - 2.4], [q[0] + 3, q[1] - 2.4], [q[0] + 3.4, q[1] + 6], [q[0] + e * 3 + w(1, e, 2), q[1] + 15], [q[0] - 2.6, q[1] + 7]]), 1), D, { tone: e < 0 ? 2 : 1, w: 2.4 * s, tex: (t, X, Y, k) => (k < 1.1 * s ? min(4, t + 1) : t) }), limb(M([q, [m, n]]), 1.5 * s, F, { tone: 3 }), orb(...at(m, n), 1.9 * s, 1.7 * s, F, { tone: 3 }), limb(M([[m, n], [m - e * 2.6, n + 1.6]]), 0.8 * s, F, { tone: 3 })); };
-  arm(1, hands[1]); T.push(...held); arm(-1, hands[0]); sculpt(p, T, ink);
-}
-
 /** A fiddle 50 px long at s = 1, middle of its belly at (x, y), its neck pointing along a (0 is up): its parts. */
 export function fiddle(x, y, s, a, C = LACQUER, S = WHITE) {
   const at = placer(x, y, s, a), M = at.all, T = [limb(M([[0, -10], [0, -31]]), 1.5 * s, C, { tone: 1 }), limb(soft(M([[0, -30], [-0.6, -35], [2.6, -36.4], [2.6, -33.6]]), 1, false), 1.6 * s, C, { tone: 2 })]; for (const e of both) for (const n of [-30, -33]) T.push(limb(M([[0, n], [e * 4, n - 0.4]]), 0.9 * s, GOLD, { tone: 3 }));
@@ -72,8 +51,6 @@ export function bigNote(p, x, y, s, a, C) { if (s < 0.2) return; const at = plac
 export function score(p, f, u0, u1, C, N, ph, { gap = 3.2, notes = 5, s = 1, n = 22 } = {}) {
   if (u1 - u0 < 0.03) return; const at = (u, j) => { const [x, y] = f(u), [a, b] = f(u + 0.01), l = hypot(a - x, b - y) || 1, g = j * gap * min(1, (u - u0) * 6 + 0.1, (u1 - u) * 6 + 0.1); return [x - (b - y) / l * g, y + (a - x) / l * g]; }; for (let j = -2; j <= 2; j++) for (let i = 0; i < n; i++) p.line(...at(lerp(u0, u1, i / n), j), ...at(lerp(u0, u1, (i + 1) / n), j), C[abs(j) === 2 ? 3 : j ? 2 : 3]); for (let i = 0; i < notes; i++) { const u = u0 + (u1 - u0) * ((i / notes + ph) % 1), z = s * min(1, (u - u0) * 9, (u1 - u) * 9); if (z > 0.3) note(p, ...at(u, (i % 3) - 1), z, N, i); }
 }
-/** A small spirit asleep: a round head on a tail of mist, eyes shut, cheek on its hands. */
-export function sleeper(p, x, y, s, C, ph) { const at = placer(x, y, s, 0.12 * sin(ph * TAU)), M = at.all, w = 2 * sin(ph * TAU); sculpt(p, [limb(soft(M([[0, 2], [5, 9], [2, 15], [-6 + w, 17], [-11 + w, 13]]), 2, false), (u) => max(0.5, (6 - 5.4 * u) * s), C, { tone: 2 }), orb(...at(0, -2), 7.4 * s, 6.8 * s, C, { tone: 3 }), limb(soft(M([[3, -8], [1, -12], [-2, -11 + w * 0.3]]), 1, false), (u) => (2 - 1.4 * u) * s, C, { tone: 3 }), ...both.flatMap((e) => [limb(soft(M([[e * 3 - 1.5, -1.6], [e * 3, -0.4], [e * 3 + 1.5, -1.6]]), 1, false), 0.6 * s, one(C[0]), { edge: 0 }), orb(...at(e * 4.6, 1), 1.2 * s, 0.8 * s, one(C[2]), { edge: 0 })]), limb(M([[-0.8, 1.8], [0.8, 1.8]]), 0.5 * s, one(C[0]), { edge: 0 }), orb(...at(-5, 4), 2 * s, 1.8 * s, C, { tone: 4 }), orb(...at(-2, 5), 2 * s, 1.8 * s, C, { tone: 4 })], C[1]); }
 
 /** A bow strung like a harp, 96 px tall, grip at (x, y), aimed right. pull: px its strings are drawn back. */
 export function harpBow(p, x, y, k, pull, G, C, S, ph) {

@@ -14,13 +14,6 @@ const tree = (p, x, y, h, k, t, seed, crown = true) => { if (k < 0.05) return; c
 const grass = (p, x, y, h, C, t, i) => { for (const [d, m] of [[-2.4, 0.7], [0, 1], [2.4, 0.75]]) p.poly([[x + d - 1.2, y], [x + d * 2 + 1.4 * pulse(t, 2, i / 6), y - h * m], [x + d + 1.2, y]], C[d < 0 ? 4 : d ? 2 : 3]); };
 const shroom = (p, x, y, s) => { p.rect(round(x - s * 0.4), round(y - s * 1.4), max(2, round(s * 0.8)), round(s * 1.4), CREAM[4]); shape(p, soft([[x - s, y - s], [x - s * 0.6, y - s * 2], [x + s * 0.6, y - s * 2], [x + s, y - s]], 1), (X, Y) => (Y < y - s * 1.6 ? BLOOMR[4] : BLOOMR[2]), BLOOMR[0]); };
 const BLOOMR = ramp(BLOOM), BONEWOOD = ramp(PALE), STAG = ramp(["#1c3a2c", "#356c3c", "#68a848", "#b4dc68", "#f4ffc0"]);
-/** Grain over a part made for flesh: long cracks along the wood. */
-const grained = (at, x, y) => (X, Y, f) => { const v = at(X, Y, f); return v > 0 && v <= 4 && sin((X - x) * 0.55 + 1.8 * sin((Y - y) * 0.09)) > 0.86 ? v - 1 : v; };
-
-/** A finger of wood: thick at each knuckle, narrow between, ending in a claw. */
-const finger = (v, w) => v > 0.86 ? w * 0.5 * (1 - v) * 7 + 0.3 : w * (0.94 - 0.42 * v) * (0.82 + 0.3 * abs(cos(v * PI * 3.1)) ** 3);
-/** Bark: long streaks down it, knots, a mossy lit edge here and there. */
-const grain = (C, o) => (d, l, v) => { const s = sin(l * 7 + sin(d * 0.21) * 1.7), k = v * 3.1 % 1; return v > 0.88 ? C[4 + o] : k > 0.94 || k < 0.05 ? C[1] : s > 0.86 ? C[1 + max(0, o)] : s < -0.9 && l > -0.2 ? C[4 + o] : l > 0.55 && sin(d * 0.37) > 0.72 ? FERN[3 + o] : 0; };
 
 const GULLET = ramp(["#3c0c28", "#7c1c48", "#c83c70", "#f484a0", "#ffd4d0"]);
 /** The maw of a hunting plant, hinge at (x, y): two ribbed lobes red inside, combed with long teeth, in a ruff of leaves.

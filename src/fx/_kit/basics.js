@@ -1,6 +1,6 @@
 // The first spells of each school, drawn to the measure of the great ones: each has one figure or one big thing in it.
 // Same entry format as skill-art.js; loops are periodic in t; the origin is the feet, aimed things go right.
-import { AIR, DUST, helix, rock, stream, VOID, WATER } from "./spells/forces.js";
+import { AIR, DUST, helix, rock, stream, VOID, WATER, wisp } from "./spells/forces.js";
 import { RITES, column, pool } from "./spells/rites.js";
 import { BLASTS, explode, rubble } from "./blasts.js";
 import { effectOf, REDRAWN } from "./skill-art.js";
@@ -9,10 +9,10 @@ import { shaftOf, STEEL } from "./spells/arms.js";
 
 import { blackHole, fragments, hexSphere, infall } from "./spells/cosmos.js";
 
-import { hand, PINK } from "./spells/figures.js";
+import { PINK } from "./spells/figures.js";
 
 import { briar, MOSS, rose } from "./spells/grove.js";
-import { banshee, claws } from "./spells/haunts.js";
+import { claws } from "./spells/haunts.js";
 import { greatsword, greatShield, halo } from "./spells/holy.js";
 import { BRASS, floorClock, greatClock, SLATE } from "./spells/hours.js";
 
@@ -176,9 +176,9 @@ export const BASICS = {
   "poison-cloud": { ...REDRAWN["poison-cloud"], ...RITES["poison-cloud"] },
   "poison-hit": { ...BLASTS["poison-hit"], ...RITES["poison-hit"] },
   // ---- plain blows and shots
-  "knockback": { el: "blade", d: 1.3, size: [392, 168], origin: [173, 122], hit: 0.12, tags: ["impact", "push", "directional"], desc: "An open palm of hard air hits like a door; what stood there goes off to the right on its heels, ploughing up the ground.",
+  "knockback": { el: "blade", d: 1.3, size: [392, 168], origin: [173, 122], hit: 0.12, tags: ["impact", "push", "directional"], desc: "A wall of hard air hits like a door; what stood there goes off to the right on its heels, ploughing up the ground.",
     paint(p, t, C, o) {
-      const u = ease.inQuart(seg(t, 0, 0.12)), h = seg(t, 0.12, 1), s = ease.outQuart(seg(h, 0, 0.5)), q = (1 - ease.inQuad(seg(h, 0.3, 0.56))) * min(1, t * 20 + 0.3), x = lerp(-66, -14, u) + 18 * ease.outCubic(seg(h, 0, 0.2)), Y = -34, X = 26 + 142 * s; if (q > 0.08) { for (let i = 0; i < 5; i++) p.line(x - 76 - i * 7, Y - 20 + i * 10, x - 44, Y - 20 + i * 10, C[i % 2 ? 4 : 3]); hand(p, x - 26, Y + 4, 1.9 * q, STEEL, { a: PI / 2, grip: 0, arm: 13 }); }
+      const u = ease.inQuart(seg(t, 0, 0.12)), h = seg(t, 0.12, 1), s = ease.outQuart(seg(h, 0, 0.5)), q = (1 - ease.inQuad(seg(h, 0.3, 0.56))) * min(1, t * 20 + 0.3), x = lerp(-66, -14, u) + 18 * ease.outCubic(seg(h, 0, 0.2)), Y = -34, X = 26 + 142 * s; if (q > 0.08) { for (let i = 0; i < 5; i++) p.line(x - 76 - i * 7, Y - 20 + i * 10, x - 44, Y - 20 + i * 10, C[i % 2 ? 4 : 3]); for (let j = 4; j >= 0; j--) stream(p, Array.from({ length: 22 }, (_, i) => { const v = i / 21 * 2 - 1; return [x - 2 - j * 13 - (20 + 3 * j) * v * v, Y + v * (44 - 5 * j)]; }), (v) => (11 - 1.7 * j) * q * sin(PI * v) ** 0.7, ramp([C[1], C[2], C[3], C[4], C[4]]), t * 12, { tear: 0.45, gap: 0.1 + 0.08 * j, tone: -0.35 * j, foam: 0.5 }); }
       if (h > 0) { const e = 1 - seg(h, 0.7, 0.96); for (const y of [-3, 5]) { for (let i = 0; i < 24; i++) { const v = i / 24; if (v > s) break; const w = 3.6 * e * (0.6 + 0.6 * rand(i, y + 9, 2)); p.ellipse(30 + 138 * v, y, 5, w * 0.7, EARTH[0]); p.ellipse(30 + 138 * v, y - 1, 4, w * 0.34, EARTH[1]); } } if (h < 0.62) { for (let i = 4; i >= 0; i--) { const v = max(0, s - i * 0.1 * (1 - s)); if (i && s > 0.94) continue; ghost(p, 26 + 142 * v, 0, (m) => [i ? C[2 - (i > 2)] : h < 0.1 ? WHITE : m < -2 ? C[4] : C[2], i ? 3 - (i >> 1) : round(6 * (1 - seg(h, 0.42, 0.62)))]); } } cloud(p, Array.from({ length: 13 }, (_, i) => { const a = i / 13, v = seg(h, a * 0.36, 0.42 + a * 0.4); return [34 + 134 * a - 8 * v, 2 - 16 * v + 4 * sin(i * 2.4), 10 * sin(PI * v)]; }), CREAM, 0.9); chips(p, 30 + 100 * s, 0, seg(h, 0.02, 0.6), 14, 50, EARTH, o.seed, 40, 3.2);
         for (let i = 0; i < 4; i++) { const v = seg(h, i * 0.04, 0.26 + i * 0.05); for (const f of [false, true]) if (v > 0 && v < 1) hoop(p, 14 + i * 26 + 24 * v, Y, 6 + 8 * v, 18 + 26 * v, 7 * (1 - v), C, f); } hitStar(p, 16, Y, 74, seg(h, 0, 0.18) || 0.01, C, 11); sparks(p, 16, Y, seg(h, 0, 0.6), 22, 76, C, o.seed); }
     } },
@@ -201,11 +201,11 @@ export const BASICS = {
     paint(p, t, C) {
       const Y = -24 + pulse(t); stain(p, -22, 0, 30, INK, 0.3); for (const [w, c, l] of [[6.5, C[1], 148], [4.4, C[2], 124], [2, C[4], 96]]) p.poly([[-l + 6 * pulse(t, 2), Y], [-54, Y - w], [-30, Y], [-54, Y + w]], c); const R = (f) => { for (let i = 0; i < 4; i++) { const v = (t * 2 + i / 4) % 1; hoop(p, -34 - 104 * v, Y, 3 + 4 * v, 7 + 14 * v, 4 * (1 - v), C, f); } }; R(false); draw(p, shaftOf(6, Y, 1.5, PI / 2)); R(true); for (let i = 0; i < 7; i++) { const v = (t * (1 + i % 2) + rand(i, 1, 3)) % 1, y = Y - 21 + i * 7; p.line(30 - 160 * v, y, 30 - 160 * v - 20 * sin(PI * v), y, C[v < 0.5 ? 4 : 3]); } glint(p, 8, Y, 5 + 2 * pulse(t, 2), C[3], C[4]);
     } },
-  "enemy-death": { el: "dark", d: 2.4, size: [216, 248], origin: [108, 196], hit: 0.16, tags: ["death", "disintegrate", "spawn"], desc: "The body goes white and comes apart in squares from the head down; its soul climbs out crying and is gone, and one small light stays.",
+  "enemy-death": { el: "dark", d: 2.4, size: [216, 248], origin: [108, 196], hit: 0.16, tags: ["death", "disintegrate", "spawn"], desc: "The body goes white and comes apart in squares from the head down; its soul climbs out as a flame and is gone, and one small light stays.",
     paint(p, t, C, o) {
       const w = seg(t, 0, 0.16), g = seg(t, 0.16, 0.56), h = seg(t, 0.16, 1), S = [ramp(C)[1], C[2], C[3], C[4], WHITE]; stain(p, 0, 0, 34 * hold(t, 0, 0.1, 0.6, 0.9), C[0], 0.55); if (w < 1) { ghost(p, round(1.4 * sin(t * 160)), 0, () => [w > 0.6 ? WHITE : C[3], 6]); gather(p, 0, -18, w * 0.98, 16, 46, C); return; }
       ghost(p, 0, 0, (x, y) => (34 + y > g * 46 - 6 * rand(floor(x / 2), floor(y / 2), 3) ? [34 + y < g * 46 + 5 ? WHITE : y % 3 ? C[2] : C[3], 6] : null)); for (let i = 0; i < 90; i++) { const x = (rand(i, 1, 6) - 0.5) * 15, y = -33 * rand(i, 2, 6), a = 0.16 + 0.36 * (34 + y) / 34, v = seg(t, a, a + 0.3 + 0.16 * rand(i, 3, 6)); if (v <= 0 || v >= 1) continue; const s = max(1, round(3.4 * (1 - v))); p.rect(round(x + 44 * v * (0.3 + rand(i, 4, 6)) * sin(i * 2.4) + 12 * sin(v * 5 + i) * v), round(y - 78 * v * (0.4 + rand(i, 5, 6))), s, s, C[v < 0.3 ? 4 : v < 0.65 ? 3 : 2]); }
-      const u = seg(t, 0.24, 0.84); if (u > 0 && u < 1) { const k = min(1, u * 4) * (1 - ease.inQuad(seg(u, 0.7, 1))), y = -34 - 104 * ease.inOutQuad(u), x = 13 * sin(u * 7); p.glow(x, y, 52, C[3], 0.6 * k); banshee(p, x, y, 1.75 * k, S, t * 4, { dx: -0.3 * cos(u * 7), dy: 1, tail: 36 }); } const z = seg(t, 0.6, 0.97); if (z > 0 && z < 1) { const y = -12 - 4 * sin(z * 9), r = 5 * sin(PI * z) ** 0.5; p.glow(0, y, 24, C[4], 0.7 * (1 - z)); p.circle(0, y, r, C[3]); p.circle(0, y, r * 0.6, C[4]); glint(p, 0, y, 11 * sin(PI * z), C[3], C[4]); } hitStar(p, 0, -20, 66, seg(h, 0, 0.14) || 0.01, C, 10); floorRing(p, 0, 0, 14 + 54 * ease.outCubic(seg(h, 0, 0.36)), C, 1 - seg(h, 0.03, 0.38), K);
+      const u = seg(t, 0.24, 0.84); if (u > 0 && u < 1) { const k = min(1, u * 4) * (1 - ease.inQuad(seg(u, 0.7, 1))), y = -34 - 104 * ease.inOutQuad(u), x = 13 * sin(u * 7); p.glow(x, y, 52, C[3], 0.6 * k); wisp(p, x, y + 26, 62, S, t * 4, k, { sway: -0.3 * cos(u * 7), w: 0.27, n: 15 }); } const z = seg(t, 0.6, 0.97); if (z > 0 && z < 1) { const y = -12 - 4 * sin(z * 9), r = 5 * sin(PI * z) ** 0.5; p.glow(0, y, 24, C[4], 0.7 * (1 - z)); p.circle(0, y, r, C[3]); p.circle(0, y, r * 0.6, C[4]); glint(p, 0, y, 11 * sin(PI * z), C[3], C[4]); } hitStar(p, 0, -20, 66, seg(h, 0, 0.14) || 0.01, C, 10); floorRing(p, 0, 0, 14 + 54 * ease.outCubic(seg(h, 0, 0.36)), C, 1 - seg(h, 0.03, 0.38), K);
     } },
 };
 

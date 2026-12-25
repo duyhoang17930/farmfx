@@ -4,7 +4,7 @@ import { abs, atan2, cos, CREAM, floor, hypot, INK, K, lerp, max, min, PI, ramp,
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { GOLD } from "./figures.js";
 
-const both = [-1, 1], one = (c) => [c, c, c, c, c], taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.4, lerp(r0, r1, u)), C, o);
+const one = (c) => [c, c, c, c, c], taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.4, lerp(r0, r1, u)), C, o);
 export const PLUM = ramp(["#1c0e28", "#4c1c58", "#982c88", "#f060a8", "#ffd8e8"]), TEAL = ramp(["#0c2430", "#145058", "#20a090", "#70f0b8", "#f0ffe8"]), DUSK = ramp(["#0c0812", "#1c1226", "#30203c", "#5c4870", "#a890b8"]);
 
 /** The harlequin's mask, 22 px wide at s = 1, two-horned cap and all: its parts. grin 0..1; ph shakes the bells. */
@@ -15,14 +15,6 @@ export function mask(x, y, s, a = 0, grin = 0.6, ph = 0) {
   T.push(mass(soft(M([[-9.6, -7], [0, -9], [9.6, -7], [10, 0], [6.6, 8], [0, 13], [-6.6, 8], [-10, 0]]), 1), CREAM, { tone: 3, w: 5 * s, tex: (t, X, Y) => (side(X, Y) ? TEAL[max(1, min(3, t))] : [PLUM[2], PLUM[3], PLUM[4], WHITE, WHITE][t]) }), limb(M([[-10, -7.4], [0, -9.8], [10, -7.4]]), 1.5 * s, GOLD, { tone: 3 }));
   T.push(flat(soft(M([[-7.6, -1], [-5, -4.6], [-1.8, -1.4], [-4.8, 0.4]]), 1), INK), flat(M([[4.6, -6.4], [7.4, -1.8], [4.6, 3.4], [1.9, -1.8]]), INK), orb(...at(-4.4, -1.7), 1.2 * s, 1.1 * s, one(TEAL[3]), { edge: 0 }), orb(...at(4.6, -1.8), 1.2 * s, 1.5 * s, one(PLUM[3]), { edge: 0 }), flat(M([[-5.4, 1.4], [-4, 1.4], [-4.7, 6.6]]), PLUM[2]));
   const g = 1.4 + 3 * grin; T.push(flat(soft(M([[-6.6, 3.4], [0, 5.6], [6.6, 3.4], [4, 5.4 + g], [0, 6.6 + g], [-4, 5.4 + g]]), 1), INK)); for (let i = -2; i <= 2; i++) T.push(flat(M([[i * 2 - 0.8, 5.2 - abs(i) * 0.4], [i * 2 + 0.8, 5.2 - abs(i) * 0.4], [i * 2, 6.6 + g * 0.5]]), WHITE)); return T;
-}
-/** The harlequin, head at (x, y), 90 px to the rags of his coat. hands in his px; tool: parts in his grip; flip mirrors. */
-export function harlequin(p, x, y, s, { hands = [[-20, 26], [20, 26]], tool = [], a = 0, ph = 0, sway = 0, grin = 0.6, ink = DUSK[0], fade = 0 } = {}) {
-  if (s < 0.15) return; const at = placer(x, y, s, a), M = at.all, T = [], w = (u, o, q = 4) => q * u * sin(u * 4.4 - ph * TAU + o), quilt = (t, X, Y) => { const m = (X - x) / s, n = (Y - y) / s, q = (floor((m + n * 0.55) / 5.4 + 40) + floor((m - n * 0.55) / 5.4 + 40)) % 2, Q = m - sway * max(0, n - 12) * 0.12 < 0 ? PLUM : TEAL; if (fade && rand(floor(X / 3), floor(Y / 3), 8) < fade) return DUSK[1]; return q ? Q[max(1, t)] : DUSK[max(0, min(3, t))]; };
-  for (const [i, [o, l, r]] of [[-20, 46, 5], [20, 45, 5], [-13, 56, 6.4], [13, 54, 6.4], [-5, 62, 7], [5, 60, 7]].entries()) T.push(limb(Array.from({ length: 9 }, (_, j) => { const u = j / 8; return at(o * (0.5 + 0.7 * u) + sway * u * u * 26 + w(u, i), 22 + l * u); }), (u) => max(0.4, r * (0.8 + 0.6 * sin(PI * min(1, u + 0.1))) * (1 - u) ** 0.6 * s), o < 0 ? PLUM : TEAL, { tone: i < 2 ? 1 : 2, tex: (t, d, l2) => (floor(d / (7 * s)) % 2 ? t : max(0, t - 2)) }));
-  const arm = (e, [m, n]) => { const A = [e * 9, 13], d = hypot(m - A[0], n - A[1]), B = [(A[0] + m) / 2 + e * max(1, 10 - d * 0.3), (A[1] + n) / 2 + max(1, 9 - d * 0.25)], Q = e < 0 ? PLUM : TEAL; T.push(limb(soft(M([A, B, [m, n]]), 1, false), (u) => (3.4 + 1.2 * u) * s, Q, { tone: 2, tex: (t, D) => (floor(D / (5 * s)) % 2 ? t : max(0, t - 1)) }), orb(...at(m, n), 3.8 * s, 3.4 * s, CREAM, { tone: 3 }), ...[-1, 0, 1].map((i) => limb(M([[m + i * 1.8, n + 1], [m + i * 2.4 + e, n + 4.4]]), 0.9 * s, CREAM, { tone: 3 }))); };
-  arm(1, hands[1]); T.push(mass(soft(M([[-10, 11], [10, 11], [9, 24], [14 + sway * 3, 40], [0 + sway * 3, 46], [-14 + sway * 3, 40], [-9, 24]]), 1), DUSK, { tone: 2, w: 6 * s, tex: quilt }), limb(M([[-9, 25], [9, 25]]), 1.7 * s, GOLD, { tone: 3 }), orb(...at(0, 25), 2.8 * s, 2.8 * s, GOLD, { tone: 3 }));
-  for (let i = 0; i < 9; i++) { const g = PI * (0.02 + 0.96 * i / 8), m = cos(g), n = sin(g); T.push(mass(M([[m * 4 - n * 3, 10 + n * 2 - m * 0], [m * 4 + n * 3, 10 + n * 2], [m * 15, 11 + n * 8]]), i % 2 ? CREAM : i < 4 ? TEAL : PLUM, { tone: 3, w: 2 * s })); } T.push(...mask(x, y, s, a, grin, ph), ...tool); arm(-1, hands[0]); sculpt(p, T, ink);
 }
 /** A prism of both colours, 32 px tall at s = 1, turning about its upright axis; ph in turns. */
 export function prism(p, x, y, s, ph) {
