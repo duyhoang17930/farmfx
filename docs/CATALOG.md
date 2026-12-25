@@ -1445,13 +1445,13 @@ animated combat hits, spells, projectiles and status effects.
 | beast tombs | `combat/beast-tombs` | one-shot 3.2s | 392×256 | The barrows of a dead kingdom heave up round the skull of its king; the doors light, the jaw drops, and everything buried there comes out hungry. Tier 3 summoning, Ancient Gates. |
 | bent trajectory | `combat/bent-trajectory` | one-shot 2.4s | 324×192 | Fire, ice and an arrow come in from the right; under a grinning mask the straight line each was on bends right round and sends it back. Tier 1 chaos, Change of Order. |
 | bewitching song | `combat/bewitching-song` | loop 3.6s | 208×216 | A muse in rose silk plays the flute; the tune comes down as ribbon and blossom, and the souls it finds cannot help but dance. Tier 3 sound, Song of Souls. |
-| binding vines | `combat/binding-vines` | one-shot 2.1s | 112×96 | Vines whip up on both sides, cross over the legs and knot themselves with a flower. Tier 1 plant, Demon Vine. |
+| binding vines | `combat/binding-vines` | one-shot 2.6s | 224×216 | A dryad raises her hands and briars whip up on every side, cross over the target, pull tight, and flower in one great rose. Tier 1 plant, Demon Vine. |
 | black hole | `combat/black-hole` | one-shot 2.2s | 136×120 | A hole opens in the air, drags everything round it in, then collapses. |
 | black maw | `combat/black-maw` | one-shot 2.3s | 192×144 | The ground turns to a black pool, the pool grows teeth, and the mouth it always was swallows what stands on it. Tier 3 shadow, Rule of Night. |
 | blade flurry | `combat/blade-flurry` | one-shot 1.2s | 120×104 | Nine fast cuts from every side, then one heavy one. |
 | blazing fist | `combat/blazing-fist` | one-shot 1.7s | 392×184 | Fire winds in and sets into a giant molten fist; it draws back, punches across through rings of heat, and blows a pillar of flame out of what it hits. Tier 2 fire, Fierce Fist. |
 | blinding light | `combat/blinding-light` | one-shot 2.4s | 240×244 | An eye with six wings opens in the air and looks once. A white hot band stays across the target's eyes and stars reel round its head. Tier 1 light, Radiance. |
-| blossom swap | `combat/blossom-swap` | one-shot 2s | 208×112 | Two great buds close, one here and one far right; a stream of petals crosses between them, and they open with what was in the other. Tier 4 plant, Hundred Flowers. |
+| blossom swap | `combat/blossom-swap` | one-shot 2.6s | 320×192 | Two great lotuses shut, one here and one far right; fairies carry the light of each across on a stream of petals, and they open changed. Tier 4 plant, Hundred Flowers. |
 | bodiless spirit | `combat/bodiless-spirit` | loop 2.4s | 144×152 | A ghost with no body to go home to hangs wailing over a ring of cold fire, while lesser souls circle it like moths. Tier 1 undead, Undead. |
 | bomb explosion | `combat/bomb-explosion` | one-shot 2.7s | 216×194 | A powder keg rattles on its fuse, then goes up in fire; staves, hoops and stones land all round and the smoke rolls away. |
 | bone burner | `combat/bone-burner` | one-shot 1.9s | 104×112 | Fire sinks into the target until its very bones glow through. Tier 1 fire, Burning Will. |
@@ -1510,7 +1510,7 @@ animated combat hits, spells, projectiles and status effects.
 | flash step | `combat/flash-step` | one-shot 0.7s | 192×88 | The caster is gone in a blink: an after-image, a streak of wind, and a landing far to the right. Tier 1 wind, Wind Track. |
 | flying shadow | `combat/flying-shadow` | one-shot 1.6s | 272×128 | A shadow leaps from pool to pool as a great black bird, three beats to the far side, leaving its feathers behind. Tier 1 shadow, Shadow Escape. |
 | forest bloom | `combat/forest-bloom` | one-shot 2.4s | 200×216 | A great tree heaves itself out of the ground, holds its breath in bud, and bursts open over everything near. Tier 2 plant, Grove of Earth. |
-| forest prison | `combat/forest-prison` | one-shot 2.4s | 168×144 | Trees shoot up shoulder to shoulder in a ring and close their crowns over the target. Tier 2 plant, Grove of Earth. |
+| forest prison | `combat/forest-prison` | one-shot 2.8s | 272×296 | Trees shoot up shoulder to shoulder in a ring, and behind them an ent wades in, takes the ring in his arms, and looks down into it. Tier 2 plant, Grove of Earth. |
 | frost field | `combat/frost-field` | one-shot 3s | 304×224 | A snowflake as wide as the field races out over the ground, crystals stand up at its points, and northern lights burn above. Tier 1 ice, Creeping Ice. |
 | frozen | `combat/frozen` | loop 2s | 72×66 | Frozen stiff: clear ice stands round the body in one block, crystals crowd its foot and cold spills off it. |
 | frozen seal | `combat/frozen-seal` | one-shot 3.2s | 288×296 | A black hand claws its way up out of the ground; four pillars rise round it, a vast snowflake is pressed down, and it freezes where it stands. Tier 3 ice, Frozen Coffin. |
@@ -1604,7 +1604,7 @@ animated combat hits, spells, projectiles and status effects.
 | rewind | `combat/rewind` | one-shot 2.4s | 272×212 | The last few steps are on film. The clock behind the caster runs back, the reel winds in frame by frame, and where it ends, so do the wounds. Tier 2 time, Turning Back. |
 | rock projectile | `combat/rock-projectile` | one-shot 1.9s | 248×116 | A boulder hurled to the right skips off the ground once and breaks to pieces on its mark. |
 | rock thorns | `combat/rock-thorns` | one-shot 2s | 136×104 | A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. Tier 2 earth, Rock Barrier. |
-| root cage | `combat/root-cage` | one-shot 2.3s | 128×112 | Roots arch over from every side, weave through one another and tighten into a cage. Tier 3 plant, Ghost Wood Hand. |
+| root cage | `combat/root-cage` | one-shot 2.8s | 240×208 | Pale roots arch over the target from every side and knot together at the top, and in the knot a face opens its eyes. Tier 3 plant, Ghost Wood Hand. |
 | rotting curse | `combat/rotting-curse` | loop 2.4s | 136×120 | The ground turns to rot under the target: dead hands grope out of it, blisters swell and burst, foul steam rolls up, and flies come to see. Tier 4 curse, Grudge. |
 | sands of time | `combat/sands-of-time` | one-shot 2.4s | 360×200 | The great glass tips, and out of it the years come at a gallop: three horses of sand and the dune behind them. What they run over comes out old. Tier 3 time, Hourglass. |
 | searing flame | `combat/searing-flame` | one-shot 1.6s | 192×104 | A gout of fire is thrown to the right and clings to its target, burning on. Tier 1 fire, Burning Will. |
@@ -1680,7 +1680,7 @@ animated combat hits, spells, projectiles and status effects.
 | venom fang | `combat/venom-fang` | one-shot 1.8s | 184×192 | A pool of venom opens and a great cobra rears out of it, spreads its hood, and strikes down; the venom keeps running from the bite. Tier 1 poison, Venom Marrow. |
 | venom refining | `combat/venom-refining` | loop 2.4s | 96×128 | Three poisons circle over a flask, drip into it, and come out as one drop worse than all of them. Tier 1 poison, Venom Marrow. |
 | venom transformation | `combat/venom-transformation` | one-shot 2.6s | 168×168 | Living venom climbs the body in black ropes, closes over it, and bursts into a hulk that is all claws and grin; it roars, then drains away. Tier 3 poison, Venom Change. |
-| vine growth | `combat/vine-growth` | one-shot 2s | 96×104 | A seed cracks the ground and a vine races upward, winding on nothing, leaf after leaf after flower. Tier 1 plant, Demon Vine. |
+| vine growth | `combat/vine-growth` | one-shot 2.6s | 184×256 | A seed cracks the ground, two stalks wind round each other up to the height of a house, and the flower on top opens with a dryad in it. Tier 1 plant, Demon Vine. |
 | vine snare | `combat/vine-snare` | one-shot 2s | 104×96 | Thorned vines burst up round the target, coil shut and drag it down. |
 | void claw | `combat/void-claw` | one-shot 2.2s | 240×200 | The air cracks open on the night sky, a clawed hand of stars reaches out, shuts on the target and drags its catch back in. Tier 1 space, Mind Control. |
 | void rampart | `combat/void-rampart` | one-shot 2.8s | 288×216 | A black rampart stands up bay by bay out of the void with an aurora on its crown; fire, ice and rock go into it and do not come out. Tier 3 space, Ruler of Space. |
@@ -1692,14 +1692,14 @@ animated combat hits, spells, projectiles and status effects.
 | water geyser | `combat/water-geyser` | one-shot 1.6s | 136×152 | The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray. |
 | water guard | `combat/water-guard` | loop 2.4s | 184×176 | The old turtle of the deep stands behind the caster with its shell for a wall, and a skin of water closes over them both. Tier 1 water, Water Ward. |
 | whirlpool | `combat/whirlpool` | one-shot 2.8s | 272×264 | A whirlpool opens in the ground, spiral arms of foam turning into its eye, and the arms of the kraken come up out of it, close, and drag. Tier 2 water, Raging Waves. |
-| wild growth | `combat/wild-growth` | one-shot 2.4s | 208×120 | Everything grows at once: grass, fern, mushroom and flower burst outward from one footstep. Tier 2 plant, Grove of Earth. |
+| wild growth | `combat/wild-growth` | one-shot 2.8s | 344×200 | Everything grows at once from one footstep: grass, fern, mushroom and flower burst outward, and the stag of the forest leaps through it. Tier 2 plant, Grove of Earth. |
 | wind blade | `combat/wind-blade` | loop 0.6s | 112×72 | A crescent of cutting air in flight to the right. |
 | wind net | `combat/wind-net` | one-shot 2.2s | 144×128 | Threads of wind weave a net overhead; it drops, closes round the target and draws tight. Tier 2 wind, Wind Coil. |
 | withering age | `combat/withering-age` | one-shot 3s | 240×248 | Sun and moon race overhead; under them a seed is a tree, the tree is gold, then bare, and a great scythe takes what is left to dust. Tier 3 time, Hourglass. |
-| wood impalement | `combat/wood-impalement` | one-shot 1.8s | 184×152 | Stakes of living wood drive in from every side at once and meet in the target. Tier 4 plant, Hundred Flowers. |
-| wooden execution | `combat/wooden-execution` | one-shot 2s | 168×240 | The wooden hand rises clenched above the target, stops, and comes down like a judge's hammer. Tier 3 plant, Ghost Wood Hand. |
-| wooden grasp | `combat/wooden-grasp` | one-shot 2s | 144×144 | A hand of dead wood as tall as a house comes up round the target and shuts. Tier 3 plant, Ghost Wood Hand. |
-| world overgrowth | `combat/world-overgrowth` | one-shot 2.8s | 272×168 | A tide of flowers rolls out over the whole field, wave behind wave, and goes to seed on the wind. Tier 4 plant, Hundred Flowers. |
+| wood impalement | `combat/wood-impalement` | one-shot 2.4s | 256×272 | Stakes of twisted wood drive in from every side at once and meet in the target; then they take root there, and blossom. Tier 4 plant, Hundred Flowers. |
+| wooden execution | `combat/wooden-execution` | one-shot 2.8s | 320×352 | An ent as old as the hills stands up behind the target, lifts both fists over his crown with a roar, and brings them down together. Tier 3 plant, Ghost Wood Hand. |
+| wooden grasp | `combat/wooden-grasp` | one-shot 2.4s | 256×224 | Two hands of old wood, each as tall as a house, come up on either side of the target, lean in, and close. Tier 3 plant, Ghost Wood Hand. |
+| world overgrowth | `combat/world-overgrowth` | one-shot 3.2s | 336×288 | A lotus as big as a cart opens with the lady of flowers in it, and from her feet a tide of blossom rolls out over the whole field. Tier 4 plant, Hundred Flowers. |
 | wounding curse | `combat/wounding-curse` | one-shot 2.3s | 192×200 | A sackcloth doll swings over the target on a red thread; three long needles go into it one by one, and each opens the same wound below. Tier 1 curse, Medium of Fear. |
 | yaksha thunder | `combat/yaksha-thunder` | one-shot 1.8s | 184×244 | A yaksha rises from a storm cloud over the target, roars, and hurls a trident of lightning into the ground. Tier 2 lightning, Thunderclap. |
 
@@ -1719,13 +1719,13 @@ skill icons grouped by progression branch.
 | beast tombs | `skills/active/beast-tombs` | loop 1s | 32×32 | The badge of a cast skill. The barrows of a dead kingdom heave up round the skull of its king; the doors light, the jaw drops, and everything buried there comes out hungry. |
 | bent trajectory | `skills/active/bent-trajectory` | loop 1s | 32×32 | The badge of a cast skill. Fire, ice and an arrow come in from the right; under a grinning mask the straight line each was on bends right round and sends it back. |
 | bewitching song | `skills/active/bewitching-song` | loop 1s | 32×32 | The badge of a cast skill. A muse in rose silk plays the flute; the tune comes down as ribbon and blossom, and the souls it finds cannot help but dance. |
-| binding vines | `skills/active/binding-vines` | loop 1s | 32×32 | The badge of a cast skill. Vines whip up on both sides, cross over the legs and knot themselves with a flower. |
+| binding vines | `skills/active/binding-vines` | loop 1s | 32×32 | The badge of a cast skill. A dryad raises her hands and briars whip up on every side, cross over the target, pull tight, and flower in one great rose. |
 | black hole | `skills/active/black-hole` | loop 1s | 32×32 | The badge of a cast skill. A hole opens in the air, drags everything round it in, then collapses. |
 | black maw | `skills/active/black-maw` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to a black pool, the pool grows teeth, and the mouth it always was swallows what stands on it. |
 | blade flurry | `skills/active/blade-flurry` | loop 1s | 32×32 | The badge of a cast skill. Nine fast cuts from every side, then one heavy one. |
 | blazing fist | `skills/active/blazing-fist` | loop 1s | 32×32 | The badge of a cast skill. Fire winds in and sets into a giant molten fist; it draws back, punches across through rings of heat, and blows a pillar of flame out of what it hits. |
 | blinding light | `skills/active/blinding-light` | loop 1s | 32×32 | The badge of a cast skill. An eye with six wings opens in the air and looks once. A white hot band stays across the target's eyes and stars reel round its head. |
-| blossom swap | `skills/active/blossom-swap` | loop 1s | 32×32 | The badge of a cast skill. Two great buds close, one here and one far right; a stream of petals crosses between them, and they open with what was in the other. |
+| blossom swap | `skills/active/blossom-swap` | loop 1s | 32×32 | The badge of a cast skill. Two great lotuses shut, one here and one far right; fairies carry the light of each across on a stream of petals, and they open changed. |
 | bodiless spirit | `skills/active/bodiless-spirit` | loop 1s | 32×32 | The badge of a cast skill. A ghost with no body to go home to hangs wailing over a ring of cold fire, while lesser souls circle it like moths. |
 | bone burner | `skills/active/bone-burner` | loop 1s | 32×32 | The badge of a cast skill. Fire sinks into the target until its very bones glow through. |
 | bone construct | `skills/active/bone-construct` | loop 1s | 32×32 | The badge of a cast skill. Bones tear out of the ground, whirl round a green heart and lock together into a horned colossus that beats the air and bellows. |
@@ -1771,7 +1771,7 @@ skill icons grouped by progression branch.
 | flash step | `skills/active/flash-step` | loop 1s | 32×32 | The badge of a cast skill. The caster is gone in a blink: an after-image, a streak of wind, and a landing far to the right. |
 | flying shadow | `skills/active/flying-shadow` | loop 1s | 32×32 | The badge of a cast skill. A shadow leaps from pool to pool as a great black bird, three beats to the far side, leaving its feathers behind. |
 | forest bloom | `skills/active/forest-bloom` | loop 1s | 32×32 | The badge of a cast skill. A great tree heaves itself out of the ground, holds its breath in bud, and bursts open over everything near. |
-| forest prison | `skills/active/forest-prison` | loop 1s | 32×32 | The badge of a cast skill. Trees shoot up shoulder to shoulder in a ring and close their crowns over the target. |
+| forest prison | `skills/active/forest-prison` | loop 1s | 32×32 | The badge of a cast skill. Trees shoot up shoulder to shoulder in a ring, and behind them an ent wades in, takes the ring in his arms, and looks down into it. |
 | frost field | `skills/active/frost-field` | loop 1s | 32×32 | The badge of a cast skill. A snowflake as wide as the field races out over the ground, crystals stand up at its points, and northern lights burn above. |
 | frozen seal | `skills/active/frozen-seal` | loop 1s | 32×32 | The badge of a cast skill. A black hand claws its way up out of the ground; four pillars rise round it, a vast snowflake is pressed down, and it freezes where it stands. |
 | future sight | `skills/active/future-sight` | loop 1s | 32×32 | The badge of a cast skill. A winged eye with a clock for an iris opens over the caster and hangs three mirrors ahead: two that will not happen, one that will. |
@@ -1840,7 +1840,7 @@ skill icons grouped by progression branch.
 | repulsion | `skills/active/repulsion` | loop 1s | 32×32 | The badge of a cast skill. Everything is breathed in to one black point; then it is let go, and a dome of bare force ploughs the ground up in a ring. |
 | rewind | `skills/active/rewind` | loop 1s | 32×32 | The badge of a cast skill. The last few steps are on film. The clock behind the caster runs back, the reel winds in frame by frame, and where it ends, so do the wounds. |
 | rock thorns | `skills/active/rock-thorns` | loop 1s | 32×32 | The badge of a cast skill. A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. |
-| root cage | `skills/active/root-cage` | loop 1s | 32×32 | The badge of a cast skill. Roots arch over from every side, weave through one another and tighten into a cage. |
+| root cage | `skills/active/root-cage` | loop 1s | 32×32 | The badge of a cast skill. Pale roots arch over the target from every side and knot together at the top, and in the knot a face opens its eyes. |
 | rotting curse | `skills/active/rotting-curse` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to rot under the target: dead hands grope out of it, blisters swell and burst, foul steam rolls up, and flies come to see. |
 | sands of time | `skills/active/sands-of-time` | loop 1s | 32×32 | The badge of a cast skill. The great glass tips, and out of it the years come at a gallop: three horses of sand and the dune behind them. What they run over comes out old. |
 | searing flame | `skills/active/searing-flame` | loop 1s | 32×32 | The badge of a cast skill. A gout of fire is thrown to the right and clings to its target, burning on. |
@@ -1906,7 +1906,7 @@ skill icons grouped by progression branch.
 | venom fang | `skills/active/venom-fang` | loop 1s | 32×32 | The badge of a cast skill. A pool of venom opens and a great cobra rears out of it, spreads its hood, and strikes down; the venom keeps running from the bite. |
 | venom refining | `skills/active/venom-refining` | loop 1s | 32×32 | The badge of a cast skill. Three poisons circle over a flask, drip into it, and come out as one drop worse than all of them. |
 | venom transformation | `skills/active/venom-transformation` | loop 1s | 32×32 | The badge of a cast skill. Living venom climbs the body in black ropes, closes over it, and bursts into a hulk that is all claws and grin; it roars, then drains away. |
-| vine growth | `skills/active/vine-growth` | loop 1s | 32×32 | The badge of a cast skill. A seed cracks the ground and a vine races upward, winding on nothing, leaf after leaf after flower. |
+| vine growth | `skills/active/vine-growth` | loop 1s | 32×32 | The badge of a cast skill. A seed cracks the ground, two stalks wind round each other up to the height of a house, and the flower on top opens with a dryad in it. |
 | vine snare | `skills/active/vine-snare` | loop 1s | 32×32 | The badge of a cast skill. Thorned vines burst up round the target, coil shut and drag it down. |
 | void claw | `skills/active/void-claw` | loop 1s | 32×32 | The badge of a cast skill. The air cracks open on the night sky, a clawed hand of stars reaches out, shuts on the target and drags its catch back in. |
 | void rampart | `skills/active/void-rampart` | loop 1s | 32×32 | The badge of a cast skill. A black rampart stands up bay by bay out of the void with an aurora on its crown; fire, ice and rock go into it and do not come out. |
@@ -1918,14 +1918,14 @@ skill icons grouped by progression branch.
 | water geyser | `skills/active/water-geyser` | loop 1s | 32×32 | The badge of a cast skill. The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray. |
 | water guard | `skills/active/water-guard` | loop 1s | 32×32 | The badge of a cast skill. The old turtle of the deep stands behind the caster with its shell for a wall, and a skin of water closes over them both. |
 | whirlpool | `skills/active/whirlpool` | loop 1s | 32×32 | The badge of a cast skill. A whirlpool opens in the ground, spiral arms of foam turning into its eye, and the arms of the kraken come up out of it, close, and drag. |
-| wild growth | `skills/active/wild-growth` | loop 1s | 32×32 | The badge of a cast skill. Everything grows at once: grass, fern, mushroom and flower burst outward from one footstep. |
+| wild growth | `skills/active/wild-growth` | loop 1s | 32×32 | The badge of a cast skill. Everything grows at once from one footstep: grass, fern, mushroom and flower burst outward, and the stag of the forest leaps through it. |
 | wind blade | `skills/active/wind-blade` | loop 1s | 32×32 | The badge of a cast skill. A crescent of cutting air in flight to the right. |
 | wind net | `skills/active/wind-net` | loop 1s | 32×32 | The badge of a cast skill. Threads of wind weave a net overhead; it drops, closes round the target and draws tight. |
 | withering age | `skills/active/withering-age` | loop 1s | 32×32 | The badge of a cast skill. Sun and moon race overhead; under them a seed is a tree, the tree is gold, then bare, and a great scythe takes what is left to dust. |
-| wood impalement | `skills/active/wood-impalement` | loop 1s | 32×32 | The badge of a cast skill. Stakes of living wood drive in from every side at once and meet in the target. |
-| wooden execution | `skills/active/wooden-execution` | loop 1s | 32×32 | The badge of a cast skill. The wooden hand rises clenched above the target, stops, and comes down like a judge's hammer. |
-| wooden grasp | `skills/active/wooden-grasp` | loop 1s | 32×32 | The badge of a cast skill. A hand of dead wood as tall as a house comes up round the target and shuts. |
-| world overgrowth | `skills/active/world-overgrowth` | loop 1s | 32×32 | The badge of a cast skill. A tide of flowers rolls out over the whole field, wave behind wave, and goes to seed on the wind. |
+| wood impalement | `skills/active/wood-impalement` | loop 1s | 32×32 | The badge of a cast skill. Stakes of twisted wood drive in from every side at once and meet in the target; then they take root there, and blossom. |
+| wooden execution | `skills/active/wooden-execution` | loop 1s | 32×32 | The badge of a cast skill. An ent as old as the hills stands up behind the target, lifts both fists over his crown with a roar, and brings them down together. |
+| wooden grasp | `skills/active/wooden-grasp` | loop 1s | 32×32 | The badge of a cast skill. Two hands of old wood, each as tall as a house, come up on either side of the target, lean in, and close. |
+| world overgrowth | `skills/active/world-overgrowth` | loop 1s | 32×32 | The badge of a cast skill. A lotus as big as a cart opens with the lady of flowers in it, and from her feet a tide of blossom rolls out over the whole field. |
 | wounding curse | `skills/active/wounding-curse` | loop 1s | 32×32 | The badge of a cast skill. A sackcloth doll swings over the target on a red thread; three long needles go into it one by one, and each opens the same wound below. |
 | yaksha thunder | `skills/active/yaksha-thunder` | loop 1s | 32×32 | The badge of a cast skill. A yaksha rises from a storm cloud over the target, roars, and hurls a trident of lightning into the ground. |
 | archery | `skills/combat/archery` | loop 1s | 32×32 | An inventory-scale emblem for the archery skill. |
