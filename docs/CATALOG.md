@@ -1518,7 +1518,7 @@ animated combat hits, spells, projectiles and status effects.
 | giants tread | `combat/giants-tread` | one-shot 2.4s | 256×372 | The sky splits, an armoured leg the height of a tower comes down through the split and stamps; what it leaves is a print you could farm in. Tier 3 space, Ruler of Space. |
 | gravity well | `combat/gravity-well` | one-shot 2.6s | 272×240 | A black star opens overhead and the ground sags beneath it like cloth; boulders rise to circle it, then star and stones come down as one. Tier 2 space, Rhythm of Space. |
 | great stone wall | `combat/great-stone-wall` | one-shot 2.2s | 200×144 | A mountain screen: slab after slab of rock heaves out of the ground into one giant wall. Tier 2 earth, Rock Barrier. |
-| great wave | `combat/great-wave` | one-shot 2s | 368×144 | The sea stands up: a towering breaker with claws of foam and two more behind it sweep to the right and crash. Tier 2 water, Raging Waves. |
+| great wave | `combat/great-wave` | one-shot 2.6s | 472×256 | The sea stands up: a towering breaker with claws of foam and two more behind it sweep right, and out of its crest comes the dragon. Tier 2 water, Raging Waves. |
 | gripping mire | `combat/gripping-mire` | one-shot 2.2s | 136×96 | The ground turns to mire; hands of mud climb out of it and hold on to the target's legs. Tier 1 earth, Earth Wave. |
 | ground crack | `combat/ground-crack` | one-shot 2s | 160×136 | Cracks run through the ground, it bulges, and a spire of rock drives up out of it among smaller ones. |
 | ground slam | `combat/ground-slam` | one-shot 1.6s | 208×128 | Something heavy comes down: the ground dents, slabs tip up round the dent, and stones and dust fly out. |
@@ -1531,8 +1531,8 @@ animated combat hits, spells, projectiles and status effects.
 | healing spirit | `combat/healing-spirit` | loop 2.4s | 192×176 | A fairy circles her friend on wide bright wings, and from her wand falls the dust that closes wounds. Tier 2 healing, Healing Spirits. |
 | heaven bolt | `combat/heaven-bolt` | one-shot 1.5s | 152×216 | A seal burns on the ground, then the whole sky comes down on it in one colossal bolt. Tier 2 lightning, Thunderclap. |
 | heavenly sand | `combat/heavenly-sand` | loop 2.4s | 160×136 | Sand and rock stream round the caster in a high shell, plates of stone turning in it and the demon's eye keeping watch. Tier 3 earth, Eye of the Rock Demon. |
-| heavenly water dome | `combat/heavenly-water-dome` | loop 2.4s | 240×176 | Water springs from a crown high overhead and falls all round in one vast dome, a lotus of foam turning at its top. Tier 3 water, Curtain of Heaven. |
-| heavenly waterfall | `combat/heavenly-waterfall` | one-shot 2.2s | 184×240 | The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. Tier 3 water, Curtain of Heaven. |
+| heavenly water dome | `combat/heavenly-water-dome` | loop 2.8s | 296×288 | A sea maiden stands on a turning lotus high overhead, and from under her feet the water falls all round in one vast dome. Tier 3 water, Curtain of Heaven. |
+| heavenly waterfall | `combat/heavenly-waterfall` | one-shot 2.8s | 284×376 | The sky opens and a whole waterfall drops on the target, and a dragon comes down inside it, coil after coil. Tier 3 water, Curtain of Heaven. |
 | heavy slash | `combat/heavy-slash` | one-shot 1.3s | 160×116 | A slow, heavy overhead cut that lands ahead of the fighter and splits the ground. |
 | hellfire meteor | `combat/hellfire-meteor` | one-shot 2.4s | 256×296 | A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. Tier 3 fire, Heavenfire Funeral. |
 | holy beam | `combat/holy-beam` | one-shot 1.6s | 136×184 | A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground. |
@@ -1599,7 +1599,7 @@ animated combat hits, spells, projectiles and status effects.
 | regeneration aura | `combat/regeneration-aura` | one-shot 2.4s | 124×136 | A bud pushes up through leaves and opens into a flower of light; warmth rolls out and its petals lift away. |
 | rending curse | `combat/rending-curse` | one-shot 2.2s | 336×200 | Four chains take hold and four steeds of the dead haul on them, until the soul's outline comes apart like torn cloth. Tier 3 curse, Ghostly Torment. |
 | rending gale | `combat/rending-gale` | one-shot 1.4s | 200×152 | Blades of wind tear through the target from every side, and the wounds open after they have passed. Tier 2 wind, Wind Coil. |
-| repelling wave | `combat/repelling-wave` | one-shot 1.5s | 216×128 | A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. Tier 2 water, Raging Waves. |
+| repelling wave | `combat/repelling-wave` | one-shot 1.9s | 304×208 | A ring of water bursts from the caster's feet and rolls outward, and dolphins leap out of it on every side. Tier 2 water, Raging Waves. |
 | repulsion | `combat/repulsion` | one-shot 1.6s | 252×204 | Everything is breathed in to one black point; then it is let go, and a dome of bare force ploughs the ground up in a ring. Tier 1 space, Mind Control. |
 | rewind | `combat/rewind` | one-shot 2.4s | 272×212 | The last few steps are on film. The clock behind the caster runs back, the reel winds in frame by frame, and where it ends, so do the wounds. Tier 2 time, Turning Back. |
 | rock projectile | `combat/rock-projectile` | one-shot 1.9s | 248×116 | A boulder hurled to the right skips off the ground once and breaks to pieces on its mark. |
@@ -1686,12 +1686,12 @@ animated combat hits, spells, projectiles and status effects.
 | void rampart | `combat/void-rampart` | one-shot 2.8s | 288×216 | A black rampart stands up bay by bay out of the void with an aurora on its crown; fire, ice and rock go into it and do not come out. Tier 3 space, Ruler of Space. |
 | wall of light | `combat/wall-of-light` | one-shot 3s | 272×208 | A window of coloured glass three arches wide is put together in the air pane by pane; when the last one is in, the sun comes through it. Tier 2 light, Light's Blessing. |
 | war cry | `combat/war-cry` | one-shot 1.5s | 160×124 | A roar tears out of the body: a crown of red breath bursts from the ground, rings run out through the dust and strength rises. |
-| water curtain | `combat/water-curtain` | loop 2s | 192×120 | A wide curtain of water falls out of the air in front of the caster and shields everyone behind it. Tier 3 water, Curtain of Heaven. |
-| water cycle | `combat/water-cycle` | loop 1.8s | 120×96 | Two streams of water chase each other round the body on crossed orbits, never stopping. Tier 1 water, Water Ward. |
-| water dispel | `combat/water-dispel` | one-shot 1.8s | 168×96 | A lens of water stands before the caster; three shots from the right sink into its ripples and come to nothing. Tier 1 water, Water Ward. |
+| water curtain | `combat/water-curtain` | loop 2.4s | 308×184 | Two sea maidens in the air hold a curtain of falling water between them, and nobody behind it is hurt. Tier 3 water, Curtain of Heaven. |
+| water cycle | `combat/water-cycle` | loop 2.4s | 256×152 | Two koi, one white and one blue, swim round the body on streams of water, each for ever at the other's tail. Tier 1 water, Water Ward. |
+| water dispel | `combat/water-dispel` | one-shot 2.2s | 256×176 | A sea maiden holds up a great round mirror of water before the caster; three shots sink into it and come out as fish. Tier 1 water, Water Ward. |
 | water geyser | `combat/water-geyser` | one-shot 1.6s | 136×152 | The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray. |
-| water guard | `combat/water-guard` | loop 2s | 88×96 | A skin of water closes round the body, light sliding over it and drops running down. Tier 1 water, Water Ward. |
-| whirlpool | `combat/whirlpool` | one-shot 2.2s | 200×128 | A whirlpool opens in the ground, spiral arms of foam dragging everything down into its eye. Tier 2 water, Raging Waves. |
+| water guard | `combat/water-guard` | loop 2.4s | 184×176 | The old turtle of the deep stands behind the caster with its shell for a wall, and a skin of water closes over them both. Tier 1 water, Water Ward. |
+| whirlpool | `combat/whirlpool` | one-shot 2.8s | 272×264 | A whirlpool opens in the ground, spiral arms of foam turning into its eye, and the arms of the kraken come up out of it, close, and drag. Tier 2 water, Raging Waves. |
 | wild growth | `combat/wild-growth` | one-shot 2.4s | 208×120 | Everything grows at once: grass, fern, mushroom and flower burst outward from one footstep. Tier 2 plant, Grove of Earth. |
 | wind blade | `combat/wind-blade` | loop 0.6s | 112×72 | A crescent of cutting air in flight to the right. |
 | wind net | `combat/wind-net` | one-shot 2.2s | 144×128 | Threads of wind weave a net overhead; it drops, closes round the target and draws tight. Tier 2 wind, Wind Coil. |
@@ -1778,7 +1778,7 @@ skill icons grouped by progression branch.
 | giants tread | `skills/active/giants-tread` | loop 1s | 32×32 | The badge of a cast skill. The sky splits, an armoured leg the height of a tower comes down through the split and stamps; what it leaves is a print you could farm in. |
 | gravity well | `skills/active/gravity-well` | loop 1s | 32×32 | The badge of a cast skill. A black star opens overhead and the ground sags beneath it like cloth; boulders rise to circle it, then star and stones come down as one. |
 | great stone wall | `skills/active/great-stone-wall` | loop 1s | 32×32 | The badge of a cast skill. A mountain screen: slab after slab of rock heaves out of the ground into one giant wall. |
-| great wave | `skills/active/great-wave` | loop 1s | 32×32 | The badge of a cast skill. The sea stands up: a towering breaker with claws of foam and two more behind it sweep to the right and crash. |
+| great wave | `skills/active/great-wave` | loop 1s | 32×32 | The badge of a cast skill. The sea stands up: a towering breaker with claws of foam and two more behind it sweep right, and out of its crest comes the dragon. |
 | gripping mire | `skills/active/gripping-mire` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to mire; hands of mud climb out of it and hold on to the target's legs. |
 | guardian wings | `skills/active/guardian-wings` | loop 1s | 32×32 | The badge of a cast skill. The wings fold forward round the body and turn blows aside, a slow wind circling them. |
 | hail storm | `skills/active/hail-storm` | loop 1s | 32×32 | The badge of a cast skill. A cold cloud gathers and lumps of ice hammer the ground beneath it, bursting, sticking and frosting it over. |
@@ -1787,8 +1787,8 @@ skill icons grouped by progression branch.
 | healing spirit | `skills/active/healing-spirit` | loop 1s | 32×32 | The badge of a cast skill. A fairy circles her friend on wide bright wings, and from her wand falls the dust that closes wounds. |
 | heaven bolt | `skills/active/heaven-bolt` | loop 1s | 32×32 | The badge of a cast skill. A seal burns on the ground, then the whole sky comes down on it in one colossal bolt. |
 | heavenly sand | `skills/active/heavenly-sand` | loop 1s | 32×32 | The badge of a cast skill. Sand and rock stream round the caster in a high shell, plates of stone turning in it and the demon's eye keeping watch. |
-| heavenly water dome | `skills/active/heavenly-water-dome` | loop 1s | 32×32 | The badge of a cast skill. Water springs from a crown high overhead and falls all round in one vast dome, a lotus of foam turning at its top. |
-| heavenly waterfall | `skills/active/heavenly-waterfall` | loop 1s | 32×32 | The badge of a cast skill. The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. |
+| heavenly water dome | `skills/active/heavenly-water-dome` | loop 1s | 32×32 | The badge of a cast skill. A sea maiden stands on a turning lotus high overhead, and from under her feet the water falls all round in one vast dome. |
+| heavenly waterfall | `skills/active/heavenly-waterfall` | loop 1s | 32×32 | The badge of a cast skill. The sky opens and a whole waterfall drops on the target, and a dragon comes down inside it, coil after coil. |
 | hellfire meteor | `skills/active/hellfire-meteor` | loop 1s | 32×32 | The badge of a cast skill. A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. |
 | holy beam | `skills/active/holy-beam` | loop 1s | 32×32 | The badge of a cast skill. A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground. |
 | holy rampart | `skills/active/holy-rampart` | loop 1s | 32×32 | The badge of a cast skill. A cathedral front of light rises out of the ground: towers, pointed arches a blazing rose window, and two paladins at the doors. |
@@ -1836,7 +1836,7 @@ skill icons grouped by progression branch.
 | raise undead | `skills/active/raise-undead` | loop 1s | 32×32 | The badge of a cast skill. A grave cracks open, hands claw out of the turf, and a dead soldier climbs into the green fire, draws up his sword and screams. |
 | rending curse | `skills/active/rending-curse` | loop 1s | 32×32 | The badge of a cast skill. Four chains take hold and four steeds of the dead haul on them, until the soul's outline comes apart like torn cloth. |
 | rending gale | `skills/active/rending-gale` | loop 1s | 32×32 | The badge of a cast skill. Blades of wind tear through the target from every side, and the wounds open after they have passed. |
-| repelling wave | `skills/active/repelling-wave` | loop 1s | 32×32 | The badge of a cast skill. A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. |
+| repelling wave | `skills/active/repelling-wave` | loop 1s | 32×32 | The badge of a cast skill. A ring of water bursts from the caster's feet and rolls outward, and dolphins leap out of it on every side. |
 | repulsion | `skills/active/repulsion` | loop 1s | 32×32 | The badge of a cast skill. Everything is breathed in to one black point; then it is let go, and a dome of bare force ploughs the ground up in a ring. |
 | rewind | `skills/active/rewind` | loop 1s | 32×32 | The badge of a cast skill. The last few steps are on film. The clock behind the caster runs back, the reel winds in frame by frame, and where it ends, so do the wounds. |
 | rock thorns | `skills/active/rock-thorns` | loop 1s | 32×32 | The badge of a cast skill. A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. |
@@ -1912,12 +1912,12 @@ skill icons grouped by progression branch.
 | void rampart | `skills/active/void-rampart` | loop 1s | 32×32 | The badge of a cast skill. A black rampart stands up bay by bay out of the void with an aurora on its crown; fire, ice and rock go into it and do not come out. |
 | wall of light | `skills/active/wall-of-light` | loop 1s | 32×32 | The badge of a cast skill. A window of coloured glass three arches wide is put together in the air pane by pane; when the last one is in, the sun comes through it. |
 | war cry | `skills/active/war-cry` | loop 1s | 32×32 | The badge of a cast skill. A roar tears out of the body: a crown of red breath bursts from the ground, rings run out through the dust and strength rises. |
-| water curtain | `skills/active/water-curtain` | loop 1s | 32×32 | The badge of a cast skill. A wide curtain of water falls out of the air in front of the caster and shields everyone behind it. |
-| water cycle | `skills/active/water-cycle` | loop 1s | 32×32 | The badge of a cast skill. Two streams of water chase each other round the body on crossed orbits, never stopping. |
-| water dispel | `skills/active/water-dispel` | loop 1s | 32×32 | The badge of a cast skill. A lens of water stands before the caster; three shots from the right sink into its ripples and come to nothing. |
+| water curtain | `skills/active/water-curtain` | loop 1s | 32×32 | The badge of a cast skill. Two sea maidens in the air hold a curtain of falling water between them, and nobody behind it is hurt. |
+| water cycle | `skills/active/water-cycle` | loop 1s | 32×32 | The badge of a cast skill. Two koi, one white and one blue, swim round the body on streams of water, each for ever at the other's tail. |
+| water dispel | `skills/active/water-dispel` | loop 1s | 32×32 | The badge of a cast skill. A sea maiden holds up a great round mirror of water before the caster; three shots sink into it and come out as fish. |
 | water geyser | `skills/active/water-geyser` | loop 1s | 32×32 | The badge of a cast skill. The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray. |
-| water guard | `skills/active/water-guard` | loop 1s | 32×32 | The badge of a cast skill. A skin of water closes round the body, light sliding over it and drops running down. |
-| whirlpool | `skills/active/whirlpool` | loop 1s | 32×32 | The badge of a cast skill. A whirlpool opens in the ground, spiral arms of foam dragging everything down into its eye. |
+| water guard | `skills/active/water-guard` | loop 1s | 32×32 | The badge of a cast skill. The old turtle of the deep stands behind the caster with its shell for a wall, and a skin of water closes over them both. |
+| whirlpool | `skills/active/whirlpool` | loop 1s | 32×32 | The badge of a cast skill. A whirlpool opens in the ground, spiral arms of foam turning into its eye, and the arms of the kraken come up out of it, close, and drag. |
 | wild growth | `skills/active/wild-growth` | loop 1s | 32×32 | The badge of a cast skill. Everything grows at once: grass, fern, mushroom and flower burst outward from one footstep. |
 | wind blade | `skills/active/wind-blade` | loop 1s | 32×32 | The badge of a cast skill. A crescent of cutting air in flight to the right. |
 | wind net | `skills/active/wind-net` | loop 1s | 32×32 | The badge of a cast skill. Threads of wind weave a net overhead; it drops, closes round the target and draws tight. |
