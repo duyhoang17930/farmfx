@@ -1444,7 +1444,7 @@ animated combat hits, spells, projectiles and status effects.
 | beast tide | `combat/beast-tide` | one-shot 3s | 432×224 | A sea on the far side of the world breaks through; its wave runs the length of the field, and in it, behind a mammoth, runs the herd. Tier 2 summoning, Beast Tide. |
 | beast tombs | `combat/beast-tombs` | one-shot 3.2s | 392×256 | The barrows of a dead kingdom heave up round the skull of its king; the doors light, the jaw drops, and everything buried there comes out hungry. Tier 3 summoning, Ancient Gates. |
 | bent trajectory | `combat/bent-trajectory` | one-shot 1.9s | 264×128 | Three arrows come in from the right, and the straight lines they were on turn out not to be straight. Tier 1 chaos, Change of Order. |
-| bewitching song | `combat/bewitching-song` | loop 2.6s | 144×160 | A flute that nobody holds; its tune comes out as ribbon, and the souls it finds cannot help but dance along. Tier 3 sound, Song of Souls. |
+| bewitching song | `combat/bewitching-song` | loop 3.6s | 208×216 | A muse in rose silk plays the flute; the tune comes down as ribbon and blossom, and the souls it finds cannot help but dance. Tier 3 sound, Song of Souls. |
 | binding vines | `combat/binding-vines` | one-shot 2.1s | 112×96 | Vines whip up on both sides, cross over the legs and knot themselves with a flower. Tier 1 plant, Demon Vine. |
 | black hole | `combat/black-hole` | one-shot 2.2s | 136×120 | A hole opens in the air, drags everything round it in, then collapses. |
 | black maw | `combat/black-maw` | one-shot 2.3s | 192×144 | The ground turns to a black pool, the pool grows teeth, and the mouth it always was swallows what stands on it. Tier 3 shadow, Rule of Night. |
@@ -1491,7 +1491,7 @@ animated combat hits, spells, projectiles and status effects.
 | earth dragon spikes | `combat/earth-dragon-spikes` | one-shot 2.1s | 336×184 | Spines break the ground to the right, taller and taller, then the dragon of rock they belong to bursts out and bites. Tier 3 earth, Eye of the Rock Demon. |
 | earth glide | `combat/earth-glide` | one-shot 1.5s | 232×88 | The ground lifts under the caster in a slab and rides a swell of earth off to the right. Tier 1 earth, Earth Wave. |
 | earth shield | `combat/earth-shield` | loop 2.4s | 88×80 | Slabs of cut rock wheel round the caster shoulder to shoulder, amber light in the runes on them. |
-| echo sounding | `combat/echo-sounding` | one-shot 2.4s | 216×128 | One clear ping. The ring runs out over the ground, and everything that was hiding answers with its outline. Tier 2 sound, Sound String. |
+| echo sounding | `combat/echo-sounding` | one-shot 2.8s | 264×184 | A tuning fork is struck once and the ground answers like water; where the swell passes, whatever was hiding stands up in light. Tier 2 sound, Sound String. |
 | enemy death | `combat/enemy-death` | one-shot 3.4s | 176×100 | The character crackles with light, flashes white, then peels away from the head down: each pixel flares white-hot and streams off on the wind as a cooling mote of light. |
 | enemy hit | `combat/enemy-hit` | one-shot 0.5s | 80×64 | The character takes damage: a white frame, then their own colors flushed red and blinking white, cooling off, while comic hit lines jab in at them. |
 | eternal dream | `combat/eternal-dream` | loop 3s | 208×168 | A dream closes round the target: a night of its own, a moon that never sets, butterflies, a castle that is never any nearer. Tier 4 psychic, Phantasm. |
@@ -1555,7 +1555,7 @@ animated combat hits, spells, projectiles and status effects.
 | imprint seal | `combat/imprint-seal` | one-shot 2.4s | 208×176 | A square seal comes down on a flame that somebody else cast, lifts its print, and stamps out a second flame in the wrong colours. Tier 1 chaos, Change of Order. |
 | instant shift | `combat/instant-shift` | one-shot 1.5s | 264×136 | The body steps into a slit in the air, runs as light between two rings, and bursts out of the other in a spray of broken space. Tier 2 space, Rhythm of Space. |
 | invulnerability | `combat/invulnerability` | loop 2.4s | 88×84 | A globe of golden plates turns slowly round the body, light sliding over its curve. |
-| jamming wave | `combat/jamming-wave` | loop 1.8s | 144×120 | Static closes round the target in a drum of tall sound bars, skipping and tearing as every station talks at once. Tier 2 sound, Sound String. |
+| jamming wave | `combat/jamming-wave` | loop 2.4s | 192×176 | Static closes round the target in a drum of tall sound bars; torn staves whip about it, skipping, as every station talks at once. Tier 2 sound, Sound String. |
 | knockback | `combat/knockback` | one-shot 1.6s | 176×80 | A character lands hard: the floor dents and cracks under their feet, two rings of dust roll out along the floor one after the other, and pebbles hop away. |
 | large explosion | `combat/large-explosion` | one-shot 3.4s | 304×262 | A great blast: a sheet of fire, a ring that flattens the grass, and a column of smoke that opens into a cap. |
 | leaf storm | `combat/leaf-storm` | one-shot 1.7s | 168×128 | Leaves spin up round the caster and fly out in a cutting ring. |
@@ -1590,7 +1590,7 @@ animated combat hits, spells, projectiles and status effects.
 | phantom lurkers | `combat/phantom-lurkers` | loop 2.2s | 184×120 | Shapes wait in a low mist, step out with their eyes alight, and are gone when you look. Tier 4 psychic, Phantasm. |
 | phoenix strike | `combat/phoenix-strike` | one-shot 1.5s | 216×128 | A firebird sweeps in from the left, trailing flame, and bursts on its target. |
 | piercing icicle | `combat/piercing-icicle` | one-shot 1.4s | 264×96 | A lance of ice grows at the caster's side, flies to the right and runs its target through. Tier 2 ice, Ice Lock. |
-| piercing note | `combat/piercing-note` | one-shot 1.2s | 272×96 | A note so high it has a point. It leaves a line of rings and goes straight through. Tier 2 sound, Sound String. |
+| piercing note | `combat/piercing-note` | one-shot 1.6s | 312×148 | A note so high it grows wings: it unfolds into a songbird with a needle for a beak, folds again, and goes straight through. Tier 2 sound, Sound String. |
 | poison cloud | `combat/poison-cloud` | loop 3s | 144×110 | A bank of poison gas that churns over a circle of ground, bubbles rising through it. |
 | poison hit | `combat/poison-hit` | one-shot 1.7s | 136×100 | A gob of venom arcs in, splashes up in a crown, and leaves a bubbling puddle that dries from its rim. |
 | purifying light | `combat/purifying-light` | one-shot 2s | 112×128 | A lily of light opens underfoot; the dark clinging to the body is drawn up, breaks and turns to sparks. Tier 1 light, Radiance. |
@@ -1608,7 +1608,7 @@ animated combat hits, spells, projectiles and status effects.
 | rotting curse | `combat/rotting-curse` | loop 2.4s | 136×120 | The ground turns to rot under the target: dead hands grope out of it, blisters swell and burst, foul steam rolls up, and flies come to see. Tier 4 curse, Grudge. |
 | sands of time | `combat/sands-of-time` | one-shot 2s | 272×136 | The hourglass tips and does not stop pouring: a river of years runs to the right, and what it buries comes out old. Tier 3 time, Hourglass. |
 | searing flame | `combat/searing-flame` | one-shot 1.6s | 192×104 | A gout of fire is thrown to the right and clings to its target, burning on. Tier 1 fire, Burning Will. |
-| severing requiem | `combat/severing-requiem` | one-shot 2.8s | 216×200 | A black violin plays by itself over the target. On the last long bow stroke the soul comes away from the body. Tier 3 sound, Song of Souls. |
+| severing requiem | `combat/severing-requiem` | one-shot 3.2s | 272×256 | A pale fiddler hangs in the air and plays the soul out of the target, note by note, on its own staves; the last long stroke cuts the tie. Tier 3 sound, Song of Souls. |
 | shadow claws | `combat/shadow-claws` | one-shot 0.95s | 120×104 | Three claws of shadow rake down across the target, then back. |
 | shadow form | `combat/shadow-form` | loop 1.8s | 88×104 | The body has gone to smoke: a black outline with two lit eyes that streams away upward and is never quite there. Tier 1 shadow, Shadow Escape. |
 | shadow nail | `combat/shadow-nail` | one-shot 1.9s | 128×208 | One great nail of shadow falls, runs the target's own shadow through and holds it there on chains. Tier 2 shadow, Giant Shadow Nail. |
@@ -1621,15 +1621,15 @@ animated combat hits, spells, projectiles and status effects.
 | shuriken throw | `combat/shuriken-throw` | one-shot 0.95s | 172×102 | Three throwing stars fan out to the right and bite where they land. |
 | sinkhole | `combat/sinkhole` | one-shot 2.2s | 184×120 | The ground cracks into slabs, tips inward and drops away into a pit, then closes over. Tier 1 earth, Earth Wave. |
 | soaring wings | `combat/soaring-wings` | loop 1.2s | 200×128 | Great wings of wind beat at the flyer's back while the air streams down below. Draw the flyer lifted a little. Tier 3 wind, Wings of Wind. |
-| sonic blast | `combat/sonic-blast` | one-shot 1.7s | 192×160 | One fat note drops, hangs there humming, shivers, and goes off; the bang is a flower of waveforms. Tier 1 sound, Killing Music. |
-| sonic string | `combat/sonic-string` | one-shot 1.6s | 248×120 | Five strings are drawn on the air and struck together; the chord leaves as three crescents, each wider than the last. Tier 1 sound, Killing Music. |
-| soothing song | `combat/soothing-song` | loop 3s | 152×136 | A lyre plays a lullaby over the circle. Restless souls come in from the edge, slow down, close their eyes and settle. Tier 3 sound, Song of Souls. |
+| sonic blast | `combat/sonic-blast` | one-shot 2.4s | 240×308 | A bronze temple bell drops over the target and tolls three times, each time with more light in its cracks. The fourth toll is the bell. Tier 1 sound, Killing Music. |
+| sonic string | `combat/sonic-string` | one-shot 2s | 316×156 | A lacquered zither lies down on the air; three strokes send three blades of sound along its strings, and the last is the whole chord. Tier 1 sound, Killing Music. |
+| soothing song | `combat/soothing-song` | loop 4s | 208×216 | A harper sits in the crook of the moon and plays a lullaby; the ground goes soft as water and the restless souls curl up on it and sleep. Tier 3 sound, Song of Souls. |
 | soul breaker | `combat/soul-breaker` | one-shot 2.5s | 184×216 | The great spider hauls the soul out of the body, turns it in silk, and drives every leg through it at once. Tier 2 curse, Evil Spider. |
 | soul calling | `combat/soul-calling` | one-shot 2.8s | 168×224 | A staff of spine takes root and lets down a lantern; it tolls like a bell, and the lost come up out of the ground and spiral into its light. Tier 1 undead, Undead. |
 | soul drain | `combat/soul-drain` | one-shot 1.9s | 152×96 | Wailing souls are torn out of a target on the right and stream back into the caster. |
 | soul puppeteer | `combat/soul-puppeteer` | one-shot 2.4s | 144×184 | A great hand opens overhead and lets down strings; they hook the target and it dances to the fingers. Tier 3 psychic, Soul Road. |
 | soul spider | `combat/soul-spider` | one-shot 2.4s | 144×192 | A pale spider lets itself down on one thread over a web, bites, and goes back up with a soul in its legs. Tier 2 curse, Evil Spider. |
-| sound bow | `combat/sound-bow` | one-shot 1.9s | 328×152 | A harp that is also a bow: draw all its strings, and the arrow is a bar of music. Tier 2 sound, Sound String. |
+| sound bow | `combat/sound-bow` | one-shot 2.1s | 404×204 | A winged bow strung like a harp: draw all its strings at once, and the arrow is a bar of music with a point on it. Tier 2 sound, Sound String. |
 | space barrier | `combat/space-barrier` | loop 3.6s | 168×152 | A ball of six-sided crystal turns about the body inside two brass rings; a bolt that strikes it only lights the cells and runs off. Tier 3 space, Ruler of Space. |
 | space compass | `combat/space-compass` | one-shot 3s | 308×248 | A brass compass is laid on the ground, its needle hunts and locks; on the axis it names, two toothed cliffs of night rise and slam shut. Tier 3 space, Ruler of Space. |
 | space compression | `combat/space-compression` | one-shot 2.2s | 212×216 | A crystal box with another folded inside it shuts on the target, a quarter turn smaller at each beat, until there is no room left in it. Tier 2 space, Rhythm of Space. |
@@ -1718,7 +1718,7 @@ skill icons grouped by progression branch.
 | beast tide | `skills/active/beast-tide` | loop 1s | 32×32 | The badge of a cast skill. A sea on the far side of the world breaks through; its wave runs the length of the field, and in it, behind a mammoth, runs the herd. |
 | beast tombs | `skills/active/beast-tombs` | loop 1s | 32×32 | The badge of a cast skill. The barrows of a dead kingdom heave up round the skull of its king; the doors light, the jaw drops, and everything buried there comes out hungry. |
 | bent trajectory | `skills/active/bent-trajectory` | loop 1s | 32×32 | The badge of a cast skill. Three arrows come in from the right, and the straight lines they were on turn out not to be straight. |
-| bewitching song | `skills/active/bewitching-song` | loop 1s | 32×32 | The badge of a cast skill. A flute that nobody holds; its tune comes out as ribbon, and the souls it finds cannot help but dance along. |
+| bewitching song | `skills/active/bewitching-song` | loop 1s | 32×32 | The badge of a cast skill. A muse in rose silk plays the flute; the tune comes down as ribbon and blossom, and the souls it finds cannot help but dance. |
 | binding vines | `skills/active/binding-vines` | loop 1s | 32×32 | The badge of a cast skill. Vines whip up on both sides, cross over the legs and knot themselves with a flower. |
 | black hole | `skills/active/black-hole` | loop 1s | 32×32 | The badge of a cast skill. A hole opens in the air, drags everything round it in, then collapses. |
 | black maw | `skills/active/black-maw` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to a black pool, the pool grows teeth, and the mouth it always was swallows what stands on it. |
@@ -1757,7 +1757,7 @@ skill icons grouped by progression branch.
 | earth dragon spikes | `skills/active/earth-dragon-spikes` | loop 1s | 32×32 | The badge of a cast skill. Spines break the ground to the right, taller and taller, then the dragon of rock they belong to bursts out and bites. |
 | earth glide | `skills/active/earth-glide` | loop 1s | 32×32 | The badge of a cast skill. The ground lifts under the caster in a slab and rides a swell of earth off to the right. |
 | earth shield | `skills/active/earth-shield` | loop 1s | 32×32 | The badge of a cast skill. Boulders circle the caster, passing behind and in front. |
-| echo sounding | `skills/active/echo-sounding` | loop 1s | 32×32 | The badge of a cast skill. One clear ping. The ring runs out over the ground, and everything that was hiding answers with its outline. |
+| echo sounding | `skills/active/echo-sounding` | loop 1s | 32×32 | The badge of a cast skill. A tuning fork is struck once and the ground answers like water; where the swell passes, whatever was hiding stands up in light. |
 | eternal dream | `skills/active/eternal-dream` | loop 1s | 32×32 | The badge of a cast skill. A dream closes round the target: a night of its own, a moon that never sets, butterflies, a castle that is never any nearer. |
 | eye of imitation | `skills/active/eye-of-imitation` | loop 1s | 32×32 | The badge of a cast skill. An eye opens over the caster and reads: runes stream into it off the spells around, and come out again on its own ring. |
 | falling ice coffin | `skills/active/falling-ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A giant coffin of ice forms overhead, tips, and comes down on its foot with all its weight. |
@@ -1805,7 +1805,7 @@ skill icons grouped by progression branch.
 | ice spikes | `skills/active/ice-spikes` | loop 1s | 32×32 | The badge of a cast skill. Crystals break out of the ground one after another in a line to the right. |
 | imprint seal | `skills/active/imprint-seal` | loop 1s | 32×32 | The badge of a cast skill. A square seal comes down on a flame that somebody else cast, lifts its print, and stamps out a second flame in the wrong colours. |
 | instant shift | `skills/active/instant-shift` | loop 1s | 32×32 | The badge of a cast skill. The body steps into a slit in the air, runs as light between two rings, and bursts out of the other in a spray of broken space. |
-| jamming wave | `skills/active/jamming-wave` | loop 1s | 32×32 | The badge of a cast skill. Static closes round the target in a drum of tall sound bars, skipping and tearing as every station talks at once. |
+| jamming wave | `skills/active/jamming-wave` | loop 1s | 32×32 | The badge of a cast skill. Static closes round the target in a drum of tall sound bars; torn staves whip about it, skipping, as every station talks at once. |
 | leaf storm | `skills/active/leaf-storm` | loop 1s | 32×32 | The badge of a cast skill. Leaves spin up round the caster and fly out in a cutting ring. |
 | light arrow | `skills/active/light-arrow` | loop 1s | 32×32 | The badge of a cast skill. A bow of light bends in the caster's hands and looses one shining arrow far to the right. |
 | lightning dance | `skills/active/lightning-dance` | loop 1s | 32×32 | The badge of a cast skill. Streams of lightning dance across the field, each strike chasing the last from edge to edge. |
@@ -1831,7 +1831,7 @@ skill icons grouped by progression branch.
 | phantom lurkers | `skills/active/phantom-lurkers` | loop 1s | 32×32 | The badge of a cast skill. Shapes wait in a low mist, step out with their eyes alight, and are gone when you look. |
 | phoenix strike | `skills/active/phoenix-strike` | loop 1s | 32×32 | The badge of a cast skill. A firebird sweeps in from the left, trailing flame, and bursts on its target. |
 | piercing icicle | `skills/active/piercing-icicle` | loop 1s | 32×32 | The badge of a cast skill. A lance of ice grows at the caster's side, flies to the right and runs its target through. |
-| piercing note | `skills/active/piercing-note` | loop 1s | 32×32 | The badge of a cast skill. A note so high it has a point. It leaves a line of rings and goes straight through. |
+| piercing note | `skills/active/piercing-note` | loop 1s | 32×32 | The badge of a cast skill. A note so high it grows wings: it unfolds into a songbird with a needle for a beak, folds again, and goes straight through. |
 | purifying light | `skills/active/purifying-light` | loop 1s | 32×32 | The badge of a cast skill. A lily of light opens underfoot; the dark clinging to the body is drawn up, breaks and turns to sparks. |
 | raise undead | `skills/active/raise-undead` | loop 1s | 32×32 | The badge of a cast skill. A grave cracks open, hands claw out of the turf, and a dead soldier climbs into the green fire, draws up his sword and screams. |
 | rending curse | `skills/active/rending-curse` | loop 1s | 32×32 | The badge of a cast skill. Four chains take hold and four steeds of the dead haul on them, until the soul's outline comes apart like torn cloth. |
@@ -1844,7 +1844,7 @@ skill icons grouped by progression branch.
 | rotting curse | `skills/active/rotting-curse` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to rot under the target: dead hands grope out of it, blisters swell and burst, foul steam rolls up, and flies come to see. |
 | sands of time | `skills/active/sands-of-time` | loop 1s | 32×32 | The badge of a cast skill. The hourglass tips and does not stop pouring: a river of years runs to the right, and what it buries comes out old. |
 | searing flame | `skills/active/searing-flame` | loop 1s | 32×32 | The badge of a cast skill. A gout of fire is thrown to the right and clings to its target, burning on. |
-| severing requiem | `skills/active/severing-requiem` | loop 1s | 32×32 | The badge of a cast skill. A black violin plays by itself over the target. On the last long bow stroke the soul comes away from the body. |
+| severing requiem | `skills/active/severing-requiem` | loop 1s | 32×32 | The badge of a cast skill. A pale fiddler hangs in the air and plays the soul out of the target, note by note, on its own staves; the last long stroke cuts the tie. |
 | shadow claws | `skills/active/shadow-claws` | loop 1s | 32×32 | The badge of a cast skill. Three claws of shadow rake down across the target, then back. |
 | shadow form | `skills/active/shadow-form` | loop 1s | 32×32 | The badge of a cast skill. The body has gone to smoke: a black outline with two lit eyes that streams away upward and is never quite there. |
 | shadow nail | `skills/active/shadow-nail` | loop 1s | 32×32 | The badge of a cast skill. One great nail of shadow falls, runs the target's own shadow through and holds it there on chains. |
@@ -1854,15 +1854,15 @@ skill icons grouped by progression branch.
 | shuriken throw | `skills/active/shuriken-throw` | loop 1s | 32×32 | The badge of a cast skill. Three throwing stars fan out to the right and bite where they land. |
 | sinkhole | `skills/active/sinkhole` | loop 1s | 32×32 | The badge of a cast skill. The ground cracks into slabs, tips inward and drops away into a pit, then closes over. |
 | soaring wings | `skills/active/soaring-wings` | loop 1s | 32×32 | The badge of a cast skill. Great wings of wind beat at the flyer's back while the air streams down below. Draw the flyer lifted a little. |
-| sonic blast | `skills/active/sonic-blast` | loop 1s | 32×32 | The badge of a cast skill. One fat note drops, hangs there humming, shivers, and goes off; the bang is a flower of waveforms. |
-| sonic string | `skills/active/sonic-string` | loop 1s | 32×32 | The badge of a cast skill. Five strings are drawn on the air and struck together; the chord leaves as three crescents, each wider than the last. |
-| soothing song | `skills/active/soothing-song` | loop 1s | 32×32 | The badge of a cast skill. A lyre plays a lullaby over the circle. Restless souls come in from the edge, slow down, close their eyes and settle. |
+| sonic blast | `skills/active/sonic-blast` | loop 1s | 32×32 | The badge of a cast skill. A bronze temple bell drops over the target and tolls three times, each time with more light in its cracks. The fourth toll is the bell. |
+| sonic string | `skills/active/sonic-string` | loop 1s | 32×32 | The badge of a cast skill. A lacquered zither lies down on the air; three strokes send three blades of sound along its strings, and the last is the whole chord. |
+| soothing song | `skills/active/soothing-song` | loop 1s | 32×32 | The badge of a cast skill. A harper sits in the crook of the moon and plays a lullaby; the ground goes soft as water and the restless souls curl up on it and sleep. |
 | soul breaker | `skills/active/soul-breaker` | loop 1s | 32×32 | The badge of a cast skill. The great spider hauls the soul out of the body, turns it in silk, and drives every leg through it at once. |
 | soul calling | `skills/active/soul-calling` | loop 1s | 32×32 | The badge of a cast skill. A staff of spine takes root and lets down a lantern; it tolls like a bell, and the lost come up out of the ground and spiral into its light. |
 | soul drain | `skills/active/soul-drain` | loop 1s | 32×32 | The badge of a cast skill. Wisps are torn out of a target on the right and flow back into the caster. |
 | soul puppeteer | `skills/active/soul-puppeteer` | loop 1s | 32×32 | The badge of a cast skill. A great hand opens overhead and lets down strings; they hook the target and it dances to the fingers. |
 | soul spider | `skills/active/soul-spider` | loop 1s | 32×32 | The badge of a cast skill. A pale spider lets itself down on one thread over a web, bites, and goes back up with a soul in its legs. |
-| sound bow | `skills/active/sound-bow` | loop 1s | 32×32 | The badge of a cast skill. A harp that is also a bow: draw all its strings, and the arrow is a bar of music. |
+| sound bow | `skills/active/sound-bow` | loop 1s | 32×32 | The badge of a cast skill. A winged bow strung like a harp: draw all its strings at once, and the arrow is a bar of music with a point on it. |
 | space barrier | `skills/active/space-barrier` | loop 1s | 32×32 | The badge of a cast skill. A ball of six-sided crystal turns about the body inside two brass rings; a bolt that strikes it only lights the cells and runs off. |
 | space compass | `skills/active/space-compass` | loop 1s | 32×32 | The badge of a cast skill. A brass compass is laid on the ground, its needle hunts and locks; on the axis it names, two toothed cliffs of night rise and slam shut. |
 | space compression | `skills/active/space-compression` | loop 1s | 32×32 | The badge of a cast skill. A crystal box with another folded inside it shuts on the target, a quarter turn smaller at each beat, until there is no room left in it. |

@@ -1,3 +1,3 @@
 import { spellEffect } from "../_kit/spells.js";
 
-export const { meta, draw } = spellEffect("echo-sounding");
+export const { meta, draw, drawBack } = spellEffect("echo-sounding");
