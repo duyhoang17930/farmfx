@@ -1,9 +1,9 @@
 import { ease, rand, seg, TAU } from "../../core/index.js";
-import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, post, round, wave } from "./art.js";
-import { flameLick, floorRing } from "./fx-bits.js";
+import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, post, wave } from "./art.js";
 import { Scaled } from "./scaled.js";
 import { groundShadow, twinkle } from "./sprite.js";
-import { dungeonArt } from "./dungeon-art.js";
+import { blaze, dungeonArt } from "./dungeon-art.js";
+import { gas } from "./spells/kit.js";
 import { chest } from "./scene-props.js";
 import { terrain } from "./world-terrain.js";
 import { withSurfaceDetail } from "./surface-detail.js";
@@ -38,13 +38,30 @@ function planks(p,D,I){
   opening(p,(x,y,d)=>{const b=((x+13)%5),k=Math.floor((x+13)/5);return d<1.5||b<1?D[0]:b<2?D[3]:rand(k,Math.floor(y/3),7)>.86?D[1]:rand(k,2)>.5?D[2]:D[2+(k%2?0:0)];});
   for(const y of[-22,-8]){p.rect(-12,y,24,4,I[0]);p.rect(-12,y,24,2,I[2]);p.line(-12,y,11,y,I[3]);for(let x=-10;x<12;x+=5)p.px(x,y+1,I[4]);}
 }
-/** A band of ritual writing round a circle on the floor, lit as it turns. */
+/** A ritual circle cut in the floor and lit from under it: two rims with writing between them, and in the middle a star
+ *  with a candle on each point (big), or a pit where something is coming up. */
 function circleOfRunes(p,C,phase,active,big){
-  const r=big?20:18;p.ellipse(0,-3,r+1.5,r*.44+1.2,C[0]);p.ellipse(0,-3,r,r*.44,C[1]);p.ellipse(0,-3,r-5.5,(r-5.5)*.44,C[0]);p.ellipse(0,-3,r-6.5,(r-6.5)*.44,C[1]);
-  floorRing(p,0,-3,r-1,active?C:[C[0],C[0],C[1],C[2],C[2]],.5,.44);
-  for(let i=0;i<10;i++){const a=i*TAU/10+phase*TAU/10,x=Math.round(Math.cos(a)*(r-3.4)),y=Math.round(-3+Math.sin(a)*(r-3.4)*.44),c=active&&Math.sin(phase*TAU-i*1.26)>-.2?C[4]:C[active?3:2];p.px(x,y,c);p.px(x+(i%2?1:-1),y,c);p.px(x,y-1,c);if(i%3===0)p.px(x+1,y+1,c);}
-  const n=big?5:3,pts=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*TAU*(big?2:1)/n;return[Math.cos(a)*(r-7),-3+Math.sin(a)*(r-7)*.44];});p.polyline([...pts,pts[0]],C[active?3:2]);
-  if(active){p.glow(0,-4,r,C[3],.3+.1*wave(phase));for(let i=0;i<8;i++){const u=(phase*1+i/8)%1,a=i*2.4;p.line(Math.cos(a)*(r-2),-3+Math.sin(a)*(r-2)*.44-16*u,Math.cos(a)*(r-2),-3+Math.sin(a)*(r-2)*.44-16*u-3*(1-u),C[u<.5?4:3]);}}
+  const r=big?25:22,k=.5,cy=-5,H=C[active?4:2],M=C[active?3:1],L=C[active?2:1];
+  const n=5,at=(a,d)=>[Math.cos(a)*d,cy+Math.sin(a)*d*k],P=Array.from({length:n},(_,i)=>at(-Math.PI/2+i*TAU/n,r-7));
+  if(active)p.glow(0,cy,r+4,C[2],.45+.1*wave(phase));
+  p.shade(-r-1,cy-r*k-1,r+1,cy+r*k+1,(x,y)=>{
+    const Y=(y-cy)/k,d=Math.hypot(x,Y),a=(Math.atan2(Y,x)/TAU+1)%1;if(d>r)return 0;
+    if(d>r-1.6)return H;if(d>r-6)return d<r-4.6?M:C[0];
+    if(big)return d<4.5?L:C[0];
+    // the pit: broken paving round it, fire turning at the bottom
+    const e=r-9+2*Math.sin(a*TAU*5)+1.3*Math.sin(a*TAU*9+1);return d>e+1.6?C[Math.floor(a*14)&1?1:0]:d>e?M:C[0];});
+  // the writing turns; the letter that is being read stands bright
+  const m=big?14:12;for(let i=0;i<m;i++){const [X,Y]=at(i*TAU/m+phase*TAU/m,r-3),x=Math.round(X),y=Math.round(Y),c=active&&Math.sin(phase*TAU-i*TAU/m)>.3?C[4]:M;p.px(x,y,c);p.px(x+(i%2?1:-1),y+(i%3?0:1),c);if(i%3)p.px(x,y-1,c);}
+  if(big){
+    for(let i=0;i<n;i++){const [a,b]=P[i],[c,d]=P[(i+2)%n];p.line(a,b+1,c,d+1,L);p.line(a,b,c,d,H);}
+    if(active)gas(p,Array.from({length:9},(_,i)=>{const v=(phase*2+i/9)%1;return [3*Math.sin(v*5+i)*v,cy-1-20*v,(4.4-2.6*v)*Math.min(1,v*8+.4),1.05-.62*v];}),C,{ph:phase*4,cell:5,amp:2});
+    for(const [i,[x,y]] of P.entries()){const X=Math.round(x);p.rect(X-2,y-4,4,5,CREAM[0]);p.rect(X-1,y-4,2,4,CREAM[3]);p.px(X-1,y-4,CREAM[4]);if(active){const f=wave(phase,3+i%2,i/5);p.rect(X-1,Math.round(y-7-(f>0?1:0)),2,f>0?3:2,GOLD[3]);p.px(X-(f>0?0:1),y-6,CREAM[4]);p.glow(X,y-6,6,GOLD[3],.4);}}
+  }else if(active){
+    gas(p,Array.from({length:16},(_,i)=>{const v=(phase*2+i/16)%1,a=i*2.4+v*3,w=9*(1-v*.6);return [Math.cos(a)*w,cy+Math.sin(a)*w*k-17*v*v,(4.6-2.4*v)*Math.min(1,v*8+.3),1-.55*v];}),C,{ph:phase*4,cell:6,amp:2.4});
+    // two eyes in it
+    const y=Math.round(cy-6+wave(phase));for(const a of[-1,1]){p.rect(a*4-1,y,3,2,C[0]);p.px(a*4,y,GOLD[4]);p.px(a*3,y+1,GOLD[3]);}
+  }
+  if(active)for(let i=0;i<7;i++){const u=(phase+i/7)%1,[x,y]=at(i*2.4,r-1);p.line(x,y-15*u,x,y-15*u-3*(1-u),C[u<.5?4:3]);}
 }
 export function dungeonAsset(id){
   const kind=Object.keys(props).find(k=>props[k].split(" ").includes(id));
@@ -52,7 +69,7 @@ export function dungeonAsset(id){
   if(id==="dungeon-wall"||id==="dungeon-wall-corner")return terrain(id,"wall","graveyard");
   if(id==="dungeon-stairs")return terrain(id,"stairs","graveyard");
   const magic=/boss|mana|rune|magic|receiver|emitter|summon/.test(id);
-  const C0=magic?VIOLET:/crate|barrel|door|web/.test(id)?WOOD:/poison|healing/.test(id)?LEAF:STEEL;
+  const C0=id==="boss-summoning-circle"?["#2a1450","#5a2c9c","#9a4ee8","#d49cff","#fdf0ff"]:id==="enemy-spawner"?["#30101e","#7a1c30","#cc3838","#ff8450","#ffe49c"]:magic?VIOLET:/crate|barrel|door|web/.test(id)?WOOD:/poison|healing/.test(id)?LEAF:STEEL;
   const isTrap=kind==="trap"||id==="collapsing-floor";
   const art=dungeonArt[id];
   const fx=asset({name:id.replaceAll("-"," "),desc:`A dungeon ${id.replaceAll("-"," ")} with a top-down footprint.`,tags:["dungeon",kind],
@@ -99,7 +116,7 @@ export function dungeonAsset(id){
         archway(p,S);
       }
     }else if(kind==="shrine"){
-      circleOfRunes(p,id==="enemy-spawner"?RED:C,phase,active,id!=="enemy-spawner");
+      circleOfRunes(p,C,phase,active,id!=="enemy-spawner");
       if(active)for(let i=0;i<4;i++)twinkle(p,(rand(i,2,o.seed)-.5)*30,-8-((phase+i/4)%1)*23,1.9,C[3],C[4]);
     }else if(kind==="light"){
       if(id==="dungeon-torch"){
@@ -110,12 +127,8 @@ export function dungeonAsset(id){
         p.poly([[-5,-28],[5,-28],[2,-22],[-2,-22]],C[0]);for(const x of[-3,0,3])p.line(x,-28,x*0.5,-22,C[3]);p.line(-5,-28,5,-28,C[4]);
         p.ellipse(0,-29,3.5,1.8,WOOD[0]);
         if(active){
-          const fl=Math.sin(phase*TAU*3)*1.2,fl2=Math.sin(phase*TAU*5+1);
-          p.poly([[-4.5,-29],[4.5,-29],[3,-35],[fl,-43],[-3,-35]],RED[2]);
-          p.poly([[-3,-29.5],[3,-29.5],[2,-34],[fl*0.7+fl2*0.5,-40],[-2,-34]],GOLD[3]);
-          p.poly([[-1.5,-30],[1.5,-30],[0.5,-34.5],[-0.5,-34.5]],CREAM[4]);
-          p.glow(0,-34,16,GOLD[3],0.35+0.08*fl2);
-          for(let i=0;i<2;i++){const k=(phase*2+i/2)%1;p.px(fl+Math.sin(k*9+i)*1.5,-42-k*4,GOLD[4]);}
+          blaze(p,[[-2.4,-28,11,1.9],[2.4,-28,10,1.9],[0,-28,17,3.2]],phase,{turns:6,tear:.2});p.glow(0,-34,17,GOLD[3],.38+.05*wave(phase,5));
+          for(let i=0;i<2;i++){const k=(phase*2+i/2)%1;p.px(Math.sin(k*9+i)*2,-43-k*4,GOLD[k<.5?4:2]);}
         }
       }else{
         for(const x of [-7,7])post(p,x,0,12,C);
@@ -123,7 +136,7 @@ export function dungeonAsset(id){
         // an iron bowl of coals, seen a little from above, the fire standing in it
         p.poly([[-10,y],[10,y],[6,y+6],[-6,y+6]],C[1]);p.line(-9,y+1,-6,y+5,C[3]);p.ellipse(0,y,10.5,4,C[0]);p.ellipse(0,y-.4,9.6,3.2,C[3]);p.ellipse(0,y,8,2.2,active?RED[1]:STEEL[0]);
         for(let i=0;i<5;i++)p.px(-5+i*2.6,y+(i%2),active?GOLD[2+i%2]:C[1]);
-        if(active){for(const [i,x] of[-5,5,0].entries())flameLick(p,x,y-(i<2?1:0),(i<2?8:13)+1.5*wave(phase,5,i/3),2*wave(phase,3,i/3));p.glow(0,y-6,20,GOLD[3],.42);
+        if(active){blaze(p,[[-6,y,10,2.3],[6,y,11,2.3],[-3,y+1,16,3],[3.4,y+1,15,3],[0,y+1,23,4.4]],phase,{turns:6,tear:.28});p.glow(0,y-8,22,GOLD[3],.42);
           for(let i=0;i<4;i++){const k=(phase*2+i/4)%1;p.px((i-1.5)*3+2*wave(k),y-11-16*k,k<.5?GOLD[4]:RED[3]);}}
       }
     }else if(kind==="remains"){
@@ -147,7 +160,6 @@ export function dungeonAsset(id){
         p.ellipse(0,-24,8,2.6,C[1]);p.ellipse(0,-24,7,1.9,C[3]);p.line(-6,-24,6,-24,C[2]);p.circle(3,-24.5,1,C[0]);
       }
       else if(id==="dungeon-chest")chest(p,"silver-chest",STEEL,phase,o);
-      else if(id==="boss-chest")chest(p,"golden-chest",GOLD,phase,o);
     }
   });
   // props you walk up to get the colored outline and worked surfaces of the rest of the set

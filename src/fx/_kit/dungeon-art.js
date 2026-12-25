@@ -5,9 +5,19 @@ import { ease, hex, rand, ramp, seg, TAU } from "../../core/index.js";
 import { CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD, wave } from "./art.js";
 import { ball, gem, glint, shape, slab, soft, solid, tube } from "./forge.js";
 import { cloud } from "./fx-bits.js";
+import { blazeOn, tongues } from "./spells/forces.js";
+import { gas } from "./spells/kit.js";
 import { AMBER, cab, cog, drum, fire, IRON, rivets } from "./machine-art.js";
 
 const INK = hex("#1a1622"), ROCK = ramp(["#3f3a44", "#5d5560", "#7f7680", "#a69da0", "#d5ccc2"]);
+
+const VENOM = ramp(["#1c3a24", "#34702c", "#66ac34", "#aee04c", "#f0ffa0"]);
+const FLAME = ramp(["#7a1c24", "#e04c28", "#ff9838", "#ffdc70", "#fffbd8"]);
+/** Fire that licks and tears, as one body: list of [x, y, height, half width]. t runs 0..1 over the loop. */
+export function blaze(p, list, t, { turns = 4, tear = 0.3, C = FLAME } = {}) {
+  const L = []; for (const [i, [x, y, h, w]] of list.entries()) tongues(L, x, y, h, w, t * turns, { phase: (i * 0.382) % 1, curl: i & 1 ? 0.5 : -0.5 });
+  blazeOn(p, L, C, t * turns, { tear, cell: 5 });
+}
 
 /** A stone bed let into the floor, seen from above: w wide, d deep, a worn rim and a front lip. paint(x, y): its middle. */
 function bed(p, w, d, C, paint, seed = 1) {
@@ -96,7 +106,7 @@ export const dungeonArt = {
     // a bronze grate over the fire pit
     const grate = (x, y) => { const d = Math.hypot(x, (y + 9.5) * 1.85); return d > 14.5 ? 0 : d > 12.5 ? AMBER[x + y < -9 ? 4 : 2] : d > 11.5 ? AMBER[0] : Math.floor(d / 2.8) % 2 === 0 || Math.abs(x) < 1 || Math.abs(y + 9.5) < 0.6 ? AMBER[hot ? 2 : 1] : hot ? GOLD[4] : s.on ? RED[1] : INK; };
     bed(p, 38, 20, STEEL, (x, y) => grate(x, y) || worn(STEEL, s.seed)(x, y), s.seed);
-    if (hot) { for (const [i, [x, y, h]] of [[-7, -11, 15], [7, -11, 16], [0, -8, 24], [-4, -5, 13], [5, -5, 12]].entries()) if (h * s.burst > 3) fire(p, x, y, 5.4 * Math.min(1, s.burst * 1.5), h * s.burst, s.t, i + 2); p.glow(0, -14, 26, GOLD[3], 0.35 * s.burst); }
+    if (hot) { const b = s.burst; blaze(p, [[-9, -10, 14, 3], [9, -10, 15, 3], [-4, -11, 23, 4], [5, -11, 20, 4], [0, -8, 30, 5.5], [-6, -6, 12, 3], [7, -6, 11, 3]].map(([x, y, h, w]) => [x, y, h * b, w * Math.min(1, b * 1.4)]), s.t, { tear: 0.35 }); p.glow(0, -16, 28, GOLD[3], 0.4 * b); }
     else if (s.on) for (let i = 0; i < 3; i++) { const v = (s.t * 2 + i / 3) % 1; p.px(-6 + i * 6, -11 - v * 7, GOLD[v < 0.5 ? 4 : 2]); }
   },
   "poison-trap"(p, C, s) {
@@ -110,7 +120,7 @@ export const dungeonArt = {
     }, s.seed);
     if (!s.on) return;
     p.glow(0, -10, 14, LEAF[3], 0.35);
-    if (s.burst > 0.05) cloud(p, Array.from({ length: 12 }, (_, i) => { const q = (i * 0.618) % 1, h = s.burst * (4 + 21 * rand(i, 5, s.seed)); return [(q - 0.5) * 27 * (0.4 + s.burst * 0.7) + wave(s.t, 2, q) * 1.5, -9 - h, (2.6 + 3.6 * rand(i, 6, s.seed)) * Math.min(1, s.burst * 1.6)]; }), LEAF, 0.84);
+    if (s.burst > 0.05) gas(p, Array.from({ length: 20 }, (_, i) => { const v = (s.t * 1.5 + i / 20) % 1, a = i * 2.4, w = 4 + 15 * v; return [Math.sin(a) * w * s.burst, -9 - 27 * v * s.burst + Math.cos(a) * 3, (3 + 6 * Math.sin(Math.PI * Math.min(1, v + 0.15))) * Math.min(1, s.burst * 1.5) * (v > 0.75 ? (1 - v) * 4 : 1), 0.86 - 0.5 * v]; }), VENOM, { ph: s.t * 3, cell: 7, amp: 3, thin: 0.12 });
     else for (let i = 0; i < 4; i++) { const v = (s.t * 2 + i / 4) % 1; p.circle(-6 + i * 4, -11 - v * 9, 1.2 * (1 - v) + 0.4, LEAF[4]); }
   },
   "falling-rock-trap"(p, C, s) {
@@ -180,7 +190,7 @@ export const dungeonArt = {
     // a wheel of light in a sunk panel: a ring, a diamond, a star at the heart and marks that go round between them
     bed(p, 38, 21, C, () => C[0], s.seed);
     const L = C[s.on ? 4 : 2], M = C[s.on ? 3 : 1], ring = (r, k) => Array.from({ length: 33 }, (_, i) => [Math.cos(i / 32 * TAU) * r, -10.5 + Math.sin(i / 32 * TAU) * r * k]);
-    p.polyline(ring(13, 0.46), M); p.polyline([[0, -15], [8, -10.5], [0, -6], [-8, -10.5], [0, -15]], L);
+    p.polyline(ring(13.5, 0.46), L); p.polyline([[0, -15], [8, -10.5], [0, -6], [-8, -10.5], [0, -15]], L);
     p.line(-3, -10.5, 3, -10.5, L); p.line(0, -12.5, 0, -8.5, L);
     for (let i = 0; i < 6; i++) { const a = ((i + s.ph) / 6) * TAU; p.px(Math.cos(a) * 13, -10.5 + Math.sin(a) * 6, L); }
     for (const a of [-1, 1]) for (const y of [-15, -6]) p.px(a * 13.5, y, M);
@@ -270,6 +280,24 @@ export const dungeonArt = {
     // a golden idol over the slab
     const y = -28 - Math.round(1.4 * s.u) + (s.on ? 0 : 4); if (s.on) p.glow(0, y, 16, GOLD[3], 0.42);
     solid(p, -8, y - 8, 8, y + 8, (X, Y) => { const d = Math.hypot(X, Y - y), a = (((Math.atan2(Y - y, X) / TAU) * 8 + s.ph * 2) % 1 + 1) % 1; if (d < 4.6) return d < 1.8 ? RED[X + Y - y < 0 ? 4 : 2] : d < 2.6 ? GOLD[0] : GOLD[X + Y - y < 0 ? 4 : 3]; return d < 4.6 + 3 * (1 - Math.abs(a - 0.5) * 2.6) ? GOLD[3] : 0; }, GOLD[0]);
+  },
+  "boss-chest"(p, C, s) {
+    // black iron bound in gold, on claws, a horned skull for a lock with something awake behind its eyes
+    const lit = s.on ? VIOLET[4] : 0, G = GOLD, h = 14, corner = (a, y0, y1) => p.rect(a < 0 ? -20 : 16, y0, 4, y1 - y0, G[2]);
+    for (const a of [-1, 1]) shape(p, [[a * 19, -4], [a * 22, 2], [a * 17, 2], [a * 12, 0], [a * 13, -4]], (x) => G[x * a < 17 ? 2 : 3], G[0]);
+    if (s.open) {
+      shape(p, [[-19, -h - 6], [-17, -h - 17], [-11, -h - 21], [11, -h - 21], [17, -h - 17], [19, -h - 6]], (x, y) => (y < -h - 19 ? G[4] : Math.abs(x) > 15 ? G[2] : C[Math.floor(x + 40) % 8 === 0 ? 0 : 1]), C[0]);
+      p.rect(-18, -h - 7, 36, 7, INK); for (let i = 0; i < 15; i++) { const x = -15 + i * 2.15, y = -h - 3 - 5 * Math.sin(i / 14 * Math.PI) + (i % 3); p.ellipse(x, y, 2.4, 1.6, G[1]); p.ellipse(x, y - 0.6, 1.9, 1.1, G[3 + (i % 2)]); }
+      gem(p, -6, -h - 7, 2.8, RED); gem(p, 7, -h - 6, 2.4, WATER); p.glow(0, -h - 8, 26, G[4], 0.55);
+    } else {
+      solid(p, -20, -h - 13, 20, -h + 1, (x, y) => { const v = (-h + 1 - y) / 14, w = 20 - 5 * Math.max(0, v - 0.35) ** 1.5; if (Math.abs(x) > w) return 0; const b = Math.abs(x) > 15 || Math.abs(Math.abs(x) - 8) < 1.6, k = v > 0.86 ? 4 : v > 0.55 ? 3 : v > 0.2 ? 2 : 1; return b ? G[k] : IRON[Math.max(1, Math.min(4, k + (rand(Math.floor(x), Math.floor(y), 5) > 0.95 ? 1 : 0)))]; }, INK);
+    }
+    solid(p, -20, -h, 20, 1, (x, y) => { const u = x + 20, v = y + h; return v < 2 ? G[4 - (u > 36 ? 1 : 0)] : v < 3 ? G[1] : y > -2 ? G[1] : u < 4 || u > 36 ? G[u < 1.5 ? 4 : u > 38 ? 1 : 2] : Math.abs(Math.abs(x) - 8) < 1.6 ? G[x % 8 < 0 ? 3 : 2] : Math.floor(v - 3) % 5 === 0 ? IRON[0] : IRON[x < 0 ? 2 : 1]; }, INK);
+    for (const x of [-18, 18, -8, 8]) for (const y of [-10, -4]) { p.px(x, y, G[4]); p.px(x, y + 1, G[0]); }
+    if (!s.open && s.on) { for (let x = -15; x < 16; x++) if (rand(x + 40, Math.floor(s.ph * 8), 3) > 0.35) p.px(x, -h, VIOLET[3]); p.glow(0, -h, 22, VIOLET[3], 0.3 + 0.12 * s.u); }
+    for (const a of [-1, 1]) tube(p, [[a * 3.5, -h - 3], [a * 8, -h - 4], [a * 9.5, -h - 9]], (v) => 1.9 - 1.5 * v, CREAM);
+    skull(p, 0, -h + 1 + (s.open ? 4 : 0), 5.4, CREAM, lit);
+    if (s.on && !s.open) for (let i = 0; i < 6; i++) { const v = (s.ph + i / 6) % 1; p.rect(Math.round(-16 + i * 6.4 + 2 * Math.sin(v * 6 + i)), Math.round(-h - 6 - 18 * v), 1, v < 0.6 ? 2 : 1, VIOLET[v < 0.5 ? 4 : 3]); }
   },
   "sacrifice-altar"(p, C, s) {
     drum(p, 0, 3, 21, 3, C); drum(p, 0, 0, 16, 2, C); cab(p, 0, 0, 26, 13, 6, C, "stone"); cab(p, 0, -13, 32, 3, 8, C);

@@ -1231,38 +1231,38 @@ hostile creatures with movement and reaction clips.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
-| angry boar | `enemies/angry-boar` | loop 1.25s | 84×64 | A top-down angry boar with selectable animation states. |
+| angry boar | `enemies/angry-boar` | loop 1.25s | 112×80 | A top-down angry boar with selectable animation states. |
 | bat | `enemies/bat` | loop 1.25s | 84×64 | A top-down bat with selectable animation states. |
 | blue slime | `enemies/blue-slime` | loop 1.25s | 84×64 | A top-down blue slime with selectable animation states. |
 | carnivorous plant | `enemies/carnivorous-plant` | loop 1.25s | 84×64 | A top-down carnivorous plant with selectable animation states. |
-| cobra | `enemies/cobra` | loop 1.25s | 84×64 | A top-down cobra with selectable animation states. |
+| cobra | `enemies/cobra` | loop 1.25s | 112×80 | A top-down cobra with selectable animation states. |
 | corrupted tree | `enemies/corrupted-tree` | loop 1.25s | 84×64 | A top-down corrupted tree with selectable animation states. |
-| crystal guardian | `enemies/crystal-guardian` | loop 1.25s | 84×64 | A top-down crystal guardian with selectable animation states. |
+| crystal guardian | `enemies/crystal-guardian` | loop 1.25s | 112×80 | A top-down crystal guardian with selectable animation states. |
 | crystal slime | `enemies/crystal-slime` | loop 1.25s | 84×64 | A top-down crystal slime with selectable animation states. |
-| dark knight | `enemies/dark-knight` | loop 1.25s | 84×64 | A top-down dark knight with selectable animation states. |
-| dark spirit | `enemies/dark-spirit` | loop 1.25s | 64×64 | A top-down dark spirit with selectable animation states. |
-| demon | `enemies/demon` | loop 1.25s | 84×64 | A top-down demon with selectable animation states. |
-| fire elemental | `enemies/fire-elemental` | loop 1.25s | 84×64 | A top-down fire elemental with selectable animation states. |
-| ghost | `enemies/ghost` | loop 1.25s | 64×64 | A top-down ghost with selectable animation states. |
+| dark knight | `enemies/dark-knight` | loop 1.25s | 112×80 | A top-down dark knight with selectable animation states. |
+| dark spirit | `enemies/dark-spirit` | loop 1.25s | 112×80 | A top-down dark spirit with selectable animation states. |
+| demon | `enemies/demon` | loop 1.25s | 112×80 | A top-down demon with selectable animation states. |
+| fire elemental | `enemies/fire-elemental` | loop 1.25s | 112×80 | A top-down fire elemental with selectable animation states. |
+| ghost | `enemies/ghost` | loop 1.25s | 112×80 | A top-down ghost with selectable animation states. |
 | giant bee | `enemies/giant-bee` | loop 1.25s | 84×64 | A top-down giant bee with selectable animation states. |
-| giant rat | `enemies/giant-rat` | loop 1.25s | 84×64 | A top-down giant rat with selectable animation states. |
+| giant rat | `enemies/giant-rat` | loop 1.25s | 112×80 | A top-down giant rat with selectable animation states. |
 | goblin | `enemies/goblin` | loop 1.25s | 84×64 | A top-down goblin with selectable animation states. |
 | goblin archer | `enemies/goblin-archer` | loop 1.25s | 84×64 | A top-down goblin archer with selectable animation states. |
 | goblin shaman | `enemies/goblin-shaman` | loop 1.25s | 84×64 | A top-down goblin shaman with selectable animation states. |
 | goblin warrior | `enemies/goblin-warrior` | loop 1.25s | 84×64 | A top-down goblin warrior with selectable animation states. |
 | green slime | `enemies/green-slime` | loop 1.25s | 84×64 | A top-down green slime with selectable animation states. |
-| hell hound | `enemies/hell-hound` | loop 1.25s | 84×64 | A top-down hell hound with selectable animation states. |
-| ice elemental | `enemies/ice-elemental` | loop 1.25s | 84×64 | A top-down ice elemental with selectable animation states. |
-| ice golem | `enemies/ice-golem` | loop 1.25s | 84×64 | A top-down ice golem with selectable animation states. |
-| lava golem | `enemies/lava-golem` | loop 1.25s | 84×64 | A top-down lava golem with selectable animation states. |
-| lightning elemental | `enemies/lightning-elemental` | loop 1.25s | 84×64 | A top-down lightning elemental with selectable animation states. |
+| hell hound | `enemies/hell-hound` | loop 1.25s | 112×80 | A top-down hell hound with selectable animation states. |
+| ice elemental | `enemies/ice-elemental` | loop 1.25s | 112×80 | A top-down ice elemental with selectable animation states. |
+| ice golem | `enemies/ice-golem` | loop 1.25s | 112×80 | A top-down ice golem with selectable animation states. |
+| lava golem | `enemies/lava-golem` | loop 1.25s | 112×80 | A top-down lava golem with selectable animation states. |
+| lightning elemental | `enemies/lightning-elemental` | loop 1.25s | 112×80 | A top-down lightning elemental with selectable animation states. |
 | mimic chest | `enemies/mimic-chest` | loop 1.25s | 84×64 | A top-down mimic chest with selectable animation states. |
 | mini dragon | `enemies/mini-dragon` | loop 1.25s | 84×64 | A top-down mini dragon with selectable animation states. |
-| mummy | `enemies/mummy` | loop 1.25s | 84×64 | A top-down mummy with selectable animation states. |
+| mummy | `enemies/mummy` | loop 1.25s | 112×80 | A top-down mummy with selectable animation states. |
 | mushroom monster | `enemies/mushroom-monster` | loop 1.25s | 84×64 | A top-down mushroom monster with selectable animation states. |
-| orc | `enemies/orc` | loop 1.25s | 84×64 | A top-down orc with selectable animation states. |
+| orc | `enemies/orc` | loop 1.25s | 112×80 | A top-down orc with selectable animation states. |
 | poison slime | `enemies/poison-slime` | loop 1.25s | 84×64 | A top-down poison slime with selectable animation states. |
-| poison spider | `enemies/poison-spider` | loop 1.25s | 84×64 | A top-down poison spider with selectable animation states. |
+| poison spider | `enemies/poison-spider` | loop 1.25s | 112×80 | A top-down poison spider with selectable animation states. |
 | red slime | `enemies/red-slime` | loop 1.25s | 84×64 | A top-down red slime with selectable animation states. |
 | sand worm | `enemies/sand-worm` | loop 1.25s | 84×64 | A top-down sand worm with selectable animation states. |
 | scorpion | `enemies/scorpion` | loop 1.25s | 84×64 | A top-down scorpion with selectable animation states. |
@@ -1270,13 +1270,13 @@ hostile creatures with movement and reaction clips.
 | skeleton archer | `enemies/skeleton-archer` | loop 1.25s | 84×64 | A top-down skeleton archer with selectable animation states. |
 | skeleton knight | `enemies/skeleton-knight` | loop 1.25s | 84×64 | A top-down skeleton knight with selectable animation states. |
 | skeleton mage | `enemies/skeleton-mage` | loop 1.25s | 84×64 | A top-down skeleton mage with selectable animation states. |
-| snow wolf | `enemies/snow-wolf` | loop 1.25s | 84×64 | A top-down snow wolf with selectable animation states. |
-| spider | `enemies/spider` | loop 1.25s | 84×64 | A top-down spider with selectable animation states. |
-| stone golem | `enemies/stone-golem` | loop 1.25s | 84×64 | A top-down stone golem with selectable animation states. |
+| snow wolf | `enemies/snow-wolf` | loop 1.25s | 112×80 | A top-down snow wolf with selectable animation states. |
+| spider | `enemies/spider` | loop 1.25s | 112×80 | A top-down spider with selectable animation states. |
+| stone golem | `enemies/stone-golem` | loop 1.25s | 112×80 | A top-down stone golem with selectable animation states. |
 | swamp monster | `enemies/swamp-monster` | loop 1.25s | 84×64 | A top-down swamp monster with selectable animation states. |
 | vampire bat | `enemies/vampire-bat` | loop 1.25s | 84×64 | A top-down vampire bat with selectable animation states. |
-| wolf | `enemies/wolf` | loop 1.25s | 84×64 | A top-down wolf with selectable animation states. |
-| zombie | `enemies/zombie` | loop 1.25s | 84×64 | A top-down zombie with selectable animation states. |
+| wolf | `enemies/wolf` | loop 1.25s | 112×80 | A top-down wolf with selectable animation states. |
+| zombie | `enemies/zombie` | loop 1.25s | 112×80 | A top-down zombie with selectable animation states. |
 
 ## bosses
 
@@ -1284,21 +1284,21 @@ large encounters with attack, phase and reward clips.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
-| ancient demon | `bosses/ancient-demon` | loop 1.25s | 96×96 | A top-down ancient demon with selectable animation states. |
-| ancient tree guardian | `bosses/ancient-tree-guardian` | loop 1.25s | 96×96 | A top-down ancient tree guardian with selectable animation states. |
-| crystal golem | `bosses/crystal-golem` | loop 1.25s | 96×96 | A top-down crystal golem with selectable animation states. |
-| dark wizard | `bosses/dark-wizard` | loop 1.25s | 96×96 | A top-down dark wizard with selectable animation states. |
-| desert pharaoh | `bosses/desert-pharaoh` | loop 1.25s | 96×96 | A top-down desert pharaoh with selectable animation states. |
-| fire dragon | `bosses/fire-dragon` | loop 1.25s | 96×96 | A top-down fire dragon with selectable animation states. |
-| frost dragon | `bosses/frost-dragon` | loop 1.25s | 96×96 | A top-down frost dragon with selectable animation states. |
-| giant spider | `bosses/giant-spider` | loop 1.25s | 96×96 | A top-down giant spider with selectable animation states. |
-| goblin king | `bosses/goblin-king` | loop 1.25s | 96×96 | A top-down goblin king with selectable animation states. |
-| ice giant | `bosses/ice-giant` | loop 1.25s | 96×96 | A top-down ice giant with selectable animation states. |
-| lava titan | `bosses/lava-titan` | loop 1.25s | 96×96 | A top-down lava titan with selectable animation states. |
-| sand worm queen | `bosses/sand-worm-queen` | loop 1.25s | 96×96 | A top-down sand worm queen with selectable animation states. |
-| skeleton king | `bosses/skeleton-king` | loop 1.25s | 96×96 | A top-down skeleton king with selectable animation states. |
-| slime king | `bosses/slime-king` | loop 1.25s | 96×96 | A top-down slime king with selectable animation states. |
-| stone titan | `bosses/stone-titan` | loop 1.25s | 96×96 | A top-down stone titan with selectable animation states. |
+| ancient demon | `bosses/ancient-demon` | loop 1.25s | 264×164 | A top-down ancient demon with selectable animation states. |
+| ancient tree guardian | `bosses/ancient-tree-guardian` | loop 1.25s | 264×164 | A top-down ancient tree guardian with selectable animation states. |
+| crystal golem | `bosses/crystal-golem` | loop 1.25s | 264×164 | A top-down crystal golem with selectable animation states. |
+| dark wizard | `bosses/dark-wizard` | loop 1.25s | 264×164 | A top-down dark wizard with selectable animation states. |
+| desert pharaoh | `bosses/desert-pharaoh` | loop 1.25s | 264×164 | A top-down desert pharaoh with selectable animation states. |
+| fire dragon | `bosses/fire-dragon` | loop 1.25s | 264×164 | A top-down fire dragon with selectable animation states. |
+| frost dragon | `bosses/frost-dragon` | loop 1.25s | 264×164 | A top-down frost dragon with selectable animation states. |
+| giant spider | `bosses/giant-spider` | loop 1.25s | 264×164 | A top-down giant spider with selectable animation states. |
+| goblin king | `bosses/goblin-king` | loop 1.25s | 264×164 | A top-down goblin king with selectable animation states. |
+| ice giant | `bosses/ice-giant` | loop 1.25s | 264×164 | A top-down ice giant with selectable animation states. |
+| lava titan | `bosses/lava-titan` | loop 1.25s | 264×164 | A top-down lava titan with selectable animation states. |
+| sand worm queen | `bosses/sand-worm-queen` | loop 1.25s | 264×164 | A top-down sand worm queen with selectable animation states. |
+| skeleton king | `bosses/skeleton-king` | loop 1.25s | 264×164 | A top-down skeleton king with selectable animation states. |
+| slime king | `bosses/slime-king` | loop 1.25s | 264×164 | A top-down slime king with selectable animation states. |
+| stone titan | `bosses/stone-titan` | loop 1.25s | 264×164 | A top-down stone titan with selectable animation states. |
 
 ## biomes
 
@@ -1607,7 +1607,7 @@ animated combat hits, spells, projectiles and status effects.
 | root cage | `combat/root-cage` | one-shot 2.8s | 240×208 | Pale roots arch over the target from every side and knot together at the top round a coal of green light, which drains whatever is inside. Tier 3 plant, Ghost Wood Hand. |
 | rotting curse | `combat/rotting-curse` | loop 2.4s | 176×176 | The ground turns to rot under the target: pale toadstools push up out of it, blisters burst, and the reek stands over them in a cloud. Tier 4 curse, Grudge. |
 | sands of time | `combat/sands-of-time` | one-shot 2.4s | 360×200 | The great glass tips, and out of it the years come as a wave of sand, higher the further it runs. What it breaks over comes out old. Tier 3 time, Hourglass. |
-| searing flame | `combat/searing-flame` | one-shot 1.8s | 448×288 | Fire is thrown down at the caster's feet and gets up as a breaker; it rolls right, curling at the crest, falls on the target and stands there as a fan of flame. Tier 1 fire, Burning Will. |
+| searing flame | `combat/searing-flame` | one-shot 1.8s | 448×288 | Fire thrown down at the caster's feet gets up as a breaker, rolls right with a curling crest, and falls on the target as a fan of flame. Tier 1 fire, Burning Will. |
 | severing requiem | `combat/severing-requiem` | one-shot 3.2s | 272×256 | A black violin hangs in the air and plays by itself, drawing the soul out of the target on its own staves; the last long stroke cuts the tie. Tier 3 sound, Song of Souls. |
 | shadow claws | `combat/shadow-claws` | one-shot 1.5s | 288×224 | Shadow boils up round the target and is torn three times by claws nobody sees: from the left, from the right, then both at once. |
 | shadow form | `combat/shadow-form` | loop 1.8s | 176×184 | The body has gone to smoke: a cloak of black flame stands up round it, bands of shadow wind about it, and nothing solid is left to strike. Tier 1 shadow, Shadow Escape. |
@@ -1843,7 +1843,7 @@ skill icons grouped by progression branch.
 | root cage | `skills/active/root-cage` | loop 1s | 32×32 | The badge of a cast skill. Pale roots arch over the target from every side and knot together at the top round a coal of green light, which drains whatever is inside. |
 | rotting curse | `skills/active/rotting-curse` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to rot under the target: pale toadstools push up out of it, blisters burst, and the reek stands over them in a cloud. |
 | sands of time | `skills/active/sands-of-time` | loop 1s | 32×32 | The badge of a cast skill. The great glass tips, and out of it the years come as a wave of sand, higher the further it runs. What it breaks over comes out old. |
-| searing flame | `skills/active/searing-flame` | loop 1s | 32×32 | The badge of a cast skill. Fire is thrown down at the caster's feet and gets up as a breaker; it rolls right, curling at the crest, falls on the target and stands there as a fan of flame. |
+| searing flame | `skills/active/searing-flame` | loop 1s | 32×32 | The badge of a cast skill. Fire thrown down at the caster's feet gets up as a breaker, rolls right with a curling crest, and falls on the target as a fan of flame. |
 | severing requiem | `skills/active/severing-requiem` | loop 1s | 32×32 | The badge of a cast skill. A black violin hangs in the air and plays by itself, drawing the soul out of the target on its own staves; the last long stroke cuts the tie. |
 | shadow claws | `skills/active/shadow-claws` | loop 1s | 32×32 | The badge of a cast skill. Three claws of shadow rake down across the target, then back. |
 | shadow form | `skills/active/shadow-form` | loop 1s | 32×32 | The badge of a cast skill. The body has gone to smoke: a cloak of black flame stands up round it, bands of shadow wind about it, and nothing solid is left to strike. |

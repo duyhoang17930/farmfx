@@ -27,6 +27,24 @@ function heartAt(x, y, s) {
   if (X + Y > 1) return (hypot(X - 0.25, Y - 0.75) - 0.35355) * s;
   const m = max(X + Y, 0) / 2; return sqrt(min(X * X + (Y - 1) ** 2, (X - m) ** 2 + (Y - m) ** 2)) * (X > Y ? 1 : -1) * s;
 }
+/** A sky full of cumulus as tones 1..4: heaps of puffs, the nearer (lower) ones over the farther, each lit along its crown
+ *  and lost in the next one's shadow. It repeats every BANK_W by BANK_H, is made once per seed and read as heap(x, y, seed). */
+const BANK_W = 256, BANK_H = 144, banks = new Map();
+function bank(seed) {
+  let B = banks.get(seed); if (B) return B;
+  B = new Uint8Array(BANK_W * BANK_H).fill(2); if (banks.size > 8) banks.clear(); banks.set(seed, B);
+  const puff = (cx, cy, r) => { for (let y = floor(cy - r); y <= cy + r * 0.8; y++) for (let x = floor(cx - r); x <= cx + r; x++) {
+    const u = (x + 0.5 - cx) / r, v = (y + 0.5 - cy) / r, d = hypot(u, v); if (d >= 1) continue;
+    const l = hypot(u + 0.3, v + 0.62), k = ((y + BANK_H * 2) % BANK_H) * BANK_W + ((x + BANK_W * 2) % BANK_W); if (v > 0.35 && d > 0.8) continue; B[k] = l < 0.5 ? 4 : l < 1.02 ? 3 : l < 1.38 ? 2 : 1; } };
+  for (let turn = 0; turn < 2; turn++) for (let j = 0; j < 8; j++) for (let i = 0; i < 6; i++) {
+    const n = j * 6 + i, x = (i + 0.5 * (j & 1) + 0.5 * rand(n, 1, seed)) * BANK_W / 6, y = j * 18 + 9 * rand(n, 2, seed), r = 13 + 11 * rand(n, 3, seed);
+    // buds along the shoulders, then the body, then small ones on its face
+    for (let q = 0; q < 6; q++) { const a = PI * (1.02 + q * 0.19); puff(x + cos(a) * r * 1.15, y + sin(a) * r * 0.62, r * (0.36 + 0.3 * rand(n, q + 10, seed))); }
+    puff(x, y, r); for (let q = 0; q < 4; q++) puff(x + (q - 1.5) * r * 0.75, y + r * (0.3 + 0.3 * rand(n, q + 20, seed)), r * (0.3 + 0.28 * rand(n, q + 30, seed)));
+  }
+  return B;
+}
+const heap = (x, y, seed) => { const B = bank(seed), X = ((floor(x) % BANK_W) + BANK_W) % BANK_W, Y = ((y % BANK_H) + BANK_H) % BANK_H; return B[Y * BANK_W + X]; };
 const rim = (d, C) => (d < 2 ? C[3] : d < 5 ? C[2] : d < 9 ? C[1] : C[0]);
 /** A line of text on a slanted ribbon, big if it fits. slide: px off to the side. */
 function banner(p, S, text, C, y, slide, lit) {
@@ -54,19 +72,37 @@ function heartIris(p, S, C) {
     const d = heartAt(X, Y, s); return crack ? C[0] : d < 3 ? C[2] : d < 6 ? C[1] : C[0];
   });
 }
+/** The land under the sky: far hills, then a near ridge with a wood on it. 0 where there is only sky, else a tone + 1. */
+function ground(x, y, S, dir) {
+  const up = S.h - y, day = dir > 0 && S.t > 0.45 ? 1 : 0, near = 9 + 5 * sin(x / 31 + 2) + 2 * sin(x / 11), far = 21 + 6 * sin(x / 23 + 0.6) + 3 * sin(x / 9 + 1);
+  const i = floor(x / 7), h = 7 + 9 * rand(i + 50, 3, S.seed), q = abs(x - i * 7 - 3.5), v = up - near + 2; if (up < near || (rand(i + 50, 4, S.seed) > 0.3 && v < h && q < 0.6 + (1 - v / h) * 3.4 * (0.6 + 0.4 * ((v / 3.2) % 1 < 0.6 ? 1 : 0.4)))) return 1;
+  return up < far ? (up > far - 1.2 ? 3 + day : 2 + day) : 0;
+}
+/** Long flat clouds, lit along the side the light is on. 0 for none, else the tone to use. */
+function drift(x, y, S, i) {
+  for (let k = 0; k < 5; k++) {
+    const w = 26 + 22 * rand(k, 11, S.seed), W = S.W + 120, cx = ((rand(k, 12, S.seed) * W + S.t * (14 + 10 * k)) % W) - W / 2, cy = -S.h * 0.72 + k * S.H * 0.15, u = (x - cx) / w; if (abs(u) >= 1) continue;
+    const top = (1 - u * u) * (5 + 2.5 * sin((x - cx) / 4.2 + k) + 2 * sin((x - cx) / 7 + k * 2)), v = cy - y; if (v < top && v > -1.6 * (1 - u * u)) return v > top - 1.6 ? min(6, i + 2) : min(6, i + 1);
+  }
+  return 0;
+}
 function sky(dir) { return (p, S, C) => {
   // the whole sky slides over the screen while its colours move on by three bands
   const D = DUSK, top = S.h - S.on * (S.H + 14), bot = S.h + 14 - S.off * (S.H + 28), rise = dir > 0 ? 1 - ease.outCubic(seg(S.t, 0.2, 0.7)) : 1 - ease.outCubic(seg(S.t, 0.2, 0.65)), sy = dir > 0 ? S.h * 0.15 + rise * S.h * 1.3 : -S.h * 0.2 - rise * S.h * 1.2;
   fill(p, S, (x, y) => {
     const Y = dir > 0 ? y : -1 - y, e = 3 * sin(x / 13 + 1) + 2 * sin(x / 6), a = Y - top - e, b = bot + e - Y; if (a < 0 || b <= 0) return 0; if (a < 1 || b <= 1) return D[dir > 0 ? 6 : 3];
-    const d = hypot(x + 0.5, y + 0.5 - sy);
+    const d = hypot(x + 0.5, y + 0.5 - sy), hill = d < 30 && ground(x, y, S, dir); if (hill) return D[hill - 1];
     if (dir > 0) { if (d < 13) return D[6]; if (d < 15) return D[5]; const q = (atan2(y - sy, x) / TAU) * 12 + S.t * 2; if (d < 27 && d > 17 && tri(q) < 0.45 * (1 - (d - 17) / 14)) return D[5]; }
     else { if (d < 12) return hypot(x - 5, y + 3 - sy) < 10 ? D[1] : D[6]; if (d < 17) return D[1]; }
-    const f0 = (y + S.h) / S.H, v = dir > 0 ? f0 * 3.4 + S.t * 2.6 : f0 * (4.4 - 4.6 * S.t) + max(0, 1.8 - 4.4 * S.t), i = clamp(floor(v), 0, 6), f = v - floor(v); return D[f > 0.93 && checker(x, y) ? min(6, i + 1) : i];
+    const f0 = (y + S.h) / S.H, v = dir > 0 ? f0 * 3.4 + S.t * 2.6 : f0 * (4.4 - 4.6 * S.t) + max(0, 1.8 - 4.4 * S.t), i = clamp(floor(v), 0, 6), f = v - floor(v);
+    const land = ground(x, y, S, dir); if (land) return D[land - 1]; const c = drift(x, y, S, i); return D[c || (f > 0.93 && checker(x, y) ? min(6, i + 1) : i)];
   });
   if (dir < 0 && S.on > 0.9 && S.off < 0.1) for (let i = 0; i < 22; i++) { const x = (rand(i, 1, S.seed) - 0.5) * S.W, y = -S.h + rand(i, 2, S.seed) * S.H * 0.7; if (hypot(x, y - sy) > 20) twinkle(p, x, y, 0.6 + 1.6 * max(0, sin((S.t * 2 + rand(i, 3, S.seed)) * TAU)), D[4], D[6]); }
 }; }
-function crossfade(p, S, C) { fill(p, S, (x, y) => { const n = noise2(x / 24 + S.t * 1.6, y / 13, S.seed) * 0.75 + noise2(x / 9 + S.t * 2, y / 6, S.seed + 4) * 0.25, q = S.A * 3.6 - 1.8 + n; level = q > 0.7 ? 6 : q > 0.45 ? 4 : q > 0.2 ? 2 : 0; return n > 0.25 ? C[3] : n > -0.15 ? C[2] : C[1]; }); }
+function crossfade(p, S, C) {
+  // a cloud bank blows through: it comes in as wisps, closes over, and tears open again
+  fill(p, S, (x, y) => { const n = noise2(x / 30 + S.t * 1.4, y / 15, S.seed) * 0.8 + noise2(x / 10 + S.t * 2, y / 6, S.seed + 4) * 0.3, q = S.A * 3.6 - 1.8 + n; level = q > 0.5 ? 6 : q > 0.34 ? 4 : q > 0.2 ? 2 : 0; return level ? C[q < 0.62 ? 4 : heap(x + S.t * 44, y, S.seed)] : 0; });
+}
 function dissolve(p, S, C) { fill(p, S, (x, y) => { const i = floor(x / 8), j = floor(y / 8), g = clamp((S.A * 1.4 - rand(i + 40, j + 40, S.seed)) / 0.4), d = max(abs(x - i * 8 - 3.5), abs(y - j * 8 - 3.5)); return d < g * 4 ? (g < 0.6 ? C[3] : g < 1 ? C[2] : (i + j) & 1 ? C[0] : C[1]) : 0; }); }
 function wipe(p, S, C) {
   const rows = S.H / 8, N = S.W / 8 + rows * 0.5;
@@ -91,8 +127,7 @@ function biome(p, S) {
 function island(p, S, C) {
   // two banks of cloud meet, then blow open round the new island
   const lobes = (v, k) => 7 * abs(sin(v / 8 + k * 1.3)) + 4 * abs(sin(v / 4.3 + k)), open = ease.inOutCubic(S.off) * (S.far + 34), gap = (1 - S.on) * (S.w + 36) - 14;
-  // inside, rows of puffs one in front of the other, each lit along its crown
-  const puffs = (x, y) => { for (let j = floor((y + 400) / 15) + 1; ; j--) { const X = x + j * 11 + (j & 1 ? 1 : -1) * S.t * 16, i = floor(X / 26), q = X - i * 26 - 13, R = 13 + 4 * rand(i + 60, j, S.seed), d = R - hypot(q, (y + 400 - j * 15) * 1.1 - 3), e = R - hypot(q + 3, (y + 400 - j * 15) * 1.1); if (d < 0 && y + 400 < j * 15) continue; return d < 1 && y + 400 < j * 15 ? C[2] : e > 3 && e < 8 && y + 400 < j * 15 ? C[4] : (y + 400 - j * 15) > 5 ? C[2] : C[3]; } };
+  const puffs = (x, y) => C[heap(x + S.t * 26, y, S.seed)];
   const tone = (d) => (d < 0 ? 0 : d < 2 ? C[4] : d < 8 ? C[3] : 0);
   fill(p, S, (x, y) => {
     for (let k = 2; k >= 0; k--) { const d = S.off > 0 ? (hypot(x - S.cx, (y - S.cy) * 1.3) - open + 30 - k * 9 - lobes(atan2(y - S.cy, x - S.cx) * 26, k)) : abs(x + 0.5) - gap - lobes(y + (x < 0 ? 40 : 0), k) - k * 9 + 9; if (d < 0) continue; const c = tone(d); if (c || k === 0 || k === 2) return c || puffs(x, y); }
@@ -141,7 +176,17 @@ function tide(p, S, C) {
 }
 function ink(p, S, C) {
   const B = []; for (let i = 0; i < 12; i++) B.push([(((i % 4) + 0.5) / 4 - 0.5 + (rand(i, 1, S.seed) - 0.5) * 0.12) * S.W, ((floor(i / 4) + 0.5) / 3 - 0.5 + (rand(i, 2, S.seed) - 0.5) * 0.16) * S.H, clamp(S.A * 1.7 - rand(i, 3, S.seed) * 0.7) * 0.33 * max(S.W, S.H * 1.5), i]);
-  fill(p, S, (x, y) => { let m = -99; for (const [bx, by, r, i] of B) { if (r < 1) continue; const q = hypot(x - bx, y - by); if (q > r * 1.18) continue; if (r * 0.82 - q > 4) return C[0]; const a = atan2(y - by, x - bx); m = max(m, r * (1 + 0.1 * sin(a * 5 + i) + 0.07 * sin(a * 11 + i * 2)) - q); } return m < 0 ? 0 : m < 1.2 ? C[2] : m < 4 && m > 2.4 && y < 0 ? C[1] : C[0]; });
+  // each blot has fingers that run ahead of it and drops flung off the ends; a wet shine lies along its upper edge
+  if (S.A === 1) { fill(p, S, () => C[0]); return; }
+  fill(p, S, (x, y) => {
+    let m = -99, up = 0;
+    for (const [bx, by, r, i] of B) {
+      if (r < 1) continue; const X = x + 0.5 - bx, Y = y + 0.5 - by, q = hypot(X, Y); if (q > r * 1.75 + 3) continue; if (r * 0.8 - q > 6) return C[0];
+      const n = 11 + (i % 3) * 2, a = (atan2(Y, X) / TAU + 1) * n + i * 0.37, k = floor(a) % n, f = abs(a - floor(a) - 0.5) * 2, l = rand(k, i, S.seed), arm = r * (0.8 + 0.55 * l * l * max(0, 1 - f * f * 1.6)), D = r * (1.18 + 0.42 * l), dw = (abs(f) * PI * q) / n, drop = l > 0.35 ? 1 + r * 0.075 * l - hypot(q - D, dw) : -9, e = max(arm - q, drop);
+      if (e > m) { m = e; up = Y / max(1, q); }
+    }
+    return m < 0 ? 0 : m < 1 ? C[1] : m > 2 && m < 3.6 && up < -0.35 ? C[3] : m > 1.4 && m < 4.6 && up < -0.1 ? C[2] : C[0];
+  });
 }
 function sleep(p, S, C) {
   const A = keys(S.t, [[0, 0], [0.13, 0.6], [0.2, 0.42], [0.36, 1], [0.64, 1], [0.76, 0.55], [0.82, 0.7], [1, 0]]);

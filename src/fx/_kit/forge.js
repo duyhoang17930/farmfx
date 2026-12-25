@@ -3,6 +3,27 @@
 import { hex } from "../../core/index.js";
 
 const CAP = 160;
+/** While on, outlines carry a mark (alpha 254) so that fuse() can tell them from the paint. */
+let marking = false;
+export function marked(fn) { marking = true; try { return fn(); } finally { marking = false; } }
+const channel = (c, s) => (c >>> s) & 255;
+/**
+ * Make one body of the parts in a layer: an outline that lies inside the figure, between two of its parts, turns into a
+ * soft crease in the colour of the part it lies on; only the silhouette keeps its line, lighter where the light falls.
+ */
+export function fuse(f, soften = 0.6) {
+  const { w, h, color } = f, src = color.slice(), ink = (k) => src[k] >>> 24 === 254, seam = (k) => (src[k] | 0xff000000) >>> 0;
+  const mix = (a, b, u) => { let o = 0xff000000; for (const s of [0, 8, 16]) o |= Math.round(channel(a, s) + (channel(b, s) - channel(a, s)) * u) << s; return o >>> 0; };
+  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) {
+    if (!ink(k)) continue; const c = seam(k);
+    const L = i ? src[k - 1] : 0, Rt = i < w - 1 ? src[k + 1] : 0, U = j ? src[k - w] : 0, D = j < h - 1 ? src[k + w] : 0;
+    if (!L || !Rt || !U || !D) { // the silhouette
+      const lit = (!U || !L) && D && Rt, q = lit ? [k + w, k + 1].find((n) => !ink(n) && src[n]) : 0; color[k] = q ? mix(c, src[q], 0.28) : c; continue;
+    }
+    let best = 0, lum = 1e9; for (const n of [k - 1, k + 1, k - w, k + w]) if (!ink(n)) { const v = channel(src[n], 0) * 0.3 + channel(src[n], 8) * 0.59 + channel(src[n], 16) * 0.11; if (v < lum) { lum = v; best = src[n]; } }
+    color[k] = best ? mix(c, best, soften) : mix(c, 0xff808080, 0.12);
+  }
+}
 const cells = new Uint32Array(CAP * CAP);
 
 /**
@@ -12,6 +33,7 @@ const cells = new Uint32Array(CAP * CAP);
 export function solid(p, x0, y0, x1, y1, paint, ink) {
   // through a Scaled painter the shape itself is worked out at the new size, so its outline is still one pixel
   if (p.k) { const k = p.k; return solid(p.p, x0 * k, y0 * k, x1 * k, y1 * k, (x, y) => paint(x / k, y / k), ink); }
+  if (marking && ink) ink = ((ink & 0xffffff) | 0xfe000000) >>> 0;
   const ax = Math.floor(x0) - 1, ay = Math.floor(y0) - 1;
   const w = Math.min(CAP, Math.ceil(x1) + 1 - ax), h = Math.min(CAP, Math.ceil(y1) + 1 - ay);
   for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) cells[k] = paint(ax + i + 0.5, ay + j + 0.5) >>> 0;

@@ -3,8 +3,7 @@
 // the top left. s holds the pose: ph (0..1 through the loop), f (1 or -1, the way it faces), side (turned that way, or
 // seen from the front or back), back, wind (a slow breath, -1..1), go (walking), k (a blow: -1 drawn back, 1 landed).
 import { hex, ramp, rand, TAU } from "../../core/index.js";
-import { ball, gem, shape, slab, tube, WHITE } from "./forge.js";
-import { flame, rock, shard, wing } from "./boss-art.js";
+import { ball, gem, shape, slab, toEdge, tube, WHITE } from "./forge.js";
 import { leafy } from "./foliage.js";
 
 const { sin, cos, max, min, round, PI, floor, abs } = Math;
@@ -29,6 +28,39 @@ export const ENEMIES = {
 };
 
 /** The painter, mirrored for whichever way the creature faces. */
+function rock(p,x,y,rx,ry,C,seed,{n=9,tone=0,mark}={}){
+  const pts=[];for(let i=0;i<n;i++){const a=(i+.35*(rand(i,seed,3)-.5))/n*TAU,r=.9+.16*(rand(i,seed,5)-.5);pts.push([x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*r]);}
+  shape(p,pts,(px,py)=>{
+    const nx=(px-x)/rx,ny=(py-y)/ry,k=Math.floor((Math.atan2(ny,nx)/TAU+1)*n)%n,a=(k+.5)/n*TAU;
+    const m=mark?.(nx,ny);if(m)return m;
+    const l=Math.hypot(nx,ny)<.46+.14*rand(k,seed,8)?.42-nx*.35-ny*.3:-Math.cos(a)*.5-Math.sin(a)*.68+.18;
+    return C[Math.max(1,Math.min(4,tone+(l>.72?4:l>.3?3:l>-.2?2:1)))];
+  },C[0]);
+}
+function shard(p,x,y,w,h,dx,C){
+  const t=[x+dx,y-h],pts=[[x-w*.6,y],[x+dx*.75-w,y-h*.72],t,[x+dx*.75+w,y-h*.72],[x+w*.6,y]];
+  shape(p,pts,(px,py)=>{const m=x+dx*Math.min(1,(y-py)/h),q=(px-m)/w;return py<y-h*.72+Math.abs(q)*2?(q<0?C[4]:C[3]):q<-.35?C[4]:q<.3?C[3]:C[2];},C[0]);
+}
+function flame(p,x,y,w,h,ph,k=0,F=FIRE){
+  const pts=[],wide=(u)=>Math.min(.65+u*2,1.05-u)**1.1,f=(u)=>Math.sin((ph*2+k)*TAU+u*3.4)*w*.28*u;
+  for(let i=0;i<=8;i++){const u=i/8;pts.push([x-w*wide(u)+f(u),y-h*u]);}
+  for(let i=8;i>=0;i--){const u=i/8;pts.push([x+w*wide(u)+f(u),y-h*u*.97]);}
+  shape(p,pts,(px,py)=>{const u=(y-py)/h,q=Math.abs(px-x-f(u))/w;return u<.3&&q<.42?F[4]:u<.62&&q<.66?F[3]:F[2];},F[1]);
+}
+function wing(p,a,root,wrist,tips,C,M=C){
+  const pts=[root,wrist,tips[0]];
+  for(let i=1;i<tips.length;i++){const [ax,ay]=tips[i-1],[bx,by]=tips[i];pts.push([(ax+bx)/2+(wrist[0]-(ax+bx)/2)*.2,(ay+by)/2+(wrist[1]-(ay+by)/2)*.2],[bx,by]);}
+  pts.push([root[0],root[1]+14]);
+  const dir=tips.map(([x,y])=>Math.atan2(y-wrist[1],(x-wrist[0])*a));
+  shape(p,pts,(x,y)=>{
+    const d=Math.atan2(y-wrist[1],(x-wrist[0])*a);let near=9;for(const q of dir)near=Math.min(near,Math.abs(d-q));
+    const r=Math.hypot(x-wrist[0],y-wrist[1]);
+    return near*r<2.2?M[1]:toEdge(pts,x,y)[0]<1.5?M[1]:near*r<6.5&&d<1.5?M[3]:r>30?M[1]:M[2];},C[0]);
+  for(const t of tips)tube(p,[wrist,t],u=>1.5-u*.8,C,{ink:0,tone:1});
+  tube(p,[root,[(root[0]+wrist[0])/2+a*2,(root[1]+wrist[1])/2+3],wrist],u=>3.2-u*1.2,C);
+  tube(p,[wrist,tips[0]],u=>2-u*1.1,C);
+  tube(p,[wrist,[wrist[0]+a*1.5,wrist[1]-6]],u=>1.7-u*1.2,BONE);
+}
 function rig(p, s) {
   const f = s.f, m = (pts) => (f < 0 ? pts.map(([x, y]) => [-x, y]) : pts), fn = (c) => (typeof c === "function" && f < 0 ? (x, y) => c(-x, y) : c);
   return { p, s, m,
@@ -155,28 +187,6 @@ function bones(g, id, C) {
     },
     off: (g, H) => { if (kn) { const x = H[0] - (side ? -3 : 1.5), y = H[1] - 2, w = side ? 3.4 : 4.8; g.slab([[x - w, y - 6], [x, y - 7], [x + w, y - 6], [x + w, y], [x, y + 7], [x - w, y]], STEEL, { face: (px, py) => (abs(px - x) < 1 || abs(py - y + 2) < 1 ? GOLD[3] : px < x ? RED[2] : RED[1]) }); } else if (mage) { g.glow(H[0], H[1] + 2, 6, VIOLET[3], 0.5); g.flame(H[0], H[1] + 1, 2, 5, 0.3, VIOLET); } } });
 }
-function zombie(g, id, C) {
-  const { s } = g, { wind, side, back, ph, k } = s, shirt = R("#22283a", "#33466a", "#4c6890", "#7494b4", "#a8c4d4"), pant = R("#2c2230", "#4c3a44", "#6c5454", "#8c7468", "#b09c84");
-  biped(g, { hip: 9, hw: 3, sh: [5.6, 18.5], leg: [2.1, pant], foot: [HIDE, 2.7], arm: [1.8, C], hand: [C, 2], reach: 9, free: 1,
-    behind: (g, S) => { if (back) for (const a of [-1, 1]) g.tube([[a * 5, S.sy], [a * 6.5, S.sy - 2 + wind]], 1.9, C); },
-    torso: (g, S) => { trunk(g, 6.2, 5, S.sy, -7.5, shirt); g.shape([[1, -9], [6 * (side ? 0.7 : 1), -11], [5 * (side ? 0.7 : 1), -6.5], [2.5, -7.5]], C[1], 0); if (!back) { g.line(-3, S.sy + 3, -1, S.sy + 6, shirt[0]); g.rect(1, S.sy + 3, 2, 3, RED[1]); for (const j of [0, 2]) g.px(1, S.sy + 3 + j, BONE[3]); } for (const x of [-4, -1, 3]) g.shape([[x - 1.5, -8.5], [x + 1.5, -8.5], [x, -5.5]], shirt[2], shirt[0]); },
-    head: (g, S) => {
-      const x = (side ? 3 : -0.8) + wind * 0.6, y = S.sy - 5.4 + abs(wind) * 0.5, X = x + (side ? 1.4 : 0);
-      g.ball(x, y, 6.4, 6, C, { bias: 0.08 });
-      if (!back) { g.ball(X - 2.8, y - 0.5, 2.1, 2.1, BONE, { bias: 0.4 }); g.rect(X - 3, y - 1, 1, 1, INK); g.rect(X + 2, y - 1, 2, 2, INK); g.px(X + 2, y - 1, FIRE[3]); g.shape([[X - 3, y + 2.4], [X + 3.5, y + 1.8], [X + 3, y + 4.8], [X - 2, y + 4.6]], INK, C[0]); g.px(X - 2, y + 2.6, BONE[4]); g.px(X + 1, y + 2.4, BONE[4]); g.px(X, y + 4, BONE[3]); const d = (ph * 2) % 1; g.rect(X + 2, y + 4, 1, 1 + d * 4, MOSS[4]); }
-      g.shape([[x - 6.5, y - 1], [x - 6, y - 5], [x - 2, y - 8], [x, y - 6.4], [x + 3, y - 8.4], [x + 4, y - 5.6], [x + 6.4, y - 4.5], [x + 3, y - 3.6], [x, y - 4.6], [x - 4, y - 3.4]], (px) => (px < x - 1 ? HIDE[2] : HIDE[1]), HIDE[0]);
-    },
-    // both arms out in front, bobbing out of time
-    arms: (g, S) => { if (back) return; for (const a of side ? [1, -1] : [-1, 1]) { const y = S.sy + 1.2, l = sin((ph + (a > 0 ? 0.3 : 0)) * TAU) * 1.4, r = max(0, k) * 3, H = side ? [10 + r + a, y - 0.5 + l + a * 1.5] : [a * 5 + a * r * 0.2, y + 5.5 + l + r]; const A = [side ? a : a * 5.8, y]; g.tube([A, [(A[0] + H[0]) / 2 + (side ? 0 : a * 2), (A[1] + H[1]) / 2 + (side ? 1.4 : 0)], H], (u) => (u < 0.45 ? 2.4 : 1.7), C, { band: (d, l, u) => (u < 0.42 ? shirt[l > 0.2 ? 3 : l < -0.4 ? 1 : 2] : 0) }); g.ball(H[0], H[1], 2.2, 2, C, { bias: 0.15 }); for (const j of [-1, 1]) side ? g.px(H[0] + 2, H[1] + j, C[4]) : g.px(H[0] + j, H[1] + 2, C[4]); } } });
-}
-function mummy(g, id, C) {
-  const { s } = g, { wind, side, back, ph, k } = s, wrap = (d, l) => (floor(d + l * 1.2 + 40) % 3 === 0 ? C[1] : 0);
-  const strip = (x, y, l, o) => g.tube([[x, y], [x - 2 + sin((ph + o) * TAU) * 1.2, y + l * 0.5], [x - 1 + sin((ph + o - 0.2) * TAU) * 2.4, y + l]], (u) => 1.3 - u * 0.4, C, { tone: 3 });
-  biped(g, { hip: 9, hw: 3, sh: [5.6, 18.5], leg: [2.2, C], foot: [C, 2.6], arm: [1.9, C], hand: [C, 2.1], reach: 9.5, free: 1,
-    torso: (g, S) => { const y0 = S.sy; trunk(g, 6.2, 4.8, y0, -7, C, { face: (x, y) => { const q = floor(y + sin(x * 0.4) * 1.4 + x * (y > -13 ? 0.3 : -0.35) + 60) % 4; return q === 0 ? C[1] : q === 1 ? C[3] : C[2]; } }); if (!back) { g.gem(side ? 2 : 0, y0 + 4, 2, ICE); g.tube([[-4, y0], [side ? 2 : 0, y0 + 2.4], [4, y0]], 0.8, GOLD); } strip(3.5, -8, 8, 0.2); },
-    head: (g, S) => { const x = side ? 2.2 : 0.5, y = S.sy - 5.8 + wind * 0.4, X = x + (side ? 1.6 : 0); strip(x - 5, y - 2, 11, 0.5); g.ball(x, y, 6.3, 6.2, C, { bias: 0.1, mark: (nx, ny) => { const q = floor((ny * 6 + nx * (ny < 0 ? 2.4 : -1.8)) + 60) % 4; return q === 0 ? C[1] : 0; } }); if (!back) { g.shape([[X - 5, y - 2], [X + 4.6, y - 1.4], [X + 4.6, y + 1.8], [X - 4.6, y + 1]], INK, 0); for (const a of [-1, 1]) g.rect(X + a * 2.5 - 1, y - 1, 2, 2, a < 0 ? GOLD[4] : GOLD[3]); g.glow(X, y, 8, GOLD[3], 0.35); g.rect(X - 2, y + 3, 4, 1, C[0]); } },
-    arms: (g, S) => { for (const a of side ? [1, -1] : [-1, 1]) { const y = S.sy + 1, up = a > 0, l = sin((ph + (up ? 0.25 : 0)) * TAU) * 1.2, r = max(0, k) * 3, H = up && !back ? (side ? [9.5 + r, y + l] : [9 + r * 0.6, y - 2 + l + r * 2]) : [side ? 2 : a * 8, y + 8 + l * 0.5], A = [side ? a : a * 5.6, y]; g.tube([A, [(A[0] + H[0]) / 2 + (side ? -1 : a * 1.4), (A[1] + H[1]) / 2 + 1.6], H], 1.9, C, { band: wrap }); g.ball(H[0], H[1], 2.2, 2.1, C); if (up) strip(H[0] - 0.5, H[1] + 1, 8, 0.7); } } });
-}
 function swamp(g, id, C) {
   const { s } = g, { wind, side, back, ph, k, go } = s, x = side ? 2 : 0, b = wind * 0.7;
   g.p.ellipse(0, 0, 15 + wind, 3.8, C[0]); g.p.ellipse(0, 0, 13.6 + wind, 2.8, MOSS[1]); for (const [a, o] of [[-10, 0], [9, 0.5]]) { const u = (ph + o) % 1; if (u < 0.7) g.ball(a, -0.5, 1 + u * 1.6, 1 + u * 1.4, MOSS); }
@@ -190,121 +200,10 @@ function swamp(g, id, C) {
   g.tube([[x + 5, -28 + b], [x + 7 + wind, -38 + b]], 0.7, MOSS); g.tube([[x + 6.8 + wind, -36 + b], [x + 7.4 + wind, -41 + b]], 1.4, HIDE); g.ball(x - 1.5, -30 + b, 6.4, 2.2, MOSS, { bias: 0.25 }); g.ball(x - 3, -32.4 + b, 2.4, 2, R("#7a2f52", "#c05a80", "#ec8fa8", "#ffc0cc", "#fff0f0")); g.px(x - 3, -33 + b, GOLD[4]);
   if (!back) arm(1);
 }
-function knight(g, id, C) {
-  const { s } = g, { wind, side, back, k } = s;
-  biped(g, { hip: 9, hw: 3.6, sh: [7, 19], leg: [2.6, C], foot: [C, 3.2], arm: [2.2, C], hand: [C, 2.4], reach: 9.5, rest: 0.25,
-    behind: (g, S) => { if (!back) cape(g, 7, 10, S.sy, -2, RED); }, onBack: (g, S) => cape(g, 7, 10, S.sy, -2, RED),
-    torso: (g, S) => { const y = S.sy; trunk(g, 8, 5, y, -7, C, { face: (px, py) => (abs(px) < 0.8 ? C[4] : py > y + 6 ? C[1] : px < 0 ? C[3] : C[2]) }); g.rect(-5, -10, 10, 2, GOLD[1]); g.rect(-1, -10, 2, 2, GOLD[4]); for (const a of [-1, 1]) g.slab([[a * 1, -8], [a * 5, -8], [a * 4.6, -4], [a * 2, -3]], C, { w: 1 }); if (!back) { g.rect(-1, y + 2, 2, 4, VIOLET[3]); g.rect(-2, y + 3, 4, 1, VIOLET[3]); g.glow(0, y + 4, 6, VIOLET[3], 0.4); } },
-    arms: (g, S) => { for (const a of side ? [-1] : [-1, 1]) { g.ball(side ? -1 : a * 8, S.sy + 0.5, 4.2, 3.6, C, { bias: 0.1 }); g.shape([[a * 8 - 1.4, S.sy - 2.4], [a * 11.5, S.sy - 7], [a * 8 + 1.6, S.sy - 2]], C[3], C[0]); } },
-    head: (g, S) => { const x = side ? 2 : 0.4, y = S.sy - 5.6 + wind * 0.4, X = x + (side ? 1.4 : 0);
-      for (const a of [-1, 1]) g.tube([[x + a * 5, y - 3], [x + a * 10, y - 5], [x + a * 10.5, y - 11]], (u) => 2 - u * 1.5, BONE);
-      g.slab([[x - 6, y + 4], [x - 6.4, y - 3], [x - 3, y - 7.5], [x, y - 8.6], [x + 3, y - 7.5], [x + 6.4, y - 3], [x + 6, y + 4], [x, y + 6.6]], C, { w: 1.6, face: (px) => (abs(px - x) < 0.8 ? C[4] : px < x ? C[3] : C[2]) });
-      if (!back) { g.shape([[X - 5, y - 2.6], [X, y - 1], [X + 5, y - 2.6], [X + 4.4, y + 0.8], [X + 1, y + 0.8], [X, y + 4.6], [X - 1, y + 0.8], [X - 4.4, y + 0.8]], INK, 0); for (const a of [-1, 1]) g.rect(X + a * 2.6 - 1, y - 1, 2, 1, FIRE[4]); g.glow(X, y - 0.5, 9, FIRE[2], 0.6); } },
-    weapon: (g, H, th) => { const at = held(H, th); g.slab([at(2, -2.3), at(17, -2.8), at(21, 0), at(17, 2.8), at(2, 2.3)], C, { w: 1.2, tone: 2, face: RED[2] }); g.tube([at(1, -4.5), at(1.6, 0), at(1, 4.5)], 1.1, GOLD); g.tube([at(-4), at(0)], 1, HIDE); g.ball(...at(-4.5), 1.4, 1.4, RED); } });
-}
-function demon(g, id, C) {
-  const { s } = g, { wind, side, back, ph, k } = s, beat = sin((ph + 0.1) * TAU), M = R("#2c0c30", "#541838", "#84283e", "#b04048", "#e07860");
-  const wings = () => { for (const a of side ? [-1] : [-1, 1]) { const u = beat * 2.4, r = [a * 4, -21], w = [a * 14, -32 - u]; wing(g.p, a * s.f, [r[0] * s.f, r[1]], [w[0] * s.f, w[1]], [[a * 25, -27 - u * 1.4], [a * 24, -16 - u], [a * 16, -11 - u * 0.5], [a * 9, -11]].map(([x, y]) => [x * s.f, y]), C, M); } };
-  if (!back) wings(); g.tube([[-2, -8], [-9, -4], [-14, -7 + wind], [-15 + wind, -12]], (u) => 1.8 - u * 0.8, C); g.shape([[-15 + wind, -11], [-18 + wind, -13], [-15 + wind, -17], [-12 + wind, -13]], C[2], C[0]);
-  biped(g, { hip: 9.5, hw: 3.4, sh: [7, 20], leg: [2.4, HIDE], foot: [R("#1c1424", "#2c2434", "#463c4c", "#6c6070", "#a09aa4"), 2.6], arm: [2.2, C], hand: [C, 2.4], reach: 10, free: 0,
-    torso: (g, S) => { const y = S.sy; trunk(g, 8, 4.6, y, -8, C); if (!back) { g.line(0, y + 2, 0, y + 8, C[1]); g.line(-5, y + 4, -1, y + 5, C[1]); g.line(1, y + 5, 5, y + 4, C[1]); g.line(-2, y + 7.5, 2, y + 7.5, C[1]); } g.shape([[-5.4, -11], [5.4, -11], [5, -6], [2, -4], [0, -6], [-2, -3.6], [-5, -6]], (px, py) => (py < -9.5 ? GOLD[2] : px < 0 ? HIDE[2] : HIDE[1]), HIDE[0]); },
-    head: (g, S) => { const x = side ? 2.4 : 0.4, y = S.sy - 5.4 + wind * 0.4, X = x + (side ? 1.6 : 0); for (const a of [-1, 1]) { g.shape([[x + a * 5, y - 1], [x + a * 10, y - 2.5], [x + a * 5, y + 2]], C[2], C[0]); g.tube([[x + a * 4, y - 4], [x + a * 8.5, y - 7], [x + a * 8, y - 13]], (u) => 2.2 - u * 1.7, BONE, { band: (d) => (floor(d) % 3 === 2 ? BONE[2] : 0) }); } g.ball(x, y, 6, 5.8, C, { bias: 0.08 }); if (!back) { g.shape([[X - 5, y - 3.5], [X, y - 0.6], [X + 5, y - 3.5], [X + 4.5, y + 0.4], [X - 4.5, y + 0.4]], INK, 0); for (const a of [-1, 1]) g.rect(X + a * 2.6 - 1, y - 1, 2, 1, FIRE[4]); g.glow(X, y - 0.5, 8, FIRE[3], 0.4); g.rect(X - 3, y + 2, 6, 2, INK); for (const i of [-3, 2]) g.rect(X + i, y + 2, 1, 2, WHITE); g.shape([[X - 1.5, y + 4.5], [X + 1.5, y + 4.5], [X, y + 8]], HIDE[1], HIDE[0]); } },
-    weapon: (g, H, th) => { const at = held(H, th * 0.75); g.tube([at(-10), at(13)], 1, WOOD); g.tube([at(13, -4), at(13, 4)], 1, STEEL); for (const b of [-4, 0, 4]) g.shape([at(13, b - 1), at(13, b + 1), at(b ? 18 : 20, b)], STEEL[4], STEEL[0]); },
-    off: (g, H) => { g.glow(H[0], H[1] - 2, 9, FIRE[2], 0.5); g.flame(H[0], H[1] + 1, 3, 9, 0.2); } });
-  if (back) wings();
-}
 // ---------------------------------------------------------------- golems: loose stones that hang together by magic
-function golem(g, id, C) {
-  const { s } = g, { side, back, wind, ph, go, k } = s, lava = id === "lava-golem", ice = id === "ice-golem", cry = id === "crystal-guardian", stone = id === "stone-golem", w2 = ph * 2 * TAU, b = wind * 0.8 - abs(sin(w2)) * go;
-  const G = lava ? FIRE : ice ? ICE : cry ? VIOLET : R("#1c4c48", "#2c8474", "#4cc49c", "#9cf0c0", "#f0fff0"), float = (o) => sin((ph + o) * TAU) * 0.9;
-  const seam = (pts, w = 1) => { for (let i = 1; i < pts.length; i++) { g.line(...pts[i - 1], ...pts[i], G[3]); if (w > 1) g.line(pts[i - 1][0], pts[i - 1][1] + 1, pts[i][0], pts[i][1] + 1, G[2]); } };
-  if (ice || cry) for (const [x, h, w, dx] of cry ? [[-10, 15, 2.6, -5], [10, 14, 2.6, 5], [-4, 17, 2.8, -2], [4, 17, 2.8, 2]] : [[-11, 11, 2.4, -4], [11, 11, 2.4, 4], [-6, 12, 2.6, -2], [6, 12, 2.6, 2]]) g.shard(x, -26 + b, w, h, dx, cry ? G : C);
-  if (lava) for (const [x, h, o] of [[-9, 9, 0], [0, 10, 0.5], [9, 8, 0.8]]) g.flame(x, -27 + b, 3, h, o);
-  for (const a of [-1, 1]) { const c = sin(w2) * a * go; g.rock((side ? a * 5 + c * 3 : a * 6.5), -4 - max(0, side ? cos(w2) * a * go : c) * 2.4, 4.6, 5, C, a + 4, { tone: a > 0 ? -1 : 0 }); }
-  g.glow(0, -12 + b, 9, G[2], 0.45); g.rect(-3, -13 + b, 6, 4, G[2]); g.rect(-2, -12 + b, 4, 2, G[4]); // what holds it up shows between belly and chest
-  g.rock(0, -10 + b * 0.5, 7, 4.4, C, 11, { tone: -1 }); g.rock(0, -20.5 + b, side ? 10.5 : 13, 8.6, C, 5, { n: 11 });
-  if (!back) {
-    if (stone) { const x = side ? 3 : 0, y = -19 + b; seam([[x - 3, y], [x, y - 3], [x + 3, y], [x, y + 3], [x - 3, y]]); g.rect(x - 0.5, y, 1, 1, WHITE); g.glow(x, y, 9, G[2], 0.4 + 0.15 * wind); }
-    if (lava) { seam([[-10, -22 + b], [-6, -19 + b], [-5, -15 + b], [0, -13 + b]], 2); seam([[9, -24 + b], [6, -19 + b], [7, -15 + b]], 2); g.ball(side ? 3 : 0, -19 + b, 3.2, 3.2, G, { bias: 0.3 }); g.glow(0, -18 + b, 14, G[2], 0.45); }
-    if (ice) { g.line(-8, -23 + b, -4, -19 + b, C[4]); g.line(4, -16 + b, 8, -20 + b, C[1]); g.shape([[-7, -14 + b], [7, -14 + b], [5, -9 + b], [3, -11.5 + b], [0.5, -7 + b], [-2, -11 + b], [-5, -8.5 + b]], (x) => (x < 0 ? ICE[4] : ICE[3]), ICE[1]); }
-    if (cry) { g.gem(side ? 3 : 0, -19.5 + b, 5, G); g.glow(0, -19 + b, 13, G[3], 0.5); }
-  }
-  for (const a of side ? [1, -1] : [-1, 1]) {
-    const lead = side ? a < 0 : a > 0, hit = lead ? k : 0, x = side ? (a < 0 ? -6 : 8) : a * 13, sw = sin(w2) * a * go * (side ? 3 : 1), fx = x + (side ? (a < 0 ? -1 : 4) + sw : a * 3) + max(0, hit) * 5, fy = (side ? (a < 0 ? -12.5 : -14) : -8) + float(a * 0.2) - (hit < 0 ? -hit * 20 : 0) + max(0, hit) * 3;
-    g.glow((x + fx) / 2, -15 + b + (fy + 8) / 2, 6, G[2], 0.4); g.rock((x + fx) / 2 + (side ? 0 : a * 0.6), (-24 + b + fy) / 2 + 1, 3.2, 3.6, C, a + 20, { tone: -1 }); g.rock(x, -24 + b, 6, 5.4, C, a + 30); g.rock(fx, fy, side ? 5 : 6, side ? 5.2 : 6.4, C, a + 40, { n: 10 });
-    for (const j of [-1, 1]) g.line(fx + j * 2, fy + 2, fx + j * 2, fy + 5, C[0]);
-    if (stone || ice) { const T = ice ? R("#5c86b4", "#a8cfe0", "#d8f0f4", "#ffffff", "#ffffff") : MOSS, y = -24 + b; g.shape([[x - 6, y], [x - 5, y - 4.6], [x, y - 6.4], [x + 5, y - 4.6], [x + 6, y], [x + 3.6, y - 1.4], [x + 1.6, y + 1.6], [x - 1, y - 1.6], [x - 3.6, y + 1.4]], (px, py) => (py < y - 4 ? T[4] : py < y - 1.6 ? T[3] : T[2]), T[0]); }
-    if (lava) seam([[fx - 3, fy - 3], [fx, fy], [fx - 1, fy + 3]]); if (cry) { g.shard(x, -27 + b, 2.2, 8, a * (side ? -2 : 3), C); g.gem(fx, fy, 2.4, G); }
-  }
-  const x = side ? 4 : 0.5, y = -30 + b + max(0, k) * 2, X = x + (side ? 1.6 : 0);
-  g.rock(x, y, 6.6, 5.6, C, 2, { n: 9 });
-  if (stone) { g.shape([[x - 6, y - 1.6], [x - 4, y - 6.4], [x + 1, y - 7.4], [x + 5, y - 5.4], [x + 6, y - 1.6], [x + 2.4, y - 3.6], [x - 1, y - 1.8], [x - 3.4, y - 3.6]], (px, py) => (py < y - 5 ? MOSS[4] : MOSS[3]), MOSS[0]); g.tube([[x + 1, y - 7], [x + 1.4, y - 10]], 0.6, MOSS); for (const a of [-1, 1]) g.shape([[x + 1.4, y - 9.6], [x + 1.4 + a * 2, y - 13], [x + 1.4 + a * 5, y - 12]], MOSS[a < 0 ? 4 : 3], MOSS[0]); }
-  if (ice) for (const [i, h] of [[-4, 6], [0, 8], [4, 6]]) g.shard(x + i, y - 3.4, 1.8, h, i * 0.4, ICE); if (cry) for (const [i, h] of [[-3.6, 8], [0, 11], [3.6, 8]]) g.shard(x + i, y - 3, 1.9, h, i * 0.6, G);
-  if (!back) { g.shape([[X - 5, y - 1.6], [X, y - 0.4], [X + 5, y - 1.6], [X + 4.6, y + 2.4], [X - 4.6, y + 2.4]], INK, 0); for (const a of [-1, 1]) g.rect(X + a * 2.6 - 1, y, 2, 2, G[4]); g.glow(X, y + 1, 9, G[3], 0.5); }
-}
 // ---------------------------------------------------------------- elementals
-function elemental(g, id, C) {
-  const { s } = g, { side, back, wind, ph, k } = s, x = side ? 2 : 0, b = sin(ph * TAU) * 1.6, hit = max(0, k);
-  if (id === "fire-elemental") {
-    g.glow(0, -14, 26, FIRE[2], 0.4); for (const [a, w, h, o] of [[-6, 4, 13, 0.1], [6, 4, 12, 0.6], [0, 5, 10, 0.35]]) g.flame(a, 0, w, h, o);
-    g.flame(0, -3, 9, 31, 0); g.flame(-6, -14, 4, 15, 0.4); g.flame(6, -14, 4, 14, 0.75);
-    for (const a of [-1, 1]) { const H = [a * 13 + (a > 0 ? hit * 4 : 0), -14 + b * a * 0.7 + (a > 0 ? min(0, k) * 9 : 0)]; g.tube([[a * 6, -14], [a * 10, -11], H], (u) => 2.4 - u * 0.6, FIRE, { tone: 2, ink: FIRE[1] }); g.flame(H[0], H[1] + 3, 3, 9, a * 0.2 + 0.3); }
-    if (!back) { g.shape([[x - 5, -14], [x - 1.6, -12], [x - 2.4, -9.6], [x - 4.6, -10.6]], FIRE[0], 0); g.shape([[x + 5, -14], [x + 1.6, -12], [x + 2.4, -9.6], [x + 4.6, -10.6]], FIRE[0], 0); g.shape([[x - 4, -7.6], [x, -6.4], [x + 4, -7.6], [x + 2.4, -4 + hit * 2], [x - 2.4, -4 + hit * 2]], FIRE[0], 0); }
-    for (let i = 0; i < 6; i++) { const u = (ph + i / 6) % 1; g.px((rand(i, 2, 5) - 0.5) * 26 + 2 * sin(u * 9 + i), -14 - u * 26, FIRE[u < 0.5 ? 4 : 2]); }
-  } else if (id === "ice-elemental") {
-    const orbit = (front) => { for (let i = 0; i < 5; i++) { const a = (ph + i / 5) * TAU; if (sin(a) > 0 !== front) continue; const X = cos(a) * 15, Y = -13 + sin(a) * 4.4 + b * 0.5; g.shard(X, Y + 3, 1.8 + sin(a) * 0.4, 7, cos(a) * 1.4, ICE); } };
-    orbit(false); for (const [a, h, w] of [[-5, 14, 2.6], [5, 13, 2.6]]) g.shard(a, -17 + b, w, h, a * 0.7, ICE);
-    g.shape([[-7.5, -18 + b], [-4, -24 + b], [0, -30 + b], [4, -24 + b], [7.5, -18 + b], [4, -9 + b], [0, -2 + b], [-4, -9 + b]], (px, py) => { const y = py - b; return px < -px * 0 - 3.4 ? (y < -17 ? C[4] : C[3]) : px < 0 ? (y < -18 ? C[3] : C[2]) : px < 3.6 ? (y < -18 ? C[4] : C[2]) : y < -18 ? C[2] : C[1]; }, C[0]);
-    for (const a of [-1, 1]) { const X = a * 12 + (a > 0 ? hit * 4 : 0), Y = -15 + b * 0.4 + wind * a + (a > 0 ? min(0, k) * 9 : 0); g.rock(X, Y, 3, 3, C, a + 7); g.shape([[X - 2.6, Y + 2], [X + 2.6, Y + 2], [X + a, Y + 8.5]], (px) => (px < X ? C[4] : C[2]), C[0]); }
-    if (!back) { g.shape([[x - 5, -19 + b], [x, -17 + b], [x + 5, -19 + b], [x + 4, -14.6 + b], [x - 4, -14.6 + b]], C[0], 0); eyes(g, x, -17 + b, 2.6, 2, 2, WHITE); g.glow(x, -16 + b, 11, ICE[3], 0.5); }
-    orbit(true); for (let i = 0; i < 5; i++) { const u = (ph + i / 5) % 1; g.px((rand(i, 3, 9) - 0.5) * 22, -6 + u * 8, WHITE); }
-  } else {
-    // a small thundercloud with a temper
-    const Z = (pts, w = 1) => { for (let i = 1; i < pts.length; i++) { g.p.beam(g.s.f * pts[i - 1][0], pts[i - 1][1], g.s.f * pts[i][0], pts[i][1], w + 2, GOLD[1]); } for (let i = 1; i < pts.length; i++) g.p.beam(g.s.f * pts[i - 1][0], pts[i - 1][1], g.s.f * pts[i][0], pts[i][1], w, i < pts.length - 1 ? GOLD[4] : GOLD[3]); }, n = floor(ph * 15), j = (i) => (rand(n, i, 3) - 0.5) * 3;
-    g.glow(0, -14, 24, GOLD[3], n % 5 < 2 ? 0.55 : 0.3); Z([[-1, -12], [3 + j(1), -7], [-2 + j(2), -5], [1 + j(3), 0]], 2); if (n % 3) Z([[-6, -12], [-8 + j(4), -7], [-6 + j(5), -4]]); if (n % 4 < 2) Z([[6, -12], [9 + j(6), -8], [7 + j(7), -4]]);
-    for (const a of [-1, 1]) { const X = a * 15 + (a > 0 ? hit * 4 : 0), Y = -16 + b * a * 0.5 + (a > 0 ? min(0, k) * 8 : 0); Z([[a * 9, -18], [a * 12, -20 + j(8)], [X - a, Y + 1], [X + a * 2, Y - 3]], 2); }
-    const L = [[-8, -18, 5, 4.6], [8, -18, 5, 4.6], [-4, -23, 5.6, 5], [4.5, -24, 6, 5.4], [0, -17, 7.6, 5.6]]; for (const [i, [u, v, rx, ry]] of L.entries()) g.ball(u, v + b * 0.6 + sin((ph + i * 0.2) * TAU) * 0.6, rx, ry, C, { ink: i < 4 ? C[0] : 0, bias: 0.1 });
-    if (!back) { const y = -19 + b * 0.6; g.shape([[x - 6, y - 2.4], [x - 1, y], [x - 1.6, y + 2.6], [x - 5, y + 1.6]], GOLD[4], INK); g.shape([[x + 6, y - 2.4], [x + 1, y], [x + 1.6, y + 2.6], [x + 5, y + 1.6]], GOLD[4], INK); g.shape([[x - 3.6, y + 5], [x - 2, y + 3.6], [x, y + 5], [x + 2, y + 3.6], [x + 3.6, y + 5], [x + 2, y + 6.4 + hit], [x - 2, y + 6.4 + hit]], INK, 0); }
-  }
-}
 // ---------------------------------------------------------------- beasts on four legs, seen a little from the side even head on
-function beast(g, id, C) {
-  const { s } = g, { side, back, wind, ph, go, k } = s, boar = id === "angry-boar", rat = id === "giant-rat", hell = id === "hell-hound", snow = id === "snow-wolf", w2 = ph * 2 * TAU;
-  const L = side ? 8.5 : 5, H = boar ? 9.5 : rat ? 7 : 11, b = go ? -abs(sin(w2)) * 1.6 : wind * 0.5, lunge = k * (k < 0 ? 2.4 : 4), belly = boar ? C : snow ? R("#5c7ca0", "#a8c4dc", "#e0ecf4", "#ffffff", "#ffffff") : C;
-  const leg = (x, a, far) => { const c = sin(w2 + a * PI) * go, fx = x + c * 3.6, fy = -max(0, cos(w2 + a * PI)) * go * 2.6; g.tube([[x, -H + 2 + b], [x + (x < 0 ? -1.4 : 0.8) + c * 1.4, -H * 0.45 + b * 0.5], [fx, fy - 1]], (u) => (boar ? 2.1 : 2.2) - u * 0.8, C, { tone: far ? 1 : 2 }); g.ball(fx + 0.8, fy - 0.6, 2, 1.5, boar ? DARK : C, { tone: far ? -1 : 0 }); };
-  const tail = () => { const t = sin((ph * (go ? 2 : 1)) * TAU) * 1.8, x = -L - 1.5; if (boar) g.tube([[x, -H - 2 + b], [x - 3, -H - 5 + t * 0.4], [x - 2, -H - 7]], 0.8, C); else if (rat) g.tube([[x, -H + 1 + b], [x - 6, -H + 3 + t], [x - 11, -H - 1 - t], [x - 15, -H - 5 + t]], (u) => 1.3 - u * 0.7, R("#5a3346", "#93505f", "#cf7d86", "#f0a8a5", "#ffd7c4")); else { g.tube([[x, -H - 1 + b], [x - 5, -H - 3 + t * 0.4], [x - 8, -H - 8 + t], [x - 7, -H - 12 + t]], (u) => 1.4 + 2.3 * sin(min(1, u * 1.1) * PI * 0.85), C); if (hell) g.flame(x - 7, -H - 9 + t, 2.6, 9, 0.3); } };
-  const face = () => {
-    const x = L + (side ? 4 : 2.6) + lunge, y = -H - (boar ? 0 : rat ? 0.5 : 5) + b * 1.2 + (side ? 0 : 1.6) + max(0, k) * 1.5, up = back ? -3 : 0, q = side ? 1 : 0.55; // q: how far the muzzle points sideways
-    if (back) { g.ball(x - 3, y - 4, 5, 4.6, C, { tone: -1 }); for (const a of [-1, 1]) g.shape([[x - 3 + a * 1.6, y - 7], [x - 3 + a * 4.6, y - 13], [x - 3 + a * 5, y - 5]], C[2], C[0]); return; }
-    const ear = (a, z) => (rat ? g.ball(x - 2 + a * 4.2, y - 4.6, 3.1, 3.1, C, { mark: (u, v) => (u * u + v * v < 0.36 ? PINK : 0) }) : boar ? g.shape([[x - 1 + a * 3, y - 4], [x - 2 + a * 6.6, y - 8.6], [x - 1 + a * 5.6, y - 2]], C[z], C[0]) : g.shape([[x - 1.4 + a * 1.2, y - 4], [x - 2 + a * 4.2, y - 11.5 - (a < 0 ? 0.6 : 0)], [x - 1 + a * 5.2, y - 2.6]], (px, py) => (py > y - 8 && abs(px - (x - 1.6 + a * 3.8)) < 1 ? (hell ? FIRE[2] : C[1]) : C[z]), C[0]));
-    ear(1, 2); ear(-1, 3);
-    const jaw = max(0, k) * 3 + (boar ? 0 : 0.6 + max(0, wind) * 0.8), mx = x + 6 * q, my = y + 2.4;
-    if (!boar) { g.tube([[x, y + 2], [mx + 0.6, my + 1.6 + jaw]], (u) => 2.4 - u * 0.8, C, { tone: 1 }); g.shape([[x, y + 1], [mx + 2, my], [mx + 1.4, my + 1.6 + jaw], [x + 1, y + 3 + jaw]], RED[1], 0); }
-    g.ball(x - 0.6, y - 0.6, boar ? 6.4 : rat ? 5 : 5.6, boar ? 5.6 : 5, C, { bias: 0.08 });
-    if (!boar && !rat) for (const a of [-1, 1]) g.shape([[x - 0.6 + a * 4, y - 1], [x - 1 + a * 8, y + 1.6], [x - 0.6 + a * 6, y + 2], [x - 1 + a * 6.6, y + 5], [x - 0.6 + a * 2.6, y + 3.6]], belly[a < 0 ? 4 : 3], C[0]);
-    g.tube([[x + 1 * q, y + 0.8], [mx, my]], (u) => (boar ? 3.6 : rat ? 2.8 - u * 1.2 : 3 - u * 0.9), belly, { tone: 3 }); boar ? (g.ball(mx + 1, my + 0.2, 2.6, 3, R("#4a2838", "#8c4c54", "#c87c74", "#eca894", "#ffd4bc")), g.px(mx, my, INK), g.px(mx + 1.6, my, INK)) : g.ball(mx + 1.4 * q, my - 1.2, 1.4, 1.1, rat ? R("#5a3346", "#93505f", "#cf7d86", "#f0a8a5", "#ffd7c4") : DARK);
-    if (boar) for (const a of [-1, 1]) g.tube([[mx - 1.6 + a * 2.6, my + 2], [mx - 0.6 + a * 4.6, my + 1.4], [mx - 0.4 + a * 5, my - 3.4]], (u) => 1.3 - u * 0.8, BONE); else for (const i of rat ? [0.6, -0.4] : [1, -1]) g.rect(mx + i, my + 1, 1, 2, WHITE);
-    const e = boar ? FIRE[3] : hell ? FIRE[4] : snow ? ICE[2] : rat ? FIRE[2] : GOLD[3]; for (const a of [-1, 1]) { const X = x + 1.2 * q + a * 2.7 - 1; g.rect(X, y - 2, 2, 2, e); g.px(X + 1, y - 1, INK); g.line(X - (a < 0 ? 0 : 1), y - 2.6 - (a < 0 ? 1 : 0), X + 2, y - 2.6 - (a > 0 ? 1 : 0), C[0]); } if (hell) g.glow(x + 1, y - 1, 8, FIRE[3], 0.5);
-    if (rat) for (const j of [-1, 1]) g.line(mx - 1, my + j * 0.6, mx + 3.4, my + j * 2.4, C[4]);
-  };
-  if (back) face(); if (!back) tail();
-  leg(-L + 2.4, 0.5, 1); leg(L - 0.6, 0, 1);
-  // haunch, ribs, chest: three rounds run together
-  const parts = [[-L + 1, -H + b, boar ? 6.6 : rat ? 6 : 5.2, boar ? 6.4 : 5.2], [0, -H - 0.6 + b, L * 0.8 + 2, boar ? 7 : 5], [L - 1.6, -H - 0.8 + b, boar ? 7 : rat ? 4.6 : 6, boar ? 7 : rat ? 4.8 : 6]];
-  for (const [i, [x, y, rx, ry]] of (back ? parts.slice().reverse() : parts).entries()) g.ball(x, y, rx, ry, C); for (const [x, y, rx, ry] of parts) g.ball(x, y - 0.2, rx - 1, ry - 1, C, { ink: 0, bias: 0.05 });
-  // the ridge down its back
-  const n = boar ? 7 : 5; if (!rat) for (let i = 0; i < n; i++) { const u = i / (n - 1), x = -L + u * L * 1.9, y = -H - (boar ? 6 : 4.4) - sin(u * PI) * 1 + b; if (hell) g.flame(x, y + 2, 2, 7 + 2 * sin(u * PI), i * 0.23); else g.shape([[x - 1.8, y + 1.6], [x - 2.6, y - (boar ? 3.4 : 2.2) + wind * 0.4], [x + 1.8, y + 1]], C[boar ? 1 : i % 2 ? 3 : 2], C[0]); }
-  if (!boar && !rat && !back) g.shape([[L - 5, -H - 4 + b], [L + 2.4, -H - 5 + b], [L + 3, -H + 1 + b], [L + 0.6, -H + 5.6 + b], [L - 1, -H + 2.6 + b], [L - 3.4, -H + 4 + b]], (px) => (px < L - 1 ? belly[3] : belly[2]), 0);
-  leg(-L + 0.6, 0, 0); leg(L - 2.6, 0.5, 0); if (back) tail(); else face();
-}
 // ---------------------------------------------------------------- creepers
-function spider(g, id, C) {
-  const { s } = g, { side, back, wind, ph, go, k } = s, poison = id === "poison-spider", b = wind * 0.7, G = poison ? VIOLET : RED, hx = side ? 6 : 0, hy = side ? -8 : back ? -14 : -7;
-  const legs = (front) => { for (const a of [-1, 1]) for (let i = 0; i < 4; i++) { const near = i > 1; if (near !== front) continue; const u = i / 3, c = sin((ph * 2 + i * 0.25 + (a > 0 ? 0.5 : 0)) * TAU) * go, up = i === 3 && k < 0 ? -k * 7 : 0, X = a * (8 + 8 * sin((0.25 + u * 0.55) * PI)), Y = -9 + u * 11.5 - max(0, c) * 2.4 - up; g.tube([[a * 3, -10 + u * 3 + b], [a * (9 + u * 1.6), -20 + u * 6.4 + b + (i % 2) - up], [X + c * 1.6, Y]], (q) => 1.5 - q * 0.8, C, { band: (d, l, q) => (abs(q - 0.52) < 0.06 ? G[3] : 0) }); } };
-  const abd = () => { const x = side ? -5 : 0, y = side ? -13 : back ? -10 : -15; g.ball(x, y + b, 8, 7.2, C, { bias: 0.05, mark: poison ? (nx, ny, t) => ((nx + 0.35) ** 2 + (ny + 0.2) ** 2 < 0.07 || (nx - 0.38) ** 2 + (ny + 0.1) ** 2 < 0.05 || nx ** 2 + (ny - 0.4) ** 2 < 0.05 ? VIOLET[t > 2 ? 3 : 2] : 0) : (nx, ny, t) => (abs(nx) < 0.36 - abs(ny) * 0.55 || (abs(abs(ny) - 0.52) < 0.13 && abs(nx) < 0.24) ? RED[t > 2 ? 3 : 2] : 0) }); };
-  const head = () => { g.ball(hx, hy + b, 5.4, 4.6, C, { bias: 0.1 }); if (back) return; const x = hx + (side ? 1.4 : 0), y = hy + b, e = poison ? FIRE[4] : FIRE[3]; for (const [u, v, w] of [[-3, -1, 2], [1, -1, 2], [-4, -3, 1], [3, -3, 1], [-1, -3, 2]]) g.rect(x + u, y + v, w, w > 1 && v > -2 ? 2 : 1, e); g.px(x - 3, y - 1, WHITE); g.px(x + 1, y - 1, WHITE); g.glow(x, y, 7, e, 0.35); const o = max(0, k) * 2; for (const a of [-1, 1]) g.tube([[x + a * 1.8, y + 3], [x + a * 2.6, y + 5 + o * 0.4], [x + a * 1, y + 7.4 + o]], (u) => 1.3 - u * 0.7, BONE); if (poison) { const u = (ph * 2) % 1; g.rect(x + 1, y + 7 + u * 3, 1, 2, MOSS[4]); } };
-  legs(false); if (back) head(); abd(); legs(true); if (!back) head();
-}
 function scorpion(g, id, C) {
   const { s } = g, { side, back, wind, ph, go, k } = s, x0 = side ? -3 : 0, b = wind * 0.4;
   for (const a of [-1, 1]) for (let i = 0; i < 3; i++) { const c = sin((ph * 2 + i / 3 + (a > 0 ? 0.5 : 0)) * TAU) * go, X = x0 + (side ? (i - 1) * 5 + a * 1.5 : a * 11), Y = side ? (a > 0 ? 1 : -4) : -7 + i * 4; g.tube([[x0 + (side ? (i - 1) * 3 : a * 4), -6 + b], [x0 + (side ? (i - 1) * 5 : a * 8), -10 + i + b], [X + c * 1.5, Y - max(0, c)]], 1, C, { tone: a > 0 ? 1 : 2 }); }
@@ -316,15 +215,6 @@ function scorpion(g, id, C) {
   const hx = side ? 7 : 0, hy = side ? -7 : back ? -12 : -5; if (!back) { eyes(g, hx - (side ? 1 : 0), hy - 1 + b, 2, 2, 2, INK); g.px(hx - 3, hy - 1 + b, WHITE); g.px(hx + 1, hy - 1 + b, WHITE); g.rect(hx - 2, hy + 2 + b, 4, 1, C[0]); }
   for (const a of [-1, 1]) { const o = 0.8 + max(0, sin((ph + (a > 0 ? 0.3 : 0)) * TAU)) * 1.4 + max(0, -k) * 2, E = side ? [hx + 3, hy + a * 1.5] : [a * 9, hy + (back ? -3 : 1)], H = side ? [hx + 9 + max(0, k) * 3, hy + a * 3 - 1] : [a * 12, hy + (back ? -8 : 2) + max(0, k) * 2]; g.tube([[hx + (side ? 1 : a * 4), hy + b], E, H], 1.5, C); const f = side ? [1, 0] : [0, back ? -1 : 1], n = [f[1], f[0]]; g.ball(H[0], H[1], 3.4, 3.2, C, { bias: 0.1 }); for (const m of [-1, 1]) g.tube([[H[0] + n[0] * m * 2 + f[0], H[1] + n[1] * m * 2 + f[1]], [H[0] + n[0] * m * (2 + o * 0.6) + f[0] * 3.6, H[1] + n[1] * m * (2 + o * 0.6) + f[1] * 3.6], [H[0] + n[0] * m * o * 0.7 + f[0] * 6.6, H[1] + n[1] * m * o * 0.7 + f[1] * 6.6]], (u) => 1.7 - u, C, { tone: m < 0 ? 3 : 2 }); }
   if (back) tail();
-}
-function cobra(g, id, C) {
-  const { s } = g, { side, back, wind, ph, go, k } = s, sl = sin((ph * (go ? 2 : 1)) * TAU), lunge = k > 0 ? k * 6 : k * 3;
-  const scale = (d, l) => (floor(d) % 6 < 2 && l > -0.5 ? C[1] : 0);
-  g.tube([[13 + sl, -1], [9, -3.4], [3, -1.4], [-5, -1.6], [-11 - sl * 0.6, -4], [-6, -8], [2, -8.4], [8, -6], [6, -3.4]], (u) => 1.2 + 2.6 * min(1, u * 3), C, { band: scale });
-  const hx = (side ? 5 : 0) + lunge + sl, hy = -26 + wind * 0.8 + max(0, k) * 5; g.tube([[-2, -7], [-5, -12], [-1 + hx * 0.2, -17], [hx, hy + 2]], 3.4, C, { band: scale });
-  // the hood spreads behind the head
-  g.shape([[hx, hy - 4], [hx + 6, hy - 1], [hx + (side ? 5 : 8.5), hy + 5], [hx + 4, hy + 11], [hx - 1, hy + 13], [hx - 5.4, hy + 11], [hx - 8.5, hy + 5], [hx - 6, hy - 1]], (px, py) => { const u = abs(px - hx); if (!back) return u < 3 ? (floor(py) % 3 ? C[4] : C[3]) : u > 6.4 ? C[1] : px < hx ? C[3] : C[2]; return (u - 3.4) ** 2 + (py - hy - 5) ** 2 < 5 ? INK : px < hx ? C[3] : C[2]; }, C[0]);
-  g.ball(hx + (side ? 2 : 0), hy, 4.8, 3.8, C, { bias: 0.1 }); if (!back) { const x = hx + (side ? 3 : 0), y = hy; eyes(g, x, y - 1, 2.6, 2, 2, FIRE[3], { lid: 1 }); if (ph % 0.5 < 0.2) { g.line(x, y + 4, x, y + 7, RED[2]); g.px(x - 1, y + 8, RED[2]); g.px(x + 1, y + 8, RED[2]); } for (const a of [-2, 1]) g.rect(x + a, y + 3, 1, 2 + max(0, k) * 2, WHITE); }
 }
 // ---------------------------------------------------------------- growths, boxes and things with wings
 function treant(g, id, C) {
@@ -450,8 +340,8 @@ function bat(g, id, C) {
   const m = 1 + round(max(0, k) * 2.4); g.px(X - 0.5, hy + 1, INK); g.rect(X - 2, hy + 3, 4, m, INK); g.rect(X - 2, hy + 3, 1, 2, WHITE); g.rect(X + 1, hy + 3, 1, 2, WHITE);
 }
 
-const FAMILY = [[/slime$/, slime], [/^mushroom/, toadstool], [/worm$/, sandWorm], [/bat$/, bat], [/^goblin|^orc$/, goblin], [/^skeleton/, bones], [/^zombie$/, zombie], [/^mummy$/, mummy], [/^swamp/, swamp], [/^dark-knight$/, knight], [/^demon$/, demon], [/golem$|^crystal-guardian$/, golem], [/elemental$/, elemental], [/wolf$|hound$|boar$|rat$/, beast],
-  [/spider$/, spider], [/^scorpion$/, scorpion], [/^cobra$/, cobra], [/tree$/, treant], [/plant$/, plant], [/bee$/, bee], [/^mimic/, mimic], [/dragon$/, dragon]];
+const FAMILY = [[/slime$/, slime], [/^mushroom/, toadstool], [/worm$/, sandWorm], [/bat$/, bat], [/^goblin/, goblin], [/^skeleton/, bones], [/^swamp/, swamp], [/^scorpion$/, scorpion],
+  [/tree$/, treant], [/plant$/, plant], [/bee$/, bee], [/^mimic/, mimic], [/dragon$/, dragon]];
 export function drawEnemy(p, id, C, s) { FAMILY.find(([re]) => re.test(id))[1](rig(p, s), id, C); }
 /** How far a row of the body sways, at height u (0 the ground, 1 the crown). */
 export const enemyBend = (u, { ph, f, k, go }) => round(0.9 * u * sin((ph - u * 0.22) * TAU) + f * k * 2.4 * u * u + f * go * 0.8 * u);
