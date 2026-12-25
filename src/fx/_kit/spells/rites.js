@@ -1,9 +1,10 @@
 // Spells whose subject is the force itself, not a figure: whirls of fire and wind, clouds of poison, an eclipse that falls,
 // a hole that drinks souls. All of it is gas() and bolt() of kit.js, so every spell moves and cools the same way.
 // Same entry format as the schools; each school's table takes its own from here.
+import { hearth, helix, stream, sun } from "./forces.js";
 import { blastPuffs, embers, explode, inferno } from "../blasts.js";
 
-import { abs, ball, bolt, chips, cos, cracks, dust, EARTH, ease, floor, gas, gather, hitStar, hold, INK, K, lerp, max, min, noise2, PI, pulse, pyre, flames, ramp, rand, round, seg, shift, sigil, sin, stain, STONE, TAU, turb, WHITE } from "./kit.js";
+import { abs, ball, bolt, chips, cos, cracks, dust, EARTH, ease, floor, gas, gather, hitStar, hold, INK, K, lerp, max, min, noise2, PI, pulse, pyre, flames, ramp, rand, round, seg, sigil, sin, stain, STONE, TAU, turb, WHITE } from "./kit.js";
 
 const SOOT = ramp(["#1a1018", "#2e1c26", "#4a3038", "#6c4a4c", "#947068"]), CRUST = ramp(["#160c14", "#2c1820", "#4a2a2c", "#6e4038", "#98604a"]);
 const STORM = ramp(["#1c2140", "#333c66", "#566490", "#8c9cc4", "#d0dcf0"]), FUME = ramp(["#26321f", "#476028", "#769a34", "#aed048", "#e6f890"]), BRUISE = ramp(["#24143a", "#45306a", "#5e6048", "#8fae3c", "#d8f070"]), VOID = ramp(["#08050e", "#140c20", "#241636", "#3c2858", "#64488c"]);
@@ -25,25 +26,23 @@ const pool = (p, r, C, t) => { if (r < 3) return; p.each(-r * 1.25, -r * 1.25 * 
 
 export const RITES = {
   // ---- fire
-  "flame-burst": { d: 1.8, size: [372, 260], origin: [36, 177], hit: 0.34, aim: "aimed", desc: "A seed of fire streaks to the right, hangs there, and opens like a wheel: arms of flame whip round it once and are flung away.",
+  "flame-burst": { d: 1.8, size: [372, 268], origin: [36, 185], hit: 0.34, aim: "aimed", desc: "A seed of fire streaks to the right, hangs there and swells into a small sun, and the sun bursts: petals of flame are flung out in a wheel.",
     paint(p, t, C, o) {
       const X = 176, Y = -58, u = ease.inQuad(seg(t, 0.02, 0.26)), h = seg(t, 0.34, 1);
       if (t < 0.34) { const x = lerp(6, X, u), y = lerp(-30, Y, u) - 16 * sin(PI * u), w = seg(t, 0.26, 0.34), L = []; if (u < 1) { for (let i = 0; i < 16; i++) { const v = max(0, u - i * 0.022); L.push([lerp(6, X, v), lerp(-30, Y, v) - 16 * sin(PI * v) + 2 * sin(i * 2 + t * 60), 11 * (1 - i / 16) * min(1, t * 20), 1.35 - 0.065 * i]); } } else L.push([X, Y, 11 * (1 - 0.5 * w) + 1.5 * pulse(t, 30), 1.4]); gas(p, L, C, { ph: t * 12, cell: 6, amp: 4 }); if (w > 0) { gather(p, X, Y, w * 0.98, 26, 70, C); p.glow(X, Y, 20 + 50 * w, C[3], 0.7 * w); } p.glow(x, y, 34, C[2], 0.7); stain(p, x, 2, 14, INK, 0.3); return; }
-      const g = ease.outCubic(seg(h, 0, 0.42)), cool = seg(h, 0.08, 0.72), L = [], N = 7; stain(p, X, 0, 56 * (1 - seg(h, 0.7, 1)), INK, 0.4); p.glow(X, Y, 130, C[2], 0.8 * (1 - seg(h, 0.05, 0.6)));
-      for (let s = 0; s < N; s++) for (let j = 0; j < 16; j++) { const v = j / 15, a = s * TAU / N + v * 1.9 - h * 5.2, R = (10 + 92 * v) * g, q = (1 - v * 0.55) * (1 - seg(h, 0.3 + 0.3 * (1 - v), 0.75 + 0.2 * (1 - v))); L.push([X + cos(a) * R, Y + sin(a) * R * 0.86, (15 - 7 * v) * q * min(1, h * 12), 1.3 - 0.45 * v - 0.75 * cool]); }
-      for (let i = 0; i < 9; i++) { const a = i * TAU / 9, R = 20 * g; L.push([X + cos(a) * R, Y + sin(a) * R, 21 * min(1, h * 12) * (1 - seg(h, 0.35, 0.8)), 1.35 - 1.1 * cool]); }
-      gas(p, L, C, { S: SOOT, ph: h * 2, cell: 11, amp: 8, full: 2.6, mx: X, my: Y, zoom: 0.6 + 0.5 * g, eat: ease.inQuad(seg(h, 0.45, 0.95)) });
-      if (h < 0.05) hitStar(p, X, Y, 90, 0.1 + h * 8, C, 9); embers(p, h * 1.1, 60, 128, C, o.seed, X, Y); shift(p, X, 0, (q) => flames(q, Array.from({ length: 7 }, (_, i) => [(i - 3) * 15, 4 * cos(i * 2), (20 + 14 * rand(i, 1, 2)) * hold(h, 0.1, 0.25, 0.5, 0.9), 6 * hold(h, 0.1, 0.25, 0.5, 0.9), i * 0.31]), C, t * 8));
+      const E = ramp(C), g = ease.outCubic(seg(h, 0, 0.34)), q = 1 - ease.inQuad(seg(h, 0.42, 0.92)); stain(p, X, 0, 60 * (1 - seg(h, 0.7, 1)), INK, 0.4); p.glow(X, Y, 140, C[2], 0.8 * q);
+      for (const [n, L, w, tone, o2, sp] of [[11, 112, 11, -1, 0, 1.1], [11, 88, 11, -0.3, 0.5, 1.5], [9, 60, 11, 0.5, 0.2, 2]]) for (let i = 0; i < n; i++) { const a0 = ((i + o2) / n) * TAU - h * sp, l = L * g * (0.88 + 0.24 * rand(i, 1, n)) * (0.5 + 0.5 * q), off = 34 * ease.inQuad(seg(h, 0.45, 0.95)); stream(p, Array.from({ length: 16 }, (_, j) => { const v = j / 15, a = a0 + 0.95 * v ** 1.4, r = 8 + off + l * v; return [X + cos(a) * r, Y + sin(a) * r * 0.9]; }), (v) => w * q * (0.55 + 0.6 * sin(PI * min(1, v * 1.5))) * (1 - v) ** 0.7, E, h * 8, { fire: 0.5, tear: 0.38, core: 1, tone }); }
+      sun(p, X, Y, 27, E, h * 3, min(1, h * 9) * (1 - ease.inQuad(seg(h, 0.4, 0.8))), { rays: 0 }); for (const d of [0, 0.09]) { const v = seg(h, d, d + 0.34); if (v > 0 && v < 1) p.ring(X, Y, 28 + 96 * ease.outCubic(v), 5 * (1 - v), C[d ? 3 : 4]); }
+      if (h < 0.05) hitStar(p, X, Y, 90, 0.1 + h * 8, C, 9); embers(p, h * 1.1, 60, 128, C, o.seed, X, Y); hearth(p, X, 2, 42, 30, 7, E, h * 2, hold(h, 0.1, 0.25, 0.5, 0.92), { n: 13 });
     } },
-  "bone-burner": { d: 2.4, size: [248, 264], origin: [125, 208], hit: 0.4, aim: "target", desc: "Fire crawls in from all sides and stands up as a whirl round the target; it tightens, burns white all the way through, and goes out as ash.",
+  "bone-burner": { d: 2.4, size: [248, 264], origin: [125, 208], hit: 0.4, aim: "target", desc: "Fire crawls in from all sides and stands up as a whirlwind round the target; it tightens till the bones show white in it, and goes out as ash.",
     paint(p, t, C, o) {
       const k = hold(t, 0.12, 0.38, 0.68, 0.92), grip = ease.inOutQuad(seg(t, 0.2, 0.42)), H = 158 * k * (1 + 0.08 * pulse(t, 5)), f = hold(t, 0.38, 0.45, 0.62, 0.7), fall = seg(t, 0.66, 0.86); stain(p, 0, 0, 56 * hold(t, 0.02, 0.2, 0.8, 0.98), INK, 0.5); cracks(p, 0, 0, 62 * hold(t, 0.1, 0.4, 0.8, 0.97), 10, C[f > 0.3 ? 3 : 1], 4);
       if (t < 0.34) { const L = []; for (let i = 0; i < 7; i++) { const v = ease.inQuad(seg(t, 0.01 * i, 0.26 + 0.01 * i)); if (v >= 1) continue; for (let j = 0; j < 9; j++) { const w = max(0, v - j * 0.035), a = i * TAU / 7 + w * 3.2, R = 100 * (1 - w) + 12; L.push([cos(a) * R, sin(a) * R * K - 3, 7 * (1 - j / 10) * min(1, t * 16), 1.25 - 0.09 * j]); } } gas(p, L, C, { ph: t * 9, cell: 6, amp: 4 }); }
-      const R = (v) => lerp(30, 17, grip) + 24 * v ** 1.7 + 4 * sin(v * 7 - t * 30), r = (v) => (17 - 4 * v) * min(1, k * 1.5) * (v > 0.75 ? (1 - v) * 4 : 1), e = (v) => 1.15 - 0.62 * v, W = (near) => { if (k > 0.05) gas(p, whirl(0, 2, H, R, r, e, { n: 3, turns: 1.7, turn: t * 7, near, steps: 40 }), C, { ph: t * 10, cell: 9, amp: 7 }); };
-      p.glow(0, -60 * k, 110, C[2], 0.6 * k); W(false); if (f > 0) { gas(p, [[0, -10, 30 * f, 1.5], [0, -34, 32 * f, 1.5], [0, -60, 28 * f, 1.35]], C, { ph: t * 10, cell: 8, amp: 4 }); }
+      const E = ramp(C), R = (v) => lerp(34, 19, grip) + 44 * v ** 1.5 + 4 * sin(v * 7 - t * 30), W = (near) => { if (k > 0.05) for (const [m, w, tone, sp, n] of [[1.12, 8, -1, 5, 2], [0.86, 13, near ? 0.1 : -0.7, 7, 2]]) helix(p, 0, 2, H, (v) => R(v) * m, (v) => w * (1.1 - 0.35 * v) * min(1, k * 1.5), E, t * 10, { turns: 2.2, n, turn: t * sp, near, squash: 0.4, fire: 0.5, tear: 0.45, core: 0.95, tone }); }; p.glow(0, -60 * k, 110, C[2], 0.6 * k); W(false); if (f > 0) { gas(p, [[0, -10, 30 * f, 1.5], [0, -34, 32 * f, 1.5], [0, -60, 28 * f, 1.35]], C, { ph: t * 10, cell: 8, amp: 4 }); }
       if (fall > 0 && fall < 1) chips(p, 0, -20, 0.1 + fall * 0.85, 26, 44, SOOT, 2, 40, 3.4);
-      if (k > 0.05) gas(p, whirl(0, 2, H, R, r, e, { n: 3, turns: 1.7, turn: t * 7, near: true }).map((q) => [q[0], q[1], q[2], q[3] + 0.5 * f]), C, { ph: t * 10, cell: 9, amp: 7 }); embers(p, (t * 2.4) % 1, 26 * k, 96, C, floor(t * 2.4), 0, -40); if (t > 0.38 && t < 0.46) hitStar(p, 0, -26, 74, seg(t, 0.38, 0.46), C, 11);
-      const q = hold(t, 0.3, 0.45, 0.74, 0.97); flames(p, Array.from({ length: 11 }, (_, i) => { const a = PI * (i + 0.5) / 11; return [cos(a) * 46 * q, sin(a) * 46 * K * q, (24 + 14 * rand(i, 2, 4)) * q, 7 * q, i * 0.31, 0.3 * cos(a)]; }), C, t * 9);
+      W(true); embers(p, (t * 2.4) % 1, 26 * k, 96, C, floor(t * 2.4), 0, -40); if (t > 0.38 && t < 0.46) hitStar(p, 0, -26, 74, seg(t, 0.38, 0.46), C, 11);
+      const q = hold(t, 0.3, 0.45, 0.74, 0.97); hearth(p, 0, 0, 50, 56, 9, E, t * 2, q, { near: true, n: 13 });
     } },
   "hellfire-meteor": { d: 2.5, size: [336, 396], origin: [169, 311], hit: 0.46, aim: "target", desc: "The sky tears open red and a molten rock, turning, cracked with light, comes down slowly and heavily; the ground answers with a wall of fire.",
     paint(p, t, C, o) {
