@@ -2,7 +2,7 @@
 // a hole that drinks souls. All of it is gas() and bolt() of kit.js, so every spell moves and cools the same way.
 // Same entry format as the schools; each school's table takes its own from here.
 import { blastPuffs, embers, explode, inferno } from "../blasts.js";
-import { skeleton } from "./risen.js";
+
 import { abs, ball, bolt, chips, cos, cracks, dust, EARTH, ease, floor, gas, gather, hitStar, hold, INK, K, lerp, max, min, noise2, PI, pulse, pyre, flames, ramp, rand, round, seg, shift, sigil, sin, stain, STONE, TAU, turb, WHITE } from "./kit.js";
 
 const SOOT = ramp(["#1a1018", "#2e1c26", "#4a3038", "#6c4a4c", "#947068"]), CRUST = ramp(["#160c14", "#2c1820", "#4a2a2c", "#6e4038", "#98604a"]);
@@ -35,14 +35,14 @@ export const RITES = {
       gas(p, L, C, { S: SOOT, ph: h * 2, cell: 11, amp: 8, full: 2.6, mx: X, my: Y, zoom: 0.6 + 0.5 * g, eat: ease.inQuad(seg(h, 0.45, 0.95)) });
       if (h < 0.05) hitStar(p, X, Y, 90, 0.1 + h * 8, C, 9); embers(p, h * 1.1, 60, 128, C, o.seed, X, Y); shift(p, X, 0, (q) => flames(q, Array.from({ length: 7 }, (_, i) => [(i - 3) * 15, 4 * cos(i * 2), (20 + 14 * rand(i, 1, 2)) * hold(h, 0.1, 0.25, 0.5, 0.9), 6 * hold(h, 0.1, 0.25, 0.5, 0.9), i * 0.31]), C, t * 8));
     } },
-  "bone-burner": { d: 2.4, size: [248, 264], origin: [125, 208], hit: 0.4, aim: "target", desc: "Fire crawls in from all sides and stands up as a whirl round the target; in the white heat only its bones can be seen, and then they fall as ash.",
+  "bone-burner": { d: 2.4, size: [248, 264], origin: [125, 208], hit: 0.4, aim: "target", desc: "Fire crawls in from all sides and stands up as a whirl round the target; it tightens, burns white all the way through, and goes out as ash.",
     paint(p, t, C, o) {
       const k = hold(t, 0.12, 0.38, 0.68, 0.92), grip = ease.inOutQuad(seg(t, 0.2, 0.42)), H = 158 * k * (1 + 0.08 * pulse(t, 5)), f = hold(t, 0.38, 0.45, 0.62, 0.7), fall = seg(t, 0.66, 0.86); stain(p, 0, 0, 56 * hold(t, 0.02, 0.2, 0.8, 0.98), INK, 0.5); cracks(p, 0, 0, 62 * hold(t, 0.1, 0.4, 0.8, 0.97), 10, C[f > 0.3 ? 3 : 1], 4);
       if (t < 0.34) { const L = []; for (let i = 0; i < 7; i++) { const v = ease.inQuad(seg(t, 0.01 * i, 0.26 + 0.01 * i)); if (v >= 1) continue; for (let j = 0; j < 9; j++) { const w = max(0, v - j * 0.035), a = i * TAU / 7 + w * 3.2, R = 100 * (1 - w) + 12; L.push([cos(a) * R, sin(a) * R * K - 3, 7 * (1 - j / 10) * min(1, t * 16), 1.25 - 0.09 * j]); } } gas(p, L, C, { ph: t * 9, cell: 6, amp: 4 }); }
       const R = (v) => lerp(30, 17, grip) + 24 * v ** 1.7 + 4 * sin(v * 7 - t * 30), r = (v) => (17 - 4 * v) * min(1, k * 1.5) * (v > 0.75 ? (1 - v) * 4 : 1), e = (v) => 1.15 - 0.62 * v, W = (near) => { if (k > 0.05) gas(p, whirl(0, 2, H, R, r, e, { n: 3, turns: 1.7, turn: t * 7, near, steps: 40 }), C, { ph: t * 10, cell: 9, amp: 7 }); };
       p.glow(0, -60 * k, 110, C[2], 0.6 * k); W(false); if (f > 0) { gas(p, [[0, -10, 30 * f, 1.5], [0, -34, 32 * f, 1.5], [0, -60, 28 * f, 1.35]], C, { ph: t * 10, cell: 8, amp: 4 }); }
-      if (t > 0.38 && fall < 1) { const B = ramp(f > 0.4 ? ["#2a0a18", "#3a0e1c", "#4c1420", "#641c22", "#8c2c24"] : ["#2a1a20", "#5a4040", "#988078", "#d0bca0", "#fff4d8"]); fall <= 0 ? skeleton(p, 1.2 * pulse(t, 20) * f, 0, 0.92, B, { hands: [[-14, -44 - 3 * pulse(t, 9)], [14, -44 + 3 * pulse(t, 9)]] }) : chips(p, 0, -14, 0.1 + fall * 0.85, 22, 34, B, 2, 26, 3.4); }
-      if (k > 0.05) gas(p, whirl(0, 2, H, R, r, e, { n: 3, turns: 1.7, turn: t * 7, near: true }).map((q) => [q[0], q[1], q[1] > -78 ? q[2] * (1 - 0.94 * f) : q[2], q[3]]), C, { ph: t * 10, cell: 9, amp: 7 }); embers(p, (t * 2.4) % 1, 26 * k, 96, C, floor(t * 2.4), 0, -40); if (t > 0.38 && t < 0.46) hitStar(p, 0, -26, 74, seg(t, 0.38, 0.46), C, 11);
+      if (fall > 0 && fall < 1) chips(p, 0, -20, 0.1 + fall * 0.85, 26, 44, SOOT, 2, 40, 3.4);
+      if (k > 0.05) gas(p, whirl(0, 2, H, R, r, e, { n: 3, turns: 1.7, turn: t * 7, near: true }).map((q) => [q[0], q[1], q[2], q[3] + 0.5 * f]), C, { ph: t * 10, cell: 9, amp: 7 }); embers(p, (t * 2.4) % 1, 26 * k, 96, C, floor(t * 2.4), 0, -40); if (t > 0.38 && t < 0.46) hitStar(p, 0, -26, 74, seg(t, 0.38, 0.46), C, 11);
       const q = hold(t, 0.3, 0.45, 0.74, 0.97); flames(p, Array.from({ length: 11 }, (_, i) => { const a = PI * (i + 0.5) / 11; return [cos(a) * 46 * q, sin(a) * 46 * K * q, (24 + 14 * rand(i, 2, 4)) * q, 7 * q, i * 0.31, 0.3 * cos(a)]; }), C, t * 9);
     } },
   "hellfire-meteor": { d: 2.5, size: [336, 396], origin: [169, 311], hit: 0.46, aim: "target", desc: "The sky tears open red and a molten rock, turning, cracked with light, comes down slowly and heavily; the ground answers with a wall of fire.",
@@ -187,4 +187,4 @@ const hexes = [ramp(["#7a5a38"])[0], ramp(["#6a9a40"])[0]];
 /** A small stone in the air. */
 function chipAt(p, x, y, s, C) { if (s < 1) return; p.poly([[x - s, y + s * 0.2], [x - s * 0.4, y - s * 0.8], [x + s * 0.7, y - s * 0.6], [x + s, y + s * 0.3], [x, y + s * 0.8]], C[1]); p.poly([[x - s * 0.8, y], [x - s * 0.4, y - s * 0.7], [x + s * 0.5, y - s * 0.55], [x + s * 0.1, y + s * 0.1]], C[3]); }
 function burning(p, t, C, k, h) { if (k > 0.05 && h > 0.25) flames(p, Array.from({ length: 12 }, (_, i) => { const a = i * 2.4, r = 40 * Math.sqrt((i + 0.5) / 12); return [cos(a) * r, sin(a) * r * K, (20 + 16 * rand(i, 1, 6)) * k * seg(h, 0.25, 0.4), 7 * k, i * 0.37]; }), C, t * 9); }
-export { FUME, bank, blisters, plume, pool };
+export { column, SOOT, FUME, bank, blisters, plume, pool };

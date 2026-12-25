@@ -4,7 +4,7 @@
 import { effectOf, ELEMENTS, motes, SKILLS } from "./skill-art.js";
 import { breaker, foam, splash } from "./spells/thuy.js";
 import { runeBand } from "./spells/arcana.js";
-import { drake, drakeMouth } from "./spells/creatures.js";
+
 import { raven } from "./spells/giants.js";
 import { phoenix } from "./spells/pyres.js";
 import { cube, fragments, hexSphere, tesseract } from "./spells/cosmos.js";
@@ -152,11 +152,12 @@ export const BLASTS = {
       const c = seg(h, 0, 0.34); if (c < 1) for (let i = 0; i < 13; i++) { const a = i * TAU / 13 + 0.2, f = c * (0.85 + 0.3 * rand(i, 4, o.seed)), d = 9 + 34 * f * (0.6 + 0.5 * rand(i, 5, o.seed)), H = 34 * (0.5 + 0.6 * rand(i, 6, o.seed)); if (f < 1) { const x = cos(a) * d, y = sin(a) * d * K - 4 * H * f * (1 - f); if (f < 0.5) p.beam(cos(a) * 11, sin(a) * 11 * K, x, y, 3 * (1 - 2 * f), C[2]); ball(p, x, y, 2.9 * (1 - f * 0.4), 2.7 * (1 - f * 0.4), C, { tone: 1 }); } }
       hitStar(p, 0, -5, 26, seg(h, 0, 0.14) || 0.01, C, 7); cloud(p, Array.from({ length: 7 }, (_, i) => { const v = seg(h, 0.12 + i * 0.05, 0.6 + i * 0.05), a = i * 2.4; return [cos(a) * 14 + 5 * sin(v * 4 + i), sin(a) * 5 - 8 - 26 * v, 5 * sin(PI * v)]; }), C, 0.66);
     } },
-  "fire-breath": { ...SKILLS["fire-breath"], d: 1.9, size: [396, 260], origin: [139, 196], hit: 0.4, desc: "A dragon of fire swoops in over the caster's shoulder, throws its head back, and pours flame over the ground to the right.",
-    way(t) { const g = ease.outCubic(seg(t, 0, 0.2)) * (1 - ease.inQuad(seg(t, 0.82, 0.98))), r = ease.inOutQuad(seg(t, 0.12, 0.24)) * (1 - ease.inCubic(seg(t, 0.25, 0.31))); return [lerp(-70, -26, g) - 10 * r, lerp(-116, -66, g) - 10 * r + 3 * pulse(t, 3), 1.62 * (0.35 + 0.65 * g), g]; },
-    back(p, t, C) { const [x, y, s, g] = this.way(t); if (g < 0.04) return; stain(p, x + 12, 4, 44 * g, INK, 0.4); p.glow(x, y - 10, 80, C[2], 0.35 * g); flames(p, [0, 1, 2, 3, 4].map((i) => [x - 40 * s + i * 11 * s, y - 6 * s, (24 + 5 * pulse(t, 6, i * 0.3)) * g, 6 * g, i * 0.27, -1.1]), C, t * 8); drake(p, x, y, s, C, t * 3, { eye: WHITE, jaw: t > 0.28 && t < 0.72 ? 1 : 0.25, belly: [C[1], C[2], C[3], C[4], C[4]], wing: [C[0], C[1], C[1], C[2], C[3]] }); },
+  "fire-breath": { ...SKILLS["fire-breath"], d: 1.9, size: [396, 260], origin: [139, 196], hit: 0.4, desc: "A ring of fire spins up at the caster's shoulder, draws one breath in, and pours flame over the ground to the right.",
+    way: (t) => [-14, -66 + 2 * pulse(t, 3), ease.outBack(seg(t, 0, 0.2)) * (1 - ease.inQuad(seg(t, 0.76, 0.96)))],
+    ring(p, t, C, near) { const [x, y, g] = this.way(t), L = [], pull = ease.inOutQuad(seg(t, 0.12, 0.26)) * (1 - ease.outCubic(seg(t, 0.28, 0.34))); if (g < 0.05) return; for (let s = 0; s < 3; s++) for (let i = 0; i < 26; i++) { const v = i / 25, a = (s / 3 + v * 0.42 + t * 7) * TAU, R = (39 - 11 * pull) * g, c = cos(a); if (c > 0 !== near) continue; L.push([x + c * R * 0.36 - 9 * v, y + sin(a) * R, (9.6 * (1 - 0.72 * v)) * g, 1.25 - 0.6 * v]); } if (!near) p.glow(x, y, 90, C[2], 0.6 * g); gas(p, L, C, { ph: t * 9, cell: 8, amp: 6 }); },
+    back(p, t, C) { stain(p, -14, 2, 40 * max(0, this.way(t)[2]), INK, 0.35); this.ring(p, t, C, false); },
     paint(p, t, C, o) {
-      const [x, y, s] = this.way(t), [x0, y0] = drakeMouth(x, y, s, t * 3), front = ease.outQuad(seg(t, 0.28, 0.46)), end = ease.inQuad(seg(t, 0.68, 0.94)), X = 178, dx = X - x0, dy = -8 - y0, A = Math.atan2(dy, dx), nx = -sin(A), ny = cos(A); if (front <= 0) { if (t > 0.1) gather(p, x0, y0, seg(t, 0.1, 0.28) * 0.98, 14, 34, C); return; } stain(p, 128, 4, 84 * hold(t, 0.34, 0.5, 0.74, 0.97), C[0], 0.5, 0.24);
+      this.ring(p, t, C, true); const [x0, y0] = this.way(t), front = ease.outQuad(seg(t, 0.28, 0.46)), end = ease.inQuad(seg(t, 0.68, 0.94)), X = 178, dx = X - x0, dy = -8 - y0, A = Math.atan2(dy, dx), nx = -sin(A), ny = cos(A); if (front <= 0) { if (t > 0.1) gather(p, x0, y0, seg(t, 0.1, 0.28) * 0.98, 14, 34, C); return; } stain(p, 128, 4, 84 * hold(t, 0.34, 0.5, 0.74, 0.97), C[0], 0.5, 0.24);
       const L = [], N = 46; for (let i = 0; i < N; i++) { const v = ((i + 0.5) / N + t * 3.4) % 1; if (v > front || v < end) continue; const e = (rand(i, 1, o.seed) - 0.5) * 2, sp = 27 * v ** 0.9 * e, g = min(1, (front - v) * 6 + 0.35) * min(1, (v - end) * 7 + (end ? 0 : 1)); L.push([x0 + dx * 0.84 * v + nx * sp, min(4, y0 + dy * 0.9 * v + ny * sp), (22 + 34 * v) * g * (1 - 0.35 * abs(e)), (4 + 13 * v) * g, rand(i, 2, o.seed), PI / 2 + A * (1 - 0.8 * v * v) - e * 0.3]); }
       if (end < 0.6) { const g = min(1, front * 2) * (1 - end), l = hypot(dx, dy); L.push([x0, y0, l * 0.5 * front * g, 8 * g, 0.2, PI / 2 + A], [x0, y0, l * 0.78 * front * g, 11 * g, 0.6, PI / 2 + A - 0.05]); } flames(p, L, C, t * 7);
       // where it meets the ground it runs on, and stays burning

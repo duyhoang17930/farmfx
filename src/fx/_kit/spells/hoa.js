@@ -1,12 +1,11 @@
 // Hỏa, fire. Hỏa Tư burns orange, Liệt Quyền crimson, Thiên Diễm Táng Lễ from hell-red to white gold.
-import { RITES } from "./rites.js";
+import { skyRift, surge } from "./forces.js";
+import { RITES, SOOT } from "./rites.js";
 import { embers, explode } from "../blasts.js";
 
-import { phoenix } from "./pyres.js";
-
-import { COAL, emberWolf, firebird, loong, lotus } from "./spirits.js";
+import { lotus } from "./spirits.js";
 import { aglow, limb, mass, placer, sculpt } from "./sculpt.js";
-import { abs, burning, chips, comet, cos, cracks, EARTH, ease, lick as flameLick, flames, floor, floorRing, gather, hitStar, hold, hoop, INK, K, lerp, max, min, noise2, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, stain, TAU } from "./kit.js";
+import { abs, burning, chips, comet, cos, cracks, EARTH, ease, lick as flameLick, flames, floor, floorRing, gather, hitStar, hold, hoop, INK, K, lerp, max, min, noise2, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, stain, TAU, gas } from "./kit.js";
 
 const CRIMSON = ["#4a1228", "#a01c34", "#ec4038", "#ff9040", "#ffe890"], SOLAR = ["#5c1a2c", "#c03a30", "#f88030", "#ffc84c", "#fffbd0"], ROCK = ramp(["#241a24", "#463038", "#6c4844", "#946450", "#c08c64"]);
 /** An explosion of fire at (x, y), with a ring running out along the ground. */
@@ -25,12 +24,11 @@ const fist = (p, x, y, s, C, t, rush = 0) => {
 /** The mouth of the fissure over its length v 0..1: [x, y of the middle, half width]. */
 const rift = (v) => { const i = v * 15, n = floor(i), u = i - n, j = (k) => lerp(rand(n, k, 7), rand(n + 1, k, 7), u) - 0.5; return [2 + 172 * v, 5 * sin(v * 7 + 0.6) + 9 * j(2), (2.4 + 6 * sin(PI * min(1, v * 0.86 + 0.1)) ** 0.7) * (1 + 0.7 * j(4))]; };
 export const HOA = {
-  "searing-flame": { d: 1.7, size: [460, 288], origin: [144, 224], hit: 0.36, aim: "aimed", desc: "A hound of flame springs from the hand, takes the ground in one bound and pounces; it wraps round its target and burns there.",
+  "searing-flame": { d: 1.8, size: [424, 288], origin: [112, 224], hit: 0.4, aim: "aimed", desc: "Fire is thrown down at the caster's feet and gets up as a wave; it rolls right, growing, breaks over the target and burns there.",
     paint(p, t, C, o) {
-      const X = 186, u = ease.inOutQuad(seg(t, 0.02, 0.36)), D = [C[0], C[1], C[2], C[3], C[4]], f = (v) => [lerp(-10, X - 8, v), -5 - 46 * abs(sin(PI * 2 * v * 0.9 + 0.1)) * (1 - 0.3 * v)];
-      if (t < 0.37) { const [x, y] = f(u), z = min(1, 0.3 + u * 8); stain(p, x, 2, 26 * z, INK, 0.4); flames(p, Array.from({ length: 11 }, (_, i) => { const v = seg(t, 0.03 + i * 0.03, 0.34 + i * 0.03), k = v > 0 && i / 11 < u ? 1 - v : 0; return [f(i / 11)[0], 2, 30 * k, 7 * k, i * 0.3, -0.25]; }), C, t * 8); emberWolf(p, x, y, 2.3 * z, C, (t * 5.4) % 1, t * 9, 0.2 + 0.8 * seg(u, 0.7, 1)); p.glow(x, y - 24, 60, C[2], 0.5); }
-      // where it lands the hound comes apart into a great fire that leans round the target and burns down
-      const h = seg(t, 0.36, 1), k = hold(t, 0.35, 0.47, 0.66, 0.97); if (h > 0) shift(p, X, 0, (q) => { stain(q, 0, 1, 56 * k, C[0], 0.5); cracks(q, 0, 0, 60 * k, 9, C[2], 5); 
+      const X = 186, u = seg(t, 0.03, 0.4), e = ease.inOutQuad(u), x = lerp(4, X + 14, e), g = ease.outCubic(seg(t, 0.02, 0.16)) * (1 - seg(t, 0.4, 0.48)), H = (34 + 62 * e) * g;
+      if (t < 0.5) { stain(p, x - 30, 2, 60 * g, C[0], 0.5, 0.24); const lane = (near) => flames(p, Array.from({ length: 16 }, (_, i) => { const X0 = -4 + i * 12, k = seg(x, X0 + 10, X0 + 40) * (1 - 0.75 * seg(x, X0 + 60, X0 + 190)) * (1 - seg(t, 0.4, 0.5)); return i % 2 === near ? [X0, near ? 14 : -12, (30 + 12 * rand(i, 1, 4)) * k, 8 * k, i * 0.31, -0.35] : [0, 0, 0, 0]; }), C, t * 9); lane(0); if (H > 3) { p.glow(x, -H * 0.4, 90, C[2], 0.6 * g); gas(p, surge(x, H, 74 * (0.4 + 0.6 * e), t), C, { ph: t * 11, cell: 12, amp: 9, full: 2.8 }); flames(p, Array.from({ length: 7 }, (_, i) => [x - 6 - i * 9, -H * (0.9 - i * 0.1), (34 - 2 * i) * g, 7 * g, i * 0.27, -0.9]), C, t * 10); embers(p, (t * 6) % 1, 14, 70, C, floor(t * 6), x, -H * 0.7); } lane(1); }
+      const h = seg(t, 0.4, 1), k = hold(t, 0.38, 0.48, 0.66, 0.97); if (h > 0) shift(p, X, 0, (q) => { stain(q, 0, 1, 56 * k, C[0], 0.5); cracks(q, 0, 0, 60 * k, 9, C[2], 5);
         pyre(q, t, 0, 0, 38, 128 * (1 + 0.25 * (1 - seg(h, 0.1, 0.4))), C, k); flames(q, Array.from({ length: 11 }, (_, i) => { const a = PI * i / 10; return [cos(a) * 48 * k, sin(a) * 48 * K * k, (34 + 20 * rand(i, 2, 4) + 8 * pulse(t, 6, i * 0.37)) * k, 9 * k, i * 0.31, 0.34 * cos(a)]; }), C, t * 8);
         embers(q, h * 1.1, 46, 100, C, o.seed); q.glow(0, -46, 92, C[2], 0.5 * k); hitStar(q, 0, -26, 78, seg(h, 0, 0.18), C, 10); });
     } },
@@ -68,21 +66,21 @@ export const HOA = {
       for (let i = 0; i < 6; i++) { const v = 0.1 + i * 0.16, [x, y] = rift(v), a = 0.06 + 0.32 * v; shift(p, x, y, (q) => chips(q, 0, 0, seg(t, a, a + 0.3), 4, 17, i % 2 ? ROCK : EARTH, i + 2, 34, 3)); }
       const h = seg(t, 0.38, 0.86); if (h > 0) burst(p, 172, 2, h, 46, C, o, { jets: 6 }); for (let i = 0; i < 16; i++) { const v = seg(t, 0.16 + i * 0.034, 0.42 + i * 0.034); if (v > 0 && v < 1) p.rect(round(10 + 160 * rand(i, 1, 3) + 5 * sin(v * 8 + i)), round(-24 - 66 * v), v < 0.4 ? 2 : 1, 1, C[v < 0.5 ? 4 : 2]); }
     } },
-  "nine-palace-fire": { pal: CRIMSON, d: 2.6, size: [272, 320], origin: [136, 239], hit: 0.52, aim: "area", desc: "Nine squares of the magic square light up in its order on the ground, then all erupt, and a dragon of fire climbs out of the middle one.",
+  "nine-palace-fire": { pal: CRIMSON, d: 2.6, size: [272, 320], origin: [136, 239], hit: 0.52, aim: "area", desc: "Nine squares of the magic square light up in its order on the ground, then all erupt, and their fires wind together into one great column.",
     paint(p, t, C, o) {
       const ord = [4, 9, 2, 3, 5, 7, 8, 1, 6], at = (i) => [((i % 3) - 1) * 62, (floor(i / 3) - 1) * 31], hit = seg(t, 0.52, 1), q = 1 - seg(t, 0.82, 0.98);
       for (let i = 0; i < 9; i++) { const [x, y] = at(i), a = (ord[i] - 1) * 0.044, k = seg(t, a, a + 0.06) * q; if (k <= 0) continue; const S = [[x - 27 * k, y], [x, y - 13.5 * k], [x + 27 * k, y], [x, y + 13.5 * k]]; p.each(x - 28, y - 15, x + 28, y + 15, (X, Y, sx, sy) => { const d = abs(X - x) / 27 + abs(Y - y) / 13.5; if (d < k) p.blendPx(sx, sy, d < 0.45 ? C[2] : C[1], (t < a + 0.12 ? 5 : 3) / 6); }); p.polyline([...S, S[0]], C[t < a + 0.12 ? 4 : 3]); if (hit <= 0) { flameLick(p, x, y + 1, 11 + 3 * pulse(t, 9, i / 3), pulse(t, 7, i * 0.2) * 2, C, C); } }
-      const dragon = () => { const u = ease.outCubic(seg(hit, 0.06, 0.5)), g = 1 - ease.inQuad(seg(hit, 0.62, 0.9)); if (u < 0.05 || g < 0.05) return; const N = 44, P = Array.from({ length: N }, (_, n) => { const w = n / (N - 1), a = w * 10 - t * 9; return [cos(a) * 44 * (1 - w * 0.45) * g, 4 - w * 150 * u - 26 * (1 - g) + sin(a) * 10 * (1 - w)]; }); loong(p, P, 12 * (0.35 + 0.65 * g), COAL, C, t * 5, { bite: 0.4 + 0.6 * abs(pulse(t, 3)), legs: [0.4, 0.72], up: 2.8, vein: 0.02, coat: (k) => { if (!k) flames(p, P.filter((_, n) => n % 6 === 0 && n > 5 && n < 38).map(([x, y], n) => [x, y - 6, (18 + 10 * rand(n, 1, 2)) * g, 5 * g, n * 0.31, 0]), C, t * 9); } }); p.glow(0, -80, 90, C[2], 0.4 * g); };
+      const dragon = () => { const u = ease.outCubic(seg(hit, 0.06, 0.4)), g = 1 - ease.inQuad(seg(hit, 0.6, 0.92)); if (u < 0.05 || g < 0.05) return; const L = []; for (let i = 0; i < 9; i++) if (i !== 4) { const [x, y] = at(i); for (let j = 0; j < 16; j++) { const v = j / 15; if (v > u * 1.4) continue; const a = v * 2.6, q = 1 - v; L.push([(x * cos(a) - y / K * sin(a)) * q, (x * sin(a) + y / K * cos(a)) * q * K - 86 * v ** 1.6, (7 - 2 * v) * g, 1.1 - 0.3 * v]); } } for (let s = 0; s < 3; s++) for (let j = 0; j < 40; j++) { const v = j / 39, a = (s / 3 + v * 1.6 - t * 6) * TAU, r = (15 + 26 * v ** 1.5) * g; L.push([cos(a) * r, -10 - 170 * u * v + sin(a) * r * 0.36, (16 - 7 * v) * g, 1.3 - 0.65 * v]); } gas(p, L, C, { ph: t * 10, cell: 10, amp: 8 }); p.glow(0, -80, 110, C[2], 0.6 * g); embers(p, (t * 4) % 1, 18, 90, C, floor(t * 4), 0, -120); };
       if (hit > 0) for (const i of [0, 1, 2, 3, 5, 4, 6, 7, 8]) { const [x, y] = at(i), a = 0.02 * ((i * 5) % 9), k = hold(hit, a, a + 0.12, 0.5, 0.86); if (i === 6) dragon(); if (k < 0.04) continue; pyre(p, t, x, y, i === 4 ? 22 : 15, i === 4 ? 62 : 54, C, k, i); p.glow(x, y - 12, 30, C[3], 0.3 * k); }
       if (hit > 0) {  sparks(p, 0, -20, seg(hit, 0.02, 0.8), 26, 118, C, o.seed); }
     } },
-  "flame-rain": { pal: SOLAR, d: 2.4, size: [368, 352], origin: [205, 295], hit: 0.14, aim: "area", desc: "A phoenix crosses the sky and shakes its wings; fire falls from them over the whole field like rain, splashing where it lands.",
+  "flame-rain": { pal: SOLAR, d: 2.4, size: [368, 352], origin: [205, 295], hit: 0.14, aim: "area", desc: "The sky splits along a seam of fire, and fire falls out of it over the whole field like rain, splashing where it lands.",
     paint(p, t, C, o) {
-      const B = seg(t, 0, 0.92), bx = lerp(-96, 96, B), by = -178 - 14 * sin(PI * B), g = hold(t, 0, 0.1, 0.8, 0.95);
+      const g = hold(t, 0, 0.1, 0.8, 0.95);
       const N = 42, L = []; for (let i = 0; i < N; i++) L.push([(rand(i, 1, o.seed) - 0.5) * 200, (rand(i, 2, o.seed) - 0.5) * 70, 0.06 + (i / N) * 0.62 + 0.02 * rand(i, 3, 1), i]); L.sort((a, b) => a[1] - b[1]);
-      for (const [x, y, a, i] of L) { const u = seg(t, a, a + 0.12), v = seg(t, a + 0.12, a + 0.32); if (u > 0 && u < 1) { const X = lerp(lerp(-96, 96, a / 0.92) + (rand(i, 5, 2) - 0.5) * 80, x, u), Y = lerp(-160, y, u * (0.6 + 0.4 * u)), s = i % 4 ? 1.1 : 1.8; stain(p, x, y, 6 * u * s, INK, 0.33); comet(p, X, Y, 4.2 * s, 27 * s * min(1, u * 5), Math.atan2(y + 160, x - (lerp(-96, 96, a / 0.92) + (rand(i, 5, 2) - 0.5) * 80)), C, t * 12 + i * 0.3); }
-        else if (v > 0 && v < 1) { stain(p, x, y, 8 * (1 - v * v), INK, 0.5); floorRing(p, x, y, 3 + 12 * v, C, 1 - v, K); const s = (i % 4 ? 11 : 17) * sin(PI * min(1, v * 0.8 + 0.2)); i % 4 ? flames(p, [[x, y, s * 1.25, s * 0.34, i / 7, 0], [x - s * 0.36, y, s * 0.7, s * 0.24, i / 3, 0], [x + s * 0.36, y, s * 0.74, s * 0.24, i / 5, 0]], C, t * 10) : pyre(p, t, x, y, s * 0.6, s * 1.6, C, 1, i); if (v < 0.3) hitStar(p, x, y - 2, i % 4 ? 12 : 22, v / 0.3, C, 7); sparks(p, x, y - 2, v, 5, 13, C, i, 0.7); } }
-      firebird(p, bx, by, 1.2 * g, sin(t * TAU * 5), t * 6, C, { cry: seg(t, 0.1, 0.2) * (1 - seg(t, 0.5, 0.7)) });
+      for (const [x, y, a, i] of L) { const u = seg(t, a, a + 0.12), v = seg(t, a + 0.12, a + 0.32); if (u > 0 && u < 1) { const X = lerp(x * 1.15 + 34, x, u), Y = lerp(-190, y, u * (0.6 + 0.4 * u)), s = i % 4 ? 1.1 : 1.8; stain(p, x, y, 6 * u * s, INK, 0.33); comet(p, X, Y, 4.2 * s, 27 * s * min(1, u * 5), Math.atan2(y + 160, x - (x * 1.15 + 34)), C, t * 12 + i * 0.3); }
+        else if (v > 0 && v < 1) { stain(p, x, y, 8 * (1 - v * v), INK, 0.5);  const s = (i % 4 ? 11 : 17) * sin(PI * min(1, v * 0.8 + 0.2)); i % 4 ? flames(p, [[x, y, s * 1.25, s * 0.34, i / 7, 0], [x - s * 0.36, y, s * 0.7, s * 0.24, i / 3, 0], [x + s * 0.36, y, s * 0.74, s * 0.24, i / 5, 0]], C, t * 10) : pyre(p, t, x, y, s * 0.6, s * 1.6, C, 1, i); if (v < 0.3) hitStar(p, x, y - 2, i % 4 ? 12 : 22, v / 0.3, C, 7); sparks(p, x, y - 2, v, 5, 13, C, i, 0.7); } }
+      skyRift(p, 0, -196, 138, 15, C, SOOT, t, g, 0.9 + 0.12 * pulse(t, 9)); for (let i = 0; i < 9; i++) { const v = (t * 3 + i / 9) % 1; flames(p, [[(i - 4) * 27 + 9 * sin(i * 3), -190, 34 * sin(PI * v) * g, 6 * g, i * 0.3, PI + 0.2 * sin(i)]], C, t * 9); }
     } },
   "hellfire-meteor": { pal: CRIMSON, ...RITES["hellfire-meteor"] },
   "thousand-petal-blaze": { pal: ["#4c1030", "#b82028", "#f8601c", "#ffb828", "#fff8b8"], d: 2.4, size: [336, 312], origin: [168, 224], hit: 0.42, aim: "area", desc: "A lotus of fire opens petal by petal, blazes, and scatters a thousand burning petals.",

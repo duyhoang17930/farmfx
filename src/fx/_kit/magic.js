@@ -6,10 +6,8 @@ import { embers, explode, rubble } from "./blasts.js";
 import { effectOf } from "./skill-art.js";
 import { archmage, grimoire, runeBand } from "./spells/arcana.js";
 import { fragments } from "./spells/cosmos.js";
-import { raven } from "./spells/giants.js";
-import { wing } from "./spells/hours.js";
-import { sculpt } from "./spells/sculpt.js";
-import { abs, ball, bolt, burning, cloud, comet, cos, cracks, CREAM, dust, EARTH, ease, floor, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, spike, stain, TAU, tube, WHITE } from "./spells/kit.js";
+
+import { abs, ball, bolt, burning, cloud, comet, cos, cracks, CREAM, dust, EARTH, ease, floor, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, spike, stain, TAU, tube, WHITE, gas } from "./spells/kit.js";
 
 const SMOKE = ramp(["#2c2531", "#4c414b", "#746669", "#a0918a", "#cdbfae"]), ROCK = ramp(["#2b1d24", "#50333a", "#7b5147", "#a87858", "#d8ab78"]), GOLD = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]), PINK = ramp(["#5a2444", "#a8406e", "#ec8ab0", "#ffc4d8", "#fff2f6"]);
 const rnd = (i, k, o) => rand(i, k, o.seed ?? 1);
@@ -112,18 +110,18 @@ export const MAGIC = {
         if (h < 0.4) bolt(p, x, y - 8, x, 0, C, n + i, { w: 6 * (1 - h * 2), jag: 7, fork: 0.8, end: 0.9 }); hitStar(p, x, y, 48, seg(h, 0, 0.26) || 0.02, C, 9); p.glow(x, y, 50, C[3], 0.6 * q * q);
         for (let j = 0; j < 3; j++) { if (rand(j, n + i * 9, 3) > 0.25 + 0.6 * q) continue; const a = rand(j, n, 7 + i) * TAU, b = a + 1 + rand(j, n, 8), R = 17; bolt(p, x + cos(a) * R, y + sin(a) * R * 1.25, x + cos(b) * R, y + sin(b) * R * 1.25, C, n * 3 + j + i, { w: 1.2 + 1.6 * q, jag: 7, fork: 0.7, end: 0.5 }); } embers(p, h * 1.1, 18, 52, C, o.seed + i, x, y); }
     } },
-  "magic-missile": { el: "arcane", d: 1.7, size: [352, 216], origin: [44, 160], hit: 0.5, options: { height: 40, reach: 210 }, desc: "Magic is drawn in to a star at the hand; the star spreads wings and flies as a bird of light, weaves to its target, and shatters.",
+  "magic-missile": { el: "arcane", d: 1.7, size: [352, 216], origin: [44, 160], hit: 0.5, options: { height: 40, reach: 210 }, desc: "Magic is drawn in to a star at the hand; it flies as a comet with two lesser lights wound round it, weaves to its target, and shatters.",
     paint(p, t, C, o) {
       const Y = -o.height, X = o.reach, x0 = 16, pre = seg(t, 0, 0.18), u = seg(t, 0.18, 0.5), h = seg(t, 0.5, 1), at = (v) => { const e = ease.inQuad(max(0, v)) * 0.6 + max(0, v) * 0.4; return [lerp(x0, X, e), Y - 34 * sin(e * TAU) * (1 - e * 0.35)]; }, D = [C[0], C[1], C[2], C[3], WHITE];
       if (pre < 1) sigil(p, 0, 0, 34 * ease.outBack(pre), C, t * 5, pre, 7, 3);
       if (h <= 0) {
         const [x, y] = at(u), k = pre < 1 ? ease.outBack(pre) : 1; if (pre < 1) { gather(p, x0, Y, max(0.01, pre), 22, 54, C, o.seed); p.ring(x0, Y, 34 * (1 - pre) + 6, 1.6, C[3]); }
         if (u > 0) for (const s of [-1, 0, 1]) tube(p, Array.from({ length: 18 }, (_, j) => { const v = u - 0.42 * (1 - j / 17), [a, b] = at(v); return [a, b + s * 13 * sin(v * 24 + 1) * (1 - j / 19)]; }), (v) => 0.3 + (s ? 3.6 : 5) * v ** 1.4, C, { tone: s ? 2 : 3, ink: C[1] });
-        const [xb, yb] = at(u - 0.04); stain(p, x, 0, 20 * k, INK, 0.3); p.glow(x, y, 48, C[3], 0.6); if (u > 0) raven(p, x, y, 1.55 * min(1, 0.3 + u * 6), D, Math.atan2(y - yb, x - xb) * 0.8, cos(t * TAU * 6), { eye: WHITE, ink: C[1], fold: max(0, seg(u, 0.8, 1)) }); else shape(p, Array.from({ length: 16 }, (_, i) => { const a = i * PI / 8 + t * 14, r = [15, 3.6, 9, 3.6][i % 4] * k; return [x + cos(a) * r, y + sin(a) * r]; }), C[4], C[2]);
+        stain(p, x, 0, 20 * k, INK, 0.3); p.glow(x, y, 48, C[3], 0.6); if (u > 0) { const L = [[x, y, 12, 1.5]]; for (let j = 0; j < 20; j++) { const v = max(0, u - 0.012 * j), [a, b] = at(v); L.push([a, b, 11 - 0.48 * j, 1.2 - 0.04 * j]); } for (const s of [0, PI]) for (let j = 0; j < 9; j++) { const [a, b] = at(max(0, u - 0.008 * j)), q = t * 46 - j * 0.36 + s; L.push([a + 6 * cos(q * 0.5), b + 20 * sin(q), 5 - 0.45 * j, 1.3 - 0.09 * j]); } gas(p, L, C, { ph: t * 9, cell: 7, amp: 4 }); glint(p, x, y, 13 + 3 * pulse(t, 14), C[4], WHITE); } else shape(p, Array.from({ length: 16 }, (_, i) => { const a = i * PI / 8 + t * 14, r = [15, 3.6, 9, 3.6][i % 4] * k; return [x + cos(a) * r, y + sin(a) * r]; }), C[4], C[2]);
         for (let i = 0; i < 12; i++) { const b = 0.2 + i * 0.024, v = seg(t, b, b + 0.2), [m, n] = at(seg(b, 0.18, 0.5)); if (v > 0 && v < 1) glint(p, m, n + 10 * sin(i * 2.3) + 16 * v, 4.4 * (1 - v), C[3], C[4]); } return;
       }
       const [x, y] = at(1), L = []; floorRing(p, x, 0, 78 * ease.outCubic(seg(h, 0, 0.5)), C, 1 - seg(h, 0.05, 0.55), K); for (let i = 0; i < 16; i++) { const a = i * TAU / 16, k = ease.outCubic(seg(h, 0, 0.12)) * (1 - ease.inQuad(seg(h, 0.12 + 0.12 * rnd(i, 1, o), 0.5))), d = 8 + 30 * ease.outQuad(seg(h, 0, 0.5)); L.push([x + cos(a) * d, y + sin(a) * d, 40 * k * (0.65 + 0.6 * rnd(i, 2, o)), 8 * k, i / 7, a + PI / 2]); } flames(p, L, C, h * 3);
-      fragments(p, x, y, 78, C, seg(h, 0.04, 0.8), 16, 3, { fall: 40, size: 1.2 }); hitStar(p, x, y, 78, seg(h, 0, 0.24) || 0.01, C, 12); for (const e of [-1, 1]) { const w = ease.outBack(seg(h, 0.02, 0.2)) * (1 - ease.inQuad(seg(h, 0.3, 0.6))); if (w > 0.1) sculpt(p, wing(x + e * 6, y, 1.3 * w, e, lerp(-0.4, 0.9, ease.outQuad(seg(h, 0.04, 0.4))), D, D), C[1]); }
+      fragments(p, x, y, 78, C, seg(h, 0.04, 0.8), 16, 3, { fall: 40, size: 1.2 }); hitStar(p, x, y, 78, seg(h, 0, 0.24) || 0.01, C, 12); 
       for (let i = 0; i < 18; i++) { const v = seg(h, 0.05, 0.6 + 0.35 * rnd(i, 4, o)), a = i * 2.4, d = 84 * (0.4 + 0.6 * rnd(i, 5, o)) * ease.outCubic(v); if (v > 0 && v < 1) glint(p, x + cos(a) * d, y + sin(a) * d * 0.8 + 20 * v * v, 4.6 * (1 - v), C[3], C[4]); } p.glow(x, y, 80, C[3], 0.6 * (1 - seg(h, 0, 0.6)));
     } },
   "arcane-barrage": { el: "arcane", d: 2.2, size: [352, 256], origin: [92, 200], hit: 0.42, desc: "The archmage stands up out of the seal behind the caster and swings his staff; nine comets fan out from it, curve, and come down together on the right.",

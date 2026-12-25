@@ -1,13 +1,11 @@
 // Lôi, lightning. Lôi Ấn strikes blue, Phích Lịch gold out of the sky, Tịch Lôi Tử Quang violet.
+import { plasmaBall, stream } from "./forces.js";
 import { RITES } from "./rites.js";
-
-import { turned } from "./figures.js";
-import { muse } from "./music.js";
 
 import { serpentHead } from "./haunts.js";
 import { blastPuffs, embers, inferno } from "../blasts.js";
 import { longArm } from "./risen.js";
-import { DUSK, loong, stormGiant, stormWolf } from "./spirits.js";
+import { DUSK, stormGiant } from "./spirits.js";
 import { aglow, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { abs, arcRing, ball, beat, bolt, chips, cloud, cos, cracks, dust, ease, EARTH, floor, floorRing, gather, hitStar, hold, hoop, hypot, INK, K, lerp, max, min, PI, pulse, ramp, rand, round, seg, shift, sigil, sin, soft, sparks, stain, STONE, TAU, WHITE, gas } from "./kit.js";
 
@@ -63,29 +61,28 @@ export const LOI = {
       }
       if (hit > 0) { stain(p, X, 0, 48 * (1 - hit), INK, 0.4); cracks(p, X, 0, 52 * (1 - seg(hit, 0.6, 0.95)), 10, C[hit < 0.4 ? 3 : 1], 3); boom(p, X, -2, hit, 78, C, o); if (hit < 0.6) for (let i = 0; i < 7; i++) { const a = (i + rand(b, i, 4)) * TAU / 7; bolt(p, X + cos(a) * 8, y0 + 14 + sin(a) * 8, X + cos(a) * 62, y0 + 14 + sin(a) * 46, C, b + i * 7, { w: 7 * (1 - hit * 1.5), jag: 9, fork: 0.7, end: 0.1 }); } }
     } },
-  "chasing-lightning": { d: 1.8, size: [356, 200], origin: [53, 152], hit: 0.62, aim: "aimed", desc: "A wolf made of lightning runs the prey down: it doubles back from point to point, leaving its path hanging in the air, and leaps.",
+  "chasing-lightning": { d: 1.8, size: [356, 200], origin: [53, 152], hit: 0.62, aim: "aimed", desc: "Lightning balls up and hunts: it leaps from point to point, doubling back, leaving its path hanging in the air, and strikes from above.",
     paint(p, t, C, o) {
       const P = [[-6, -4], [64, -52], [40, -2], [128, -66], [104, -4], [178, -78], [212, -6]], u = seg(t, 0.04, 0.62) * 6, i0 = min(5, floor(u)), hit = seg(t, 0.62, 1), D = [C[0], C[1], C[2], C[3], WHITE];
       for (let i = 0; i <= i0 && t > 0.04; i++) { const a = P[i], b = P[i + 1], k = min(1, u - i), age = u - i - 1 + hit * 4, w = 5 * (1 - max(0, age) / 3.4); if (w < 0.7) continue; bolt(p, a[0], a[1] - 14, lerp(a[0], b[0], k), lerp(a[1], b[1], k) - 14, age > 0.3 ? [C[0], C[0], C[1], C[2], C[3]] : C, i * 5 + beat(t, 1.8, 10), { w, jag: 7 + 2 * age, fork: age < 1 ? 1.2 : 0.4 }); }
       for (let i = 1; i <= i0; i++) { const v = seg(t, 0.04 + i * 0.097, 0.2 + i * 0.097); if (v > 0 && v < 1) { arcRing(p, P[i][0], P[i][1] > -20 ? 0 : P[i][1] - 14, 6 + 26 * ease.outCubic(v), C, i + floor(v * 6), { w: 2 * (1 - v), k: 1 - v }); hitStar(p, P[i][0], P[i][1] - 12, 24, v * 2, C, 7); sparks(p, P[i][0], P[i][1] - 12, v, 9, 28, C, i, 1); } }
       if (t < 0.63 && t > 0.03) {
-        const v = min(1, u - i0), a = P[i0], b = P[i0 + 1], x = lerp(a[0], b[0], v), y = lerp(a[1], b[1], v) - 8 * sin(PI * v), f = b[0] < a[0], n = beat(t, 1.8, 24), g = min(1, 0.3 + (t - 0.03) * 14); stain(p, x, 2, 24, INK, 0.36);
-        { const T = []; for (let i = 0; i < 22; i++) { const w = v - i * 0.03; if (w < 0) break; T.push([lerp(a[0], b[0], w), lerp(a[1], b[1], w) - 8 * sin(PI * w) - 22 * g, (17 - 0.66 * i) * g, 0.8 - 0.026 * i]); } gas(p, T, C, { ph: t * 9, cell: 8, amp: 7 }); } turned(p, f, () => stormWolf(p, (f ? -1 : 1) * x, y, 1.75 * g, C, v * 0.6 + 0.15, t * 9, n, i0 > 4 ? 1.1 : 0.4)); p.glow(x, y - 16, 54, C[3], 0.6);
+        const v = min(1, u - i0), a = P[i0], b = P[i0 + 1], x = lerp(a[0], b[0], v), y = lerp(a[1], b[1], v) - 8 * sin(PI * v), n = beat(t, 1.8, 24), g = min(1, 0.3 + (t - 0.03) * 14); stain(p, x, 2, 24, INK, 0.36);
+        { const T = []; for (let i = 0; i < 22; i++) { const w = v - i * 0.03; if (w < 0) break; T.push([lerp(a[0], b[0], w), lerp(a[1], b[1], w) - 8 * sin(PI * w) - 22 * g, (17 - 0.66 * i) * g, 0.8 - 0.026 * i]); } gas(p, T, C, { ph: t * 9, cell: 8, amp: 7 }); } plasmaBall(p, x, y - 22 * g, (13 + 3 * pulse(t, 9)) * g, C, t * 5, n, { arcs: 7, reach: 3.6 }); if (y > -22) for (let j = 0; j < 3; j++) bolt(p, x, y - 14, x + (rand(j, n, 7) - 0.5) * 60, 2, C, n + j * 5, { w: 2.6, jag: 5, fork: 0.8, end: 0.2 }); p.glow(x, y - 16, 54, C[3], 0.6);
       }
       if (hit > 0) { shift(p, 212, -6, (q) => plasma(q, seg(hit, 0, 0.85), 34, C, o.seed, { skirt: 0.6 })); boom(p, 212, -2, hit, 72, C, o); const w = 5 * (1 - seg(hit, 0.1, 0.5)); if (w > 0.7) for (const e of [-1, 0, 1]) bolt(p, 212 + e * 40, -120, 212 + e * 5, -6, C, e + 5 + beat(t, 1.8, 14), { w: e ? w * 0.5 : w, jag: 10, fork: 1.2 }); }
     } },
-  "lightning-fury": { d: 1.7, size: [372, 200], origin: [52, 148], hit: 0.34, aim: "aimed", desc: "Power is wound up in the palm, then let go: a dragon of raw current tears across to the right and takes the target in its jaws.",
+  "lightning-fury": { d: 1.7, size: [372, 200], origin: [52, 148], hit: 0.34, aim: "aimed", desc: "Power is wound up in the palm, then let go: a torrent of raw current, two more wound about it, tears across and bursts on the target.",
     paint(p, t, C, o) {
       const X = 236, Y = -34, pre = seg(t, 0, 0.31), k = ease.outBack(seg(t, 0.31, 0.35)) * (1 - ease.inQuad(seg(t, 0.56, 0.74))), far = lerp(24, X, ease.outQuart(seg(t, 0.31, 0.37))), b = beat(t, 1.7, 22), x0 = 18;
       if (t < 0.34) { const g = ease.inOutQuad(pre); sigil(p, 0, 0, 24, C, pre * 2, pre); gather(p, x0, Y, max(0.01, pre * 0.98), 20, 44, C); for (let i = 0; i < 3; i++) { const a = b * 0.8 + i * TAU / 3, r = 26 - 10 * g; bolt(p, x0 + cos(a) * r, Y + sin(a) * r, x0, Y, C, b + i, { w: 1.6, jag: 5, fork: 0.5 }); } arcRing(p, x0, Y, 7 + 6 * g, C, b, { w: 1.5, squash: 1, jag: 0.16 }); ball(p, x0, Y, 2 + 7 * g, 2 + 7 * g, C, { bias: 0.5 }); p.glow(x0, Y, 34 * g, C[3], 0.7); }
       if (k > 0.04) {
         stain(p, (x0 + far) / 2, 2, (far - x0) * 0.52, C[2], 0.2, 0.09); const strand = (q, front) => { let P = null; for (let x = x0; x <= far; x += 4) { const a = (x - x0) / 15 - t * 34 + q * PI, y = Y + sin(a) * (17 + 4 * rand(floor(x / 4), b, 2)) * k * min(1, (x - x0) / 22 + 0.2, (far - x) / 20 + 0.3); if (P && cos(a) > 0 === front) for (const [w, c] of [[3, C[1]], [1.5, front ? C[4] : C[2]]]) p.beam(...P, x, y, w, c); P = [x, y]; } }; strand(0, false); strand(1, false);
-        // the dragon itself, in a sheath of plasma
-        const W = Array.from({ length: 40 }, (_, i) => { const v = i / 39, x = lerp(x0 - 6, far - 26, v); return [x, Y + 15 * sin(v * 9 - t * 40) * k * min(1, (1 - v) * 3 + 0.12)]; }), z = min(1.15, k); gas(p, W.map(([x, y], i) => [x, y, (9 + 7 * sin(PI * i / 39)) * z, 0.75]), C, { ph: t * 12, cell: 9, amp: 9 }); loong(p, W, 11 * z, SERPENT, C, t * 6, { bite: 0.35 + 0.65 * seg(t, 0.36, 0.44), legs: [0.4, 0.74], vein: 0.09, head: 1.75 * z });
+        const W = (a, q = 0) => Array.from({ length: 40 }, (_, i) => { const v = i / 39, x = lerp(x0 - 4, far + 4, v); return [x, Y + (a * sin(v * 11 - t * 50 + q) + 3 * sin(v * 23 - t * 90)) * min(1, v * 5)]; }), z = min(1.15, k); p.glow((x0 + far) / 2, Y, 90, C[2], 0.5); for (const q of [0, 2.1, 4.2]) stream(p, W(21, q), (u) => 5.6 * z * sin(PI * min(1, 0.1 + 0.9 * u)) + 1, C, t * 12 + q, { tear: 0.6, tone: -0.4 }); gas(p, W(2).map(([x, y], i) => [x, y, (15 + 5 * sin(i * 1.3 - t * 60)) * z * min(1, 0.4 + i / 9), 1.05]), C, { ph: t * 14, cell: 10, amp: 9 }); stream(p, W(2), (u) => (7 + 4 * u) * z, [C[2], C[3], C[4], WHITE, WHITE], t * 16, { tear: 0.4, core: 1 });
         strand(0, true); strand(1, true); for (let i = 0; i < 6; i++) { const x = x0 + 14 + (i + rand(i, b, 5)) * (far - x0 - 20) / 6, e = i % 2 ? 1 : -1; bolt(p, x, Y + e * 5, x + 22, Y + e * (17 + 9 * rand(i, b, 6)), C, b * 3 + i, { w: 2 * min(1, k), jag: 5, fork: 0.6, end: 0.15 }); }
         const f = seg(t, 0.31, 0.45); for (const [q, z] of [[0, 0], [0.24, 34]]) { const v = seg(f, q, 0.75 + q); if (v > 0 && v < 1) for (const F of [false, true]) hoop(p, x0 + 6 + z + 10 * v, Y, 4 + 6 * v, 12 + 20 * ease.outCubic(v), 5 * (1 - v), C, F); } p.glow((x0 + far) / 2, Y, 74, C[2], 0.4 * min(1, k)); hitStar(p, x0, Y, 24, 0.2 + 0.2 * (b % 2), C, 7);
       }
-      if (k > 0.04) { const m = far - 6; for (const [j, e] of [[0, -1], [1, 1], [2, -1], [3, 1]]) bolt(p, m - 26, Y + e * 10, m - 62 - 9 * j, Y + e * (22 + 6 * j), C, b * 3 + j, { w: 2.2, jag: 6, fork: 0.5, end: 0.2 }); } const hit = seg(t, 0.41, 1); if (hit > 0) { stain(p, X, 0, 40 * (1 - hit), INK, 0.4); shift(p, X + 4, -8, (q) => plasma(q, seg(hit, 0, 0.8), 40, C, o.seed, { skirt: 0, lean: 0.5 })); boom(p, X, -2, hit, 82, C, o); if (hit < 0.55) for (let i = 0; i < 4; i++) { const a = -1.1 + i * 0.7 + 0.4 * rand(i, b, 3); bolt(p, X, Y, X + cos(a) * 58, Y + sin(a) * 48, C, b + i * 9, { w: 3 * (1 - hit * 1.7), jag: 6, end: 0.15 }); } }
+      if (k > 0.04) plasmaBall(p, far, Y, 21 * min(1.15, k), C, t * 6, b, { arcs: 8, reach: 2.8 }); const hit = seg(t, 0.41, 1); if (hit > 0) { stain(p, X, 0, 40 * (1 - hit), INK, 0.4); shift(p, X + 4, -8, (q) => plasma(q, seg(hit, 0, 0.8), 40, C, o.seed, { skirt: 0, lean: 0.5 })); boom(p, X, -2, hit, 82, C, o); if (hit < 0.55) for (let i = 0; i < 4; i++) { const a = -1.1 + i * 0.7 + 0.4 * rand(i, b, 3); bolt(p, X, Y, X + cos(a) * 58, Y + sin(a) * 48, C, b + i * 9, { w: 3 * (1 - hit * 1.7), jag: 6, end: 0.15 }); } }
     } },
   "heaven-bolt": { pal: GOLD, ...RITES["heaven-bolt"] },
   "yaksha-thunder": { pal: GOLD, d: 1.8, size: [232, 272], origin: [116, 232], hit: 0.46, aim: "target", desc: "Storm cloud heaps up into a yaksha, horned, lightning running under its skin; it roars and hurls its trident into the ground.",
@@ -101,15 +98,14 @@ export const LOI = {
       }
       if (hit > 0) { stain(p, 0, 0, 34 * (1 - seg(hit, 0.6, 1)), INK, 0.45); for (const a of [-1, 0, 1]) cracks(p, a * 15, 0, 26 * ease.outCubic(seg(hit, 0, 0.1)) * (1 - seg(hit, 0.6, 0.95)), 6, C[hit < 0.4 ? 3 : 1], a + 3); boom(p, 0, 0, hit, 66, C, o); dust(p, 0, 0, seg(hit, 0.04, 0.7), 50, undefined, 10, 4.4); chips(p, 0, 0, seg(hit, 0, 0.65), 11, 50, EARTH, 4, 42, 3.4); }
     } },
-  "lightning-dance": { pal: GOLD, d: 2.6, size: [328, 312], origin: [164, 226], hit: 0.12, aim: "area", desc: "The lady of thunder dances over the field in a ring of drums; each drum that sounds sends a bolt down, one chasing the last from edge to edge.",
+  "lightning-dance": { pal: GOLD, d: 2.6, size: [328, 312], origin: [164, 226], hit: 0.12, aim: "area", desc: "A ring of drums turns over the field round a caged storm; each drum that sounds sends a bolt down, one chasing the last from edge to edge.",
     paint(p, t, C, o) {
-      const W = (i) => 0.12 + i * 0.056, B = (i) => [-116 + i * 23.2, 34 * sin(i * 2.1)], g = ease.outBack(seg(t, 0.01, 0.12)) * (1 - ease.inQuad(seg(t, 0.84, 0.97))), sw = pulse(t, 5), cy = -136 + 4 * pulse(t, 3), DR = (i) => { const a = -PI / 2 + (i - 3.5) * TAU / 8; return [cos(a) * 62 * g, cy + 22 + sin(a) * 50 * g]; };
+      const W = (i) => 0.12 + i * 0.056, B = (i) => [-116 + i * 23.2, 34 * sin(i * 2.1)], g = ease.outBack(seg(t, 0.01, 0.12)) * (1 - ease.inQuad(seg(t, 0.84, 0.97))), cy = -136 + 4 * pulse(t, 3), DR = (i) => { const a = -PI / 2 + (i - 3.5) * TAU / 8; return [cos(a) * 62 * g, cy + 22 + sin(a) * 50 * g]; };
       if (g > 0.05) {
         p.glow(0, cy + 20, 100, C[2], 0.4 * g); cloud(p, Array.from({ length: 13 }, (_, i) => [(i - 6) * 12 * g + 3 * pulse(t, 2, i / 5), cy + 70 + 7 * sin(i * 2.3) - 0.6 * abs(i - 6), (13 + 3 * sin(i * 1.7)) * g]), CLOUD);
         const Q = Array.from({ length: 33 }, (_, i) => { const a = i * TAU / 32; return [cos(a) * 62 * g, cy + 22 + sin(a) * 50 * g]; }); sculpt(p, [limb(Q, 2.2, GILT, { tone: 2, tex: (n, d) => (floor(d / 7 + t * 20) % 5 ? n : 4) })], GILT[0]);
         for (let i = 0; i < 8; i++) { const [x, y] = DR(i), h = max(0, ...[0, 8].map((n) => { const v = seg(t, W(i + n) - 0.01, W(i + n) + 0.1); return v > 0 && v < 1 && i + n < 11 ? 1 - v : 0; })), r = (11 + 4 * h) * g; sculpt(p, [orb(x, y, r, r, SASH, { tone: 2 }), orb(x, y, r * 0.78, r * 0.78, GILT, { tone: h > 0.5 ? 4 : 3 }), limb(Array.from({ length: 13 }, (_, n) => { const q = n / 12 * 9; return [x + cos(q + i) * r * 0.55 * n / 12, y + sin(q + i) * r * 0.55 * n / 12]; }), 0.9, SASH, { tone: 1, edge: 0 })], SASH[0]); if (h > 0.05) p.ring(x, y, r + 14 * (1 - h), 1.4, C[4]); }
-        const hands = [[-24 - 8 * sw, -4 + 18 * sw], [24 - 8 * sw, -4 - 18 * sw]], silk = (near) => { for (const [i, e] of [-1, 1].entries()) { const h = hands[i], X = 6 * sw + h[0] * 1.35 * g, Y = cy + h[1] * 1.35 * g, T = []; for (let j = 0; j < 90; j++) { const v = j / 89, a = e * (1.2 + v * 7.4) - t * TAU * 2.5, z = sin(a), R = 78 * v ** 0.7; if (z > 0 !== near) continue; T.push([lerp(X, cos(a) * R, min(1, v * 2.2)), lerp(Y, cy + 34 + z * R * 0.36 + 9 * sin(v * 9 - t * TAU * 4), min(1, v * 2.2)), (1.8 + 2.8 * sin(PI * v)) * g, 1 - 0.55 * v]); } gas(p, T, C, { ph: t * 5, cell: 6, amp: 1.4 }); } }; silk(false);
-        aglow({ C, ph: t * 5, amp: 0.7, up: 1.3, vein: 0 }, () => muse(p, 6 * sw, cy, 1.35 * g, { D: SASH, H: ramp(["#1c1430", "#34245c", "#584094", "#8c70cc", "#d0bcf8"]), V: GILT, hands, lean: 0.16 * sw, sway: -1.6 * pulse(t, 5, 0.12), ph: t * 5 })); silk(true);
+        plasmaBall(p, 0, cy + 22, (20 + 3 * pulse(t, 11)) * g, C, t * 5, floor(t * 52), { arcs: 7, reach: 2.7 });
       }
       for (let i = 0; i < 11; i++) { const a = W(i), u = seg(t, a, a + 0.2), [x, y] = B(i); if (u <= 0) continue; const z = seg(t, a, a + 0.26); if (z >= 1) continue; const [dx, dy] = DR(i % 8), [px, py] = B(max(0, i - 1));
         stain(p, x, y, 20 * (1 - z), INK, 0.5); cracks(p, x, y, 26 * (1 - z), 7, C[2], i); const w = 6.4 * (1 - seg(u, 0.25, 0.85)); if (w > 0.7) { bolt(p, dx, dy, x, y, C, i * 3 + floor(u * 5), { w, jag: 11, fork: 1.3 }); if (i && u < 0.5) bolt(p, px, py - 3, x, y - 3, C, i + 40 + floor(u * 6), { w: 2.2, jag: 6, fork: 0.4 }); p.glow(x, y - 12, 48, C[3], 0.45); }
