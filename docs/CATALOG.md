@@ -1469,12 +1469,12 @@ animated combat hits, spells, projectiles and status effects.
 | chaos twist | `combat/chaos-twist` | one-shot 2.2s | 136×144 | The world is taken by the corners and turned: up goes round to down, and whatever was coming goes back. Tier 2 chaos, Chaos. |
 | chaos vortex | `combat/chaos-vortex` | one-shot 2.4s | 208×144 | Plum and teal wind into each other round a black point; stones, sparks and arrows alike lose their way and go in. Tier 2 chaos, Chaos. |
 | chasing lightning | `combat/chasing-lightning` | one-shot 1.5s | 232×128 | A spark hunts its prey: it doubles back from point to point, leaving its path hanging in the air, and catches up. Tier 1 lightning, Lightning Seal. |
-| chilling curse | `combat/chilling-curse` | loop 2.2s | 104×112 | Pale hands close on the ankles and a cold face breathes on the neck; the strength runs out of the body as mist. Tier 1 curse, Medium of Fear. |
+| chilling curse | `combat/chilling-curse` | loop 2.2s | 136×144 | Dead hands close on the ankles while a frozen spirit leans over the shoulder and draws the warmth out of the body as mist. Tier 1 curse, Medium of Fear. |
 | chrono collapse | `combat/chrono-collapse` | one-shot 3.6s | 288×272 | The works of the world come into view, wheel inside wheel; they mesh, run backward, bind, and every hour there ever was goes off at once. Tier 4 time, Ruler of Hours. |
 | contract summoning | `combat/contract-summoning` | one-shot 2.5s | 152×160 | The scroll of the pact unrolls, the paw print on it burns, and the one who signed it answers. Tier 1 summoning, Summoning. |
 | critical hit | `combat/critical-hit` | one-shot 0.9s | 216×136 | A critical hit: a jagged starburst slams in white and overshoots, a ring breaks into flying arcs, sparks streak off, shards tumble to the floor under a big flare. |
 | critical number | `combat/critical-number` | one-shot 1.5s | 152×120 | CRIT 128! slams in huge and white over a jagged starburst with a hard shake and speed lines, cools to fire, holds with a shine, then pops into sparks. |
-| crushing dread | `combat/crushing-dread` | one-shot 2.1s | 152×184 | A skull the size of a boulder settles on the target from above and keeps pressing. Tier 1 curse, Medium of Fear. |
+| crushing dread | `combat/crushing-dread` | one-shot 2.2s | 184×264 | A burning skull the size of a house gathers out of black fire, drops on the target, and grinds down with its jaws, blow after blow. Tier 1 curse, Medium of Fear. |
 | damage number | `combat/damage-number` | one-shot 1.05s | 76×68 | A red -27 punches out of a hit spark, white for a frame, arcs up, lands with a squash and a little hop, then fades as it lifts away. |
 | dark judgment | `combat/dark-judgment` | one-shot 2.6s | 232×208 | A hooded judge as tall as a tower rises behind the condemned, lifts its scythe, and reads the sentence in one stroke. Tier 4 shadow, Corpse of Shadow. |
 | dash strike | `combat/dash-strike` | one-shot 0.9s | 184×80 | A streak to the right, a held breath, then the cut opens along the whole path. |
@@ -1486,9 +1486,9 @@ animated combat hits, spells, projectiles and status effects.
 | demonization | `combat/demonization` | one-shot 2.8s | 200×192 | The ground cracks red, fire closes over the body, and when it opens there are horns and two great wings. Tier 3 demon, Demon. |
 | devout faith | `combat/devout-faith` | one-shot 2.6s | 128×152 | Candles light in a ring, two hands of light fold in prayer overhead, and grace comes down between them. Tier 2 blessing, Prayer. |
 | dimensional summoning | `combat/dimensional-summoning` | one-shot 2.2s | 224×136 | A gate is torn upright in the air and a wolf from the other side comes through it at full stretch. Tier 1 summoning, Summoning. |
-| dragon twister | `combat/dragon-twister` | one-shot 2s | 160×184 | Wind spins up into a column and a dragon of air climbs round it, dragging the target up with it. Tier 2 wind, Wind Coil. |
+| dragon twister | `combat/dragon-twister` | one-shot 2s | 248×224 | Wind spins up into a column and a maned dragon of air climbs round it, dragging the target up with it. Tier 2 wind, Wind Coil. |
 | drifting shadow | `combat/drifting-shadow` | loop 1.6s | 128×84 | After-images slide out to both sides and slip back, trailing wind from their heels, so nobody can tell which one is real. Tier 1 wind, Wind Track. |
-| earth dragon spikes | `combat/earth-dragon-spikes` | one-shot 2.1s | 296×152 | Something huge moves under the ground: its spine breaks the surface to the right, taller and taller, and ends in a dragon's jaws. Tier 3 earth, Eye of the Rock Demon. |
+| earth dragon spikes | `combat/earth-dragon-spikes` | one-shot 2.1s | 336×184 | Spines break the ground to the right, taller and taller, then the dragon of rock they belong to bursts out and bites. Tier 3 earth, Eye of the Rock Demon. |
 | earth glide | `combat/earth-glide` | one-shot 1.5s | 232×88 | The ground lifts under the caster in a slab and rides a swell of earth off to the right. Tier 1 earth, Earth Wave. |
 | earth shield | `combat/earth-shield` | loop 2.4s | 88×80 | Slabs of cut rock wheel round the caster shoulder to shoulder, amber light in the runes on them. |
 | echo sounding | `combat/echo-sounding` | one-shot 2.4s | 216×128 | One clear ping. The ring runs out over the ground, and everything that was hiding answers with its outline. Tier 2 sound, Sound String. |
@@ -1541,8 +1541,8 @@ animated combat hits, spells, projectiles and status effects.
 | holy shield | `combat/holy-shield` | loop 2s | 104×104 | A tall shield of light with a golden cross hangs in front of the caster. Faces right. Tier 2 light, Light's Blessing. |
 | holy swords | `combat/holy-swords` | one-shot 2s | 136×168 | Five swords of light drop round the target, stand in the ground and dissolve. |
 | hourglass prison | `combat/hourglass-prison` | one-shot 3.2s | 168×184 | A glass as tall as three men closes on the target; the sand climbs, the glass turns over, and it all begins again before it bursts. Tier 3 time, Hourglass. |
-| hunting vine | `combat/hunting-vine` | one-shot 1.7s | 224×104 | A thorned vine lunges out of the ground like a snake, weaves to the right after its prey and bites. Tier 1 plant, Demon Vine. |
-| husk curse | `combat/husk-curse` | one-shot 2.3s | 136×136 | The body's outline splits down the middle, comes loose like a husk in long curling ribbons, and is gone on the wind. Tier 3 curse, Ghostly Torment. |
+| hunting vine | `combat/hunting-vine` | one-shot 1.7s | 240×136 | A thick vine rears out of the ground like a snake, sways with its toothed maw open, then strikes to the right and shuts on its prey. Tier 1 plant, Demon Vine. |
+| husk curse | `combat/husk-curse` | one-shot 2.4s | 176×168 | The body is wound in strips of its own skin like a mummy; a seam of light runs down them, they fly open, and the soul is pulled out screaming. Tier 3 curse, Ghostly Torment. |
 | hymn of renewal | `combat/hymn-of-renewal` | loop 2.4s | 144×120 | A hymn written on the air turns about the singer; every bar that passes gives back what was spent. Tier 3 blessing, Hymn. |
 | ice arrow impact | `combat/ice-arrow-impact` | one-shot 1.2s | 112×96 | An ice arrow strikes: a star of frost, crystals round the point and flying chips. |
 | ice ball | `combat/ice-ball` | loop 3s | 100×116 | A cut ball of ice hangs in the air, light walking over its facets, splinters circling it and cold rolling off below. |
@@ -1580,11 +1580,11 @@ animated combat hits, spells, projectiles and status effects.
 | mind crushing movement | `combat/mind-crushing-movement` | one-shot 2.6s | 208×200 | A score unrolls round the target, its notes hammer down in time, and the last chord bursts the mind. Tier 3 psychic, Soul Road. |
 | mind prison | `combat/mind-prison` | one-shot 2.6s | 160×152 | Rings of runes turn about the target on three axes and lock; consciousness stays inside. Tier 3 psychic, Soul Road. |
 | mind wall | `combat/mind-wall` | one-shot 2.2s | 144×112 | A wall of thought, cell by cell of violet glass, that flares wherever something tries to push through. Tier 1 psychic, Spirit Ripple. |
-| myriad grudges | `combat/myriad-grudges` | one-shot 2.5s | 232×184 | Every grudge in the ground gets up, circles once, screaming, and goes in. Tier 4 curse, Grudge. |
+| myriad grudges | `combat/myriad-grudges` | one-shot 2.5s | 232×216 | Every grudge in the ground gets up, circles once, screaming, and goes in. Tier 4 curse, Grudge. |
 | netherworld gate | `combat/netherworld-gate` | one-shot 3s | 208×224 | A gate with a skull for a lintel grinds up out of the earth, its doors swing in, and the netherworld leans out. Tier 3 undead, Realm of the Dead. |
 | nightfall | `combat/nightfall` | one-shot 2.8s | 240×176 | Night comes down like a curtain from one point overhead until the whole field lies under a thin moon. Tier 3 shadow, Rule of Night. |
 | nine palace fire | `combat/nine-palace-fire` | one-shot 2s | 184×144 | Nine squares of the magic square light up in its order on the ground, then all erupt at once. Tier 2 fire, Fierce Fist. |
-| parasite venom | `combat/parasite-venom` | loop 2.4s | 96×112 | A venomous centipede winds round and round the target and never comes to its end; what it touches turns green. Tier 2 poison, Venom Pit. |
+| parasite venom | `combat/parasite-venom` | loop 2.4s | 136×144 | A venomous centipede as thick as an arm winds round and round the target, its jaws working at the neck. Tier 2 poison, Venom Pit. |
 | parry | `combat/parry` | one-shot 1s | 200×112 | Two blades clash: their edges flash in an X, a white four-point star rings out, a ring breaks into arcs and a fan of gold sparks sprays up and rains down. |
 | petrify | `combat/petrify` | one-shot 2.3s | 128×152 | The rock demon's eye opens overhead and stares; stone climbs the target from the feet until it is a statue. Tier 3 earth, Eye of the Rock Demon. |
 | phantom lurkers | `combat/phantom-lurkers` | loop 2.2s | 184×120 | Shapes wait in a low mist, step out with their eyes alight, and are gone when you look. Tier 4 psychic, Phantasm. |
@@ -1597,7 +1597,7 @@ animated combat hits, spells, projectiles and status effects.
 | raise undead | `combat/raise-undead` | one-shot 2.4s | 120×112 | The grave splits, a hand finds the air, and a skeleton hauls itself up into green light. Tier 1 undead, Undead. |
 | ranged hit | `combat/ranged-hit` | one-shot 1.1s | 232×84 | A tracer streaks down onto the floor, glances off with a white-hot star and skips away at an angle, leaving a glowing skid while sparks skitter along the ground. |
 | regeneration aura | `combat/regeneration-aura` | one-shot 2.4s | 124×136 | A bud pushes up through leaves and opens into a flower of light; warmth rolls out and its petals lift away. |
-| rending curse | `combat/rending-curse` | one-shot 2.1s | 264×152 | Five chains take hold and five ghost steeds pull; what comes apart is the soul's outline, with a noise like tearing cloth. Tier 3 curse, Ghostly Torment. |
+| rending curse | `combat/rending-curse` | one-shot 2.2s | 336×200 | Four chains take hold and four steeds of the dead haul on them, until the soul's outline comes apart like torn cloth. Tier 3 curse, Ghostly Torment. |
 | rending gale | `combat/rending-gale` | one-shot 1.4s | 200×152 | Blades of wind tear through the target from every side, and the wounds open after they have passed. Tier 2 wind, Wind Coil. |
 | repelling wave | `combat/repelling-wave` | one-shot 1.5s | 216×128 | A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. Tier 2 water, Raging Waves. |
 | repulsion | `combat/repulsion` | one-shot 1.4s | 200×144 | Space draws one breath in and shoves everything out: a bare ring of force, dust and stones on its lip. Tier 1 space, Mind Control. |
@@ -1605,7 +1605,7 @@ animated combat hits, spells, projectiles and status effects.
 | rock projectile | `combat/rock-projectile` | one-shot 1.9s | 248×116 | A boulder hurled to the right skips off the ground once and breaks to pieces on its mark. |
 | rock thorns | `combat/rock-thorns` | one-shot 2s | 136×104 | A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. Tier 2 earth, Rock Barrier. |
 | root cage | `combat/root-cage` | one-shot 2.3s | 128×112 | Roots arch over from every side, weave through one another and tighten into a cage. Tier 3 plant, Ghost Wood Hand. |
-| rotting curse | `combat/rotting-curse` | loop 2.4s | 120×104 | The ground turns to rot under the target: fat blisters swell and burst, foul steam rolls up, and flies come to see. Tier 4 curse, Grudge. |
+| rotting curse | `combat/rotting-curse` | loop 2.4s | 136×120 | The ground turns to rot under the target: dead hands grope out of it, blisters swell and burst, foul steam rolls up, and flies come to see. Tier 4 curse, Grudge. |
 | sands of time | `combat/sands-of-time` | one-shot 2s | 272×136 | The hourglass tips and does not stop pouring: a river of years runs to the right, and what it buries comes out old. Tier 3 time, Hourglass. |
 | searing flame | `combat/searing-flame` | one-shot 1.6s | 192×104 | A gout of fire is thrown to the right and clings to its target, burning on. Tier 1 fire, Burning Will. |
 | severing requiem | `combat/severing-requiem` | one-shot 2.8s | 216×200 | A black violin plays by itself over the target. On the last long bow stroke the soul comes away from the body. Tier 3 sound, Song of Souls. |
@@ -1614,7 +1614,7 @@ animated combat hits, spells, projectiles and status effects.
 | shadow nail | `combat/shadow-nail` | one-shot 1.9s | 128×208 | One great nail of shadow falls, runs the target's own shadow through and holds it there on chains. Tier 2 shadow, Giant Shadow Nail. |
 | shadow thorns | `combat/shadow-thorns` | one-shot 1.7s | 184×128 | The shadow at the target's feet bristles; black thorns burst up through it, ring inside ring. Tier 2 shadow, Giant Shadow Nail. |
 | shadow walk | `combat/shadow-walk` | one-shot 1.6s | 200×88 | The body drops into its own shadow, the shadow runs along the ground, and the body steps out of it far to the right. Tier 1 shadow, Shadow Escape. |
-| shapeshifting shadow | `combat/shapeshifting-shadow` | one-shot 3s | 176×200 | One shadow, five shapes: it runs as a wolf, flies as a dragon, reaches as a hand, stands as a man, falls as a blade. Tier 4 shadow, Corpse of Shadow. |
+| shapeshifting shadow | `combat/shapeshifting-shadow` | one-shot 3.8s | 232×224 | One shadow, five shapes: a wolf that leaps, a dragon that climbs, a hand that snatches, a reaper that swings, a blade that falls. Tier 4 shadow, Corpse of Shadow. |
 | shield block | `combat/shield-block` | one-shot 1.1s | 148×104 | A blow is caught on a half-dome of energy in front of the character: its diamond lattice flashes, a ripple runs over it, sparks glance off, then it blinks out cell by cell. |
 | shield break | `combat/shield-break` | one-shot 1.3s | 120×112 | A raised magic shield cracks across, flashes and flies apart in shards. |
 | shockwave | `combat/shockwave` | one-shot 1.4s | 176×112 | The ground jumps in a ring that runs outward, throwing up slabs, stones and dust. |
@@ -1624,11 +1624,11 @@ animated combat hits, spells, projectiles and status effects.
 | sonic blast | `combat/sonic-blast` | one-shot 1.7s | 192×160 | One fat note drops, hangs there humming, shivers, and goes off; the bang is a flower of waveforms. Tier 1 sound, Killing Music. |
 | sonic string | `combat/sonic-string` | one-shot 1.6s | 248×120 | Five strings are drawn on the air and struck together; the chord leaves as three crescents, each wider than the last. Tier 1 sound, Killing Music. |
 | soothing song | `combat/soothing-song` | loop 3s | 152×136 | A lyre plays a lullaby over the circle. Restless souls come in from the edge, slow down, close their eyes and settle. Tier 3 sound, Song of Souls. |
-| soul breaker | `combat/soul-breaker` | one-shot 2.5s | 184×200 | The great spider hauls the soul out of the body, turns it in silk, and drives every leg through it at once. Tier 2 curse, Evil Spider. |
+| soul breaker | `combat/soul-breaker` | one-shot 2.5s | 184×216 | The great spider hauls the soul out of the body, turns it in silk, and drives every leg through it at once. Tier 2 curse, Evil Spider. |
 | soul calling | `combat/soul-calling` | one-shot 2.6s | 136×176 | A lantern is hung on nothing and rung like a bell; the lost come up the light toward it, one behind another. Tier 1 undead, Undead. |
 | soul drain | `combat/soul-drain` | one-shot 1.9s | 152×96 | Wailing souls are torn out of a target on the right and stream back into the caster. |
 | soul puppeteer | `combat/soul-puppeteer` | one-shot 2.4s | 144×184 | A great hand opens overhead and lets down strings; they hook the target and it dances to the fingers. Tier 3 psychic, Soul Road. |
-| soul spider | `combat/soul-spider` | one-shot 2.4s | 144×176 | A pale spider lets itself down on one thread over a web, bites, and goes back up with a soul in its legs. Tier 2 curse, Evil Spider. |
+| soul spider | `combat/soul-spider` | one-shot 2.4s | 144×192 | A pale spider lets itself down on one thread over a web, bites, and goes back up with a soul in its legs. Tier 2 curse, Evil Spider. |
 | sound bow | `combat/sound-bow` | one-shot 1.9s | 328×152 | A harp that is also a bow: draw all its strings, and the arrow is a bar of music. Tier 2 sound, Sound String. |
 | space barrier | `combat/space-barrier` | loop 3s | 128×128 | Clear panes hang round the body at every angle, turning; from outside there is always one in the way. Tier 3 space, Ruler of Space. |
 | space compass | `combat/space-compass` | one-shot 2.8s | 216×200 | A compass is laid on the ground, its needle hunts and settles, and along the axis it names space shuts like a vice. Tier 3 space, Ruler of Space. |
@@ -1650,7 +1650,7 @@ animated combat hits, spells, projectiles and status effects.
 | sword slash | `combat/sword-slash` | one-shot 0.75s | 136×104 | A tilted crescent whips round in two frames, cools from white to deep blue as it trails off, glints at the tip and throws sparks. |
 | sword spin | `combat/sword-spin` | one-shot 0.8s | 208×104 | The blade whirls once round the waist on a tilted plane, behind the body and back in front; the closed ring flares white, dissolves into a dotted trace and throws sparks. |
 | terror | `combat/terror` | one-shot 1.9s | 144×168 | The target's worst fear rears up behind it, all eyes and teeth, and closes its hands. Tier 2 psychic, Chain of Hearts. |
-| thousand cuts curse | `combat/thousand-cuts-curse` | one-shot 2.4s | 152×136 | Unseen knives go to work, a few at first, then too many to count, then one last long one. Tier 3 curse, Ghostly Torment. |
+| thousand cuts curse | `combat/thousand-cuts-curse` | one-shot 2.4s | 200×152 | Severed hands circle with long knives and dart in, a few cuts at first, then too many to count, then two last long ones. Tier 3 curse, Ghostly Torment. |
 | thousand petal blaze | `combat/thousand-petal-blaze` | one-shot 2.4s | 216×184 | A lotus of fire opens petal by petal, blazes, and scatters a thousand burning petals. Tier 3 fire, Heavenfire Funeral. |
 | thousand wind spikes | `combat/thousand-wind-spikes` | one-shot 2s | 328×152 | Wings open behind the caster and every feather becomes an awl of wind, pouring to the right in a storm. Tier 3 wind, Wings of Wind. |
 | thunder arm | `combat/thunder-arm` | loop 1.6s | 152×144 | Violet lightning sets into a giant gauntleted arm at the caster's side, its claws closing on a caged storm. Tier 3 lightning, Violet Thunder. |
@@ -1677,9 +1677,9 @@ animated combat hits, spells, projectiles and status effects.
 | underworld curse | `combat/underworld-curse` | one-shot 2.8s | 208×216 | Paper charms rise in a ring and catch; the ground opens on the underworld, and its face comes up in green fire. Tier 4 curse, Grudge. |
 | valley of dragons | `combat/valley-of-dragons` | one-shot 3.2s | 320×240 | The sky opens on a valley of red peaks; dragons wheel out of it, one after another, and the largest passes overhead. Tier 3 summoning, Ancient Gates. |
 | venom bomb | `combat/venom-bomb` | one-shot 1.9s | 184×168 | A sac of venom swells, its veins light, it twitches twice, and goes. Tier 2 poison, Venom Pit. |
-| venom fang | `combat/venom-fang` | one-shot 1.6s | 120×152 | Two rows of fangs open round the target out of green mist and close; the venom keeps running from the holes. Tier 1 poison, Venom Marrow. |
+| venom fang | `combat/venom-fang` | one-shot 1.8s | 184×192 | A pool of venom opens and a great cobra rears out of it, spreads its hood, and strikes down; the venom keeps running from the bite. Tier 1 poison, Venom Marrow. |
 | venom refining | `combat/venom-refining` | loop 2.4s | 96×128 | Three poisons circle over a flask, drip into it, and come out as one drop worse than all of them. Tier 1 poison, Venom Marrow. |
-| venom transformation | `combat/venom-transformation` | one-shot 2.4s | 120×128 | Venom climbs the body from the feet, sets in a skin of scale and thorn, and the eyes open green. Tier 3 poison, Venom Change. |
+| venom transformation | `combat/venom-transformation` | one-shot 2.6s | 168×168 | Living venom climbs the body in black ropes, closes over it, and bursts into a hulk that is all claws and grin; it roars, then drains away. Tier 3 poison, Venom Change. |
 | vine growth | `combat/vine-growth` | one-shot 2s | 96×104 | A seed cracks the ground and a vine races upward, winding on nothing, leaf after leaf after flower. Tier 1 plant, Demon Vine. |
 | vine snare | `combat/vine-snare` | one-shot 2s | 104×96 | Thorned vines burst up round the target, coil shut and drag it down. |
 | void claw | `combat/void-claw` | one-shot 2s | 192×152 | A claw cut out of the night sky reaches in from nowhere, closes, and the air inside it breaks like glass. Tier 1 space, Mind Control. |
@@ -1700,7 +1700,7 @@ animated combat hits, spells, projectiles and status effects.
 | wooden execution | `combat/wooden-execution` | one-shot 2s | 168×240 | The wooden hand rises clenched above the target, stops, and comes down like a judge's hammer. Tier 3 plant, Ghost Wood Hand. |
 | wooden grasp | `combat/wooden-grasp` | one-shot 2s | 144×144 | A hand of dead wood as tall as a house comes up round the target and shuts. Tier 3 plant, Ghost Wood Hand. |
 | world overgrowth | `combat/world-overgrowth` | one-shot 2.8s | 272×168 | A tide of flowers rolls out over the whole field, wave behind wave, and goes to seed on the wind. Tier 4 plant, Hundred Flowers. |
-| wounding curse | `combat/wounding-curse` | one-shot 2.1s | 136×152 | A straw doll hangs in the air on a red thread; three long needles go into it, and each opens a wound below. Tier 1 curse, Medium of Fear. |
+| wounding curse | `combat/wounding-curse` | one-shot 2.3s | 192×200 | A sackcloth doll swings over the target on a red thread; three long needles go into it one by one, and each opens the same wound below. Tier 1 curse, Medium of Fear. |
 | yaksha thunder | `combat/yaksha-thunder` | one-shot 1.8s | 184×244 | A yaksha rises from a storm cloud over the target, roars, and hurls a trident of lightning into the ground. Tier 2 lightning, Thunderclap. |
 
 ## skills
@@ -1738,10 +1738,10 @@ skill icons grouped by progression branch.
 | chaos twist | `skills/active/chaos-twist` | loop 1s | 32×32 | The badge of a cast skill. The world is taken by the corners and turned: up goes round to down, and whatever was coming goes back. |
 | chaos vortex | `skills/active/chaos-vortex` | loop 1s | 32×32 | The badge of a cast skill. Plum and teal wind into each other round a black point; stones, sparks and arrows alike lose their way and go in. |
 | chasing lightning | `skills/active/chasing-lightning` | loop 1s | 32×32 | The badge of a cast skill. A spark hunts its prey: it doubles back from point to point, leaving its path hanging in the air, and catches up. |
-| chilling curse | `skills/active/chilling-curse` | loop 1s | 32×32 | The badge of a cast skill. Pale hands close on the ankles and a cold face breathes on the neck; the strength runs out of the body as mist. |
+| chilling curse | `skills/active/chilling-curse` | loop 1s | 32×32 | The badge of a cast skill. Dead hands close on the ankles while a frozen spirit leans over the shoulder and draws the warmth out of the body as mist. |
 | chrono collapse | `skills/active/chrono-collapse` | loop 1s | 32×32 | The badge of a cast skill. The works of the world come into view, wheel inside wheel; they mesh, run backward, bind, and every hour there ever was goes off at once. |
 | contract summoning | `skills/active/contract-summoning` | loop 1s | 32×32 | The badge of a cast skill. The scroll of the pact unrolls, the paw print on it burns, and the one who signed it answers. |
-| crushing dread | `skills/active/crushing-dread` | loop 1s | 32×32 | The badge of a cast skill. A skull the size of a boulder settles on the target from above and keeps pressing. |
+| crushing dread | `skills/active/crushing-dread` | loop 1s | 32×32 | The badge of a cast skill. A burning skull the size of a house gathers out of black fire, drops on the target, and grinds down with its jaws, blow after blow. |
 | dark judgment | `skills/active/dark-judgment` | loop 1s | 32×32 | The badge of a cast skill. A hooded judge as tall as a tower rises behind the condemned, lifts its scythe, and reads the sentence in one stroke. |
 | dash strike | `skills/active/dash-strike` | loop 1s | 32×32 | The badge of a cast skill. A streak to the right, a held breath, then the cut opens along the whole path. |
 | dazzling flash | `skills/active/dazzling-flash` | loop 1s | 32×32 | The badge of a cast skill. Light is drawn into one point, winks out for a heartbeat, then flares in a great many-pointed star. |
@@ -1752,9 +1752,9 @@ skill icons grouped by progression branch.
 | demonization | `skills/active/demonization` | loop 1s | 32×32 | The badge of a cast skill. The ground cracks red, fire closes over the body, and when it opens there are horns and two great wings. |
 | devout faith | `skills/active/devout-faith` | loop 1s | 32×32 | The badge of a cast skill. Candles light in a ring, two hands of light fold in prayer overhead, and grace comes down between them. |
 | dimensional summoning | `skills/active/dimensional-summoning` | loop 1s | 32×32 | The badge of a cast skill. A gate is torn upright in the air and a wolf from the other side comes through it at full stretch. |
-| dragon twister | `skills/active/dragon-twister` | loop 1s | 32×32 | The badge of a cast skill. Wind spins up into a column and a dragon of air climbs round it, dragging the target up with it. |
+| dragon twister | `skills/active/dragon-twister` | loop 1s | 32×32 | The badge of a cast skill. Wind spins up into a column and a maned dragon of air climbs round it, dragging the target up with it. |
 | drifting shadow | `skills/active/drifting-shadow` | loop 1s | 32×32 | The badge of a cast skill. After-images slide out to both sides and slip back, trailing wind from their heels, so nobody can tell which one is real. |
-| earth dragon spikes | `skills/active/earth-dragon-spikes` | loop 1s | 32×32 | The badge of a cast skill. Something huge moves under the ground: its spine breaks the surface to the right, taller and taller, and ends in a dragon's jaws. |
+| earth dragon spikes | `skills/active/earth-dragon-spikes` | loop 1s | 32×32 | The badge of a cast skill. Spines break the ground to the right, taller and taller, then the dragon of rock they belong to bursts out and bites. |
 | earth glide | `skills/active/earth-glide` | loop 1s | 32×32 | The badge of a cast skill. The ground lifts under the caster in a slab and rides a swell of earth off to the right. |
 | earth shield | `skills/active/earth-shield` | loop 1s | 32×32 | The badge of a cast skill. Boulders circle the caster, passing behind and in front. |
 | echo sounding | `skills/active/echo-sounding` | loop 1s | 32×32 | The badge of a cast skill. One clear ping. The ring runs out over the ground, and everything that was hiding answers with its outline. |
@@ -1796,8 +1796,8 @@ skill icons grouped by progression branch.
 | holy shield | `skills/active/holy-shield` | loop 1s | 32×32 | The badge of a cast skill. A tall shield of light with a golden cross hangs in front of the caster. Faces right. |
 | holy swords | `skills/active/holy-swords` | loop 1s | 32×32 | The badge of a cast skill. Five swords of light drop round the target, stand in the ground and dissolve. |
 | hourglass prison | `skills/active/hourglass-prison` | loop 1s | 32×32 | The badge of a cast skill. A glass as tall as three men closes on the target; the sand climbs, the glass turns over, and it all begins again before it bursts. |
-| hunting vine | `skills/active/hunting-vine` | loop 1s | 32×32 | The badge of a cast skill. A thorned vine lunges out of the ground like a snake, weaves to the right after its prey and bites. |
-| husk curse | `skills/active/husk-curse` | loop 1s | 32×32 | The badge of a cast skill. The body's outline splits down the middle, comes loose like a husk in long curling ribbons, and is gone on the wind. |
+| hunting vine | `skills/active/hunting-vine` | loop 1s | 32×32 | The badge of a cast skill. A thick vine rears out of the ground like a snake, sways with its toothed maw open, then strikes to the right and shuts on its prey. |
+| husk curse | `skills/active/husk-curse` | loop 1s | 32×32 | The badge of a cast skill. The body is wound in strips of its own skin like a mummy; a seam of light runs down them, they fly open, and the soul is pulled out screaming. |
 | hymn of renewal | `skills/active/hymn-of-renewal` | loop 1s | 32×32 | The badge of a cast skill. A hymn written on the air turns about the singer; every bar that passes gives back what was spent. |
 | ice chains | `skills/active/ice-chains` | loop 1s | 32×32 | The badge of a cast skill. Four chains of ice leap out of rune points on the ground, wrap the target and pull tight. |
 | ice coffin | `skills/active/ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A coffin rises behind the target, its lid slides shut over it, and chains lock it in the cold. |
@@ -1826,7 +1826,7 @@ skill icons grouped by progression branch.
 | netherworld gate | `skills/active/netherworld-gate` | loop 1s | 32×32 | The badge of a cast skill. A gate with a skull for a lintel grinds up out of the earth, its doors swing in, and the netherworld leans out. |
 | nightfall | `skills/active/nightfall` | loop 1s | 32×32 | The badge of a cast skill. Night comes down like a curtain from one point overhead until the whole field lies under a thin moon. |
 | nine palace fire | `skills/active/nine-palace-fire` | loop 1s | 32×32 | The badge of a cast skill. Nine squares of the magic square light up in its order on the ground, then all erupt at once. |
-| parasite venom | `skills/active/parasite-venom` | loop 1s | 32×32 | The badge of a cast skill. A venomous centipede winds round and round the target and never comes to its end; what it touches turns green. |
+| parasite venom | `skills/active/parasite-venom` | loop 1s | 32×32 | The badge of a cast skill. A venomous centipede as thick as an arm winds round and round the target, its jaws working at the neck. |
 | petrify | `skills/active/petrify` | loop 1s | 32×32 | The badge of a cast skill. The rock demon's eye opens overhead and stares; stone climbs the target from the feet until it is a statue. |
 | phantom lurkers | `skills/active/phantom-lurkers` | loop 1s | 32×32 | The badge of a cast skill. Shapes wait in a low mist, step out with their eyes alight, and are gone when you look. |
 | phoenix strike | `skills/active/phoenix-strike` | loop 1s | 32×32 | The badge of a cast skill. A firebird sweeps in from the left, trailing flame, and bursts on its target. |
@@ -1834,14 +1834,14 @@ skill icons grouped by progression branch.
 | piercing note | `skills/active/piercing-note` | loop 1s | 32×32 | The badge of a cast skill. A note so high it has a point. It leaves a line of rings and goes straight through. |
 | purifying light | `skills/active/purifying-light` | loop 1s | 32×32 | The badge of a cast skill. A lily of light opens underfoot; the dark clinging to the body is drawn up, breaks and turns to sparks. |
 | raise undead | `skills/active/raise-undead` | loop 1s | 32×32 | The badge of a cast skill. The grave splits, a hand finds the air, and a skeleton hauls itself up into green light. |
-| rending curse | `skills/active/rending-curse` | loop 1s | 32×32 | The badge of a cast skill. Five chains take hold and five ghost steeds pull; what comes apart is the soul's outline, with a noise like tearing cloth. |
+| rending curse | `skills/active/rending-curse` | loop 1s | 32×32 | The badge of a cast skill. Four chains take hold and four steeds of the dead haul on them, until the soul's outline comes apart like torn cloth. |
 | rending gale | `skills/active/rending-gale` | loop 1s | 32×32 | The badge of a cast skill. Blades of wind tear through the target from every side, and the wounds open after they have passed. |
 | repelling wave | `skills/active/repelling-wave` | loop 1s | 32×32 | The badge of a cast skill. A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. |
 | repulsion | `skills/active/repulsion` | loop 1s | 32×32 | The badge of a cast skill. Space draws one breath in and shoves everything out: a bare ring of force, dust and stones on its lip. |
 | rewind | `skills/active/rewind` | loop 1s | 32×32 | The badge of a cast skill. The clock behind the caster spins back; the last few steps are taken again in reverse, and where they end, so do the wounds. |
 | rock thorns | `skills/active/rock-thorns` | loop 1s | 32×32 | The badge of a cast skill. A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. |
 | root cage | `skills/active/root-cage` | loop 1s | 32×32 | The badge of a cast skill. Roots arch over from every side, weave through one another and tighten into a cage. |
-| rotting curse | `skills/active/rotting-curse` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to rot under the target: fat blisters swell and burst, foul steam rolls up, and flies come to see. |
+| rotting curse | `skills/active/rotting-curse` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to rot under the target: dead hands grope out of it, blisters swell and burst, foul steam rolls up, and flies come to see. |
 | sands of time | `skills/active/sands-of-time` | loop 1s | 32×32 | The badge of a cast skill. The hourglass tips and does not stop pouring: a river of years runs to the right, and what it buries comes out old. |
 | searing flame | `skills/active/searing-flame` | loop 1s | 32×32 | The badge of a cast skill. A gout of fire is thrown to the right and clings to its target, burning on. |
 | severing requiem | `skills/active/severing-requiem` | loop 1s | 32×32 | The badge of a cast skill. A black violin plays by itself over the target. On the last long bow stroke the soul comes away from the body. |
@@ -1850,7 +1850,7 @@ skill icons grouped by progression branch.
 | shadow nail | `skills/active/shadow-nail` | loop 1s | 32×32 | The badge of a cast skill. One great nail of shadow falls, runs the target's own shadow through and holds it there on chains. |
 | shadow thorns | `skills/active/shadow-thorns` | loop 1s | 32×32 | The badge of a cast skill. The shadow at the target's feet bristles; black thorns burst up through it, ring inside ring. |
 | shadow walk | `skills/active/shadow-walk` | loop 1s | 32×32 | The badge of a cast skill. The body drops into its own shadow, the shadow runs along the ground, and the body steps out of it far to the right. |
-| shapeshifting shadow | `skills/active/shapeshifting-shadow` | loop 1s | 32×32 | The badge of a cast skill. One shadow, five shapes: it runs as a wolf, flies as a dragon, reaches as a hand, stands as a man, falls as a blade. |
+| shapeshifting shadow | `skills/active/shapeshifting-shadow` | loop 1s | 32×32 | The badge of a cast skill. One shadow, five shapes: a wolf that leaps, a dragon that climbs, a hand that snatches, a reaper that swings, a blade that falls. |
 | shuriken throw | `skills/active/shuriken-throw` | loop 1s | 32×32 | The badge of a cast skill. Three throwing stars fan out to the right and bite where they land. |
 | sinkhole | `skills/active/sinkhole` | loop 1s | 32×32 | The badge of a cast skill. The ground cracks into slabs, tips inward and drops away into a pit, then closes over. |
 | soaring wings | `skills/active/soaring-wings` | loop 1s | 32×32 | The badge of a cast skill. Great wings of wind beat at the flyer's back while the air streams down below. Draw the flyer lifted a little. |
@@ -1876,7 +1876,7 @@ skill icons grouped by progression branch.
 | swift mending | `skills/active/swift-mending` | loop 1s | 32×32 | The badge of a cast skill. Broad threads of light wind round and round the body at a run over a racing clock face, a bright needle at the head of each. |
 | swift wind | `skills/active/swift-wind` | loop 1s | 32×32 | The badge of a cast skill. Wings of wind beat at a sprinter's ankles and the air runs off behind in long curling strokes. Faces right. |
 | terror | `skills/active/terror` | loop 1s | 32×32 | The badge of a cast skill. The target's worst fear rears up behind it, all eyes and teeth, and closes its hands. |
-| thousand cuts curse | `skills/active/thousand-cuts-curse` | loop 1s | 32×32 | The badge of a cast skill. Unseen knives go to work, a few at first, then too many to count, then one last long one. |
+| thousand cuts curse | `skills/active/thousand-cuts-curse` | loop 1s | 32×32 | The badge of a cast skill. Severed hands circle with long knives and dart in, a few cuts at first, then too many to count, then two last long ones. |
 | thousand petal blaze | `skills/active/thousand-petal-blaze` | loop 1s | 32×32 | The badge of a cast skill. A lotus of fire opens petal by petal, blazes, and scatters a thousand burning petals. |
 | thousand wind spikes | `skills/active/thousand-wind-spikes` | loop 1s | 32×32 | The badge of a cast skill. Wings open behind the caster and every feather becomes an awl of wind, pouring to the right in a storm. |
 | thunder arm | `skills/active/thunder-arm` | loop 1s | 32×32 | The badge of a cast skill. Violet lightning sets into a giant gauntleted arm at the caster's side, its claws closing on a caged storm. |
@@ -1903,9 +1903,9 @@ skill icons grouped by progression branch.
 | underworld curse | `skills/active/underworld-curse` | loop 1s | 32×32 | The badge of a cast skill. Paper charms rise in a ring and catch; the ground opens on the underworld, and its face comes up in green fire. |
 | valley of dragons | `skills/active/valley-of-dragons` | loop 1s | 32×32 | The badge of a cast skill. The sky opens on a valley of red peaks; dragons wheel out of it, one after another, and the largest passes overhead. |
 | venom bomb | `skills/active/venom-bomb` | loop 1s | 32×32 | The badge of a cast skill. A sac of venom swells, its veins light, it twitches twice, and goes. |
-| venom fang | `skills/active/venom-fang` | loop 1s | 32×32 | The badge of a cast skill. Two rows of fangs open round the target out of green mist and close; the venom keeps running from the holes. |
+| venom fang | `skills/active/venom-fang` | loop 1s | 32×32 | The badge of a cast skill. A pool of venom opens and a great cobra rears out of it, spreads its hood, and strikes down; the venom keeps running from the bite. |
 | venom refining | `skills/active/venom-refining` | loop 1s | 32×32 | The badge of a cast skill. Three poisons circle over a flask, drip into it, and come out as one drop worse than all of them. |
-| venom transformation | `skills/active/venom-transformation` | loop 1s | 32×32 | The badge of a cast skill. Venom climbs the body from the feet, sets in a skin of scale and thorn, and the eyes open green. |
+| venom transformation | `skills/active/venom-transformation` | loop 1s | 32×32 | The badge of a cast skill. Living venom climbs the body in black ropes, closes over it, and bursts into a hulk that is all claws and grin; it roars, then drains away. |
 | vine growth | `skills/active/vine-growth` | loop 1s | 32×32 | The badge of a cast skill. A seed cracks the ground and a vine races upward, winding on nothing, leaf after leaf after flower. |
 | vine snare | `skills/active/vine-snare` | loop 1s | 32×32 | The badge of a cast skill. Thorned vines burst up round the target, coil shut and drag it down. |
 | void claw | `skills/active/void-claw` | loop 1s | 32×32 | The badge of a cast skill. A claw cut out of the night sky reaches in from nowhere, closes, and the air inside it breaks like glass. |
@@ -1926,7 +1926,7 @@ skill icons grouped by progression branch.
 | wooden execution | `skills/active/wooden-execution` | loop 1s | 32×32 | The badge of a cast skill. The wooden hand rises clenched above the target, stops, and comes down like a judge's hammer. |
 | wooden grasp | `skills/active/wooden-grasp` | loop 1s | 32×32 | The badge of a cast skill. A hand of dead wood as tall as a house comes up round the target and shuts. |
 | world overgrowth | `skills/active/world-overgrowth` | loop 1s | 32×32 | The badge of a cast skill. A tide of flowers rolls out over the whole field, wave behind wave, and goes to seed on the wind. |
-| wounding curse | `skills/active/wounding-curse` | loop 1s | 32×32 | The badge of a cast skill. A straw doll hangs in the air on a red thread; three long needles go into it, and each opens a wound below. |
+| wounding curse | `skills/active/wounding-curse` | loop 1s | 32×32 | The badge of a cast skill. A sackcloth doll swings over the target on a red thread; three long needles go into it one by one, and each opens the same wound below. |
 | yaksha thunder | `skills/active/yaksha-thunder` | loop 1s | 32×32 | The badge of a cast skill. A yaksha rises from a storm cloud over the target, roars, and hurls a trident of lightning into the ground. |
 | archery | `skills/combat/archery` | loop 1s | 32×32 | An inventory-scale emblem for the archery skill. |
 | attack speed | `skills/combat/attack-speed` | loop 1s | 32×32 | An inventory-scale emblem for the attack speed skill. |

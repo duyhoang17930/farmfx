@@ -1,5 +1,6 @@
 // Lôi, lightning. Lôi Ấn strikes blue, Phích Lịch gold out of the sky, Tịch Lôi Tử Quang violet.
 import { BONE } from "./creatures.js";
+import { serpentHead } from "./haunts.js";
 import { blastPuffs, embers, inferno } from "../blasts.js";
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { abs, arcRing, ball, CREAM, beat, bolt, chips, cloud, cos, cracks, dust, ease, EARTH, floor, flames, floorRing, gather, glint, hex, hitStar, hold, hoop, hypot, INK, K, lerp, max, min, noise2, PI, pulse, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, stain, STONE, TAU, tube, WHITE } from "./kit.js";
@@ -16,26 +17,7 @@ const boom = (p, x, y, u, r, C, o) => {
 /** Violet or blue plasma bursting at (0, 0): the body of the big strikes. */
 const plasma = (p, u, r, C, seed, more = {}) => { if (u <= 0 || u >= 1) return; inferno(p, blastPuffs(u, r, seed, { skirt: 1, lift: 0.5, ...more }), C, VSMOKE, { cy: -r * 0.35, eat: ease.inQuad(seg(u, 0.4, 0.95)), seed }); p.glow(0, -r * 0.4, r * 1.8, C[2], 0.6 * (1 - seg(u, 0.05, 0.6))); };
 
-const SERPENT = ramp(["#0c1030", "#1c2c6c", "#2f5cc0", "#6cc4f8", "#f0feff"]), MAW = ramp(["#1c0c30", "#4c1c5c", "#9c3c8c", "#e888b8", "#ffd8e8"]);
-/** The head of the storm python, its hinge at (x, y), facing right: a deep blunt wedge with heavy cheeks, a dark stripe
- *  through a round gold eye, a pale lip. No horns, no spines. bite 0..1 swings the jaws apart. */
-const serpentHead = (p, x, y, s, a, bite, C, t) => {
-  const up = placer(x, y, s, a - 0.5 * bite), lo = placer(x, y, s, a + 0.55 * bite), nk = placer(x, y, s, a), U = up.all, D = lo.all, S = SERPENT, T = [], EYE = ramp(["#7a3a14", "#e08a20", "#ffd040", "#fff080", "#ffffff"]), ink = [S[0], S[0], S[0], S[0], S[0]], f = 1.2 * pulse(t, 9);
-  // the inside of the mouth, with the skin stretched at its corner, and the tongue
-  if (bite > 0.08) { T.push(mass(soft([up(0, 0), up(26, 0.6), lo(24, 1), lo(0, 2)], 0), MAW, { tone: 1, w: 3 * s }), mass(soft([up(-2, 0), up(11, 0.6), nk(6.5, 1), lo(10, 1.6), lo(-2, 2)], 1), MAW, { tone: 2, w: 2.4 * s })); }
-  const A = bite > 0.08 ? lo(12, 0) : up(28, 1.4), B = bite > 0.08 ? nk(27, 6 + f) : nk(37, 2 + f), E = bite > 0.08 ? nk(37, 5 - f) : nk(41, 1 - f); T.push(limb(soft([A, B, E], 1, false), 0.8 * s, MAW, { tone: 3, edge: 0 })); for (const e of [-1, 1]) T.push(limb([E, [E[0] + 5 * s, E[1] + e * 2.6 * s]], 0.55 * s, MAW, { tone: 3, edge: 0 }));
-  // lower jaw: deep at the hinge, pale below
-  if (bite > 0.08) T.push(limb(soft(D([[25, 2], [25.6, -2], [23.4, -5.4]]), 1, false), (u) => max(0.5, 1.4 * (1 - u) * s + 0.2), BONE, { tone: 4 }));
-  T.push(mass(soft(D([[-12, 0], [0, 1], [13, 1.8], [26, 0.6], [30, 2], [28, 5.4], [15, 8.4], [2, 10.4], [-12, 10]]), 1), S, { tone: 2, w: 4 * s, tex: (n, X, Y, d) => (d < 1.4 * s ? n : Y - y > (X - x) * Math.tan(a + 0.55 * bite) + 5.2 * s ? 4 : 3) }));
-  if (bite > 0.08) for (const [m, k] of [[25.4, 1], [18.6, 0.5]]) { const F = 4 + 8 * bite; T.push(limb(soft(U([[m, 0], [m + 1.2, F * k * 0.5], [m - 2, F * k]]), 1, false), (u) => max(0.5, (k === 1 ? 2 : 1.3) * (1 - u) * s + 0.2), BONE, { tone: 4 })); }
-  T.push(mass(soft(U([[-15, 7], [-16, -4], [-11, -10], [-2, -13], [8, -12.6], [17, -10], [26, -8.4], [31.6, -5], [32, -0.6], [25, 1.6], [13, 0.8], [3, 3], [-5, 8]]), 1), S, { tone: 2, w: 6 * s }));
-  // cheek, lip with its pits, the stripe, the brow plate, eye and nostril
-  T.push(mass(soft(U([[-15, 6], [-13, -1], [-6, -4], [1, -2], [3, 2.4], [-4, 7.6]]), 1), S, { tone: 2, w: 4 * s, edge: 0 }), mass(soft(U([[31.4, -2.6], [22, -2.4], [12, -2.4], [3, 0], [4, 2.8], [13, 0.8], [25, 1.6], [31.6, -0.4]]), 0), S, { tone: 3, w: 0, edge: 0 }));
-  for (const m of [27.6, 23.4, 19.2, 15]) T.push(limb(U([[m, -1.8], [m - 0.6, 0]]), 0.5 * s, ink, { edge: 0 })); T.push(mass(soft(U([[29, -4.6], [20, -6], [12, -8], [4, -6.4], [-6, -4.6], [-16, -3.6], [-16, 0.4], [-6, -0.8], [5, -2.6], [13, -3.2], [21, -3.2]]), 0), ink, { w: 0, edge: 0 }));
-  T.push(orb(...up(12.4, -5.6), 3.5 * s, 3.3 * s, EYE, { tone: 2, edge: 0 }), limb(U([[13, -8], [12.8, -3.4]]), 0.75 * s, ink, { edge: 0 }), mass(soft(U([[4, -10], [10, -12], [17, -9.6], [20, -6.6], [15, -8], [9, -8.8]]), 0), S, { tone: 3, w: 1.6 * s }), orb(...up(28.6, -5.4), 1 * s, 0.9 * s, ink, { edge: 0 }));
-  T.push(limb(soft(U([[-13, -6.4], [-7, -9], [0, -8.4]]), 1, false), 0.9 * s, S, { tone: 4, edge: 0 })); sculpt(p, T, S[0]); p.glow(...up(12.4, -5.6), 10 * s, EYE[2], 0.45);
-};
-
+const SERPENT = ramp(["#0c1030", "#1c2c6c", "#2f5cc0", "#6cc4f8", "#f0feff"]);
 const SKIN = ramp(["#120f30", "#26266c", "#4148a8", "#7390e4", "#c8e0ff"]), GILT = ramp(["#4a2418", "#a05a20", "#e8a830", "#ffe068", "#fffbd8"]), SASH = ramp(["#3c0c1c", "#7c1a2c", "#c83838", "#f47c50", "#ffd498"]);
 /** A yaksha, guardian of thunder, from the waist up, its chest at (x, y): broad shoulders, a small fierce
  *  head with burning eyes, tusks and a mane of flame before a gold halo. hand: where its right fist is, from the chest; the
@@ -100,7 +82,7 @@ export const LOI = {
         // smooth and heavy: ringed blotches along the back, as on a python, that carry the light; pale plates below
         T.push(limb(pts, R, SERPENT, { tone: 2, tex: (n, d, l) => { if (l < -0.45) return floor(d) % 4 === 0 ? 2 : 4; if (l < -0.3) return 1; const q = ((d % 19) - 9.5) / 7.4, m = (l - 0.34) / 0.52, e = q * q + m * m; return e < 0.42 ? 1 : e < 1 ? (floor(d / 19 + t * 14) % 4 ? 3 : 4) : min(n, 3); } })); sculpt(p, T, SERPENT[0]);
         for (let i = 4; i < N - 3; i += 6) { const [x, y] = pts[i], q = rand(b, i, 3), a = (i % 12 < 6 ? -1 : 1) * (0.9 + q); bolt(p, x, y, x - 8 + cos(a) * 16, y + sin(a) * 21, C, b + i, { w: 1.4, jag: 4, fork: 0.6, end: 0.2 }); }
-        const [x, y] = pts[N], bite = hit > 0 ? 0.35 * (1 - seg(hit, 0, 0.05)) : 0.3 + 0.1 * pulse(t, 3) + 0.65 * ease.inOutQuad(seg(u, 0.62, 0.92)); if (gone < 0.5) serpentHead(p, x + 4, y, 1.12 * min(1, u * 5) * (1 - gone), 0.1 * cos(x / 15 - t * 13), min(1, bite), C, t);
+        const [x, y] = pts[N], bite = hit > 0 ? 0.35 * (1 - seg(hit, 0, 0.05)) : 0.3 + 0.1 * pulse(t, 3) + 0.65 * ease.inOutQuad(seg(u, 0.62, 0.92)); if (gone < 0.5) serpentHead(p, x + 4, y, 1.12 * min(1, u * 5) * (1 - gone), 0.1 * cos(x / 15 - t * 13), min(1, bite), SERPENT, t);
       }
       if (hit > 0) { stain(p, X, 0, 26 * (1 - hit), INK, 0.4); boom(p, X, -2, hit, 48, C, o); if (hit < 0.6) for (let i = 0; i < 5; i++) { const a = (i + rand(b, i, 4)) * TAU / 5; bolt(p, X + cos(a) * 6, y0 + 8 + sin(a) * 6, X + cos(a) * 32, y0 + 8 + sin(a) * 25, C, b + i * 7, { w: 2.2 * (1 - hit), jag: 6, end: 0.2 }); } }
     } },
