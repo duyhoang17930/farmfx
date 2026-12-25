@@ -3,9 +3,11 @@
 // shrinking. Same entry format as skill-art.js: t runs 0..1, the origin is the feet, aimed things go right.
 import { effectOf, ELEMENTS, motes, SKILLS } from "./skill-art.js";
 import { breaker, foam, splash } from "./spells/thuy.js";
+import { runeBand } from "./spells/arcana.js";
 import { drake, drakeMouth } from "./spells/creatures.js";
 import { raven } from "./spells/giants.js";
 import { phoenix } from "./spells/pyres.js";
+import { cube, fragments, hexSphere, tesseract } from "./spells/cosmos.js";
 import { noise2 } from "../../core/index.js";
 import { abs, ball, bolt, burning, chips, cloud, cos, cracks, CREAM, drop, dust, ease, flameLick, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, petal, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, spike, stain, STONE, TAU, tube, WHITE } from "./spells/kit.js";
 
@@ -144,29 +146,18 @@ export const BLASTS = {
     } },
   "heavy-slash": cleave("A slow, heavy overhead cut that lands ahead of the fighter and splits the ground.", "blade", true),
   "axe-cleave": { ...cleave("An axe swung over the shoulder in a hot arc, biting into the ground ahead.", "blade", false), pal: ["#653940", "#a95e4f", "#df8971", "#ffc18d", "#fff1c9"], options: { radius: 35 } },
-  "magic-explosion": { el: "arcane", d: 1.5, size: [160, 144], origin: [80, 104], hit: 0.16, desc: "A circle of runes flares, magic is drawn in, and it bursts in a full ring of light and crystal splinters.",
+  "magic-explosion": { el: "arcane", d: 2, size: [320, 264], origin: [160, 188], hit: 0.34, desc: "A cube folds out of nothing inside a cube, turns faster and faster, and bursts in a full ring of light and panes of broken space.",
     paint(p, t, C, o) {
-      const pre = seg(t, 0, 0.16), h = seg(t, 0.16, 1), end = seg(t, 0.7, 0.98), y = -16; sigil(p, 0, 0, 34 * ease.outBack(seg(t, 0, 0.2)) * (1 - ease.inQuad(end)), C, t * 2, min(1, pre * 1.4), 6, 2);
-      if (t < 0.16) { gather(p, 0, y, pre, 16, 44, C, o.seed); ball(p, 0, y, 7 * pre, 7 * pre, C, { bias: 0.4 }); p.glow(0, y, 24, C[3], 0.6 * pre); return; }
-      floorRing(p, 0, 0, 10 + 60 * ease.outCubic(seg(h, 0, 0.45)), C, 1 - seg(h, 0.05, 0.5), K);
-      const L = []; for (let i = 0; i < 16; i++) { const a = i * TAU / 16 + 0.1, k = ease.outCubic(seg(h, 0, 0.12)) * (1 - ease.inQuad(seg(h, 0.12 + 0.12 * rand(i, 1, o.seed), 0.42))), d = 6 + 22 * ease.outQuad(seg(h, 0, 0.5)); L.push([cos(a) * d, y + sin(a) * d * 0.8, 26 * k * (0.7 + 0.5 * rand(i, 2, o.seed)), 6.5 * k, rand(i, 3, o.seed), a + PI / 2]); } flames(p, L, C, h * 3);
-      const R = 12 + 42 * ease.outCubic(seg(h, 0, 0.5)), w = 4 * (1 - seg(h, 0.08, 0.52)); if (w > 0.4) for (let i = 0; i < 72; i++) { const a = i * TAU / 72, b = a + TAU / 72; p.beam(cos(a) * R, y + sin(a) * R * 0.82, cos(b) * R, y + sin(b) * R * 0.82, w, a > PI * 0.8 && a < PI * 1.7 ? C[4] : C[3]); }
-      hitStar(p, 0, y, 50, seg(h, 0, 0.2) || 0.01, C, 10);
-      for (let i = 0; i < 13; i++) { const v = seg(h, 0.04, 0.6 + 0.35 * rand(i, 4, o.seed)), a = i * 2.4, d = 60 * (0.45 + 0.55 * rand(i, 5, o.seed)) * ease.outCubic(v); if (v > 0 && v < 1) glint(p, cos(a) * d, y + sin(a) * d * 0.8 - 8 * v, 3.4 * (1 - v), C[3], C[4]); }
-      p.glow(0, y, 54, C[3], 0.6 * (1 - seg(h, 0, 0.6)));
+      const pre = seg(t, 0, 0.34), h = seg(t, 0.34, 1), y = -58; sigil(p, 0, 0, 74 * ease.outBack(seg(t, 0, 0.16)) * (1 - ease.inQuad(seg(t, 0.74, 0.96))), C, t * 2, min(1, pre * 2), 6, 2);
+      if (h <= 0) { const g = ease.outBack(seg(t, 0.02, 0.2)) * (1 - 0.45 * ease.inQuad(seg(t, 0.26, 0.34))), a = pre * pre * 9 + pre * 2; stain(p, 0, 0, 34 * g, INK, 0.4); p.glow(0, y, 80, C[3], 0.35 + 0.4 * pre); for (const f of [false, true]) { if (!f) runeBand(p, 0, y + 4, 66 * g, 66 * g * K, C, t * 9, false); if (f) { gather(p, 0, y, pre * 0.98, 26, 96, C, o.seed); tesseract(p, 0, y, 30 * g, a, C, 0.36 + 0.2 * pulse(t, 6)); ball(p, 0, y, 9 * pre, 9 * pre, C, { bias: 0.5 }); } cube(p, 0, y, 30 * g, a, C, f, { frame: 1, ph: t * 3 }); } runeBand(p, 0, y + 4, 66 * g, 66 * g * K, C, t * 9, true); return; }
+      floorRing(p, 0, 0, 16 + 124 * ease.outCubic(seg(h, 0, 0.45)), C, 1 - seg(h, 0.05, 0.5), K); floorRing(p, 0, 0, 10 + 84 * ease.outCubic(seg(h, 0.1, 0.55)), C, 1 - seg(h, 0.12, 0.55), K);
+      const L = []; for (const [n, r, q] of [[20, 1, 0], [12, 0.6, 0.06]]) for (let i = 0; i < n; i++) { const a = i * TAU / n + 0.1 + q, k = ease.outCubic(seg(h, q, 0.12 + q)) * (1 - ease.inQuad(seg(h, 0.14 + q + 0.12 * rand(i, 1, o.seed), 0.5 + q))), d = (12 + 46 * ease.outQuad(seg(h, 0, 0.5))) * r; L.push([cos(a) * d, y + sin(a) * d * 0.86, 56 * k * r * (0.7 + 0.5 * rand(i, 2, o.seed)), 12 * k * r, rand(i, 3, o.seed), a + PI / 2]); } flames(p, L, C, h * 3);
+      const R = 20 + 78 * ease.outCubic(seg(h, 0, 0.5)), w = 6 * (1 - seg(h, 0.08, 0.52)); if (w > 0.4) for (let i = 0; i < 90; i++) { const a = i * TAU / 90, b = a + TAU / 90; p.beam(cos(a) * R, y + sin(a) * R * 0.86, cos(b) * R, y + sin(b) * R * 0.86, w, a > PI * 0.8 && a < PI * 1.7 ? C[4] : C[3]); }
+      fragments(p, 0, y, 128, C, seg(h, 0.02, 0.86), 26, 2, { fall: 66, size: 1.5 }); hitStar(p, 0, y, 104, seg(h, 0, 0.2) || 0.01, C, 14); for (let i = 0; i < 22; i++) { const v = seg(h, 0.04, 0.6 + 0.35 * rand(i, 4, o.seed)), a = i * 2.4, d = 124 * (0.45 + 0.55 * rand(i, 5, o.seed)) * ease.outCubic(v); if (v > 0 && v < 1) glint(p, cos(a) * d, y + sin(a) * d * 0.8 - 8 * v, 5 * (1 - v), C[3], C[4]); } p.glow(0, y, 104, C[3], 0.6 * (1 - seg(h, 0, 0.6)));
     } },
-  "magic-shield": { el: "arcane", d: 2.4, size: [88, 88], origin: [44, 64], loop: true, desc: "A dome of light standing on a ring round its caster, honeycombed, with a gleam running over it.", options: { radius: 26, height: 44 }, pal: ["#24406b", "#3a76b0", "#63b4dc", "#a6e4ee", "#f2ffff"],
-    back(p, t, C, o) { const r = o.radius; stain(p, 0, 0, r, C[2], 0.28); ring(p, r, C, t, false); }, paint(p, t, C, o) {
-      const r = o.radius, h = o.height, base = r * K, s = 1 + 0.015 * sin(t * TAU);
-      p.each(-r - 1, -h - 1, r + 1, base + 1, (x, y, sx, sy) => {
-        const u = x / r / s, v = y < 0 ? y / h / s : y / base, q = hypot(u, v); if (q > 1) return; const e = (1 - q) * min(r, h);
-        if (e < 1.2) return p.put(sx, sy, y > 0 ? C[3] : u + v < -0.5 ? C[4] : C[3]); if (e < 2.6) return p.blendPx(sx, sy, C[2], 0.6);
-        // hexagons that bend with the dome: narrower toward its sides, flatter toward its top
-        const a = Math.asin(max(-1, min(1, u / Math.sqrt(max(0.05, 1 - min(0.94, v * v)))))) * 5.2, b = Math.asin(max(-1, min(1, v))) * 7, line = comb(a, b), gl = abs(((u * 0.6 - v * 0.5 + 2 - t * 2) % 2) - 0.6) < 0.13;
-        if (y > base * Math.sqrt(max(0, 1 - u * u)) * 0.98) return; if (line < 0.09) p.blendPx(sx, sy, gl ? C[4] : C[3], gl ? 0.85 : q > 0.6 ? 0.5 : 0.28); else p.blendPx(sx, sy, gl ? C[4] : C[2], gl ? 0.34 : q > 0.72 ? 0.3 : 0.1);
-      });
-      p.arc(-1, -h * 0.42, r * 0.7, 1.6, PI * 1.1, PI * 1.36, C[4]); ring(p, r, C, t, true); p.glow(0, -h * 0.4, r * 1.3, C[2], 0.3 + 0.06 * sin(t * TAU));
-    } },
+  "magic-shield": { el: "arcane", d: 3, size: [136, 144], origin: [68, 108], loop: true, desc: "A turning sphere of six-sided panes shuts round its caster, a gleam running over it, two rings of runes going round it opposite ways.", options: { radius: 44 }, pal: ["#24406b", "#3a76b0", "#63b4dc", "#a6e4ee", "#f2ffff"],
+    back(p, t, C, o) { const r = o.radius, y = -r * 0.72; stain(p, 0, 0, r, C[2], 0.3); ring(p, r * 0.92, C, t, false); runeBand(p, 0, y - r * 0.5, r * 1.02, r * 0.3, C, t * TAU / 2, false); runeBand(p, 0, y + r * 0.5, r * 1.12, r * 0.36, C, -t * TAU / 2, false); hexSphere(p, 0, y, r, C, t * TAU, false, { ph: t }); },
+    paint(p, t, C, o) { const r = o.radius, y = -r * 0.72; hexSphere(p, 0, y, r, C, t * TAU, true, { ph: t, a: 0, struck: (i) => max(0, sin((t * 2 + i * 0.137) * TAU) - 0.8) * 5 }); p.arc(-2, y, r * 0.86, 2, PI * 1.08, PI * 1.36, C[4]); ring(p, r * 0.92, C, t, true); runeBand(p, 0, y - r * 0.5, r * 1.02, r * 0.3, C, t * TAU / 2, true); runeBand(p, 0, y + r * 0.5, r * 1.12, r * 0.36, C, -t * TAU / 2, true); for (let i = 0; i < 8; i++) { const v = (t * 2 + i / 8) % 1, a = i * 2.4; glint(p, cos(a) * r, y + r * 0.8 - r * 2 * v, 3.4 * sin(PI * v), C[3], C[4]); } p.glow(0, y, r * 1.5, C[2], 0.28 + 0.06 * sin(t * TAU)); } },
   "poison-hit": { el: "poison", d: 1.7, size: [136, 100], origin: [68, 74], hit: 0.18, desc: "A gob of venom arcs in, splashes up in a crown, and leaves a bubbling puddle that dries from its rim.",
     paint(p, t, C, o) {
       if (t < 0.18) { const u = t / 0.18, x = lerp(-46, 0, u), y = -30 + 22 * u - 40 * u * (1 - u); stain(p, x, 0, 6, INK, 0.3); for (let i = 3; i > 0; i--) ball(p, x - i * 5, y - i * (2 - 4 * u) * 1.2, 4.2 - i, 3.6 - i * 0.8, C, { tone: 1 }); ball(p, x, y, 5.6, 4.8, C, { bias: 0.4, tone: 1 }); return; }
@@ -205,8 +196,6 @@ export const BLASTS = {
       for (let i = 0; i < 12; i++) { const v = seg(h, 0.3 + i * 0.03, 0.72 + i * 0.02); if (v > 0 && v < 1) flameLick(p, (i - 5.5) * 15 + 8 * sin(v * 8 + i), -110 + 100 * v + 30 * rand(i, 6, o.seed), 12 * (1 - v), 4 * cos(v * 8 + i), C, C); }
     } },
 };
-/** Distance to the nearest edge of a honeycomb of cells one unit across. */
-function comb(x, y) { const S = 1.732, f = (a, b) => [((a % 1) + 1) % 1 - 0.5, ((b % S) + S) % S - S / 2], A = f(x, y), B = f(x + 0.5, y + S / 2), [a, b] = hypot(...A) < hypot(...B) ? A : B; return 0.5 - max(abs(a), abs(a) * 0.5 + abs(b) * 0.866); }
 /** Half of the ring a shield stands on, with motes of light running round it. */
 function ring(p, r, C, t, front) { for (let i = 0; i < 64; i++) { const a = i * TAU / 64, s = sin(a); if (s >= 0 !== front) continue; const b = a + TAU / 64, run = ((i / 64 * 3 - t) % 1 + 1) % 1; p.line(cos(a) * r, s * r * K, cos(b) * r, sin(b) * r * K, run > 0.78 ? C[4] : front ? C[3] : C[2]); if (run > 0.86) p.px(cos(a) * r, s * r * K - 1, C[4]); } }
 
