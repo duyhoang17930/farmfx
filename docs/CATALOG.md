@@ -1456,7 +1456,7 @@ animated combat hits, spells, projectiles and status effects.
 | bomb explosion | `combat/bomb-explosion` | one-shot 2.7s | 216×194 | A powder keg rattles on its fuse, then goes up in fire; staves, hoops and stones land all round and the smoke rolls away. |
 | bone burner | `combat/bone-burner` | one-shot 1.9s | 104×112 | Fire sinks into the target until its very bones glow through. Tier 1 fire, Burning Will. |
 | bone construct | `combat/bone-construct` | one-shot 2.6s | 232×220 | Bones tear out of the ground, whirl round a green heart and lock together into a horned colossus that beats the air and bellows. Tier 1 undead, Undead. |
-| bone crushing chains | `combat/bone-crushing-chains` | one-shot 2s | 144×128 | A heavy frozen chain winds up round the target, link by link, squeezes twice and grinds it to splinters. Tier 2 ice, Ice Lock. |
+| bone crushing chains | `combat/bone-crushing-chains` | one-shot 2.8s | 304×328 | A frost giant heaves himself out of the ground behind the target, takes a chain in both fists, and pulls until something breaks. Tier 2 ice, Ice Lock. |
 | boss warning | `combat/boss-warning` | one-shot 1.4s | 84×104 | A bold ! springs up off the hero's head, stretching as it shoots up and squashing as it lands; surprise ticks flick out, it wobbles, then pops away. |
 | bow shot | `combat/bow-shot` | one-shot 1.9s | 300×74 | He raises the bow, draws to his cheek, holds his breath and looses: the string snaps forward, the arrow crosses the floor and thuds home. |
 | bubble trap | `combat/bubble-trap` | one-shot 2.2s | 96×104 | A bubble closes round the target, lifts and wobbles, then pops into drops. |
@@ -1479,7 +1479,7 @@ animated combat hits, spells, projectiles and status effects.
 | dark judgment | `combat/dark-judgment` | one-shot 2.6s | 232×208 | A hooded judge as tall as a tower rises behind the condemned, lifts its scythe, and reads the sentence in one stroke. Tier 4 shadow, Corpse of Shadow. |
 | dash strike | `combat/dash-strike` | one-shot 0.9s | 184×80 | A streak to the right, a held breath, then the cut opens along the whole path. |
 | dazzling flash | `combat/dazzling-flash` | one-shot 1.5s | 288×248 | Rings of light close on one point, wink out for a heartbeat, and a whole sun opens over the ground. Tier 1 light, Radiance. |
-| deep freeze | `combat/deep-freeze` | one-shot 2s | 104×104 | Frost creeps in under the target and shuts it in a block of clear ice, which holds, cracks and shatters. Tier 1 ice, Creeping Ice. |
+| deep freeze | `combat/deep-freeze` | one-shot 2.6s | 224×256 | The Snow Queen leans down and breathes; crystals grow shut round the target, hold it clear as glass, and burst. Tier 1 ice, Creeping Ice. |
 | demon blood | `combat/demon-blood` | loop 2s | 120×120 | A second heart beats over the chest; with each beat the old blood lights the body's veins and swings round it in ribbons. Tier 3 demon, Demon. |
 | demon form | `combat/demon-form` | one-shot 3s | 264×264 | A pit of tar burns open behind the caster and an archfiend hauls itself out of it, hide split by furnace light; it spreads its wings and roars. Tier 3 demon, Demon. |
 | demon power | `combat/demon-power` | loop 2s | 120×136 | The power stands off the skin as a black fire with a red edge; stones leave the ground and small lightning walks between them. Tier 3 demon, Demon. |
@@ -1496,7 +1496,7 @@ animated combat hits, spells, projectiles and status effects.
 | enemy hit | `combat/enemy-hit` | one-shot 0.5s | 80×64 | The character takes damage: a white frame, then their own colors flushed red and blinking white, cooling off, while comic hit lines jab in at them. |
 | eternal dream | `combat/eternal-dream` | loop 3s | 208×168 | A dream closes round the target: a night of its own, a moon that never sets, butterflies, a castle that is never any nearer. Tier 4 psychic, Phantasm. |
 | eye of imitation | `combat/eye-of-imitation` | loop 3.6s | 224×208 | An eye with a heavy lid opens over the caster and reads: fire, ice and lightning go into it on one side and come out on the other in its own colours. Tier 2 chaos, Chaos. |
-| falling ice coffin | `combat/falling-ice-coffin` | one-shot 2.1s | 184×256 | A giant coffin of ice forms overhead, tips, and comes down on its foot with all its weight. Tier 3 ice, Frozen Coffin. |
+| falling ice coffin | `combat/falling-ice-coffin` | one-shot 2.6s | 272×444 | A giant's casket with a sleeper carved on its lid is let down on chains out of a cold gate, then cut loose. Tier 3 ice, Frozen Coffin. |
 | far reaching curse | `combat/far-reaching-curse` | one-shot 1.9s | 264×112 | A thread is drawn from the caster's web clean across the field; a small spider runs along it and the mark closes on whoever is at the end. Tier 2 curse, Evil Spider. |
 | fearless | `combat/fearless` | one-shot 2.4s | 248×216 | Fears close in round the body in their cowls. Then the lion wakes behind it, and one roar blows them all to rags. Tier 2 psychic, Chain of Hearts. |
 | fire arrow impact | `combat/fire-arrow-impact` | one-shot 1.2s | 112×104 | A fire arrow strikes: tongues of flame leap from the point and burn down round the shaft. |
@@ -1511,9 +1511,9 @@ animated combat hits, spells, projectiles and status effects.
 | flying shadow | `combat/flying-shadow` | one-shot 1.6s | 272×128 | A shadow leaps from pool to pool as a great black bird, three beats to the far side, leaving its feathers behind. Tier 1 shadow, Shadow Escape. |
 | forest bloom | `combat/forest-bloom` | one-shot 2.4s | 200×216 | A great tree heaves itself out of the ground, holds its breath in bud, and bursts open over everything near. Tier 2 plant, Grove of Earth. |
 | forest prison | `combat/forest-prison` | one-shot 2.4s | 168×144 | Trees shoot up shoulder to shoulder in a ring and close their crowns over the target. Tier 2 plant, Grove of Earth. |
-| frost field | `combat/frost-field` | one-shot 2.2s | 208×120 | Ice races out across the ground from the caster's feet, crystals pushing up behind its edge. Tier 1 ice, Creeping Ice. |
+| frost field | `combat/frost-field` | one-shot 3s | 304×224 | A snowflake as wide as the field races out over the ground, crystals stand up at its points, and northern lights burn above. Tier 1 ice, Creeping Ice. |
 | frozen | `combat/frozen` | loop 2s | 72×66 | Frozen stiff: clear ice stands round the body in one block, crystals crowd its foot and cold spills off it. |
-| frozen seal | `combat/frozen-seal` | one-shot 2.8s | 208×216 | Four steles rise at the corners of a great circle, a coffin freezes in the middle, and a seal of light is pressed down on it. Tier 3 ice, Frozen Coffin. |
+| frozen seal | `combat/frozen-seal` | one-shot 3.2s | 288×296 | A black hand claws its way up out of the ground; four pillars rise round it, a vast snowflake is pressed down, and it freezes where it stands. Tier 3 ice, Frozen Coffin. |
 | future sight | `combat/future-sight` | loop 2.8s | 240×228 | A winged eye with a clock for an iris opens over the caster and hangs three mirrors ahead: two that will not happen, one that will. Tier 4 time, Ruler of Hours. |
 | giants tread | `combat/giants-tread` | one-shot 2.4s | 256×372 | The sky splits, an armoured leg the height of a tower comes down through the split and stamps; what it leaves is a print you could farm in. Tier 3 space, Ruler of Space. |
 | gravity well | `combat/gravity-well` | one-shot 2.6s | 272×240 | A black star opens overhead and the ground sags beneath it like cloth; boulders rise to circle it, then star and stones come down as one. Tier 2 space, Rhythm of Space. |
@@ -1546,11 +1546,11 @@ animated combat hits, spells, projectiles and status effects.
 | hymn of renewal | `combat/hymn-of-renewal` | loop 3s | 240×248 | An angel plays the harp behind the singer, and the hymn they make turns about them in the air; every bar that passes gives back what was spent. Tier 3 blessing, Hymn. |
 | ice arrow impact | `combat/ice-arrow-impact` | one-shot 1.2s | 112×96 | An ice arrow strikes: a star of frost, crystals round the point and flying chips. |
 | ice ball | `combat/ice-ball` | loop 3s | 100×116 | A cut ball of ice hangs in the air, light walking over its facets, splinters circling it and cold rolling off below. |
-| ice chains | `combat/ice-chains` | one-shot 2s | 152×112 | Four chains of ice leap out of rune points on the ground, wrap the target and pull tight. Tier 2 ice, Ice Lock. |
-| ice coffin | `combat/ice-coffin` | one-shot 2.6s | 136×152 | A coffin rises behind the target, its lid slides shut over it, and chains lock it in the cold. Tier 3 ice, Frozen Coffin. |
+| ice chains | `combat/ice-chains` | one-shot 2.4s | 328×160 | Two wolves of ice leap out of the frost with chains in their jaws, run round the target, and haul both ways. Tier 2 ice, Ice Lock. |
+| ice coffin | `combat/ice-coffin` | one-shot 3s | 240×248 | A casket stands up behind the target; the Snow Queen draws the glass lid across, and a snowflake locks it for good. Tier 3 ice, Frozen Coffin. |
 | ice explosion | `combat/ice-explosion` | one-shot 2.2s | 288×210 | Cold is drawn in to a point, then three rings of great crystals burst outward from it, hang, and shatter. |
 | ice shard | `combat/ice-shard` | loop 0.8s | 176×64 | A lance of ice flying right, splinters riding beside it, cold air peeling off into a wake of frost. |
-| ice shell | `combat/ice-shell` | one-shot 2s | 120×128 | Plates of ice fly in and close over the target one by one, a coat it cannot move in. Tier 1 ice, Creeping Ice. |
+| ice shell | `combat/ice-shell` | one-shot 2.6s | 208×208 | A lotus of ice opens under the target, lifts its petals one ring after the other, and shuts them in a bud. Tier 1 ice, Creeping Ice. |
 | ice spikes | `combat/ice-spikes` | one-shot 1.7s | 180×100 | Crystals break out of the ground one after another in a line to the right. |
 | imprint seal | `combat/imprint-seal` | one-shot 2.6s | 300×292 | A great square seal comes down on a flame that somebody else cast, lifts its print, and stamps out a second in the wrong colours and twice the size. Tier 1 chaos, Change of Order. |
 | instant shift | `combat/instant-shift` | one-shot 1.5s | 264×136 | The body steps into a slit in the air, runs as light between two rings, and bursts out of the other in a spray of broken space. Tier 2 space, Rhythm of Space. |
@@ -1589,7 +1589,7 @@ animated combat hits, spells, projectiles and status effects.
 | petrify | `combat/petrify` | one-shot 2.3s | 128×152 | The rock demon's eye opens overhead and stares; stone climbs the target from the feet until it is a statue. Tier 3 earth, Eye of the Rock Demon. |
 | phantom lurkers | `combat/phantom-lurkers` | loop 2.2s | 256×184 | Tall ones stand up out of a low mist with their eyes alight, reach, and are gone when you look. Tier 4 psychic, Phantasm. |
 | phoenix strike | `combat/phoenix-strike` | one-shot 1.5s | 216×128 | A firebird sweeps in from the left, trailing flame, and bursts on its target. |
-| piercing icicle | `combat/piercing-icicle` | one-shot 1.4s | 264×96 | A lance of ice grows at the caster's side, flies to the right and runs its target through. Tier 2 ice, Ice Lock. |
+| piercing icicle | `combat/piercing-icicle` | one-shot 1.8s | 368×152 | A lance of twisted ice forms in the heart of a snowflake, goes through its target, and flowers into crystals on the far side. Tier 2 ice, Ice Lock. |
 | piercing note | `combat/piercing-note` | one-shot 1.6s | 312×148 | A note so high it grows wings: it unfolds into a songbird with a needle for a beak, folds again, and goes straight through. Tier 2 sound, Sound String. |
 | poison cloud | `combat/poison-cloud` | loop 3s | 144×110 | A bank of poison gas that churns over a circle of ground, bubbles rising through it. |
 | poison hit | `combat/poison-hit` | one-shot 1.7s | 136×100 | A gob of venom arcs in, splashes up in a crown, and leaves a bubbling puddle that dries from its rim. |
@@ -1729,7 +1729,7 @@ skill icons grouped by progression branch.
 | bodiless spirit | `skills/active/bodiless-spirit` | loop 1s | 32×32 | The badge of a cast skill. A ghost with no body to go home to hangs wailing over a ring of cold fire, while lesser souls circle it like moths. |
 | bone burner | `skills/active/bone-burner` | loop 1s | 32×32 | The badge of a cast skill. Fire sinks into the target until its very bones glow through. |
 | bone construct | `skills/active/bone-construct` | loop 1s | 32×32 | The badge of a cast skill. Bones tear out of the ground, whirl round a green heart and lock together into a horned colossus that beats the air and bellows. |
-| bone crushing chains | `skills/active/bone-crushing-chains` | loop 1s | 32×32 | The badge of a cast skill. A heavy frozen chain winds up round the target, link by link, squeezes twice and grinds it to splinters. |
+| bone crushing chains | `skills/active/bone-crushing-chains` | loop 1s | 32×32 | The badge of a cast skill. A frost giant heaves himself out of the ground behind the target, takes a chain in both fists, and pulls until something breaks. |
 | bubble trap | `skills/active/bubble-trap` | loop 1s | 32×32 | The badge of a cast skill. A bubble closes round the target, lifts and wobbles, then pops into drops. |
 | calming ripple | `skills/active/calming-ripple` | loop 1s | 32×32 | The badge of a cast skill. A spirit of stillness sits the air on her lotus and lets fall slow rings of calm, clear as water, that spread on the ground. |
 | chaos cleave | `skills/active/chaos-cleave` | loop 1s | 32×32 | The badge of a cast skill. The harlequin steps out over the caster and swings a scythe of two colours; the crescent never settles which is in front, and the ground comes apart. |
@@ -1745,7 +1745,7 @@ skill icons grouped by progression branch.
 | dark judgment | `skills/active/dark-judgment` | loop 1s | 32×32 | The badge of a cast skill. A hooded judge as tall as a tower rises behind the condemned, lifts its scythe, and reads the sentence in one stroke. |
 | dash strike | `skills/active/dash-strike` | loop 1s | 32×32 | The badge of a cast skill. A streak to the right, a held breath, then the cut opens along the whole path. |
 | dazzling flash | `skills/active/dazzling-flash` | loop 1s | 32×32 | The badge of a cast skill. Rings of light close on one point, wink out for a heartbeat, and a whole sun opens over the ground. |
-| deep freeze | `skills/active/deep-freeze` | loop 1s | 32×32 | The badge of a cast skill. Frost creeps in under the target and shuts it in a block of clear ice, which holds, cracks and shatters. |
+| deep freeze | `skills/active/deep-freeze` | loop 1s | 32×32 | The badge of a cast skill. The Snow Queen leans down and breathes; crystals grow shut round the target, hold it clear as glass, and burst. |
 | demon blood | `skills/active/demon-blood` | loop 1s | 32×32 | The badge of a cast skill. A second heart beats over the chest; with each beat the old blood lights the body's veins and swings round it in ribbons. |
 | demon form | `skills/active/demon-form` | loop 1s | 32×32 | The badge of a cast skill. A pit of tar burns open behind the caster and an archfiend hauls itself out of it, hide split by furnace light; it spreads its wings and roars. |
 | demon power | `skills/active/demon-power` | loop 1s | 32×32 | The badge of a cast skill. The power stands off the skin as a black fire with a red edge; stones leave the ground and small lightning walks between them. |
@@ -1760,7 +1760,7 @@ skill icons grouped by progression branch.
 | echo sounding | `skills/active/echo-sounding` | loop 1s | 32×32 | The badge of a cast skill. A tuning fork is struck once and the ground answers like water; where the swell passes, whatever was hiding stands up in light. |
 | eternal dream | `skills/active/eternal-dream` | loop 1s | 32×32 | The badge of a cast skill. A dream closes round the target: a night of its own, a moon that never sets, butterflies, a castle that is never any nearer. |
 | eye of imitation | `skills/active/eye-of-imitation` | loop 1s | 32×32 | The badge of a cast skill. An eye with a heavy lid opens over the caster and reads: fire, ice and lightning go into it on one side and come out on the other in its own colours. |
-| falling ice coffin | `skills/active/falling-ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A giant coffin of ice forms overhead, tips, and comes down on its foot with all its weight. |
+| falling ice coffin | `skills/active/falling-ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A giant's casket with a sleeper carved on its lid is let down on chains out of a cold gate, then cut loose. |
 | far reaching curse | `skills/active/far-reaching-curse` | loop 1s | 32×32 | The badge of a cast skill. A thread is drawn from the caster's web clean across the field; a small spider runs along it and the mark closes on whoever is at the end. |
 | fearless | `skills/active/fearless` | loop 1s | 32×32 | The badge of a cast skill. Fears close in round the body in their cowls. Then the lion wakes behind it, and one roar blows them all to rags. |
 | fire breath | `skills/active/fire-breath` | loop 1s | 32×32 | The badge of a cast skill. A cone of flame poured out to the right from the caster's mouth. |
@@ -1772,8 +1772,8 @@ skill icons grouped by progression branch.
 | flying shadow | `skills/active/flying-shadow` | loop 1s | 32×32 | The badge of a cast skill. A shadow leaps from pool to pool as a great black bird, three beats to the far side, leaving its feathers behind. |
 | forest bloom | `skills/active/forest-bloom` | loop 1s | 32×32 | The badge of a cast skill. A great tree heaves itself out of the ground, holds its breath in bud, and bursts open over everything near. |
 | forest prison | `skills/active/forest-prison` | loop 1s | 32×32 | The badge of a cast skill. Trees shoot up shoulder to shoulder in a ring and close their crowns over the target. |
-| frost field | `skills/active/frost-field` | loop 1s | 32×32 | The badge of a cast skill. Ice races out across the ground from the caster's feet, crystals pushing up behind its edge. |
-| frozen seal | `skills/active/frozen-seal` | loop 1s | 32×32 | The badge of a cast skill. Four steles rise at the corners of a great circle, a coffin freezes in the middle, and a seal of light is pressed down on it. |
+| frost field | `skills/active/frost-field` | loop 1s | 32×32 | The badge of a cast skill. A snowflake as wide as the field races out over the ground, crystals stand up at its points, and northern lights burn above. |
+| frozen seal | `skills/active/frozen-seal` | loop 1s | 32×32 | The badge of a cast skill. A black hand claws its way up out of the ground; four pillars rise round it, a vast snowflake is pressed down, and it freezes where it stands. |
 | future sight | `skills/active/future-sight` | loop 1s | 32×32 | The badge of a cast skill. A winged eye with a clock for an iris opens over the caster and hangs three mirrors ahead: two that will not happen, one that will. |
 | giants tread | `skills/active/giants-tread` | loop 1s | 32×32 | The badge of a cast skill. The sky splits, an armoured leg the height of a tower comes down through the split and stamps; what it leaves is a print you could farm in. |
 | gravity well | `skills/active/gravity-well` | loop 1s | 32×32 | The badge of a cast skill. A black star opens overhead and the ground sags beneath it like cloth; boulders rise to circle it, then star and stones come down as one. |
@@ -1799,9 +1799,9 @@ skill icons grouped by progression branch.
 | hunting vine | `skills/active/hunting-vine` | loop 1s | 32×32 | The badge of a cast skill. A thick vine rears out of the ground like a snake, sways with its toothed maw open, then strikes to the right and shuts on its prey. |
 | husk curse | `skills/active/husk-curse` | loop 1s | 32×32 | The badge of a cast skill. The body is wound in strips of its own skin like a mummy; a seam of light runs down them, they fly open, and the soul is pulled out screaming. |
 | hymn of renewal | `skills/active/hymn-of-renewal` | loop 1s | 32×32 | The badge of a cast skill. An angel plays the harp behind the singer, and the hymn they make turns about them in the air; every bar that passes gives back what was spent. |
-| ice chains | `skills/active/ice-chains` | loop 1s | 32×32 | The badge of a cast skill. Four chains of ice leap out of rune points on the ground, wrap the target and pull tight. |
-| ice coffin | `skills/active/ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A coffin rises behind the target, its lid slides shut over it, and chains lock it in the cold. |
-| ice shell | `skills/active/ice-shell` | loop 1s | 32×32 | The badge of a cast skill. Plates of ice fly in and close over the target one by one, a coat it cannot move in. |
+| ice chains | `skills/active/ice-chains` | loop 1s | 32×32 | The badge of a cast skill. Two wolves of ice leap out of the frost with chains in their jaws, run round the target, and haul both ways. |
+| ice coffin | `skills/active/ice-coffin` | loop 1s | 32×32 | The badge of a cast skill. A casket stands up behind the target; the Snow Queen draws the glass lid across, and a snowflake locks it for good. |
+| ice shell | `skills/active/ice-shell` | loop 1s | 32×32 | The badge of a cast skill. A lotus of ice opens under the target, lifts its petals one ring after the other, and shuts them in a bud. |
 | ice spikes | `skills/active/ice-spikes` | loop 1s | 32×32 | The badge of a cast skill. Crystals break out of the ground one after another in a line to the right. |
 | imprint seal | `skills/active/imprint-seal` | loop 1s | 32×32 | The badge of a cast skill. A great square seal comes down on a flame that somebody else cast, lifts its print, and stamps out a second in the wrong colours and twice the size. |
 | instant shift | `skills/active/instant-shift` | loop 1s | 32×32 | The badge of a cast skill. The body steps into a slit in the air, runs as light between two rings, and bursts out of the other in a spray of broken space. |
@@ -1830,7 +1830,7 @@ skill icons grouped by progression branch.
 | petrify | `skills/active/petrify` | loop 1s | 32×32 | The badge of a cast skill. The rock demon's eye opens overhead and stares; stone climbs the target from the feet until it is a statue. |
 | phantom lurkers | `skills/active/phantom-lurkers` | loop 1s | 32×32 | The badge of a cast skill. Tall ones stand up out of a low mist with their eyes alight, reach, and are gone when you look. |
 | phoenix strike | `skills/active/phoenix-strike` | loop 1s | 32×32 | The badge of a cast skill. A firebird sweeps in from the left, trailing flame, and bursts on its target. |
-| piercing icicle | `skills/active/piercing-icicle` | loop 1s | 32×32 | The badge of a cast skill. A lance of ice grows at the caster's side, flies to the right and runs its target through. |
+| piercing icicle | `skills/active/piercing-icicle` | loop 1s | 32×32 | The badge of a cast skill. A lance of twisted ice forms in the heart of a snowflake, goes through its target, and flowers into crystals on the far side. |
 | piercing note | `skills/active/piercing-note` | loop 1s | 32×32 | The badge of a cast skill. A note so high it grows wings: it unfolds into a songbird with a needle for a beak, folds again, and goes straight through. |
 | purifying light | `skills/active/purifying-light` | loop 1s | 32×32 | The badge of a cast skill. A shade clings to the body. A white dove comes down the light with a lily opening under it, and the shade is lifted out and burned to sparks. |
 | raise undead | `skills/active/raise-undead` | loop 1s | 32×32 | The badge of a cast skill. A grave cracks open, hands claw out of the turf, and a dead soldier climbs into the green fire, draws up his sword and screams. |
