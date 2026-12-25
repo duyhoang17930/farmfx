@@ -1438,8 +1438,8 @@ animated combat hits, spells, projectiles and status effects.
 | armor of light | `combat/armor-of-light` | one-shot 3s | 260×240 | Plates of light fly in and build a paladin round the caster, greave by greave up to the helm; then he opens his wings. Tier 3 light, Staff of Falling Light. |
 | arrow impact | `combat/arrow-impact` | one-shot 0.5s | 136×80 | The everyday hit: a sharp, lopsided cross flare with one long ray along the blow round a white diamond core, then a cone of sparks and hot chips that fall and bounce. |
 | arrow projectile | `combat/arrow-projectile` | loop 0.6s | 112×32 | An arrow in flight: a steel broadhead catching the light, a wooden shaft, fletching fluttering in the wind, streaks of air peeling off its head and swirling off its feathers. |
-| arrow rain | `combat/arrow-rain` | one-shot 1.9s | 176×168 | A volley comes down over a circle of ground; the arrows stand in it, then go. |
-| axe cleave | `combat/axe-cleave` | one-shot 1.3s | 160×116 | An axe swung over the shoulder in a hot arc, biting into the ground ahead. |
+| arrow rain | `combat/arrow-rain` | one-shot 2.2s | 288×428 | A volley darkens the air and comes down over a circle of ground; last of all falls one arrow as thick as a mast. |
+| axe cleave | `combat/axe-cleave` | one-shot 1.5s | 296×220 | An axe the size of a door is heaved overhead and comes down in a hot arc; the ground opens in a furrow ahead of it. |
 | ball lightning | `combat/ball-lightning` | loop 0.8s | 96×72 | A crackling sphere of lightning in flight to the right. |
 | beast tide | `combat/beast-tide` | one-shot 3s | 432×224 | A sea on the far side of the world breaks through; its wave runs the length of the field, and in it, behind a mammoth, runs the herd. Tier 2 summoning, Beast Tide. |
 | beast tombs | `combat/beast-tombs` | one-shot 3.2s | 392×256 | The barrows of a dead kingdom heave up round the skull of its king; the doors light, the jaw drops, and everything buried there comes out hungry. Tier 3 summoning, Ancient Gates. |
@@ -1448,7 +1448,7 @@ animated combat hits, spells, projectiles and status effects.
 | binding vines | `combat/binding-vines` | one-shot 2.6s | 224×216 | A dryad raises her hands and briars whip up on every side, cross over the target, pull tight, and flower in one great rose. Tier 1 plant, Demon Vine. |
 | black hole | `combat/black-hole` | one-shot 2.2s | 136×120 | A hole opens in the air, drags everything round it in, then collapses. |
 | black maw | `combat/black-maw` | one-shot 2.3s | 192×144 | The ground turns to a black pool, the pool grows teeth, and the mouth it always was swallows what stands on it. Tier 3 shadow, Rule of Night. |
-| blade flurry | `combat/blade-flurry` | one-shot 1.2s | 120×104 | Nine fast cuts from every side, then one heavy one. |
+| blade flurry | `combat/blade-flurry` | one-shot 1.6s | 400×320 | Ten swords come out of the air on every side and go through the target one after another; then all of them at once. |
 | blazing fist | `combat/blazing-fist` | one-shot 1.7s | 392×184 | Fire winds in and sets into a giant molten fist; it draws back, punches across through rings of heat, and blows a pillar of flame out of what it hits. Tier 2 fire, Fierce Fist. |
 | blinding light | `combat/blinding-light` | one-shot 2.4s | 240×244 | An eye with six wings opens in the air and looks once. A white hot band stays across the target's eyes and stars reel round its head. Tier 1 light, Radiance. |
 | blossom swap | `combat/blossom-swap` | one-shot 2.6s | 320×192 | Two great lotuses shut, one here and one far right; fairies carry the light of each across on a stream of petals, and they open changed. Tier 4 plant, Hundred Flowers. |
@@ -1458,7 +1458,7 @@ animated combat hits, spells, projectiles and status effects.
 | bone construct | `combat/bone-construct` | one-shot 2.6s | 232×220 | Bones tear out of the ground, whirl round a green heart and lock together into a horned colossus that beats the air and bellows. Tier 1 undead, Undead. |
 | bone crushing chains | `combat/bone-crushing-chains` | one-shot 2.8s | 304×328 | A frost giant heaves himself out of the ground behind the target, takes a chain in both fists, and pulls until something breaks. Tier 2 ice, Ice Lock. |
 | boss warning | `combat/boss-warning` | one-shot 1.4s | 84×104 | A bold ! springs up off the hero's head, stretching as it shoots up and squashing as it lands; surprise ticks flick out, it wobbles, then pops away. |
-| bow shot | `combat/bow-shot` | one-shot 1.9s | 300×74 | He raises the bow, draws to his cheek, holds his breath and looses: the string snaps forward, the arrow crosses the floor and thuds home. |
+| bow shot | `combat/bow-shot` | one-shot 1.9s | 384×152 | A war bow is drawn until it creaks, light runs up the string, and the arrow goes with the air screwing shut behind it. |
 | bubble trap | `combat/bubble-trap` | one-shot 2.2s | 96×104 | A bubble closes round the target, lifts and wobbles, then pops into drops. |
 | burning | `combat/burning` | loop 1.2s | 72×80 | Set alight: flames climb the body from behind and lick across its front, tips tearing off into smoke. |
 | calming ripple | `combat/calming-ripple` | loop 2.4s | 176×200 | A spirit of stillness sits the air on her lotus and lets fall slow rings of calm, clear as water, that spread on the ground. Tier 1 psychic, Spirit Ripple. |
@@ -1472,12 +1472,12 @@ animated combat hits, spells, projectiles and status effects.
 | chilling curse | `combat/chilling-curse` | loop 2.2s | 136×144 | Dead hands close on the ankles while a frozen spirit leans over the shoulder and draws the warmth out of the body as mist. Tier 1 curse, Medium of Fear. |
 | chrono collapse | `combat/chrono-collapse` | one-shot 3.8s | 364×344 | The works of the world come into view, wheel inside wheel. They run backward, fall into one black point, and every hour there ever was goes off. Tier 4 time, Ruler of Hours. |
 | contract summoning | `combat/contract-summoning` | one-shot 3s | 240×224 | The scroll of the pact unrolls and its paw print burns; paper charms drop, and in a pillar of foxfire sits the nine-tailed one who signed it. Tier 1 summoning, Summoning. |
-| critical hit | `combat/critical-hit` | one-shot 0.9s | 216×136 | A critical hit: a jagged starburst slams in white and overshoots, a ring breaks into flying arcs, sparks streak off, shards tumble to the floor under a big flare. |
+| critical hit | `combat/critical-hit` | one-shot 1.1s | 264×236 | The fangs of something huge shut on the target, the air cracks like glass, and two red cuts go through it. |
 | critical number | `combat/critical-number` | one-shot 1.5s | 152×120 | CRIT 128! slams in huge and white over a jagged starburst with a hard shake and speed lines, cools to fire, holds with a shine, then pops into sparks. |
 | crushing dread | `combat/crushing-dread` | one-shot 2.2s | 184×264 | A burning skull the size of a house gathers out of black fire, drops on the target, and grinds down with its jaws, blow after blow. Tier 1 curse, Medium of Fear. |
 | damage number | `combat/damage-number` | one-shot 1.05s | 76×68 | A red -27 punches out of a hit spark, white for a frame, arcs up, lands with a squash and a little hop, then fades as it lifts away. |
 | dark judgment | `combat/dark-judgment` | one-shot 2.6s | 232×208 | A hooded judge as tall as a tower rises behind the condemned, lifts its scythe, and reads the sentence in one stroke. Tier 4 shadow, Corpse of Shadow. |
-| dash strike | `combat/dash-strike` | one-shot 0.9s | 184×80 | A streak to the right, a held breath, then the cut opens along the whole path. |
+| dash strike | `combat/dash-strike` | one-shot 1.2s | 332×160 | One step carries the body across the field, sword held low; it stops, and only then does the whole path come open. |
 | dazzling flash | `combat/dazzling-flash` | one-shot 1.5s | 288×248 | Rings of light close on one point, wink out for a heartbeat, and a whole sun opens over the ground. Tier 1 light, Radiance. |
 | deep freeze | `combat/deep-freeze` | one-shot 2.6s | 224×256 | The Snow Queen leans down and breathes; crystals grow shut round the target, hold it clear as glass, and burst. Tier 1 ice, Creeping Ice. |
 | demon blood | `combat/demon-blood` | loop 2s | 216×212 | A demon's heart hangs over the body in two clawed hands; with each beat its eye opens and the old blood runs down into the veins. Tier 3 demon, Demon. |
@@ -1533,7 +1533,7 @@ animated combat hits, spells, projectiles and status effects.
 | heavenly sand | `combat/heavenly-sand` | loop 2.8s | 256×256 | Sand and rock stream round the caster in a high shell, and above it the mask of a pharaoh keeps watch with burning eyes. Tier 3 earth, Eye of the Rock Demon. |
 | heavenly water dome | `combat/heavenly-water-dome` | loop 2.8s | 296×288 | A sea maiden stands on a turning lotus high overhead, and from under her feet the water falls all round in one vast dome. Tier 3 water, Curtain of Heaven. |
 | heavenly waterfall | `combat/heavenly-waterfall` | one-shot 2.8s | 284×376 | The sky opens and a whole waterfall drops on the target, and a dragon comes down inside it, coil after coil. Tier 3 water, Curtain of Heaven. |
-| heavy slash | `combat/heavy-slash` | one-shot 1.3s | 160×116 | A slow, heavy overhead cut that lands ahead of the fighter and splits the ground. |
+| heavy slash | `combat/heavy-slash` | one-shot 1.5s | 296×220 | A greatsword is lifted, held for a breath, and let fall with all its weight; earth stands up on both sides of the cut. |
 | hellfire meteor | `combat/hellfire-meteor` | one-shot 2.4s | 256×296 | A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. Tier 3 fire, Heavenfire Funeral. |
 | holy beam | `combat/holy-beam` | one-shot 1.6s | 136×184 | A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground. |
 | holy rampart | `combat/holy-rampart` | one-shot 2.6s | 248×200 | A cathedral front of light rises out of the ground: towers, pointed arches a blazing rose window, and two paladins at the doors. Tier 3 light, Staff of Falling Light. |
@@ -1573,7 +1573,7 @@ animated combat hits, spells, projectiles and status effects.
 | medal of might | `combat/medal-of-might` | one-shot 2.8s | 240×272 | The Order of the Blade comes down on its wings, blazes, and sinks into the breast; behind the bearer a paladin raises his sword. Tier 1 blessing, Medals. |
 | medal of spirit | `combat/medal-of-spirit` | one-shot 2.8s | 240×272 | The Order of the Gem comes down on its wings and sinks into the breast; behind the bearer a blue lady sets six crystals turning. Tier 1 blessing, Medals. |
 | melancholy | `combat/melancholy` | loop 2.4s | 176×208 | Sorrow stands behind the target with her face in her hands, under a cloud that rains on nobody else. Tier 1 psychic, Spirit Ripple. |
-| melee hit | `combat/melee-hit` | one-shot 0.9s | 128×88 | A heavy, soft thud: a white-hot lumpy blob cools to cream in a warm pool of light, inked wedges jab out and snap back, a squashed ring of dust puffs swells and drifts, clods drop. |
+| melee hit | `combat/melee-hit` | one-shot 0.9s | 228×168 | A fist as big as the target comes in from the left and lands: a star, a ring of dust, and small stars going round after. |
 | mending hours | `combat/mending-hours` | one-shot 2.4s | 200×236 | The Lady of the Hours winds back a shattering: the pieces fly home on her golden threads, the cracks run shut, and the body stands whole. Tier 2 time, Turning Back. |
 | meteor strike | `combat/meteor-strike` | one-shot 1.7s | 192×200 | A burning boulder falls out of the sky, bursts in tongues of fire and leaves a glowing crater. |
 | mind cannon | `combat/mind-cannon` | one-shot 2.2s | 400×188 | A thought is pressed smaller and smaller behind three rings of runes, and then it is let go: a bore of light with two more wound about it. Tier 3 space, Ruler of Space. |
@@ -1585,7 +1585,7 @@ animated combat hits, spells, projectiles and status effects.
 | nightfall | `combat/nightfall` | one-shot 2.8s | 256×192 | Night comes down like a curtain from one point overhead and Night herself stands in it with a thin moon on her hand. Tier 3 shadow, Rule of Night. |
 | nine palace fire | `combat/nine-palace-fire` | one-shot 2.6s | 272×304 | Nine squares of the magic square light up in its order on the ground, then all erupt, and a dragon of fire climbs out of the middle one. Tier 2 fire, Fierce Fist. |
 | parasite venom | `combat/parasite-venom` | loop 2.4s | 136×144 | A venomous centipede as thick as an arm winds round and round the target, its jaws working at the neck. Tier 2 poison, Venom Pit. |
-| parry | `combat/parry` | one-shot 1s | 200×112 | Two blades clash: their edges flash in an X, a white four-point star rings out, a ring breaks into arcs and a fan of gold sparks sprays up and rains down. |
+| parry | `combat/parry` | one-shot 1s | 232×208 | Two blades meet and lock in a cross; the ring of it goes out in the air, and one of them is thrown wide. |
 | petrify | `combat/petrify` | one-shot 2.8s | 208×268 | The gorgon comes down with her snakes awake, opens her eyes, and stares; stone climbs the target from the feet until it is a statue. Tier 3 earth, Eye of the Rock Demon. |
 | phantom lurkers | `combat/phantom-lurkers` | loop 2.2s | 256×184 | Tall ones stand up out of a low mist with their eyes alight, reach, and are gone when you look. Tier 4 psychic, Phantasm. |
 | phoenix strike | `combat/phoenix-strike` | one-shot 1.9s | 364×296 | A phoenix stoops out of the sky from the left, strikes, and is burnt to nothing; then it rises out of its own fire with a cry. |
@@ -1615,10 +1615,10 @@ animated combat hits, spells, projectiles and status effects.
 | shadow thorns | `combat/shadow-thorns` | one-shot 2s | 224×192 | The shadow at the target's feet bristles: black thorns burst up in rings, briars climb over them, and a black rose opens on top. Tier 2 shadow, Giant Shadow Nail. |
 | shadow walk | `combat/shadow-walk` | one-shot 1.6s | 320×144 | The body drops into its own shadow; a panther of shadow leaps out, runs the field in two bounds and dives, and the body steps out of the far pool. Tier 1 shadow, Shadow Escape. |
 | shapeshifting shadow | `combat/shapeshifting-shadow` | one-shot 3.8s | 232×224 | One shadow, five shapes: a wolf that leaps, a dragon that climbs, a hand that snatches, a reaper that swings, a blade that falls. Tier 4 shadow, Corpse of Shadow. |
-| shield block | `combat/shield-block` | one-shot 1.1s | 148×104 | A blow is caught on a half-dome of energy in front of the character: its diamond lattice flashes, a ripple runs over it, sparks glance off, then it blinks out cell by cell. |
-| shield break | `combat/shield-break` | one-shot 1.3s | 120×112 | A raised magic shield cracks across, flashes and flies apart in shards. |
+| shield block | `combat/shield-block` | one-shot 1.2s | 212×176 | A great shield stands up before the body; the blow rings on it, a wave runs out over its face, and it holds. |
+| shield break | `combat/shield-break` | one-shot 1.6s | 256×264 | A great shield takes one blow too many: light runs along the cracks in its face, it bulges, and flies apart. |
 | shockwave | `combat/shockwave` | one-shot 1.4s | 176×112 | The ground jumps in a ring that runs outward, throwing up slabs, stones and dust. |
-| shuriken throw | `combat/shuriken-throw` | one-shot 0.95s | 172×102 | Three throwing stars fan out to the right and bite where they land. |
+| shuriken throw | `combat/shuriken-throw` | one-shot 1.3s | 368×192 | Three throwing stars fan out to the right and bite; behind them comes one as wide as a cartwheel, and it goes through. |
 | sinkhole | `combat/sinkhole` | one-shot 3s | 272×280 | The ground cracks into slabs, and drops away; out of the pit comes the worm that dug it, opens its jaws to the sky, and goes back down. Tier 1 earth, Earth Wave. |
 | soaring wings | `combat/soaring-wings` | loop 1.2s | 200×128 | Great wings of wind beat at the flyer's back while the air streams down below. Draw the flyer lifted a little. Tier 3 wind, Wings of Wind. |
 | sonic blast | `combat/sonic-blast` | one-shot 2.4s | 240×308 | A bronze temple bell drops over the target and tolls three times, each time with more light in its cracks. The fourth toll is the bell. Tier 1 sound, Killing Music. |
@@ -1636,19 +1636,19 @@ animated combat hits, spells, projectiles and status effects.
 | space prison | `combat/space-prison` | one-shot 3s | 224×200 | Pillars rise, walls of glass fill between them, chains fly in and a lock shuts; then the whole cell folds down to a marble and is gone. Tier 3 space, Ruler of Space. |
 | spatial blade | `combat/spatial-blade` | one-shot 1.7s | 296×144 | One flat stroke leaves a slit with stars in it, and the two halves of the picture slide apart along it before they snap back. Tier 2 space, Rhythm of Space. |
 | spatial scar | `combat/spatial-scar` | one-shot 2.2s | 216×192 | A crooked line runs up the air and splits: behind it hang the stars and a ringed world, and the edges cut whatever they draw in. Tier 2 space, Rhythm of Space. |
-| spear thrust | `combat/spear-thrust` | one-shot 0.75s | 196×76 | A piercing stab: a bundle of streaks shoots out from the hand to a point, a long four-point star flares at the tip with a pierce ring, sparks and speed lines. |
+| spear thrust | `combat/spear-thrust` | one-shot 0.9s | 324×128 | The spear is drawn back and driven home: air bores out ahead of the point in a turning cone and goes through. |
 | speed aura | `combat/speed-aura` | loop 1s | 96×72 | Wind wraps a quick runner in broad ribbons that stream away behind, dust kicked up at the heels. Faces right. |
 | spirit convergence | `combat/spirit-convergence` | one-shot 3s | 264×264 | Souls stream in from every quarter and feed one burning skull; it swells, opens its jaws, and everything it swallowed comes out at once. Tier 3 undead, Calamity of the Dead. |
 | spirit tower | `combat/spirit-tower` | one-shot 3.4s | 264×344 | A tower of pale glass climbs storey by storey out of a sea of cloud; its lamps wake, and the dragon that guards it winds up to the spire. Tier 3 summoning, Ancient Gates. |
 | spreading infection | `combat/spreading-infection` | one-shot 2.5s | 256×144 | It starts as one spot. Each spot throws out threads, each thread ends in a new spot, and soon there is no clean ground. Tier 2 poison, Venom Pit. |
 | stone shield | `combat/stone-shield` | loop 2.4s | 216×184 | A golem kneels at the caster's back; the great stone shield hangs before them, its rune glowing, and slabs turn slowly round all three. Faces right. Tier 2 earth, Rock Barrier. |
-| strength aura | `combat/strength-aura` | loop 1.2s | 80×84 | Strength burns off the body in red flame; the ground cracks underfoot and grit lifts from it. |
+| strength aura | `combat/strength-aura` | loop 1.6s | 208×184 | Strength burns off the body in red flame, and out of the flame stand two great arms with their fists shut; grit lifts from the cracked ground. |
 | stun stars | `combat/stun-stars` | loop 2s | 60×64 | Seeing stars: three spinning stars and two little birds circle the head on a tilted ring, ducking behind it and sweeping round in front, trailing glitter. |
 | swift mending | `combat/swift-mending` | loop 1.6s | 160×176 | Three golden needles run round the body faster than the eye, drawing broad threads of light behind them over a racing clock face. Tier 1 healing, Self Mending. |
 | swift wind | `combat/swift-wind` | loop 0.8s | 256×144 | A wolf of wind gallops shoulder to shoulder with the runner, the air tearing off its back in long curling strokes. Faces right. Tier 1 wind, Wind Track. |
-| sword double slash | `combat/sword-double-slash` | one-shot 0.8s | 164×108 | A down cut, then an up cut that crosses it: the moment the X closes both strokes flash white, the crossing bursts with light and sparks, and a dotted X lingers. |
-| sword slash | `combat/sword-slash` | one-shot 0.75s | 136×104 | A tilted crescent whips round in two frames, cools from white to deep blue as it trails off, glints at the tip and throws sparks. |
-| sword spin | `combat/sword-spin` | one-shot 0.8s | 208×104 | The blade whirls once round the waist on a tilted plane, behind the body and back in front; the closed ring flares white, dissolves into a dotted trace and throws sparks. |
+| sword double slash | `combat/sword-double-slash` | one-shot 1s | 224×184 | Down and across, then back up: two blades of red light cross on the target and the cross bursts. |
+| sword slash | `combat/sword-slash` | one-shot 0.8s | 220×176 | One clean cut: a broad sword comes over from behind and leaves a crescent of cold light hanging in the air. |
+| sword spin | `combat/sword-spin` | one-shot 1s | 260×168 | A full turn with the blade held out: a ring of light runs round the body, the grass lies flat, and leaves spin after it. |
 | terror | `combat/terror` | one-shot 2.2s | 224×224 | The dark behind the target stands up, puts on a long white face, and smiles; then it opens its mouth and its hands come round. Tier 2 psychic, Chain of Hearts. |
 | thousand cuts curse | `combat/thousand-cuts-curse` | one-shot 2.6s | 288×288 | The mask of pain looks on while its severed hands circle with long knives and dart in: a few cuts, then too many to count, then two long ones. Tier 3 curse, Ghostly Torment. |
 | thousand petal blaze | `combat/thousand-petal-blaze` | one-shot 2.4s | 216×184 | A lotus of fire opens petal by petal, blazes, and scatters a thousand burning petals. Tier 3 fire, Heavenfire Funeral. |
@@ -1685,7 +1685,7 @@ animated combat hits, spells, projectiles and status effects.
 | void claw | `combat/void-claw` | one-shot 2.2s | 240×200 | The air cracks open on the night sky, a clawed hand of stars reaches out, shuts on the target and drags its catch back in. Tier 1 space, Mind Control. |
 | void rampart | `combat/void-rampart` | one-shot 2.8s | 288×216 | A black rampart stands up bay by bay out of the void with an aurora on its crown; fire, ice and rock go into it and do not come out. Tier 3 space, Ruler of Space. |
 | wall of light | `combat/wall-of-light` | one-shot 3s | 272×208 | A window of coloured glass three arches wide is put together in the air pane by pane; when the last one is in, the sun comes through it. Tier 2 light, Light's Blessing. |
-| war cry | `combat/war-cry` | one-shot 1.5s | 160×124 | A roar tears out of the body: a crown of red breath bursts from the ground, rings run out through the dust and strength rises. |
+| war cry | `combat/war-cry` | one-shot 1.9s | 288×264 | The roar has a lion in it: a red head rears up behind the body, opens its throat, and rings of sound flatten the dust. |
 | water curtain | `combat/water-curtain` | loop 2.4s | 308×184 | Two sea maidens in the air hold a curtain of falling water between them, and nobody behind it is hurt. Tier 3 water, Curtain of Heaven. |
 | water cycle | `combat/water-cycle` | loop 2.4s | 256×152 | Two koi, one white and one blue, swim round the body on streams of water, each for ever at the other's tail. Tier 1 water, Water Ward. |
 | water dispel | `combat/water-dispel` | one-shot 2.2s | 256×176 | A sea maiden holds up a great round mirror of water before the caster; three shots sink into it and come out as fish. Tier 1 water, Water Ward. |

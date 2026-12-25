@@ -1,3 +1,3 @@
-import { blast } from "../_kit/blasts.js";
+import { strike } from "../_kit/strikes.js";
 
-export const { meta, draw } = blast("heavy-slash");
+export const { meta, draw } = strike("heavy-slash");

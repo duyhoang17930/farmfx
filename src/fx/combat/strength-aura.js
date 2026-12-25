@@ -1,3 +1,3 @@
-import { magic } from "../_kit/magic.js";
+import { strike } from "../_kit/strikes.js";
 
-export const { meta, draw, drawBack } = magic("strength-aura");
+export const { meta, draw, drawBack } = strike("strength-aura");

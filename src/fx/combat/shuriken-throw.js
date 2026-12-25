@@ -1,3 +1,3 @@
-import { skillEffect } from "../_kit/skill-art.js";
+import { strike } from "../_kit/strikes.js";
 
-export const { meta, draw } = skillEffect("shuriken-throw");
+export const { meta, draw } = strike("shuriken-throw");

@@ -1,3 +1,3 @@
-import { blast } from "../_kit/blasts.js";
+import { strike } from "../_kit/strikes.js";
 
-export const { meta, draw } = blast("axe-cleave");
+export const { meta, draw } = strike("axe-cleave");

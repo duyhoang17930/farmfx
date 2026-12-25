@@ -1,7 +1,3 @@
-import * as recipe from "../_kit/pixel-recipes/impacts/blunt-hit.js";
-import { combatEvents } from "../_kit/combat-events.js";
+import { strike } from "../_kit/strikes.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, events: combatEvents("melee-hit", recipe.meta), name: "melee hit",
-  tags: [...recipe.meta.tags, "combat", "melee-hit"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw } = strike("melee-hit");

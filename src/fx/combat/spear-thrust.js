@@ -1,7 +1,3 @@
-import * as recipe from "../_kit/pixel-recipes/melee/thrust.js";
-import { combatEvents } from "../_kit/combat-events.js";
+import { strike } from "../_kit/strikes.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, events: combatEvents("spear-thrust", recipe.meta), name: "spear thrust",
-  tags: [...recipe.meta.tags, "combat", "spear-thrust"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw } = strike("spear-thrust");
