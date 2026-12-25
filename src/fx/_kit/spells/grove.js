@@ -1,6 +1,6 @@
 // Who lives in the wood, for the plant spells: the ent, the dryad with flowers in her hair, the great rose, the briar, the
 // face in the knot of the roots, big leaves on a stalk.
-import { abs, cloud, cos, floor, hypot, lerp, max, min, PI, ramp, sin, soft, TAU, WHITE } from "./kit.js";
+import { abs, cloud, cos, floor, hypot, lerp, max, min, PI, ramp, rand, sin, soft, TAU, WHITE } from "./kit.js";
 import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { GOLD, LEAF, PINK, WOOD } from "./figures.js";
 import { muse } from "./music.js";

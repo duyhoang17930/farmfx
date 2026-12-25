@@ -38,6 +38,12 @@ export function castle(p, x, y, C, glow, ph) {
   for (const [i, [m, n]] of wins.entries()) { p.rect(round(x + m) - 1, round(y + n), 2, 3, glow[sin((ph * 2 + i * 0.37) * TAU) > -0.6 ? 3 : 2]); p.glow(x + m, y + n, 5, glow[2], 0.35); }
 }
 
+/** One bay of a wall of the void, risen to k: a tower (kind 1), the gatehouse (2) or a length of curtain wall (0). */
+export function voidBay(p, x, y, w, H, k, C, t, kind) {
+  const h = H * k; if (h < 3) return; const S = [NIGHT, C[0], C[0], C[1], C[2]], star = (q, X, Y) => { const a = floor(X), b = floor(Y - t * 40), r = rand(a, b, 8), n = sin(X * 0.13 + t * TAU) * sin(Y * 0.11 - X * 0.05); return r > 0.985 ? C[4] : r > 0.97 ? C[3] : n > 0.55 ? min(4, q + 1) : q; }, M = (L) => L.map(([m, n]) => [x + m, y + n]), T = [], stone = courses(x, y, 11, 9, x + 90);
+  T.push(mass(M([[-w - (kind ? 2 : 0), 0], [-w, -h * 0.2], [-w, -h], [w, -h], [w, -h * 0.2], [w + (kind ? 2 : 0), 0]]), S, { w: 5, tone: 2, tex: (q, X, Y) => { const r = stone(q, X, Y); return r < q ? C[1] : star(r, X, Y); } })); const c = kind ? w + 3.4 : w, L = [[-c, -h + 4], [-c, -h - 7]]; const n = kind ? 4 : 3, u = (c * 2) / (n * 2 - 1); for (let i = 0; i < n; i++) { const a = -c + i * u * 2; L.push([a, -h - 7], [a + u, -h - 7]); if (i < n - 1) L.push([a + u, -h - 2], [a + u * 2, -h - 2]); } L.push([c, -h + 4]); T.push(mass(M(L), S, { w: 2, tone: 3, tex: star }));
+  if (kind) { T.push(mass(M([[-c - 1, -h + 4], [c + 1, -h + 4], [w, -h + 8], [-w, -h + 8]]), S, { tone: 4, w: 1 }), mass(M([[0, -h * 0.82], [5, -h * 0.72], [0, -h * 0.58], [-5, -h * 0.72]]), C, { tone: 3, w: 2 })); if (kind === 2) T.push(mass(M(arch(0, 0, 9, min(34, h * 0.5))), S, { tone: 4, w: 1 }), mass(M(arch(0, 0, 7, min(31, h * 0.45))), C, { tone: 0, w: 0, tex: (q, X, Y) => (sin(3 * Math.atan2(Y - y + 14, X - x) + Math.hypot(X - x, Y - y + 14) * 0.8 - t * 40) > 0.3 ? C[2] : C[0]) })); else T.push(flat(M(arch(0, -h * 0.3, 1.8, 9)), C[4])); } sculpt(p, T, C[3]); if (kind) p.glow(x, y - h * 0.72, 12, C[3], 0.5);
+}
 
 /** The clock tower, 180 px tall, foot at y; clip hides what is still in the ground. hour, minute: turns of its hands. */
 export function clockTower(p, x, foot, sunk, B, C, G, { hour = 0, minute = 0, swing = 0, clip = foot + 2, ph = 0 } = {}) {

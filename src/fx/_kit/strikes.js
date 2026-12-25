@@ -82,6 +82,7 @@ export const STRIKES = {
       if (h > 0) { cracks(p, 0, 2, 76 * ease.outCubic(seg(h, 0, 0.14)) * (1 - seg(h, 0.6, 0.94)), 11, EARTH[0], 3); floorRing(p, 0, 2, 14 + 104 * ease.outCubic(seg(h, 0, 0.42)), C, 1 - seg(h, 0.04, 0.44), K); dust(p, 0, 2, seg(h, 0.02, 0.8), 100, CREAM, 16, 7); rubble(p, seg(h, 0, 0.7), 14, 76, 50, 4, EARTH, 5, seg(h, 0.66, 0.96)); hitStar(p, 0, -6, 78, seg(h, 0, 0.2), C, 12); }
     } },
   "axe-cleave": cleaver("An axe the size of a door is heaved overhead and comes down in a hot arc; the ground opens in a furrow ahead of it.", HOT, (x, y, s, a) => axe(x, y, s * 1.02, a), [296, 220]),
+  "heavy-slash": cleaver("A greatsword is lifted, held for a breath, and let fall with all its weight; earth stands up on both sides of the cut.", ["#33405e", "#5f7fa8", "#9cc4dc", "#d9f0f4", "#ffffff"], (x, y, s, a) => sword(x, y, s * 1.12, a, STEEL, BRONZE), [296, 220]),
   "blade-flurry": { el: "blade", pal: AIR, d: 1.6, size: [400, 320], origin: [203, 206], hit: 0.1, desc: "Ten swords come out of the air on every side and go through the target one after another; then all of them at once.",
     paint(p, t, C, o) {
       const Y = -42, N = 10, fin = seg(t, 0.62, 0.7), h = seg(t, 0.68, 1); stain(p, 0, 2, 48 * hold(t, 0, 0.12, 0.8, 0.95), INK, 0.4);

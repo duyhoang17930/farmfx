@@ -1,7 +1,7 @@
 // What the cold is made of, for the ice spells: clear prisms and the clusters they grow in, the great snowflake, a lotus of
 // ice that can shut, the casket with somebody asleep on its lid, the snow queen, the frost giant, the lance.
-import { abs, cos, floor, hypot, K, lerp, max, min, PI, ramp, rand, shape, sin, soft, TAU, veil, WHITE } from "./kit.js";
-import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
+import { abs, atan2, cos, floor, hypot, INK, K, lerp, max, min, PI, ramp, rand, shape, sin, soft, TAU, veil, WHITE } from "./kit.js";
+import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { muse } from "./music.js";
 
 const both = [-1, 1], one = (c) => [c, c, c, c, c], taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.4, lerp(r0, r1, u)), C, o);
@@ -63,6 +63,12 @@ export function jotun(p, x, y, s, { hands = [[-40, 0], [40, 0]], ph = 0, roar = 
   for (const e of both) { const [m, n] = hands[e < 0 ? 0 : 1], A = [e * 42, -42], d = hypot(m - A[0], n - A[1]), b = [(A[0] + m) / 2 + e * max(3, 22 - d * 0.2), (A[1] + n) / 2 + max(0, 14 - d * 0.16)], Q = [taper(M([A, b]), 11 * s, 9 * s, C, { tone: 2, tex: crag }, 0), taper(M([b, [m, n]]), 10 * s, 7 * s, C, { tone: 2 }, 0), limb(M([[lerp(b[0], m, 0.5), lerp(b[1], n, 0.5)], [lerp(b[0], m, 0.82), lerp(b[1], n, 0.82)]]), 9.4 * s, RIME, { tone: 2 }), orb(...at(e * 43, -45), 14 * s, 12 * s, C, { tone: 2 }), mass(soft(M([[m - 9, n - 8], [m + 9, n - 8], [m + 10, n + 6], [m - 10, n + 6]]), 1), C, { tone: 2, w: 4 * s })]; for (const i of [-1.5, -0.5, 0.5, 1.5]) Q.push(orb(...at(m + i * 4.8, n + 2), 3 * s, 5.4 * s, C, { tone: 3 })); sculpt(p, Q, C[0], { clip }); }
 }
 
+/** A lance of ice pointing right, its point at (x, y), 104 px long at s = 1: a twisted blade, a flake for a guard, a tail of prisms. */
+export function iceLance(p, x, y, s, C, ph) {
+  if (s < 0.1) return; const at = (m, n) => [x + m * s, y + n * s]; for (const e of both) for (const [m, l, g] of [[-88, 24, 0.5], [-80, 20, 0.85]]) prism(p, ...at(m, e * 2), l * s, 3.6 * s, -PI / 2 + e * g, C);
+  const M = (L) => L.map(([m, n]) => at(m, n)); sculpt(p, [limb(M([[-100, 0], [-62, 0]]), 2.6 * s, C, { tone: 2, tex: (t, d) => (floor(d / 3) % 3 ? t : max(0, t - 1)) }), mass(M([[0, 0], [-18, -5.6], [-60, -9], [-66, 0], [-60, 9], [-18, 5.6]]), C, { tone: 3, w: 4 * s, tex: (t, X, Y) => { const m = (X - x) / s, n = (Y - y) / s, q = sin(m * 0.26 + n * 0.32 + ph * TAU); return q > 0.72 ? 4 : q > 0.45 ? 1 : n > 1 ? max(1, t - 1) : t; } })], C[0]);
+  for (const e of both) { prism(p, ...at(-58, e * 6), 22 * s, 4 * s, PI / 2 + e * 1.0, C); prism(p, ...at(-60, e * 6), 28 * s, 5 * s, e < 0 ? -0.5 : PI + 0.5, C); prism(p, ...at(-36, e * 6), 14 * s, 2.8 * s, PI / 2 + e * 0.7, C); } sculpt(p, [orb(...at(-60, 0), 6 * s, 7 * s, C, { tone: 3 })], C[0]);
+}
 
 /** Curtains of light in the sky, w px to each side, their hems along y; k 0..1. */
 export function aurora(p, x, y, w, h, C, t, k = 1) { if (k < 0.05) return; for (const i of [2, 1, 0]) { const g = i * 2.2, hem = (X) => y - i * 13 + 8 * sin(X / 24 + t * TAU + g) + 3 * sin(X / 10 - t * TAU + g); for (let X = floor(-w); X < w; X++) { const e = (1 - (X / w) ** 2) * k, fold = 0.5 + 0.5 * sin(X / 5 + 2 * sin(X / 17 + t * TAU) + i), B = hem(X), H = h * e * (0.5 + 0.5 * fold); if (H < 2) continue; for (let j = 0; j < H; j++) { const v = j / H; p.blend(x + X, B - j, C[v < 0.16 ? 4 : v < 0.5 ? 3 : 2], floor((1 - v) * (3 + 2 * fold) * min(1, e * 2) + 0.5) / 6); } } } }

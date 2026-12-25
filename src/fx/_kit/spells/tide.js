@@ -1,7 +1,7 @@
 // Who lives in the water, for the water spells: the sea maiden with her shell crown, the old turtle, koi seen from above,
 // dolphins, the arms of the kraken, and a loong whose whole body is a river.
 import { abs, cos, floor, lerp, max, min, PI, ramp, sin, soft, TAU, WHITE } from "./kit.js";
-import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
+import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { loongBody, loongHead } from "./dragons.js";
 import { muse } from "./music.js";
 

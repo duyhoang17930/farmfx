@@ -1,7 +1,7 @@
 // The players and instruments of the sound spells: a muse who floats with her sleeves full of wind, the fiddle, flute, harp
 // and zither she plays, the temple bell, a bow strung like a harp, and what music looks like when it leaves them.
 import { abs, cos, floor, hypot, K, lerp, max, min, PI, ramp, rand, sin, soft, TAU, WHITE } from "./kit.js";
-import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
+import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { GOLD, note, WOOD } from "./figures.js";
 
 const taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.5, lerp(r0, r1, u)), C, o);

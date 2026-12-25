@@ -146,6 +146,7 @@ export const SKILLS = {
   // how the breath looks, and the burst of the phoenix, are in blasts.js: they need the tongues of spells/kit.js
   // drawn in blasts.js; the badges read these
   "hail-storm": { el: "ice", desc: "A cold cloud gathers and lumps of ice hammer the ground beneath it, bursting, sticking and frosting it over." },
+  "tidal-wave": { el: "water", desc: "A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks." },
   "water-geyser": { el: "water", desc: "The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray." },
   "holy-beam": { el: "holy", desc: "A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground." },
   "fire-breath": { el: "fire", d: 1.4, size: [172, 112], origin: [28, 80], hit: 0.3, desc: "A cone of flame poured out to the right from the caster's mouth." },
@@ -235,6 +236,8 @@ export const SKILLS = {
       if (t > 0.42) floorRing(p, 0, 0, 14 + 54 * ease.outCubic(seg(t, 0.42, 0.9)), C, 1 - seg(t, 0.45, 0.9), K); p.glow(0, -14, 40, C[3], 0.25 * (1 - gone) * g);
     } },
   // ---- earth
+  "earth-shield": { el: "earth", d: 2.4, size: [88, 80], origin: [44, 62], loop: true, desc: "Boulders circle the caster, passing behind and in front.",
+    back(p, t, C, o) { floorRing(p, 0, 0, 25, C, 0.5, K); motes(p, (t * 2) % 1, 8, 22, 14, C, o.seed); orbitRocks(p, t, C, false); }, paint(p, t, C) { orbitRocks(p, t, C, true); } },
   // ---- holy
   "holy-swords": { el: "holy", d: 2, size: [136, 168], origin: [68, 136], hit: 0.2, desc: "Five swords of light drop round the target, stand in the ground and dissolve.",
     paint(p, t, C, o) {
@@ -359,9 +362,30 @@ function vines(p, t, C, o, front) {
   }
   if (front) floorRing(p, 0, 0, 34 * ease.outCubic(seg(t, 0, 0.3)), C, 1 - seg(t, 0, 0.3), K);
 }
+function orbitRocks(p, t, C, front) {
+  for (let i = 0; i < 5; i++) {
+    const a = (t + i / 5) * TAU; if (sin(a) > 0 !== front) continue; const x = cos(a) * 27, z = -17 + wave(t, 2, i / 5) * 2.5, y = sin(a) * 27 * K, s = 5.4 + (i % 2) * 1.4;
+    stain(p, x, y, s, INK, 0.3); nugget(p, x, y + z, s, C, i * 1.3 + wave(t, 1, i / 5) * 0.4); p.px(x - 2, y + z - s * 0.5, C[4]); p.glow(x, y + z, 9, C[4], 0.16);
+    for (let j = 1; j < 4; j++) { const b = a - 0.2 - j * 0.13; p.px(cos(b) * 27, sin(b) * 27 * K + z + (j % 2), C[j > 2 ? 2 : 3]); }
+  }
+}
 
 // ---- skills that were already here under these names, redrawn on the same ground plane
 export const REDRAWN = {
+  "fire-arrow-impact": { el: "fire", d: 1.2, size: [112, 104], origin: [56, 76], hit: 0.02, desc: "A fire arrow strikes: a flash, a small burst and flames that burn down where it stuck.", options: { reach: 26 },
+    paint(p, t, C, o) {
+      const R = o.reach, f = seg(t, 0, 0.45), b = min(1, f * 8 + 0.3) * (1 - f * f), k = 1 - seg(t, 0.55, 0.96); stain(p, 0, 0, R * 0.8 * k, INK, 0.4); floorRing(p, 0, 0, R * 1.3 * ease.outCubic(seg(t, 0, 0.4)), C, 1 - seg(t, 0, 0.4), K);
+      for (let i = 0; i < 7; i++) { const a = i * TAU / 7 + 0.4, r = R * 0.62; const s = (8 + 5 * rand(i, 1, o.seed)) * min(1, t * 7) * k; if (s > 1.2) flameLick(p, cos(a) * r, sin(a) * r * K, s, wave(t, 5, i / 7) * 3); }
+      for (const [tone, s] of [[-1, 1], [0, 0.74], [1, 0.44]]) cloud(p, flames(Array.from({ length: 6 }, (_, i) => { const a = i * TAU / 6; return [cos(a) * R * 0.4 * b * s, -11 + sin(a) * R * 0.3 * b * s - 12 * f, R * 0.36 * b * s]; })), C, 1, { tone });
+      hitStar(p, 0, -12, R * 1.25, seg(t, 0, 0.2) || 0.01, C); sparks(p, 0, -12, seg(t, 0, 0.55), 12, R * 1.5, C, o.seed); if (t > 0.2 && k > 0.1) arrow(p, 0, -1, 0.75, 14 * k, false);
+    } },
+  "ice-arrow-impact": { el: "ice", d: 1.2, size: [112, 96], origin: [56, 70], hit: 0.02, desc: "An ice arrow strikes: a star of frost, crystals round the point and flying chips.",
+    paint(p, t, C, o) {
+      const k = ease.outBack(seg(t, 0.02, 0.16)) * (1 - ease.inQuad(seg(t, 0.62, 0.94))); stain(p, 0, 0, 25 * hold(t, 0, 0.14, 0.7, 0.97), C[3], 0.42);
+      for (let i = 0; i < 6 && k > 0.05; i++) { const a = i * TAU / 6 + 0.3, r = 24 * min(1, k); p.line(0, 0, cos(a) * r, sin(a) * r * K, C[4]); for (const s of [-0.5, 0.5]) p.line(cos(a) * r * 0.6, sin(a) * r * 0.6 * K, cos(a) * r * 0.6 + cos(a + s) * 6, sin(a) * r * 0.6 * K + sin(a + s) * 3, C[3]); }
+      const S = Array.from({ length: 8 }, (_, i) => { const a = i * TAU / 8 + 0.2, r = 9 + 3 * (i % 2); return [cos(a) * r, sin(a) * r * K, 13 + 10 * rand(i, 1, o.seed), cos(a) * 0.55]; }).sort((a, b) => a[1] - b[1]); for (const [x, y, h, l] of S) spike(p, x, y, h * k, 2.8, l, C);
+      hitStar(p, 0, -9, 30, seg(t, 0, 0.18) || 0.01, C); sparks(p, 0, -10, seg(t, 0, 0.5), 10, 32, C, o.seed); chips(p, 0, 0, seg(t, 0, 0.62), 9, 34, C, o.seed, 26, 2.6); p.glow(0, -8, 28, C[3], 0.4 * (1 - seg(t, 0, 0.5)));
+    } },
   "shield-break": { el: "storm", d: 1.3, size: [120, 112], origin: [60, 80], hit: 0.2, desc: "A raised magic shield cracks across, flashes and flies apart in shards.",
     paint(p, t, C, o) {
       const Y = -20, jolt = t < 0.2 ? Math.round(sin(t * 160) * 1.4 * seg(t, 0.04, 0.12)) : 0, S = [[-17, -20], [0, -25], [17, -20], [17, 0], [10, 13], [0, 21], [-10, 13], [-17, 0]], u = seg(t, 0.2, 0.92);
@@ -375,6 +399,19 @@ export const REDRAWN = {
       if (u < 1) for (let i = 0; i < 14; i++) { const [ax, ay] = S[i % 8], [bx, by] = S[(i + 1) % 8], q = i < 8 ? 1 : 0.5, cx = (ax + bx) / 2 * 0.68 * q, cy = (ay + by) / 2 * 0.68 * q, d = 1 + (1.6 + rand(i, 1, o.seed)) * ease.outCubic(u), x = cx * d, y = Math.min(4 + cy * 0.2, Y + cy * d - 16 * u + 58 * u * u), a = i + u * (6 + 5 * rand(i, 2, o.seed)), s = (5.4 + 3 * rand(i, 3, o.seed)) * (1 - u * u);
         if (s > 1) shape(p, [[x + cos(a) * s, y + sin(a) * s], [x + cos(a + 2.2) * s * 0.7, y + sin(a + 2.2) * s * 0.7], [x + cos(a + 3.9) * s * 0.85, y + sin(a + 3.9) * s * 0.85]], C[i % 3 + 2], C[0]); }
       sparks(p, 0, Y, seg(u, 0, 0.5), 14, 46, C, o.seed);
+    } },
+  "shockwave": { el: "earth", d: 1.4, size: [176, 112], origin: [88, 76], hit: 0.06, desc: "The ground jumps in a ring that runs outward, throwing up slabs, stones and dust.",
+    paint(p, t, C, o) {
+      const u = ease.outQuad(seg(t, 0, 0.62)), R = 8 + 62 * u, k = 1 - seg(t, 0.4, 0.66), end = 1 - seg(t, 0.6, 0.96); stain(p, 0, 0, min(R, 30) * end, INK, 0.3);
+      for (let i = 0; i < 11 && end > 0.03; i++) { const a = i * TAU / 11 + 0.2, r = min(R, 36 + 26 * rand(i, 1, o.seed)) * end; p.polyline([[cos(a) * 5, sin(a) * 2], [cos(a + 0.18) * r * 0.55, sin(a + 0.18) * r * 0.55 * K], [cos(a) * r, sin(a) * r * K]], C[0]); }
+      dust(p, 0, 0, seg(t, 0.04, 0.9), 66, CREAM, 17, 6);
+      // torn slabs of turf and rock, no two alike, tipping outward as the ring passes under them
+      const S = Array.from({ length: 24 }, (_, i) => { const a = (i + 0.7 * rand(i, 3, o.seed)) * TAU / 24; return [cos(a), sin(a), i]; }).sort((a, b) => a[1] - b[1]);
+      if (k > 0.05) for (const [ca, sa, i] of S) {
+        const q = rand(i, 4, o.seed), D = R * (0.86 + 0.2 * rand(i, 5, o.seed)), x = ca * D, y = sa * D * K, g = min(1, t * 12) * k, h = (4 + 13 * q * q) * g, w = (3 + 5 * rand(i, 6, o.seed)) * min(1, k * 1.6), l = ca * (4 + 7 * u) * g;
+        shape(p, [[x - w, y + 2], [x - w * 0.8 + l, y - h * 0.8], [x + w * (q - 0.5) + l, y - h - 2 * g], [x + w * 0.8 + l, y - h * 0.62], [x + w, y + 2]], (X, Y) => (Y < y - h * 0.6 ? (i % 3 ? C[4] : LEAF[3]) : X < x + l * 0.5 ? C[3] : C[i % 2 ? 2 : 1]), C[0]);
+      }
+      chips(p, 0, 0, seg(t, 0.02, 0.75), 14, 64, C, o.seed, 34, 3.2); hitStar(p, 0, -3, 32, seg(t, 0, 0.16) || 0.01, C);
     } },
   "poison-cloud": { el: "poison", d: 3, size: [144, 110], origin: [72, 78], loop: true, desc: "A bank of poison gas that churns over a circle of ground, bubbles rising through it.", options: { spread: 1 },
     back(p, t, C, o) { const s = o.spread; stain(p, 0, 0, 46 * s, C[0], 0.5); poison(p, t, C, o, false); }, paint(p, t, C, o) {

@@ -1,5 +1,5 @@
 import { mix } from "../../core/index.js";
-import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WOOD } from "./art.js";
+import { asset, CREAM, GOLD, LEAF, RED, STEEL, VIOLET, WATER, WOOD } from "./art.js";
 import { icon } from "./farm-ui.js";
 import { ELEMENTS, SKILLS } from "./skill-art.js";
 import { GLYPHS } from "./skill-glyphs.js";

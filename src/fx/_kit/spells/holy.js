@@ -1,8 +1,8 @@
 // The host of light, for the healing, blessing and light spells: angels, the paladin and his sword, the great shield, the
 // dove, the water bearer's urn, windows of coloured glass, marble pillars, the star order.
-import { abs, atan2, cos, floor, hypot, K, lerp, max, min, PI, ramp, rand, sin, soft, TAU } from "./kit.js";
-import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
-import { WOOD } from "./figures.js";
+import { abs, atan2, cos, floor, hypot, K, lerp, max, min, PI, ramp, rand, sin, soft, TAU, WHITE } from "./kit.js";
+import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
+import { GOLD, WOOD } from "./figures.js";
 import { wing } from "./hours.js";
 import { muse } from "./music.js";
 

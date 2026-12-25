@@ -1,6 +1,6 @@
 // The first spells of each school, drawn to the measure of the great ones: each has one figure or one big thing in it.
 // Same entry format as skill-art.js; loops are periodic in t; the origin is the feet, aimed things go right.
-import { BLASTS, rubble } from "./blasts.js";
+import { BLASTS, explode, rubble } from "./blasts.js";
 import { effectOf, REDRAWN } from "./skill-art.js";
 import { ribbon } from "./strikes.js";
 import { shaftOf, STEEL } from "./spells/arms.js";
@@ -45,6 +45,13 @@ export const BASICS = {
       this.coil(p, t, C, false); if (k > 0.04) { p.glow(0, -H * 0.5, 96, C[2], 0.5 * k); const T = (v) => (1 - ((v + 1) % 1)); for (const [m, c, e] of [[1.18, C[1], 0], [1, C[2], 2], [0.7, C[3], 6], [0.4, C[4], 12]]) { const L = [], B = []; for (let i = 0; i <= 22; i++) { const v = i / 22, W = m * k * (17 + 15 * max(0, 0.16 - v) * 6 + 5 * sin(v * 9 - t * 40) * v + 2.6 * sin(v * 23 - t * 66)) * (v > 0.8 ? Math.sqrt(max(0, (1 - v) * 5)) : 1), s = 4 * sin(v * 7 - t * 30) * v; L.push([s - W, -H * v * (1 - e / 90) + 2]); B.push([s + W, -H * v * (1 - e / 90) + 2]); } p.poly([...L, ...B.reverse()], c); p.ellipse(4 * sin(-t * 30) * 0, 2, m * k * 32, m * k * 11, c); }
         flames(p, Array.from({ length: 12 }, (_, i) => { const v = T(t * 2.5 + i / 12), e = i % 2 ? 1 : -1; return [e * 17 * k, -H * (1 - v) * 0.9, 24 * sin(PI * v) * k, 5.5 * k, i * 0.3, -PI / 2 + e * 0.5]; }), C, t * 8); flames(p, Array.from({ length: 11 }, (_, i) => { const a = i * TAU / 11; return [cos(a) * 34 * k, sin(a) * 34 * K * k + 3, (22 + 7 * pulse(t, 7, i * 0.37)) * k, 6 * k, i * 0.23, -PI / 2 + cos(a) * 0.5]; }).sort((a, b) => a[1] - b[1]), C, t * 8); }
       this.coil(p, t, C, true); hitStar(p, 0, -10, 80, seg(h, 0, 0.16) || 0.01, C, 12); for (const a of [0, 0.12, 0.3]) floorRing(p, 0, 0, 20 + 72 * ease.outCubic(seg(h, a, a + 0.36)), C, seg(h, a, a + 0.01) * (1 - seg(h, a + 0.04, a + 0.36)), K); rubble(p, seg(h, 0, 0.5), 12, 78, 60, 3.6, EARTH, o.seed, seg(h, 0.4, 0.6)); motes(p, t * 3, 16, 40 * k, 170 * k, C, o.seed, k);
+    } },
+  "fire-arrow-impact": { el: "fire", pal: FIRE, d: 1.4, size: [264, 212], origin: [156, 158], hit: 0.1, desc: "A burning arrow drives into the ground to its feathers; fire bursts from it, falls back, and burns along the shaft.",
+    paint(p, t, C, o) {
+      const u = seg(t, 0, 0.1), h = seg(t, 0.1, 1), e = 1 - ease.inQuad(seg(h, 0.72, 0.96)), A = PI - 0.75, z = 120 * (1 - u), x = -z * 0.68 - 2, y = -z * 0.73 + 6; stain(p, 0, 0, 34 * e, INK, 0.4); if (h <= 0) comet(p, x, y, 9, 60, PI / 2 - 0.75, C, t * 9);
+      if (h > 0) { cracks(p, 0, 0, 40 * ease.outCubic(seg(h, 0, 0.1)) * e, 9, EARTH[0], o.seed); explode(p, seg(h, 0, 0.72), 50, C, o.seed); } draw(p, shaftOf(x, y, 1.7 * e, A + (h > 0 ? sin(h * 80) * 0.09 * (1 - seg(h, 0, 0.24)) : 0)));
+      if (h > 0.1) { const k = ease.outBack(seg(h, 0.1, 0.24)) * e; flames(p, [0, 1, 2, 3, 4].map((i) => [-6 - i * 9 * e, -3 - i * 9.6 * e, (30 - i * 2.4 + 6 * pulse(t, 7, i * 0.37)) * k, (7 - i * 0.6) * k, i * 0.27, -PI / 2]).concat([-26, 18, 30, -12].map((X, i) => [X, 3 + (i % 2) * 4, (18 + 5 * pulse(t, 6, i * 0.3)) * k, 5 * k, i * 0.4, -PI / 2])), C, t * 8); p.glow(-14, -22, 54 * k, C[3], 0.35); motes(p, t * 2, 10, 24, 66, C, o.seed, k); }
+      if (h > 0) hitStar(p, 0, -4, 62, seg(h, 0, 0.16) || 0.01, C, 11);
     } },
   // ---- lightning
   "ball-lightning": { el: "storm", pal: ["#1c2464", "#3c5cd0", "#58a8f8", "#a8ecff", "#ffffff"], d: 1.6, size: [176, 144], origin: [92, 104], loop: true, desc: "A glass-dark globe full of lightning drifts to the right: filaments crawl from its heart to its skin and earth themselves.",
