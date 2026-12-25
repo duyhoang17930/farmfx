@@ -3,7 +3,9 @@
 // shrinking. Same entry format as skill-art.js: t runs 0..1, the origin is the feet, aimed things go right.
 import { effectOf, ELEMENTS, motes, SKILLS } from "./skill-art.js";
 import { breaker, foam, splash } from "./spells/thuy.js";
+import { drake, drakeMouth } from "./spells/creatures.js";
 import { raven } from "./spells/giants.js";
+import { phoenix } from "./spells/pyres.js";
 import { noise2 } from "../../core/index.js";
 import { abs, ball, bolt, burning, chips, cloud, cos, cracks, CREAM, drop, dust, ease, flameLick, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, petal, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, spike, stain, STONE, TAU, tube, WHITE } from "./spells/kit.js";
 
@@ -174,31 +176,33 @@ export const BLASTS = {
       const c = seg(h, 0, 0.34); if (c < 1) for (let i = 0; i < 13; i++) { const a = i * TAU / 13 + 0.2, f = c * (0.85 + 0.3 * rand(i, 4, o.seed)), d = 9 + 34 * f * (0.6 + 0.5 * rand(i, 5, o.seed)), H = 34 * (0.5 + 0.6 * rand(i, 6, o.seed)); if (f < 1) { const x = cos(a) * d, y = sin(a) * d * K - 4 * H * f * (1 - f); if (f < 0.5) p.beam(cos(a) * 11, sin(a) * 11 * K, x, y, 3 * (1 - 2 * f), C[2]); ball(p, x, y, 2.9 * (1 - f * 0.4), 2.7 * (1 - f * 0.4), C, { tone: 1 }); } }
       hitStar(p, 0, -5, 26, seg(h, 0, 0.14) || 0.01, C, 7); cloud(p, Array.from({ length: 7 }, (_, i) => { const v = seg(h, 0.12 + i * 0.05, 0.6 + i * 0.05), a = i * 2.4; return [cos(a) * 14 + 5 * sin(v * 4 + i), sin(a) * 5 - 8 - 26 * v, 5 * sin(PI * v)]; }), C, 0.66);
     } },
-  "fire-breath": { ...SKILLS["fire-breath"],
+  "fire-breath": { ...SKILLS["fire-breath"], d: 1.9, size: [384, 260], origin: [130, 196], hit: 0.4, desc: "A dragon of fire swoops in over the caster's shoulder, throws its head back, and pours flame over the ground to the right.",
+    way(t) { const g = ease.outCubic(seg(t, 0, 0.2)) * (1 - ease.inQuad(seg(t, 0.82, 0.98))), r = ease.inOutQuad(seg(t, 0.12, 0.24)) * (1 - ease.inCubic(seg(t, 0.25, 0.31))); return [lerp(-70, -26, g) - 10 * r, lerp(-116, -66, g) - 10 * r + 3 * pulse(t, 3), 1.62 * (0.35 + 0.65 * g), g]; },
+    back(p, t, C) { const [x, y, s, g] = this.way(t); if (g < 0.04) return; stain(p, x + 12, 4, 44 * g, INK, 0.4); p.glow(x, y - 10, 80, C[2], 0.35 * g); flames(p, [0, 1, 2, 3, 4].map((i) => [x - 40 * s + i * 11 * s, y - 6 * s, (24 + 5 * pulse(t, 6, i * 0.3)) * g, 6 * g, i * 0.27, -1.1]), C, t * 8); drake(p, x, y, s, C, t * 3, { eye: WHITE, jaw: t > 0.28 && t < 0.72 ? 1 : 0.25, belly: [C[1], C[2], C[3], C[4], C[4]], wing: [C[0], C[1], C[1], C[2], C[3]] }); },
     paint(p, t, C, o) {
-      const front = ease.outQuad(seg(t, 0.04, 0.32)), back = ease.inQuad(seg(t, 0.62, 0.94)), reach = 118, k = min(1, t * 12), x0 = 9, y0 = -20; stain(p, 74, 2, 44 * hold(t, 0.2, 0.5, 0.7, 0.96), INK, 0.3, 0.22);
-      const L = [], N = 30; for (let i = 0; i < N; i++) { const v = ((i + 0.5) / N + t * 3.4) % 1; if (v > front || v < back) continue; const e = (rand(i, 1, o.seed) - 0.5) * 2, spread = 24 * v ** 0.9, g = min(1, (front - v) * 6 + 0.35) * min(1, (v - back) * 7 + (back ? 0 : 1)); L.push([x0 + (reach - 26) * v, y0 + 12 * v + e * spread * 0.62, (16 + 24 * v) * g * k * (1 - 0.35 * abs(e)), (3 + 9.5 * v) * g * k, rand(i, 2, o.seed), PI / 2 + e * 0.36 - 0.16 * v]); }
-      if (front > 0.02 && back < 0.6) { const g = min(1, front * 2) * (1 - back); L.push([x0, y0, reach * 0.55 * front * g, 6 * g, 0.2, PI / 2 + 0.1], [x0, y0, reach * 0.8 * front * g, 8 * g, 0.6, PI / 2 + 0.04]); } flames(p, L, C, t * 7);
-      for (let i = 0; i < 12; i++) { const v = seg(t, 0.18 + i * 0.045, 0.42 + i * 0.045); if (v > 0 && v < 1) p.rect(round(48 + 74 * rand(i, 3, o.seed) + 14 * v), round(-14 - 30 * v + 8 * rand(i, 4, o.seed)), v < 0.5 ? 2 : 1, v < 0.5 ? 2 : 1, C[v < 0.5 ? 4 : 3]); }
-      if (back > 0) cloud(p, Array.from({ length: 8 }, (_, i) => { const v = seg(back, i * 0.05, 0.6 + i * 0.05); return [30 + i * 12, -14 - 18 * v - 5 * rand(i, 6, 1), 5.5 * sin(PI * v)]; }), SMOKE); p.glow(66 * front, -14, 58, C[3], 0.5 * k * (1 - back));
+      const [x, y, s] = this.way(t), [x0, y0] = drakeMouth(x, y, s, t * 3), front = ease.outQuad(seg(t, 0.28, 0.46)), end = ease.inQuad(seg(t, 0.68, 0.94)), X = 178, dx = X - x0, dy = -8 - y0, A = Math.atan2(dy, dx), nx = -sin(A), ny = cos(A); if (front <= 0) { if (t > 0.1) gather(p, x0, y0, seg(t, 0.1, 0.28) * 0.98, 14, 34, C); return; } stain(p, 128, 4, 84 * hold(t, 0.34, 0.5, 0.74, 0.97), C[0], 0.5, 0.24);
+      const L = [], N = 46; for (let i = 0; i < N; i++) { const v = ((i + 0.5) / N + t * 3.4) % 1; if (v > front || v < end) continue; const e = (rand(i, 1, o.seed) - 0.5) * 2, sp = 27 * v ** 0.9 * e, g = min(1, (front - v) * 6 + 0.35) * min(1, (v - end) * 7 + (end ? 0 : 1)); L.push([x0 + dx * 0.84 * v + nx * sp, min(4, y0 + dy * 0.9 * v + ny * sp), (22 + 34 * v) * g * (1 - 0.35 * abs(e)), (4 + 13 * v) * g, rand(i, 2, o.seed), PI / 2 + A * (1 - 0.8 * v * v) - e * 0.3]); }
+      if (end < 0.6) { const g = min(1, front * 2) * (1 - end), l = hypot(dx, dy); L.push([x0, y0, l * 0.5 * front * g, 8 * g, 0.2, PI / 2 + A], [x0, y0, l * 0.78 * front * g, 11 * g, 0.6, PI / 2 + A - 0.05]); } flames(p, L, C, t * 7);
+      // where it meets the ground it runs on, and stays burning
+      const r = seg(t, 0.4, 0.62), q = hold(t, 0.4, 0.54, 0.74, 0.97); for (let i = 0; i < 13; i++) { const z = 78 + i * 12, w = min(1, max(0, r * 15 - i)) * q; if (w > 0.05) flames(p, [[z, 5 + 6 * sin(i * 2.3), (24 + 12 * rand(i, 7, 2) + 6 * pulse(t, 6, i * 0.31)) * w, 8 * w, i * 0.37, 0.35 * sin(i)]], C, t * 6); }
+      for (let i = 0; i < 20; i++) { const v = seg(t, 0.34 + i * 0.022, 0.6 + i * 0.022); if (v > 0 && v < 1) p.rect(round(80 + 130 * rand(i, 3, o.seed) + 20 * v), round(-20 - 56 * v + 12 * rand(i, 4, o.seed)), v < 0.5 ? 2 : 1, v < 0.5 ? 2 : 1, C[v < 0.5 ? 4 : 3]); }
+      if (end > 0) cloud(p, Array.from({ length: 11 }, (_, i) => { const v = seg(end, i * 0.04, 0.6 + i * 0.04); return [76 + i * 14, -20 - 34 * v - 8 * rand(i, 6, 1), 9 * sin(PI * v)]; }), SMOKE); p.glow(150, -20, 84, C[3], 0.45 * q);
     } },
-  "phoenix-strike": { ...SKILLS["phoenix-strike"],
+  "phoenix-strike": { ...SKILLS["phoenix-strike"], d: 1.9, size: [364, 296], origin: [226, 229], hit: 0.44, desc: "A phoenix stoops out of the sky from the left, strikes, and is burnt to nothing; then it rises out of its own fire with a cry.",
     paint(p, t, C, o) {
-      if (t < 0.56) {
-        const u = seg(t, 0.02, 0.56), at = (q) => [lerp(-64, 0, ease.inOutQuad(q)), -24 - 18 * sin(PI * q) + 6 * q], [x, y] = at(u), [x2, y2] = at(min(1, u + 0.03)), [x0, y0] = at(max(0, u - 0.03)), g = ease.outBack(min(1, u * 5)), a = Math.atan2(y2 - y0, x2 - x0 || 1) * (u < 0.5 ? 0.35 : 0.6), w = (t * 6) % 1, down = w < 0.62, f = down ? cos(PI * w / 0.62) : -cos(PI * (w - 0.62) / 0.38), c = cos(a), z = sin(a), pt = (m, n) => [x + (m * c - n * z) * g, y + (m * z + n * c) * g];
-        for (let i = 0; i < 14; i++) { const v = seg(t, 0.06 + i * 0.03, 0.32 + i * 0.03), q = seg(0.06 + i * 0.03, 0.02, 0.56); if (v <= 0 || v >= 1 || q >= 1) continue; const [m, n] = at(q); flameLick(p, m - 12, n + 10 * rand(i, 2, o.seed) + 8 * v, 11 * (1 - v), -5 * v); }
-        p.glow(x, y, 40, C[3], 0.5); flames(p, [[0, 0, 44, 4.6, 0], [-1, -2, 36, 3.8, 0.35], [-1, 3, 38, 3.8, 0.7]].map(([m, n, l, r, q], i) => [...pt(-12 + m, 1 + n), l * g, r * g, q, a - PI / 2 + (i - 1) * 0.2 + 0.1 * sin(t * 40 + i)]), C, t * 8);
-        raven(p, x, y, 1.12 * g, C, a, f, { eye: WHITE, ink: C[0], fold: down ? 0 : sin(PI * (w - 0.62) / 0.38) });
-        flames(p, [[13, -7, 13, 2.4, 0, -1.2], [11, -7, 11, 2.2, 0.4, -1.6], [15, -8, 11, 2, 0.7, -0.8]].map(([m, n, l, r, q, h]) => [...pt(m, n), l * g, r * g, q, h + a]), C, t * 8); return;
+      const D = [C[1], C[2], C[3], C[4], WHITE];
+      if (t < 0.44) {
+        const u = seg(t, 0.02, 0.44), at = (q) => [lerp(-140, 0, ease.inQuad(q) * 0.55 + q * 0.45), -120 - 34 * sin(PI * min(1, q * 1.5)) + 104 * ease.inCubic(q)], [x, y] = at(u), [x2, y2] = at(min(1, u + 0.02)), [x1, y1] = at(max(0, u - 0.02)), g = ease.outBack(min(1, u * 5)), a = Math.atan2(y2 - y1, x2 - x1 || 1), w = seg(u, 0.55, 0.75), f = cos(t * TAU * 7) * (1 - w), H = a - PI / 2;
+        for (let i = 0; i < 18; i++) { const b = 0.04 + i * 0.022, v = seg(t, b, b + 0.24), q = seg(b, 0.02, 0.44); if (v <= 0 || v >= 1) continue; const [m, n] = at(q); flameLick(p, m - 14, n + 16 * rand(i, 2, o.seed) + 14 * v, 17 * (1 - v), -7 * v, C, C); }
+        stain(p, x, 0, 26 * u, INK, 0.4); p.glow(x, y, 64, C[3], 0.5); flames(p, [[0, 0, 96, 9, 0, 0], [-3, -5, 78, 7, 0.35, 0.13], [-3, 5, 82, 7, 0.7, -0.13], [-6, -9, 56, 5, 0.2, 0.28], [-6, 9, 58, 5, 0.5, -0.28]].map(([m, n, l, r, q, h]) => [x - (14 - m) * cos(a) * g - n * sin(a), y - (14 - m) * sin(a) * g + n * cos(a), l * g, r * g, q, H + h + 0.06 * sin(t * 40 + q * 9)]), C, t * 8);
+        raven(p, x, y, 2.1 * g, C, a * 0.9, f, { eye: WHITE, ink: C[0], fold: w }); flames(p, [[24, -13, 24, 4.4, 0, -1.2], [21, -13, 20, 4, 0.4, -1.6], [28, -14, 20, 3.6, 0.7, -0.8]].map(([m, n, l, r, q, h]) => [x + (m * cos(a) - n * sin(a)) * g, y + (m * sin(a) + n * cos(a)) * g, l * g, r * g, q, h + a]), C, t * 8); return;
       }
-      // the bird breaks on its target: two wings of flame flung open, a crest between them, and feathers of fire falling
-      const h = seg(t, 0.56, 1), g = ease.outBack(seg(h, 0, 0.2)) * (1 - ease.inQuad(seg(h, 0.4, 0.86))), L = [], y = -16 - 10 * h;
-      stain(p, 0, 0, 22 * (1 - seg(h, 0.6, 0.98)), INK, 0.4); floorRing(p, 0, 0, 10 + 40 * ease.outCubic(seg(h, 0, 0.6)), C, 1 - seg(h, 0.08, 0.66), K);
-      for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const v = i / 6, bx = s * (4 + 34 * v) * g, by = y - (20 * sin(PI * 0.62 * v) + 4 * v) * g; L.push([bx, by, (17 + 15 * sin(PI * (0.25 + 0.6 * v))) * g, (6.4 - 2.4 * v) * g, i * 0.17, s * (0.15 + 1.25 * v)]); L.push([bx * 0.86, by + 5 * g, (11 + 8 * v) * g, 4.6 * g, i * 0.23, s * (2.5 - 0.7 * v)]); }
-      L.push([0, y + 10 * g, 50 * g, 10 * g, 0.4, 0], [-3, y + 6, 24 * g, 6 * g, 0.7, -0.4], [3, y + 6, 24 * g, 6 * g, 0.1, 0.4]); flames(p, L, C, h * 4);
-      burning(p, t, 5, 18, 10, C, hold(h, 0.2, 0.4, 0.6, 0.96)); hitStar(p, 2, -20, 42, seg(h, 0, 0.26) || 0.01, C); sparks(p, 0, -20, seg(h, 0, 0.6), 14, 50, C, o.seed);
-      for (let i = 0; i < 8; i++) { const v = seg(h, 0.16 + i * 0.03, 0.8 + i * 0.025); if (v > 0 && v < 1) { const x = (i - 3.5) * 13 * ease.outQuad(v) + 4 * sin(v * 8 + i), q = -34 - 14 * rand(i, 6, o.seed) + 34 * v - 40 * v * (1 - v); flameLick(p, x, q, 9 * (1 - v), 3 * cos(v * 8 + i), C, C); } }
-      p.glow(0, -24, 52, C[3], 0.55 * (1 - h));
+      const h = seg(t, 0.44, 1), up = ease.outCubic(seg(h, 0.14, 0.5)), g = ease.outBack(seg(h, 0.12, 0.34)) * (1 - ease.inQuad(seg(h, 0.74, 0.96))), k = hold(h, 0.02, 0.16, 0.6, 0.96);
+      stain(p, 0, 0, 44 * k, INK, 0.5); cracks(p, 0, 0, 52 * k, 9, C[2], 3); floorRing(p, 0, 0, 14 + 86 * ease.outCubic(seg(h, 0, 0.4)), C, 1 - seg(h, 0.04, 0.44), K); floorRing(p, 0, 0, 10 + 70 * ease.outCubic(seg(h, 0.26, 0.62)), C, seg(h, 0.26, 0.3) * (1 - seg(h, 0.3, 0.62)), K);
+      for (let i = 0; i < 9; i++) { const a = PI + i * PI / 8; flames(p, [[cos(a) * 40 * k, sin(a) * 40 * K * k, (40 + 9 * pulse(t, 6, i * 0.3)) * k, 9 * k, i * 0.3, 0.35 * cos(a)]], C, t * 8); }
+      phoenix(p, 0, -26 - 66 * up - 30 * seg(h, 0.74, 0.96), 1.42 * g, lerp(-0.7, 0.95, ease.outQuad(seg(h, 0.2, 0.42))) - 0.5 * abs(pulse(h, 2)) * seg(h, 0.45, 0.55), h * 3, { C, D, cry: hold(h, 0.3, 0.42, 0.62, 0.74), tail: 0.3 + 0.6 * up });
+      for (let i = 0; i < 9; i++) { const a = 0.2 + i * PI / 10; flames(p, [[cos(a) * 42 * k, 3 + sin(a) * 42 * K * k, (24 + 7 * pulse(t, 6, i * 0.37)) * k, 7 * k, i * 0.41, 0.3 * cos(a)]], C, t * 8); } hitStar(p, 0, -14, 70, seg(h, 0, 0.18) || 0.01, C, 12); sparks(p, 0, -20, seg(h, 0, 0.5), 24, 92, C, o.seed);
+      for (let i = 0; i < 12; i++) { const v = seg(h, 0.3 + i * 0.03, 0.72 + i * 0.02); if (v > 0 && v < 1) flameLick(p, (i - 5.5) * 15 + 8 * sin(v * 8 + i), -110 + 100 * v + 30 * rand(i, 6, o.seed), 12 * (1 - v), 4 * cos(v * 8 + i), C, C); }
     } },
 };
 /** Distance to the nearest edge of a honeycomb of cells one unit across. */

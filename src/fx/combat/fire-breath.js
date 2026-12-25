@@ -1,3 +1,3 @@
 import { blast } from "../_kit/blasts.js";
 
-export const { meta, draw } = blast("fire-breath");
+export const { meta, draw, drawBack } = blast("fire-breath");
