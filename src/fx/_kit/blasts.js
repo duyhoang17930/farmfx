@@ -265,7 +265,7 @@ Object.assign(BLASTS, {
       }
       const c = hold(t, 0, 0.14, 0.66, 0.84); if (c > 0.05) cloud(p, Array.from({ length: 15 }, (_, i) => [(i - 7) * 7.6 * (0.5 + 0.5 * c) + 2 * pulse(t, 1, i / 5), -116 - 7 * sin(PI * i / 14) + (i % 3) * 4, (7 + 5 * rand(i, 3, 5)) * c]), COLD);
     } },
-  "lightning-bolt": { el: "storm", d: 1.8, size: [200, 248], origin: [100, 202], hit: 0.34, desc: "Sparks gather over a mark on the ground, then a thick forked bolt splits the air, blows the ground open and leaves it crackling.", options: {},
+  "lightning-bolt": { el: "storm", d: 1.8, size: [208, 256], origin: [104, 210], hit: 0.34, desc: "Sparks gather over a mark on the ground, then a thick forked bolt splits the air, blows the ground open and leaves it crackling.", options: {},
     paint(p, t, C, o) {
       const h = seg(t, 0.34, 1), n = Math.floor(t * 1.8 * 15), g = hold(t, 0, 0.2, 0.36, 0.5);
       if (g > 0.05) { sigil(p, 0, 0, 30 * g, C, t * 5, 1, 6, 2); gather(p, 0, -8, seg(t, 0.03, 0.34), 16, 46, C); if (t > 0.18 && t < 0.34 && n % 2) bolt(p, -4, -194, 2, -70 - 60 * rand(n, 2, 2), C, n, { w: 1.2, jag: 8, fork: 1 }); }

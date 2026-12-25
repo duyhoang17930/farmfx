@@ -18,14 +18,26 @@ export function veil(p, pts, fn) {
   const X = pts.map((q) => q[0]), Y = pts.map((q) => q[1]);
   p.each(min(...X), min(...Y), max(...X), max(...Y), (x, y, sx, sy) => { if (!within(pts, x, y)) return; const q = fn(x, y); if (q) q[1] >= 6 ? p.put(sx, sy, q[0]) : p.blendPx(sx, sy, q[0], q[1] / 6); });
 }
-/** Lightning with a body: a dark edge, a bright flesh and a white core, forking on the way. */
-export function bolt(p, x0, y0, x1, y1, C, seed, { w = 2.4, jag = 6, fork = 1 } = {}) {
-  const L = hypot(x1 - x0, y1 - y0) || 1, n = max(3, round(L / 10)), nx = -(y1 - y0) / L, ny = (x1 - x0) / L, pts = [[x0, y0]];
-  for (let i = 1; i < n; i++) { const u = i / n + (rand(i, seed, 5) - 0.5) * 0.4 / n, d = (rand(i, seed, 37) < 0.76 ? (i % 2 ? 1 : -1) : 0.3) * jag * (0.2 + 1.1 * rand(i, seed, 31)); pts.push([x0 + (x1 - x0) * u + nx * d, y0 + (y1 - y0) * u + ny * d]); }
-  pts.push([x1, y1]);
-  if (fork) for (let i = 1; i < n; i += 2) if (rand(i, seed, 7) < 0.55 * fork) { const [a, b] = pts[i], s = i % 4 === 1 ? 1 : -1, l = jag * (1.4 + 1.6 * rand(i, seed, 8)), ux = (x1 - x0) / L, uy = (y1 - y0) / L, m = [a + (ux * 0.6 + nx * s * 0.7) * l, b + (uy * 0.6 + ny * s * 0.7) * l]; p.polyline([[a, b], m, [m[0] + ux * l * 0.7, m[1] + uy * l * 0.7]], C[3]); }
-  for (const [k, c] of [[w + 2, C[1]], [w, C[3]], [max(1, w * 0.45), C[4]]]) for (let i = 1; i < pts.length; i++) p.beam(...pts[i - 1], ...pts[i], k, c);
-  p.glowLine(x0, y0, x1, y1, w * 4, C[2], 0.4); return pts;
+/** The path of a discharge: a few long bends with small kinks on them, never an even zigzag. */
+function crooked(x0, y0, x1, y1, seed, jag) {
+  const L = hypot(x1 - x0, y1 - y0) || 1, n = max(3, round(L / 8.5)), m = max(1, round(L / 36)), nx = -(y1 - y0) / L, ny = (x1 - x0) / L, big = (i) => (i <= 0 || i >= m ? 0 : (rand(i, seed, 41) - 0.5) * 3.4 * jag), pts = [[x0, y0]];
+  for (let i = 1; i < n; i++) { const u = (i + (rand(i, seed, 5) - 0.5) * 0.7) / n, q = u * m, k = floor(q), d = lerp(big(k), big(k + 1), q - k) + (rand(i, seed, 31) - 0.5) * jag * (rand(i, seed, 37) < 0.3 ? 2.2 : 1.1); pts.push([x0 + (x1 - x0) * u + nx * d, y0 + (y1 - y0) * u + ny * d]); }
+  pts.push([x1, y1]); return pts;
+}
+/** Lightning with a body: a dark edge, bright flesh and a white core. It thins from its root to `end` of its width, and
+ *  throws off branches that lean the way it runs, each thinner than what it left and drawn out to a point. */
+export function bolt(p, x0, y0, x1, y1, C, seed, { w = 2.4, jag = 6, fork = 1, end = 0.55 } = {}) {
+  const L = hypot(x1 - x0, y1 - y0) || 1, main = crooked(x0, y0, x1, y1, seed, jag), arms = [[main, w, w * end]], a0 = atan2(y1 - y0, x1 - x0);
+  const grow = (P, r, reach, depth, sd) => { for (let i = 1; i < P.length - 1; i++) { if (rand(i, sd, 7) > 0.42 * fork) continue; const u = i / (P.length - 1), a = a0 + (rand(i, sd, 8) < 0.5 ? -1 : 1) * (0.35 + 0.55 * rand(i, sd, 9)), l = reach * (0.5 + 0.7 * rand(i, sd, 10)) * (1.1 - 0.5 * u), k = max(0.9, r * (0.5 - 0.15 * u)); if (l < 6) continue; const Q = crooked(P[i][0], P[i][1], P[i][0] + cos(a) * l, P[i][1] + sin(a) * l, sd + i * 13, jag * 0.55); arms.push([Q, k, 0.4]); if (depth) grow(Q, k, l * 0.5, 0, sd + i * 7 + 1); } };
+  if (fork) grow(main, w, min(L * 0.42, jag * 5), w > 2 ? 1 : 0, seed);
+  const layers = w > 5 ? [[1, 2, C[1]], [1, 0, C[2]], [0.74, 0, C[3]], [0.42, 0, C[4]]] : [[1, 2, C[1]], [1, 0, C[3]], [0.45, 0, C[4]]];
+  for (const [k, add, c] of layers) for (const [P, r0, r1] of arms) { const n = P.length - 1, thin = r0 < 1.3; for (let i = 0; i < n; i++) { const r = lerp(r0, r1, (i + 0.5) / n) * (i && P === main && w > 3 ? 0.82 + 0.36 * rand(i, seed, 12) : 1); if (add ? thin : k < 0.5 && r < 0.9) continue; p.beam(...P[i], ...P[i + 1], add ? r + add : max(1, r * k), c); } }
+  const g = max(1, round(main.length / 5)); for (let i = 0; i < main.length - 1; i += g) { const q = main[min(main.length - 1, i + g)]; p.glowLine(...main[i], ...q, max(4, w * 3.4), C[2], 0.34); } return main;
+}
+/** A ring of current running over the ground, or upright with squash 1: never quite round, open where it dies. */
+export function arcRing(p, x, y, r, C, seed, { w = 2, squash = K, k = 1, jag = 0.09 } = {}) {
+  if (r < 4 || k <= 0) return; const n = max(14, round(r / 2.6)), at = (i) => { const a = (i / n) * TAU, q = r * (1 + (rand(i % n, seed, 3) - 0.5) * 2 * jag); return [x + cos(a) * q, y + sin(a) * q * squash]; };
+  for (const [m, c] of [[w + 1.6, C[1]], [w, C[3]], [w * 0.45, C[4]]]) if (m >= 0.8) for (let i = 0; i < n; i++) if (rand(floor(i / 2), seed, 6) < k) p.beam(...at(i), ...at(i + 1), max(1, m), c);
 }
 /** Where the small lobes of a puff sit: [heading, distance, size], heading and size in the puff's own radius. */
 const LOBES = [[-1.9, 0.6, 0.52], [-0.75, 0.66, 0.46], [-2.95, 0.64, 0.48], [0.35, 0.66, 0.42], [2.2, 0.6, 0.44], [1.25, 0.56, 0.4]];
@@ -73,6 +85,8 @@ export function dust(p, x, y, u, r, C = CREAM, n = 9, s = 5) {
     for (const [q, dy, m] of [[0, 0, 1], [0.13, 1, 0.72], [-0.14, 0.5, 0.8], [0.04, -0.7, 0.62]]) L.push([x + cos(a + q) * R, y + sin(a + q) * R * K + dy * s * 0.5 - 5 * v, z * m]); }
   cloud(p, L, C, 5 / 6);
 }
+/** Half of an upright ring of fire or air seen nearly edge on; front: the half nearer to us. */
+export const hoop = (p, x, y, rx, ry, w, C, front) => { if (w < 0.6 || rx < 2) return; p.each(x - rx, y - ry, x + rx, y + ry, (X, Y, sx, sy) => { const u = (X - x) / rx, v = (Y - y) / ry; if (u < 0 !== front || u * u + v * v > 1) return; const q = w * (1 - v * v) ** 0.5 + 0.6, e = sqrt(1 - v * v) * rx - abs(X - x); if (e > q) return; p.put(sx, sy, e < q * 0.3 ? C[front ? 2 : 1] : e < q * 0.7 ? C[front ? 4 : 2] : C[front ? 3 : 1]); }); };
 /** A patch of flames burning on the ground or on somebody. */
 export function burning(p, t, n, w, h, C, k = 1, y = 0) { for (let i = 0; i < n; i++) { const a = i * 2.4, r = w * sqrt((i + 0.5) / n), s = h * k * (0.65 + 0.35 * rand(i, 3, 4)) * (0.85 + 0.15 * pulse(t, 5, i * 0.37)); if (s > 1.5) flameLick(p, cos(a) * r, y + sin(a) * r * K, s, 2 * pulse(t, 4, i * 0.29), C, C); } }
 /** A magic circle on the ground: two rings and a star polygon between them. k draws it on; skip is the star's step. */

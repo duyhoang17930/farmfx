@@ -1529,7 +1529,7 @@ animated combat hits, spells, projectiles and status effects.
 | healing aura | `combat/healing-aura` | one-shot 2s | 208×144 | A seed of light drops and opens into a lotus of green light; a warm ring rolls out and leaves, blossoms and crosses rise behind it. |
 | healing light | `combat/healing-light` | one-shot 2s | 96×144 | A soft shaft of green gold light comes down; crosses float up in it and wounds close. Tier 1 healing, Self Mending. |
 | healing spirit | `combat/healing-spirit` | loop 2s | 112×112 | A little winged spirit circles its friend, shaking healing dust from its wand. Tier 2 healing, Healing Spirits. |
-| heaven bolt | `combat/heaven-bolt` | one-shot 1.5s | 144×208 | A seal burns on the ground, then the whole sky comes down on it in one colossal bolt. Tier 2 lightning, Thunderclap. |
+| heaven bolt | `combat/heaven-bolt` | one-shot 1.5s | 152×216 | A seal burns on the ground, then the whole sky comes down on it in one colossal bolt. Tier 2 lightning, Thunderclap. |
 | heavenly sand | `combat/heavenly-sand` | loop 2.4s | 160×136 | Sand and rock stream round the caster in a high shell, plates of stone turning in it and the demon's eye keeping watch. Tier 3 earth, Eye of the Rock Demon. |
 | heavenly water dome | `combat/heavenly-water-dome` | loop 2.4s | 240×176 | Water springs from a crown high overhead and falls all round in one vast dome, a lotus of foam turning at its top. Tier 3 water, Curtain of Heaven. |
 | heavenly waterfall | `combat/heavenly-waterfall` | one-shot 2.2s | 184×240 | The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. Tier 3 water, Curtain of Heaven. |
@@ -1560,9 +1560,9 @@ animated combat hits, spells, projectiles and status effects.
 | large explosion | `combat/large-explosion` | one-shot 3.4s | 304×262 | A great blast: a sheet of fire, a ring that flattens the grass, and a column of smoke that opens into a cap. |
 | leaf storm | `combat/leaf-storm` | one-shot 1.7s | 168×128 | Leaves spin up round the caster and fly out in a cutting ring. |
 | light arrow | `combat/light-arrow` | one-shot 1.3s | 264×104 | A bow of light bends in the caster's hands and looses one shining arrow far to the right. Tier 3 light, Staff of Falling Light. |
-| lightning bolt | `combat/lightning-bolt` | one-shot 1.8s | 200×248 | Sparks gather over a mark on the ground, then a thick forked bolt splits the air, blows the ground open and leaves it crackling. |
-| lightning dance | `combat/lightning-dance` | one-shot 1.8s | 216×160 | Streams of lightning dance across the field, each strike chasing the last from edge to edge. Tier 2 lightning, Thunderclap. |
-| lightning fury | `combat/lightning-fury` | one-shot 1.2s | 232×104 | Power gathers in the palm, then one furious straight discharge tears across to the right. Tier 1 lightning, Lightning Seal. |
+| lightning bolt | `combat/lightning-bolt` | one-shot 1.8s | 208×256 | Sparks gather over a mark on the ground, then a thick forked bolt splits the air, blows the ground open and leaves it crackling. |
+| lightning dance | `combat/lightning-dance` | one-shot 1.8s | 240×160 | Streams of lightning dance across the field, each strike chasing the last from edge to edge. Tier 2 lightning, Thunderclap. |
+| lightning fury | `combat/lightning-fury` | one-shot 1.4s | 272×136 | Power is wound up in the palm, then one furious discharge tears across to the right, strands of current whipping round it. Tier 1 lightning, Lightning Seal. |
 | living skin | `combat/living-skin` | one-shot 2.2s | 88×104 | Life winds up round the body in two green shoots that bud as they climb, and it lights up whole where they have passed. Tier 1 healing, Self Mending. |
 | lost in black fog | `combat/lost-in-black-fog` | loop 3s | 224×144 | A bank of black fog with no way through: lights show in it, now here, now there, and none of them is the way out. Tier 3 shadow, Rule of Night. |
 | magic circle | `combat/magic-circle` | loop 4s | 136×106 | A great seal turning on the ground: a band of runes, a star inside it, light walking round the rim and rising off it. |
@@ -1653,10 +1653,10 @@ animated combat hits, spells, projectiles and status effects.
 | thousand cuts curse | `combat/thousand-cuts-curse` | one-shot 2.4s | 152×136 | Unseen knives go to work, a few at first, then too many to count, then one last long one. Tier 3 curse, Ghostly Torment. |
 | thousand petal blaze | `combat/thousand-petal-blaze` | one-shot 2.4s | 216×184 | A lotus of fire opens petal by petal, blazes, and scatters a thousand burning petals. Tier 3 fire, Heavenfire Funeral. |
 | thousand wind spikes | `combat/thousand-wind-spikes` | one-shot 2s | 328×152 | Wings open behind the caster and every feather becomes an awl of wind, pouring to the right in a storm. Tier 3 wind, Wings of Wind. |
-| thunder arm | `combat/thunder-arm` | loop 1.6s | 120×112 | Violet lightning condenses into a great arm at the caster's side, its fist opening and closing. Tier 3 lightning, Violet Thunder. |
-| thunder burst | `combat/thunder-burst` | one-shot 1.6s | 224×160 | Charge is sucked in to a point, then bursts out in a dome of violet lightning. Tier 3 lightning, Violet Thunder. |
-| thunder judgment | `combat/thunder-judgment` | one-shot 1.8s | 192×232 | Judgement: a hammer made of thunder forms over the target and is brought down. Tier 3 lightning, Violet Thunder. |
-| thunder python | `combat/thunder-python` | one-shot 1.3s | 232×112 | A python of lightning slithers through the air to the right and bites its target. Tier 1 lightning, Lightning Seal. |
+| thunder arm | `combat/thunder-arm` | loop 1.6s | 152×144 | Violet lightning sets into a giant gauntleted arm at the caster's side, its claws closing on a caged storm. Tier 3 lightning, Violet Thunder. |
+| thunder burst | `combat/thunder-burst` | one-shot 1.8s | 256×192 | Charge is sucked in to a point and shudders there, then breaks out in every direction: arms of lightning, rolling plasma, rings of current. Tier 3 lightning, Violet Thunder. |
+| thunder judgment | `combat/thunder-judgment` | one-shot 2.1s | 240×288 | Judgment: a hammer bound in gold forms over the target, the sky charges it with one bolt, and it is brought down. Tier 3 lightning, Violet Thunder. |
+| thunder python | `combat/thunder-python` | one-shot 1.5s | 280×144 | A python of lightning, its blotches alight, winds through the air to the right, gapes and snaps shut on its target. Tier 1 lightning, Lightning Seal. |
 | thunder storm | `combat/thunder-storm` | one-shot 1.9s | 144×164 | A black cloud gathers overhead and throws down four bolts, one after another. |
 | tidal wave | `combat/tidal-wave` | one-shot 1.7s | 256×112 | A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks. |
 | time freeze | `combat/time-freeze` | one-shot 3s | 264×240 | One tick, and the next does not come: stones, sparks and falling leaves hang where they were, until the hour breaks like glass. Tier 1 time, Flow of Time. |
@@ -1701,7 +1701,7 @@ animated combat hits, spells, projectiles and status effects.
 | wooden grasp | `combat/wooden-grasp` | one-shot 2s | 144×144 | A hand of dead wood as tall as a house comes up round the target and shuts. Tier 3 plant, Ghost Wood Hand. |
 | world overgrowth | `combat/world-overgrowth` | one-shot 2.8s | 272×168 | A tide of flowers rolls out over the whole field, wave behind wave, and goes to seed on the wind. Tier 4 plant, Hundred Flowers. |
 | wounding curse | `combat/wounding-curse` | one-shot 2.1s | 136×152 | A straw doll hangs in the air on a red thread; three long needles go into it, and each opens a wound below. Tier 1 curse, Medium of Fear. |
-| yaksha thunder | `combat/yaksha-thunder` | one-shot 1.6s | 152×184 | A yaksha's mask blazes in the air over the target and stabs down with a trident of lightning. Tier 2 lightning, Thunderclap. |
+| yaksha thunder | `combat/yaksha-thunder` | one-shot 1.8s | 184×244 | A yaksha rises from a storm cloud over the target, roars, and hurls a trident of lightning into the ground. Tier 2 lightning, Thunderclap. |
 
 ## skills
 
@@ -1809,7 +1809,7 @@ skill icons grouped by progression branch.
 | leaf storm | `skills/active/leaf-storm` | loop 1s | 32×32 | The badge of a cast skill. Leaves spin up round the caster and fly out in a cutting ring. |
 | light arrow | `skills/active/light-arrow` | loop 1s | 32×32 | The badge of a cast skill. A bow of light bends in the caster's hands and looses one shining arrow far to the right. |
 | lightning dance | `skills/active/lightning-dance` | loop 1s | 32×32 | The badge of a cast skill. Streams of lightning dance across the field, each strike chasing the last from edge to edge. |
-| lightning fury | `skills/active/lightning-fury` | loop 1s | 32×32 | The badge of a cast skill. Power gathers in the palm, then one furious straight discharge tears across to the right. |
+| lightning fury | `skills/active/lightning-fury` | loop 1s | 32×32 | The badge of a cast skill. Power is wound up in the palm, then one furious discharge tears across to the right, strands of current whipping round it. |
 | living skin | `skills/active/living-skin` | loop 1s | 32×32 | The badge of a cast skill. Life winds up round the body in two green shoots that bud as they climb, and it lights up whole where they have passed. |
 | lost in black fog | `skills/active/lost-in-black-fog` | loop 1s | 32×32 | The badge of a cast skill. A bank of black fog with no way through: lights show in it, now here, now there, and none of them is the way out. |
 | medal of holy song | `skills/active/medal-of-holy-song` | loop 1s | 32×32 | The badge of a cast skill. A golden medal bearing a bell rings three times, and the last note stays in the body. |
@@ -1879,10 +1879,10 @@ skill icons grouped by progression branch.
 | thousand cuts curse | `skills/active/thousand-cuts-curse` | loop 1s | 32×32 | The badge of a cast skill. Unseen knives go to work, a few at first, then too many to count, then one last long one. |
 | thousand petal blaze | `skills/active/thousand-petal-blaze` | loop 1s | 32×32 | The badge of a cast skill. A lotus of fire opens petal by petal, blazes, and scatters a thousand burning petals. |
 | thousand wind spikes | `skills/active/thousand-wind-spikes` | loop 1s | 32×32 | The badge of a cast skill. Wings open behind the caster and every feather becomes an awl of wind, pouring to the right in a storm. |
-| thunder arm | `skills/active/thunder-arm` | loop 1s | 32×32 | The badge of a cast skill. Violet lightning condenses into a great arm at the caster's side, its fist opening and closing. |
-| thunder burst | `skills/active/thunder-burst` | loop 1s | 32×32 | The badge of a cast skill. Charge is sucked in to a point, then bursts out in a dome of violet lightning. |
-| thunder judgment | `skills/active/thunder-judgment` | loop 1s | 32×32 | The badge of a cast skill. Judgement: a hammer made of thunder forms over the target and is brought down. |
-| thunder python | `skills/active/thunder-python` | loop 1s | 32×32 | The badge of a cast skill. A python of lightning slithers through the air to the right and bites its target. |
+| thunder arm | `skills/active/thunder-arm` | loop 1s | 32×32 | The badge of a cast skill. Violet lightning sets into a giant gauntleted arm at the caster's side, its claws closing on a caged storm. |
+| thunder burst | `skills/active/thunder-burst` | loop 1s | 32×32 | The badge of a cast skill. Charge is sucked in to a point and shudders there, then breaks out in every direction: arms of lightning, rolling plasma, rings of current. |
+| thunder judgment | `skills/active/thunder-judgment` | loop 1s | 32×32 | The badge of a cast skill. Judgment: a hammer bound in gold forms over the target, the sky charges it with one bolt, and it is brought down. |
+| thunder python | `skills/active/thunder-python` | loop 1s | 32×32 | The badge of a cast skill. A python of lightning, its blotches alight, winds through the air to the right, gapes and snaps shut on its target. |
 | thunder storm | `skills/active/thunder-storm` | loop 1s | 32×32 | The badge of a cast skill. A black cloud gathers overhead and throws down four bolts, one after another. |
 | tidal wave | `skills/active/tidal-wave` | loop 1s | 32×32 | The badge of a cast skill. A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks. |
 | time freeze | `skills/active/time-freeze` | loop 1s | 32×32 | The badge of a cast skill. One tick, and the next does not come: stones, sparks and falling leaves hang where they were, until the hour breaks like glass. |
@@ -1927,7 +1927,7 @@ skill icons grouped by progression branch.
 | wooden grasp | `skills/active/wooden-grasp` | loop 1s | 32×32 | The badge of a cast skill. A hand of dead wood as tall as a house comes up round the target and shuts. |
 | world overgrowth | `skills/active/world-overgrowth` | loop 1s | 32×32 | The badge of a cast skill. A tide of flowers rolls out over the whole field, wave behind wave, and goes to seed on the wind. |
 | wounding curse | `skills/active/wounding-curse` | loop 1s | 32×32 | The badge of a cast skill. A straw doll hangs in the air on a red thread; three long needles go into it, and each opens a wound below. |
-| yaksha thunder | `skills/active/yaksha-thunder` | loop 1s | 32×32 | The badge of a cast skill. A yaksha's mask blazes in the air over the target and stabs down with a trident of lightning. |
+| yaksha thunder | `skills/active/yaksha-thunder` | loop 1s | 32×32 | The badge of a cast skill. A yaksha rises from a storm cloud over the target, roars, and hurls a trident of lightning into the ground. |
 | archery | `skills/combat/archery` | loop 1s | 32×32 | An inventory-scale emblem for the archery skill. |
 | attack speed | `skills/combat/attack-speed` | loop 1s | 32×32 | An inventory-scale emblem for the attack speed skill. |
 | critical strike | `skills/combat/critical-strike` | loop 1s | 32×32 | An inventory-scale emblem for the critical strike skill. |

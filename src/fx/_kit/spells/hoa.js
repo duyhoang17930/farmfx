@@ -1,13 +1,11 @@
 // Hỏa, fire. Hỏa Tư burns orange, Liệt Quyền crimson, Thiên Diễm Táng Lễ from hell-red to white gold.
 import { explode } from "../blasts.js";
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
-import { abs, ball, burning, chips, cloud, comet, cos, cracks, dust, EARTH, ease, flameLick, flames, floor, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, noise2, person, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, stain, TAU, WHITE } from "./kit.js";
+import { abs, ball, burning, chips, cloud, comet, cos, cracks, dust, EARTH, ease, flameLick, flames, floor, floorRing, gather, glint, hitStar, hold, hoop, hypot, INK, K, lerp, max, min, motes, noise2, person, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, stain, TAU, WHITE } from "./kit.js";
 
 const CRIMSON = ["#4a1228", "#a01c34", "#ec4038", "#ff9040", "#ffe890"], SOLAR = ["#5c1a2c", "#c03a30", "#f88030", "#ffc84c", "#fffbd0"], ROCK = ramp(["#241a24", "#463038", "#6c4844", "#946450", "#c08c64"]);
 /** An explosion of fire at (x, y), with a ring running out along the ground. */
 const burst = (p, x, y, u, r, C, o, more = {}) => { if (u <= 0 || u >= 1) return; floorRing(p, x, y, r * 1.5 * ease.outCubic(seg(u, 0, 0.5)), C, 1 - seg(u, 0.05, 0.55), K); shift(p, x, y, (q) => explode(q, u, r, C, o.seed, { jets: r > 36 ? 7 : 5, ...more })); };
-/** Half of an upright ring of fire or air seen nearly edge on; front: the half nearer to us. */
-const hoop = (p, x, y, rx, ry, w, C, front) => { if (w < 0.6 || rx < 2) return; p.each(x - rx, y - ry, x + rx, y + ry, (X, Y, sx, sy) => { const u = (X - x) / rx, v = (Y - y) / ry; if (u < 0 !== front || u * u + v * v > 1) return; const q = w * (1 - v * v) ** 0.5 + 0.6, e = Math.sqrt(1 - v * v) * rx - abs(X - x); if (e > q) return; p.put(sx, sy, e < q * 0.3 ? C[front ? 2 : 1] : e < q * 0.7 ? C[front ? 4 : 2] : C[front ? 3 : 1]); }); };
 const FIST = ramp(["#2c0f1c", "#641a2a", "#a82c2c", "#e4602f", "#ffb858"]);
 /** A clenched fist of molten rock seen from the side, knuckles to the right: dark crust, bright seams, wrapped in fire. */
 const fist = (p, x, y, s, C, t, rush = 0) => {
