@@ -1,6 +1,3 @@
-import * as recipe from "../_kit/pixel-recipes/status/frozen.js";
+import { magic } from "../_kit/magic.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, name: "frozen",
-  tags: [...recipe.meta.tags, "combat", "frozen"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw, drawBack } = magic("frozen");

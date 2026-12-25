@@ -139,6 +139,19 @@ export function floorRing(p, x, y, r, C, k = 1, squash = 0.42) {
   }
 }
 
+/** The ring of a spell: a crest that is thick towards the viewer and thin at the back, dragging a clear wake behind it.
+ *  As k runs out it thins into a few tapering arcs. Same arguments as floorRing. */
+export function shockRing(p, x, y, r, C, k = 1, squash = 0.42) {
+  if (r < 1 || k <= 0) return;
+  const W = Math.min(r * 0.3, 1.2 + 3 * k), wake = Math.min(r * 0.5, 3 + r * 0.16 * k);
+  p.each(x - r - 1, y - (r + 1) * squash, x + r + 1, y + (r + 1) * squash, (X, Y, sx, sy) => {
+    const dx = X - x, dy = (Y - y) / squash, e = r - Math.hypot(dx, dy); if (e < 0 || e > wake + 2) return;
+    const a = Math.atan2(dy, dx), body = (0.62 + 0.38 * Math.sin(a)) * Math.min(1, Math.max(0, k * 2.6 - 0.75 * (0.5 + 0.5 * Math.sin(a * 3 + 0.7)))); if (body < 0.06) return;
+    const thin = 1 + (1 / squash - 1) * Math.abs(Math.sin(a)), w = Math.max(thin, W * body * (0.55 + 0.45 * thin));
+    if (e < w) p.put(sx, sy, e < w * 0.6 ? C[4] : C[3]); else if (k > 0.3 && e < w + wake * body) p.blendPx(sx, sy, C[2], 2 / 6);
+  });
+}
+
 /** The pop at the moment of a hit: a hard white and colored star, k 0 to 1 through its short life. */
 export function hitStar(p, x, y, r, k, C, points = 8) {
   if (k <= 0 || k >= 1) return;

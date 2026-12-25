@@ -9,7 +9,7 @@ import { abs, ball, bolt, burning, chips, cloud, cos, cracks, CREAM, drop, dust,
 const FIRE = ramp(ELEMENTS.fire), SMOKE = ramp(["#2c2531", "#4c414b", "#746669", "#a0918a", "#cdbfae"]), WOOD = ramp(["#2e1f26", "#5a3a30", "#86583c", "#b48350", "#e0b878"]), IRON = ramp(["#22222e", "#434758", "#6d7484", "#a2abb4", "#e0e8e4"]), SOIL = ramp(["#2f2429", "#553d35", "#7f5d44", "#aa8259", "#d6b482"]);
 
 /** Bits thrown up from a blow. Each has its own arc and its own spot on the ground, where it lies until `end` shrinks it. */
-function rubble(p, u, n, r, h, s, C, seed, end = 0, x0 = 0, y0 = 0, draw) {
+export function rubble(p, u, n, r, h, s, C, seed, end = 0, x0 = 0, y0 = 0, draw) {
   if (u <= 0 || end >= 1) return; const L = [];
   for (let i = 0; i < n; i++) {
     const a = (i + 0.8 * rand(i, 1, seed)) * TAU / n, R = r * (0.34 + 0.66 * rand(i, 2, seed)), f = min(1, u / (0.26 + 0.2 * rand(i, 3, seed))), g = seg(u, 0.46, 0.6), q = f + 0.08 * ease.outQuad(g), H = h * (0.45 + 0.55 * rand(i, 4, seed));
@@ -18,7 +18,7 @@ function rubble(p, u, n, r, h, s, C, seed, end = 0, x0 = 0, y0 = 0, draw) {
   for (const [x, y, z, k, a, i] of L.sort((m, o) => m[1] - o[1])) { if (k < 0.5) continue; stain(p, x, y + 1, k * 1.2, INK, 0.3); draw ? draw(x, y - z, k, a, i) : nugget(p, x, y - z - k * 0.4, k, C, a); }
 }
 /** The ball of fire of an explosion: tongues bursting out of the ground every way but down, that thin and tear off. */
-function fireburst(p, u, r, C, seed, n = 13, y = 0) {
+export function fireburst(p, u, r, C, seed, n = 13, y = 0) {
   if (u <= 0 || u >= 1) return; const L = [];
   for (let i = 0; i < n; i++) {
     const v = n > 1 ? i / (n - 1) : 0.5, a = lerp(-1.62, 1.62, v) + (rand(i, 1, seed) - 0.5) * 0.3, late = 0.25 * rand(i, 2, seed), k = ease.outCubic(seg(u, 0, 0.2)) * (1 - ease.inQuad(seg(u, 0.3 + late, 0.75 + late))), go = r * 0.5 * ease.outQuad(seg(u, 0.08, 0.9));
@@ -28,7 +28,7 @@ function fireburst(p, u, r, C, seed, n = 13, y = 0) {
   flames(p, L, C, u * 3); p.glow(0, y - r * 0.3, r * 1.5, C[3], 0.65 * (1 - ease.inQuad(u)));
 }
 /** Smoke rolling up out of a blast, lit from below while the fire lasts. */
-function plume(p, u, r, h, C, seed, n = 16, s = 1) {
+export function plume(p, u, r, h, C, seed, n = 16, s = 1) {
   if (u <= 0 || u >= 1) return; const L = [];
   for (let i = 0; i < n; i++) {
     const o = 0.22 * rand(i, 1, seed), v = seg(u, o, 0.74 + 0.26 * rand(i, 2, seed)); if (v <= 0 || v >= 1) continue; const a = i * 2.4, q = r * Math.sqrt((i + 0.5) / n), e = ease.outQuad(v);

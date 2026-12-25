@@ -1,3 +1,3 @@
-import { skillEffect } from "../_kit/skill-art.js";
+import { magic } from "../_kit/magic.js";
 
-export const { meta, draw } = skillEffect("arcane-barrage");
+export const { meta, draw } = magic("arcane-barrage");

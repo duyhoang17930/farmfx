@@ -1,6 +1,3 @@
-import * as recipe from "../_kit/pixel-recipes/arcane/rune-circle.js";
+import { magic } from "../_kit/magic.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, name: "magic circle",
-  tags: [...recipe.meta.tags, "combat", "magic-circle"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw, drawBack } = magic("magic-circle");

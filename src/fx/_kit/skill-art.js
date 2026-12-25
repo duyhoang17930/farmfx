@@ -4,7 +4,8 @@
 import { ease, hex, noise2, ramp, rand, seg, TAU } from "../../core/index.js";
 import { asset, CREAM, GOLD, LEAF, STEEL, wave, WOOD } from "./art.js";
 import { ball, glint, shape, soft, tube, WHITE } from "./forge.js";
-import { chevron, cloud, drop, flameLick, floorRing, hitStar, leaf, nugget, zap } from "./fx-bits.js";
+import { chevron, drop, flameLick, leaf, nugget, shockRing as floorRing, zap } from "./fx-bits.js";
+import { cloud, hitStar } from "./spells/kit.js";
 
 export const ELEMENTS = {
   fire: ["#5a2233", "#a8323a", "#e0603a", "#ffb048", "#fff0a8"], ice: ["#24406b", "#3a76b0", "#63b4dc", "#a6e4ee", "#f2ffff"],
@@ -27,10 +28,13 @@ export const lerp = (a, b, u) => a + (b - a) * u;
 /** Up over a..b, held, down over c..d. */
 export const hold = (t, a, b, c, d) => ease.outCubic(seg(t, a, b)) * (1 - ease.inQuad(seg(t, c, d)));
 
-/** A translucent patch lying on the ground. */
+/** A translucent patch lying on the ground, half as strong along its uneven edge. */
 export function stain(p, x, y, r, c, a, squash = K) {
-  if (r < 1 || a <= 0) return;
-  p.each(x - r, y - r * squash, x + r, y + r * squash, (X, Y, sx, sy) => { if (((X - x) / r) ** 2 + ((Y - y) / (r * squash)) ** 2 < 1) p.blendPx(sx, sy, c, a); });
+  if (r < 1 || a <= 0) return; const soft = r > 7;
+  p.each(x - r, y - r * squash, x + r, y + r * squash, (X, Y, sx, sy) => {
+    const u = (X - x) / r, v = (Y - y) / (r * squash), d = u * u + v * v; if (d >= 1) return; if (!soft || d < 0.6) return p.blendPx(sx, sy, c, a);
+    const e = Math.sqrt(d) + 0.05 * noise2(u * 5 + 7, v * 5, 3); if (e < 0.97) p.blendPx(sx, sy, c, e < 0.84 ? a : a * 0.5);
+  });
 }
 /** Short streaks thrown out from a hit, thinning as they slow. */
 export function sparks(p, x, y, u, n, r, C, seed = 1, squash = 0.8) {
@@ -216,7 +220,8 @@ export const SKILLS = {
         return;
       }
       sparks(p, 0, y, seg(pop, 0, 0.6), 18, 36, C, o.seed, 1); floorRing(p, 0, 0, 30 * ease.outCubic(pop), C, 1 - pop, K);
-      for (let i = 0; i < 14; i++) { const a = i * TAU / 14, v = pop; if (v < 1) drop(p, cos(a) * (22 + 14 * v), y + sin(a) * (22 + 8 * v) + 22 * v * v, 3 * (1 - v), C); }
+      if (pop < 0.35) for (let i = 0; i < 9; i++) { const a = i * TAU / 9 + 0.2, l = 0.5 * (1 - pop / 0.35), r = 25 + 16 * pop; p.arc(0, y, r, 3 - 6 * pop, a - l * 0.5, a + l * 0.5, C[i % 2 ? 4 : 3]); } hitStar(p, 0, y, 30, seg(pop, 0, 0.3), C, 9);
+      for (let i = 0; i < 18; i++) { const a = (i + rand(i, 1, 4) * 0.8) * TAU / 18, v = min(1, pop * (1 + 0.5 * rand(i, 2, 4))), r = 20 + 26 * rand(i, 3, 4) * ease.outQuad(v); if (v < 1) drop(p, cos(a) * r, min(sin(a) * 9 + 3, y + sin(a) * r * 0.9 + 34 * v * v), (2 + 2 * rand(i, 5, 4)) * (1 - v * v), C); }
     } },
   // ---- nature
   "vine-snare": { el: "nature", d: 2, size: [104, 96], origin: [52, 74], hit: 0.22, desc: "Thorned vines burst up round the target, coil shut and drag it down.",

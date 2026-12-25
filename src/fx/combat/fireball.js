@@ -1,6 +1,3 @@
-import * as recipe from "../_kit/pixel-recipes/fire/fireball.js";
+import { magic } from "../_kit/magic.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, name: "fireball",
-  tags: [...recipe.meta.tags, "combat", "fireball"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw } = magic("fireball");

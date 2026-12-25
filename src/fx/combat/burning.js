@@ -1,6 +1,3 @@
-import * as recipe from "../_kit/pixel-recipes/status/burning.js";
+import { magic } from "../_kit/magic.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, name: "burning",
-  tags: [...recipe.meta.tags, "combat", "burning"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw, drawBack } = magic("burning");

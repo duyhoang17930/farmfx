@@ -186,6 +186,9 @@ one: that makes a jointed doll. Ready-made ones are in `creatures.js` (beasts, d
 - One big shape says what the spell is; embers, drops and dust stay smaller and darker. White belongs to the moment of
   impact, and `hitStar` is a jagged star, never a disc.
 - A spell ends by breaking up: a hole opens from the middle, pieces fall, puffs go one at a time. No even fade.
+- The basic magic of `combat` (fireball, meteor, ice, chain lightning, missiles, circle, auras) is in `_kit/magic.js`, by the same rules.
+- What flies is a `comet`: a bright head and a tail that lags and tears. A blow on the ground spreads `shockRing`, thick at the
+  front and thin at the back, breaking into arcs as it goes.
 - `aim` says how to place it: `self` at the caster, `target` at the target's feet, `area` at the middle of the field,
   `aimed` at the caster, going right.
 

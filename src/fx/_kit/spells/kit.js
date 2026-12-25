@@ -3,7 +3,7 @@
 import { ease, hex, noise2, ramp, rand, seg, TAU } from "../../../core/index.js";
 import { CREAM } from "../art.js";
 import { ball, gem, glint, shape, slab, soft, tube, WHITE } from "../forge.js";
-import { drop, flameLick, floorRing, nugget } from "../fx-bits.js";
+import { drop, flameLick, nugget, shockRing as floorRing } from "../fx-bits.js";
 import { chips, column, cut, hold, lerp, motes, slash, sparks, spike, stain } from "../skill-art.js";
 
 export { CREAM, ball, chips, column, cut, drop, ease, flameLick, floorRing, gem, glint, hex, hold, lerp, motes, noise2, nugget, ramp, rand, seg, shape, slab, slash, soft, sparks, spike, stain, TAU, tube, WHITE };
@@ -27,15 +27,21 @@ export function bolt(p, x0, y0, x1, y1, C, seed, { w = 2.4, jag = 6, fork = 1 } 
   for (const [k, c] of [[w + 2, C[1]], [w, C[3]], [max(1, w * 0.45), C[4]]]) for (let i = 1; i < pts.length; i++) p.beam(...pts[i - 1], ...pts[i], k, c);
   p.glowLine(x0, y0, x1, y1, w * 4, C[2], 0.4); return pts;
 }
-/** Puffs as one bank of smoke: each lump has a round lit cap and a shadow crescent, and the bank as a whole is brighter
- *  at its top left than at its foot. Same arguments as cloud() of fx-bits. */
+/** Where the small lobes of a puff sit: [heading, distance, size], heading and size in the puff's own radius. */
+const LOBES = [[-1.9, 0.6, 0.52], [-0.75, 0.66, 0.46], [-2.95, 0.64, 0.48], [0.35, 0.66, 0.42], [2.2, 0.6, 0.44], [1.25, 0.56, 0.4]];
+/** Puffs as one bank of smoke. Every puff is a billow, a body with smaller lobes round its edge, never a bare ball: light
+ *  comes from the lobe, its puff and the height in the bank together, so tones run on across the lumps.
+ *  Same arguments as cloud() of fx-bits. */
 export function cloud(p, list, C, a = 1, { rim = true, tone = 0 } = {}) {
-  const live = list.filter((q) => q[2] > 0.6).sort((q, r) => q[1] + q[2] * 0.4 - r[1] - r[2] * 0.4); if (!live.length || a <= 0) return;
+  const live = []; if (a <= 0) return;
+  for (const [x, y, r] of list) { if (r <= 0.6) continue; live.push([x, y, r < 3 ? r : r * 0.84, x, y, r]); if (r >= 3) for (const [h, d, z] of LOBES) { const w = h + 0.5 * sin(r * 0.9 + h * 3); live.push([x + cos(w) * r * d, y + sin(w) * r * d * 0.92, r * z, x, y, r]); } }
+  if (!live.length) return; live.sort((q, r) => q[4] + q[5] * 0.4 - r[4] - r[5] * 0.4 || q[1] - r[1]);
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y, r] of live) { x0 = min(x0, x - r); y0 = min(y0, y - r); x1 = max(x1, x + r); y1 = max(y1, y + r); } x0 = floor(x0); y0 = floor(y0);
-  const w = Math.ceil(x1) - x0 + 1, h = Math.ceil(y1) - y0 + 1, at = (i) => C[max(0, min(4, i + tone))], depth = new Float32Array(w * h), own = new Uint16Array(w * h), f = p.fx < 0 ? -1 : 1;
-  for (const [n, [cx, cy, r]] of live.entries()) for (let j = max(0, floor(cy - r) - y0), e = min(h - 1, Math.ceil(cy + r) - y0); j <= e; j++) for (let i = max(0, floor(cx - r) - x0), g = min(w - 1, Math.ceil(cx + r) - x0); i <= g; i++) { const dx = i + x0 + 0.5 - cx, dy = j + y0 + 0.5 - cy, d = r - sqrt(dx * dx + dy * dy); if (d <= 0) continue; const k = j * w + i; if (d > depth[k]) depth[k] = d; own[k] = n; }
-  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) { const d = depth[k]; if (d <= 0) continue; const [cx, cy, r] = live[own[k]], u = (i + x0 + 0.5 - cx) / r * f, v = (j + y0 + 0.5 - cy) / r, z = 0.16 * (1 - 2 * (j / h) - 0.5 * ((f > 0 ? i : w - i) / w) + 0.25), hi = hypot(u + 0.34, v + 0.42), lo = hypot(u + 0.3, v + 0.42);
-    const c = rim && d < 1 && u * 0.55 + v * 0.84 > 0.2 ? at(1) : hi < 0.46 + z * 1.5 ? at(4) : lo < 1.02 + z ? at(3) : lo < 1.34 + z || r < 4 ? at(2) : at(1); if (a >= 1) p.px(i + x0, j + y0, c); else p.blend(i + x0, j + y0, c, a); }
+  const w = Math.ceil(x1) - x0 + 1, h = Math.ceil(y1) - y0 + 1, at = (i) => C[max(0, min(4, i + tone))], own = new Int16Array(w * h).fill(-1), f = p.fx < 0 ? -1 : 1;
+  for (const [n, [cx, cy, r]] of live.entries()) for (let j = max(0, floor(cy - r) - y0), e = min(h - 1, Math.ceil(cy + r) - y0); j <= e; j++) for (let i = max(0, floor(cx - r) - x0), g = min(w - 1, Math.ceil(cx + r) - x0); i <= g; i++) { const dx = i + x0 + 0.5 - cx, dy = j + y0 + 0.5 - cy; if (dx * dx + dy * dy < r * r) own[j * w + i] = n; }
+  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) { if (own[k] < 0) continue; const [cx, cy, r, X, Y, R] = live[own[k]], x = i + x0 + 0.5, y = j + y0 + 0.5;
+    const near = (X, Y, R) => { const u = (x - X) * f / R + 0.32, v = (y - Y) / R + 0.44; return sqrt(u * u + v * v); }, l = 1.12 - 0.62 * near(cx, cy, r) - 0.52 * near(X, Y, R) + 0.16 * (1 - 2 * j / h), edge = rim && (j === h - 1 || own[k + w] < 0 || (f > 0 ? i === w - 1 || own[k + 1] < 0 : !i || own[k - 1] < 0));
+    const c = edge && l < 0.2 ? at(1) : l > 0.62 ? at(4) : l > 0.12 ? at(3) : l > -0.3 || r < 2.4 ? at(2) : at(1); if (a >= 1) p.px(i + x0, j + y0, c); else p.blend(i + x0, j + y0, c, a); }
 }
 /** Tongues of flame as one body: dark rim, two bands, a hot heart that sits low. list: [x, y, length, half width, phase,
  *  heading (0 up, PI / 2 right)]. ph runs in whole turns over a loop. */
@@ -43,6 +49,12 @@ export function flames(p, list, C, ph) {
   const L = list.filter((q) => q[2] > 2 && q[3] > 0.6).map(([x, y, l, w, o = 0, a = 0]) => ({ x, y, l, w, o: (o - ph) * TAU, c: cos(a), s: sin(a) })); if (!L.length) return; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const q of L) { const e = q.w * 1.9; for (const [m, n] of [[q.x, q.y], [q.x + q.s * q.l, q.y - q.c * q.l]]) { x0 = min(x0, m - e); y0 = min(y0, n - e); x1 = max(x1, m + e); y1 = max(y1, n + e); } }
   p.shade(x0, y0, x1, y1, (X, Y) => { let b = 0; for (const q of L) { const dx = X - q.x, dy = Y - q.y, s = (dx * q.s - dy * q.c) / q.l, m = dx * q.c + dy * q.s; if (s >= 1) continue; const e = s * q.l / q.w; if (e <= -0.9) continue; const r = s < 0 ? q.w * sqrt(1 - (e / 0.9) ** 2) : q.w * (1 - s) ** 0.8 * (1 + 0.55 * sin(PI * min(1, s * 2.2)) * (1 - s)) * (1 + 0.16 * sin(s * 9 + q.o * 2) * min(1, s * 3)), c = q.w * 0.95 * sin(s * 4.4 + q.o) * max(0, s) ** 0.8, d = 1 - abs(m - c) / r; if (d <= 0) continue; const v = min(d, 0.12 + 0.9 * d) * (1 - 0.62 * max(0, s)) + (s > 0 ? 0 : 0.16 * e); if (v > b) b = v; } return b <= 0 ? 0 : b < 0.13 ? C[1] : b < 0.34 ? C[2] : b < 0.64 ? C[3] : C[4]; });
+}
+/** A comet: a hot head with tongues of its own ramp streaming away behind it. a is where it is heading; ph in whole turns. */
+export function comet(p, x, y, r, len, a, C, ph) {
+  if (r < 0.8) return; const b = a - PI / 2, c = cos(a), s = sin(a);
+  flames(p, [[0, 0, 1, 1, 0], [-0.1, -0.55, 0.62, 0.62, 0.35], [-0.1, 0.55, 0.68, 0.62, 0.7]].map(([u, v, l, w, o]) => [x + (u * c - v * s) * r, y + (u * s + v * c) * r, len * l * (0.93 + 0.09 * sin((ph + o) * TAU)), r * w, o, b]), C, ph);
+  p.glow(x, y, r * 3, C[3], 0.5);
 }
 /** Fire as one body in three nested tones. list: [[x, y, r], ...]. */
 export function blaze(p, list, C, up = 0) {

@@ -1,3 +1,3 @@
-import { skillEffect } from "../_kit/skill-art.js";
+import { magic } from "../_kit/magic.js";
 
-export const { meta, draw } = skillEffect("soul-drain");
+export const { meta, draw } = magic("soul-drain");

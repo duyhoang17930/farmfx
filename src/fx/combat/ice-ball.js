@@ -1,6 +1,3 @@
-import * as recipe from "../_kit/pixel-recipes/water/water-orb.js";
+import { magic } from "../_kit/magic.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, name: "ice ball",
-  tags: [...recipe.meta.tags, "combat", "ice-ball"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw, drawBack } = magic("ice-ball");

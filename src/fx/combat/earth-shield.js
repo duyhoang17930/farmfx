@@ -1,3 +1,3 @@
-import { skillEffect } from "../_kit/skill-art.js";
+import { magic } from "../_kit/magic.js";
 
-export const { meta, draw, drawBack } = skillEffect("earth-shield");
+export const { meta, draw, drawBack } = magic("earth-shield");
