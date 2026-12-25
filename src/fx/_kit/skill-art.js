@@ -8,8 +8,8 @@ import { chevron, drop, flameLick, leaf, nugget, shockRing as floorRing, zap } f
 import { bolt, cloud, flames as tongues, hitStar } from "./spells/kit.js";
 
 export const ELEMENTS = {
-  fire: ["#5a2233", "#a8323a", "#e0603a", "#ffb048", "#fff0a8"], ice: ["#24406b", "#3a76b0", "#63b4dc", "#a6e4ee", "#f2ffff"],
-  storm: ["#2e3a7a", "#4a6fd0", "#6cb0f5", "#b0e6ff", "#ffffff"], wind: ["#2f5f5a", "#57938a", "#8fc7b4", "#c9ebd2", "#fbfff0"],
+  fire: ["#4c1030", "#c02428", "#f8601c", "#ffb828", "#fff8b8"], ice: ["#24406b", "#3a76b0", "#63b4dc", "#a6e4ee", "#f2ffff"],
+  storm: ["#1c1a5c", "#3c48e0", "#4ca4ff", "#a8f0ff", "#ffffff"], wind: ["#2f5f5a", "#57938a", "#8fc7b4", "#c9ebd2", "#fbfff0"],
   water: ["#1f3f66", "#2f6f9c", "#46a5bd", "#8fdcd4", "#effff2"], nature: ["#1f3d2c", "#357039", "#5da53f", "#a5d84f", "#f0ffa0"],
   earth: ["#3b2c2c", "#6a4d3d", "#98714f", "#c49c69", "#ead09a"], holy: ["#7a4a24", "#c98a35", "#f4c451", "#ffe994", "#ffffff"],
   dark: ["#1c1430", "#43276b", "#7a42ab", "#b974dc", "#f2c4ff"], arcane: ["#2c2266", "#5540b5", "#8a66ec", "#c3a0ff", "#ffffff"],

@@ -2,14 +2,14 @@
 // the skills. Same entry format as skill-art.js. Three rules: one large shape carries the idea, a body is a mass in the
 // steps of its ramp and never a cloud of dots, and white is kept for the moment of the hit.
 import { noise2 } from "../../core/index.js";
-import { explode, rubble } from "./blasts.js";
+import { embers, explode, rubble } from "./blasts.js";
 import { effectOf } from "./skill-art.js";
 import { archmage, grimoire, runeBand } from "./spells/arcana.js";
 import { fragments } from "./spells/cosmos.js";
 import { raven } from "./spells/giants.js";
 import { wing } from "./spells/hours.js";
 import { sculpt } from "./spells/sculpt.js";
-import { abs, ball, bolt, burning, cloud, comet, cos, cracks, CREAM, dust, EARTH, ease, floor, flames, floorRing, gather, ghost, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, spike, stain, TAU, tube, WHITE } from "./spells/kit.js";
+import { abs, ball, bolt, burning, cloud, comet, cos, cracks, CREAM, dust, EARTH, ease, floor, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, spike, stain, TAU, tube, WHITE } from "./spells/kit.js";
 
 const SMOKE = ramp(["#2c2531", "#4c414b", "#746669", "#a0918a", "#cdbfae"]), ROCK = ramp(["#2b1d24", "#50333a", "#7b5147", "#a87858", "#d8ab78"]), GOLD = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]), PINK = ramp(["#5a2444", "#a8406e", "#ec8ab0", "#ffc4d8", "#fff2f6"]);
 const rnd = (i, k, o) => rand(i, k, o.seed ?? 1);
@@ -38,28 +38,29 @@ export const MAGIC = {
       comet(p, 0, 0, r * 1.25, r * 8, 0, C, t * 6); for (const [q, c] of [[0.9, C[4]], [0.5, WHITE]]) p.ellipse(r * 0.1, 0, r * q, r * q * 0.86, c);
       for (let i = 0; i < 9; i++) { const v = (t * 3 + rnd(i, 1, o)) % 1, x = -r - 74 * v, y = (rnd(i, 2, o) - 0.5) * 20 * (0.5 + v); p.line(x, y, x + 4 * (1 - v), y, C[v < 0.45 ? 4 : v < 0.75 ? 3 : 2]); }
     } },
-  "burning": { el: "fire", d: 1.2, size: [72, 80], origin: [36, 70], loop: true, desc: "Set alight: flames climb the body from behind and lick across its front, tips tearing off into smoke.",
-    back(p, t, C) { stain(p, 0, 1, 15, INK, 0.4); pyre(p, t, 0, 0, 14, 44, C); },
+  "burning": { el: "fire", d: 1.2, size: [128, 148], origin: [64, 122], loop: true, desc: "Set alight: a tall fire climbs the body from behind, lower flames lick across its front, and tips tear off and fly up as embers.",
+    back(p, t, C) { stain(p, 0, 1, 28, INK, 0.45); p.glow(0, -30, 52, C[2], 0.4); pyre(p, t, 0, 0, 24, 84, C); },
     paint(p, t, C, o) {
-      flames(p, [[-9, 1, 17, 4.6, 0], [8, 2, 20, 4.6, 0.4], [-2, 3, 12, 4.4, 0.7], [-7, -14, 11, 2.8, 0.2], [7, -17, 10, 2.6, 0.8]].map(([x, y, l, w, q]) => [x, y, l * (0.85 + 0.2 * pulse(t, 5, q)), w, q, 0]), C, t * 5);
-      const S = []; for (let i = 0; i < 4; i++) { const v = (t + i / 4) % 1; S.push([4 * sin(v * 5 + i * 2), -42 - 20 * v, 4 * sin(PI * v)]); } cloud(p, S, SMOKE, 5 / 6);
-      for (let i = 0; i < 8; i++) { const v = (t * 2 + i / 8) % 1; p.px((rnd(i, 1, o) - 0.5) * 30 + 3 * sin(v * 8 + i), -10 - 46 * v, C[v < 0.6 ? 4 : 2]); } p.glow(0, -18, 28, C[3], 0.3);
+      flames(p, [[-21, 1, 32, 7.4, 0], [19, 2, 36, 7.4, 0.4], [-10, 5, 22, 7, 0.7], [6, 6, 25, 7.4, 0.15], [-17, -20, 20, 4.6, 0.2], [18, -25, 18, 4.2, 0.8]].map(([x, y, l, w, q]) => [x, y, l * (0.84 + 0.24 * pulse(t, 4, q)), w * (0.94 + 0.08 * pulse(t, 3, q)), q, -x * 0.006]), C, t * 5);
+      for (let i = 0; i < 6; i++) { const v = (t * 2 + i / 6) % 1, x = (rnd(i, 3, o) - 0.5) * 30 + 5 * sin(v * 6 + i), y = -58 - 40 * v; flames(p, [[x, y, 13 * (1 - v), 3.4 * (1 - v), v, 0.2 * sin(i)]], C, t * 5); }
+      for (let i = 0; i < 14; i++) { const v = (t * 2 + i / 14) % 1; p.rect(round((rnd(i, 1, o) - 0.5) * 60 + 6 * sin(v * 8 + i)), round(-14 - 92 * v), v < 0.4 ? 2 : 1, 2, C[v < 0.35 ? 4 : v < 0.7 ? 3 : 2]); }
     } },
   "fire-arrow-impact": { el: "fire", d: 1.2, size: [112, 104], origin: [56, 76], hit: 0.02, options: { reach: 26 }, desc: "A fire arrow strikes: tongues of flame leap from the point and burn down round the shaft.",
     paint(p, t, C, o) {
       const R = o.reach, k = 1 - ease.inQuad(seg(t, 0.62, 0.97)); stain(p, 0, 0, R * 0.8 * k, INK, 0.5); floorRing(p, 0, 0, R * 1.5 * ease.outCubic(seg(t, 0, 0.42)), C, 1 - seg(t, 0.03, 0.42), K);
       explode(p, seg(t, 0, 0.8) || 0.005, R * 0.92, C, o.seed, { jets: 5, lift: 0.8 }); pyre(p, t, 0, 1, 11, 26, C, hold(t, 0.24, 0.42, 0.62, 0.97), 2);
     } },
-  "meteor-strike": { el: "fire", d: 1.7, size: [192, 200], origin: [94, 158], hit: 0.4, desc: "A burning boulder falls out of the sky, bursts in tongues of fire and leaves a glowing crater.",
+  "meteor-strike": { el: "fire", d: 1.9, size: [312, 332], origin: [150, 253], hit: 0.4, desc: "A burning boulder as big as a cart falls out of the sky, bursts in a crown of fire and leaves a glowing crater.",
     paint(p, t, C, o) {
       const u = seg(t, 0, 0.4), h = seg(t, 0.4, 1);
       if (t < 0.4) {
-        const k = u * u, x = lerp(62, 0, k), y = lerp(-112, -8, k), g = min(1, u * 5), a = 2.08; stain(p, 0, 0, 8 + 20 * u, INK, 0.2 + 0.3 * u); floorRing(p, 0, 0, 34 - 8 * u, C, 0.4 + 0.5 * u, K);
-        comet(p, x, y, 16 * g, (44 + 34 * k) * g, a, C, t * 9); shape(p, Array.from({ length: 10 }, (_, i) => { const b = i * TAU / 10 + t * 9, r = 11 * g * (0.84 + 0.26 * rand(i, 3, 5)); return [x + cos(b) * r, y + sin(b) * r]; }), (X, Y) => { const n = noise2((X - x) / 5 + 3, (Y - y) / 5, 4), l = (X - x) * 0.5 + (Y - y); return abs(n) < 0.12 ? C[4] : l > 5 ? ROCK[4] : l > -2 ? ROCK[2] : ROCK[1]; }, ROCK[0]); return;
+        const k = u * u, x = lerp(92, 0, k), y = lerp(-176, -14, k), g = ease.outBack(min(1, u * 4)), a = 2.08; stain(p, 0, 0, 14 + 38 * u, INK, 0.2 + 0.35 * u); floorRing(p, 0, 0, 62 - 14 * u, C, 0.4 + 0.5 * u, K); p.glow(0, 0, 60 * k, C[2], 0.5 * k);
+        const B = Array.from({ length: 11 }, (_, i) => { const e = ((t * 9 + i / 11) % 1), s = (i - 5) / 5; return [x + 20 * g * -s * 0.86, y - 6 + 20 * g * -s * 0.5 - 10 * (1 - s * s), (58 + 62 * k) * g * (1 - 0.45 * s * s) * (0.8 + 0.3 * sin(PI * e)), 12 * g, i * 0.37, 0.52 + 0.24 * -s]; }); flames(p, B, C, t * 9);
+        comet(p, x, y, 27 * g, (66 + 46 * k) * g, a, C, t * 9); const r0 = 22 * g; shape(p, Array.from({ length: 12 }, (_, i) => { const b = i * TAU / 12 + t * 7, r = r0 * (0.84 + 0.26 * rand(i, 3, 5)); return [x + cos(b) * r, y + sin(b) * r]; }), (X, Y) => { const m = X - x, z = Y - y, c = cos(t * 7), s = sin(t * 7), n = noise2((m * c + z * s) / 8 + 3, (z * c - m * s) / 8, 4), l = -m * 0.5 + z; return abs(n) < 0.09 ? C[4] : abs(n) < 0.15 ? C[2] : l > r0 * 0.62 ? C[3] : l > r0 * 0.3 ? ROCK[4] : l > -r0 * 0.15 ? ROCK[3] : l > -r0 * 0.6 ? ROCK[2] : ROCK[1]; }, ROCK[0]); embers(p, 0.12 + 0.5 * ((t * 4) % 1), 12, 60, C, floor(t * 4), x + 10, y - 16); return;
       }
-      const c = 1 - ease.inQuad(seg(h, 0.6, 0.97)); stain(p, 0, 0, 34 * c, INK, 0.5); if (c > 0.1) p.ellipse(0, 1, 19 * c, 19 * c * K, (d) => (d > 0.8 ? ROCK[0] : d > 0.56 ? C[1] : d > 0.3 + 0.1 * pulse(t, 5) ? C[2] : C[3])); cracks(p, 0, 0, 42 * c, 9, C[h < 0.35 ? 3 : 1], 4);
-      for (const d of [0, 0.09]) floorRing(p, 0, 0, 10 + 56 * ease.outCubic(seg(h, d, d + 0.42)), C, h > d ? 1 - seg(h, d, d + 0.45) : 0, K);
-      dust(p, 0, 1, seg(h, 0.03, 0.72), 56, CREAM, 11, 4.4); explode(p, seg(h, 0, 0.94) || 0.004, 47, C, o.seed, { jets: 7, lean: -0.25 }); burning(p, t, 6, 20, 11, C, hold(h, 0.24, 0.4, 0.55, 0.9)); rubble(p, seg(h, 0, 0.7), 11, 54, 40, 3.6, ROCK, o.seed, seg(h, 0.78, 0.97));
+      const c = 1 - ease.inQuad(seg(h, 0.7, 0.97)); stain(p, 0, 0, 62 * c, INK, 0.5); cracks(p, 0, 0, 84 * c * ease.outCubic(seg(h, 0, 0.08)), 13, C[h < 0.45 ? 3 : 1], 4); if (c > 0.1) p.ellipse(0, 1, 34 * c, 34 * c * K, (d) => (d > 0.82 ? ROCK[0] : d > 0.6 ? C[1] : d > 0.32 + 0.1 * pulse(t, 5) ? C[2] : C[3]));
+      for (const d of [0, 0.09]) floorRing(p, 0, 0, 16 + 104 * ease.outCubic(seg(h, d, d + 0.42)), C, h > d ? 1 - seg(h, d, d + 0.45) : 0, K);
+      dust(p, 0, 1, seg(h, 0.03, 0.72), 96, CREAM, 15, 6); explode(p, seg(h, 0, 0.96) || 0.004, 78, C, o.seed, { jets: 9, lean: -0.25 }); burning(p, t, 9, 36, 19, C, hold(h, 0.24, 0.4, 0.62, 0.94)); rubble(p, seg(h, 0, 0.7), 17, 96, 74, 5.6, ROCK, o.seed, seg(h, 0.8, 0.97));
     } },
   "ice-shard": { el: "ice", d: 0.8, size: [176, 64], origin: [146, 32], loop: true, options: { length: 44 }, desc: "A lance of ice flying right, splinters riding beside it, cold air peeling off into a wake of frost.",
     paint(p, t, C, o) {
@@ -97,13 +98,16 @@ export const MAGIC = {
       for (const [x, y, h, l] of [[-14, 4, 13, -0.4], [-6, 6, 9, -0.15], [4, 7, 11, 0.12], [13, 4, 15, 0.4]]) spike(p, x, y, h, 3, l, C); const M = []; for (let i = 0; i < 6; i++) { const v = (t + i / 6) % 1, e = i & 1 ? 1 : -1; M.push([e * (10 + 14 * v), 4 + (i % 3), 3.4 * sin(PI * v)]); } cloud(p, M, C, 4 / 6);
       for (let i = 0; i < 4; i++) glint(p, (rnd(i, 1, o) - 0.5) * 26, -6 - 30 * rnd(i, 2, o), 3 * max(0, pulse(t, 2, i / 4)), C[4]); p.glow(0, -18, 24, C[3], 0.25);
     } },
-  "chain-lightning": { el: "storm", d: 1.4, size: [248, 104], origin: [40, 82], hit: 0.12, desc: "A thick bolt leaps from the hand through three targets in turn, bursts on each and leaves them crackling.",
+  "chain-lightning": { el: "storm", d: 1.6, size: [372, 184], origin: [44, 136], hit: 0.14, desc: "A heavy bolt leaps from the hand and vaults from target to target, bursts on each and leaves it shut in a cage of current.",
     paint(p, t, C, o) {
-      const T = [[10, -20], [70, -24], [122, -12], [176, -26]], n = floor(t * 1.4 * 18); if (t < 0.12) { const u = t / 0.12; gather(p, 10, -20, max(0.01, u), 14, 30, C, o.seed); hitStar(p, 10, -20, 18 * u + 4, 0.3, C, 7); }
-      for (let i = 0; i < 3; i++) { const a = 0.1 + i * 0.09, on = seg(t, a, a + 0.05), off = seg(t, 0.52 + i * 0.05, 0.72 + i * 0.05); if (on <= 0) continue; const [x0, y0] = T[i], [x1, y1] = T[i + 1], h = seg(t, a + 0.04, a + 0.5);
-        if (off < 1 && !(off > 0 && n % 3 === 0)) { const w = 4.6 * (1 - 0.75 * off) * (n % 2 ? 1 : 0.8); bolt(p, x0, y0, lerp(x0, x1, on), lerp(y0, y1, on), off > 0.4 ? [C[0], C[0], C[1], C[2], C[3]] : C, n * 3 + i, { w, jag: 7, fork: 1.2 }); if (off < 0.4) bolt(p, x0, y0 + 2, lerp(x0, x1, on), lerp(y0, y1, on) + 2, C, n * 5 + i + 40, { w: 1.1, jag: 11, fork: 0.6 }); }
-        if (h > 0) { stain(p, x1, 0, 17 * (1 - seg(t, 0.76, 0.96)), INK, 0.45); floorRing(p, x1, 0, 28 * ease.outCubic(seg(h, 0, 0.7)), C, 1 - seg(h, 0.05, 0.7), K); hitStar(p, x1, y1, 30, seg(h, 0, 0.36), C, 9); sparks(p, x1, y1, seg(h, 0, 0.8), 10, 30, C, i + 4); }
-        const g = seg(t, a + 0.06, 0.9); if (g > 0 && g < 1) for (let j = 0; j < 4; j++) { if (rand(j, n + i * 9, 3) < 0.35 + 0.4 * g) continue; const b = rand(j, n, 7 + i) * TAU, r = 15 * (1 - g * 0.4); bolt(p, x1 + cos(b) * 5, -17 + sin(b) * 9, x1 + cos(b) * r, -17 + sin(b) * r * 1.2, C, n + j * 7 + i, { w: 1, jag: 4, fork: 0 }); } }
+      const T = [[8, -26], [96, -22], [186, -22], [276, -22]], n = floor(t * 1.6 * 16); if (t < 0.12) { const u = t / 0.12; gather(p, 8, -26, max(0.01, u), 18, 40, C, o.seed); ball(p, 8, -26, 3 + 7 * u, 3 + 7 * u, C, { bias: 0.4 }); p.glow(8, -26, 34, C[3], 0.7 * u); }
+      const S = T.slice(1).map(([x], i) => { const a = 0.12 + i * 0.1; return [x, a, seg(t, a + 0.05, a + 0.5), hold(t, a + 0.06, a + 0.12, 0.74, 0.94), i]; });
+      for (const [x, , h, g] of S) if (h > 0) { stain(p, x, 0, 32 * g, INK, 0.45); cracks(p, x, 0, 34 * g, 9, C[h < 0.5 ? 3 : 1], x); for (const d of [0, 0.16]) floorRing(p, x, 0, 50 * ease.outCubic(seg(h, d, d + 0.7)), C, h > d ? 1 - seg(h, d, d + 0.7) : 0, K); }
+      // the cage: bars of current from the ground up over the target, turning; the far bars first
+      const cage = (near) => { for (const [x, , h, g, i] of S) if (h > 0 && g > 0.1) for (let j = 0; j < 6; j++) { const a = j * TAU / 6 + t * 7 + i, s = sin(a); if (s > 0 !== near || rand(j, n, i + 3) < 0.14) continue; const R = 25 * g, H = 54 * g, P = [[x + cos(a) * R, s * R * K], [x + cos(a) * R * 1.05, s * R * K - H * 0.55], [x + 2 * cos(a), -H]]; bolt(p, ...P[0], ...P[1], C, n + j * 5 + i, { w: near ? 3 : 2, jag: 4, fork: 0.5, end: 1 }); bolt(p, ...P[1], ...P[2], C, n + j * 7 + i, { w: near ? 3 : 2, jag: 4, fork: 0, end: 0.6 }); } }; cage(false);
+      for (let i = 0; i < 3; i++) { const a = 0.1 + i * 0.1, on = ease.outQuad(seg(t, a, a + 0.05)), off = seg(t, 0.46 + i * 0.05, 0.7 + i * 0.05); if (on <= 0 || off >= 1) continue; const [x0, y0] = T[i], [x1, y1] = T[i + 1], mx = (x0 + x1) / 2, my = -66 - 8 * (i % 2), w = 11 * (1 - ease.inQuad(off)) * (n % 2 ? 1 : 0.85); if (w < 0.8) continue;
+        const u = min(1, on * 2), v = max(0, on * 2 - 1); bolt(p, x0, y0, lerp(x0, mx, u), lerp(y0, my, u), C, n * 3 + i, { w, jag: 9, fork: 0.9, end: 0.95 }); if (v > 0) bolt(p, mx, my, lerp(mx, x1, v), lerp(my, y1, v), C, n * 5 + i + 40, { w, jag: 9, fork: 0.9, end: 0.7 }); }
+      cage(true); for (const [x, , h, , i] of S) if (h > 0) { hitStar(p, x, -22, 52, seg(h, 0, 0.4) || 0.02, C, 9); sparks(p, x, -22, seg(h, 0, 0.8), 16, 50, C, i + 4); }
     } },
   "magic-missile": { el: "arcane", d: 1.7, size: [336, 216], origin: [44, 160], hit: 0.5, options: { height: 40, reach: 210 }, desc: "Magic is drawn in to a star at the hand; the star spreads wings and flies as a bird of light, weaves to its target, and shatters.",
     paint(p, t, C, o) {
