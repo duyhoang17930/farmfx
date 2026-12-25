@@ -4,13 +4,15 @@
 import { effects, categories } from "../src/fx/index.js";
 import { characterArt } from "../src/fx/characters/_art.js";
 import { portraitArt } from "../src/fx/portraits/_art.js";
+import { SCHOOL_LIST, schoolOf } from "../src/fx/_kit/schools.js";
 import { FIGURE_SEASONS, figurePalette } from "../src/fx/_kit/figure-colors.js";
 import { createFrame, clearFrame, createFx, createAct, actBounds, composite, backdrop, drawActor, painterFor, stockActor, actorAlphaOf, hex, toHex, PAL, BACKDROPS } from "../src/core/index.js";
 
 const REPO = "https://github.com/duyhoang17930/farmfx";
 const FX = Object.entries(effects).map(([id, mod]) => {
   const meta = { fps: 30, bg: "dark", loop: false, duration: 1, tags: [], options: {}, ...mod.meta };
-  return { id, cat: id.split("/")[0], name: meta.name, mod: { ...mod, meta }, meta };
+  const cat = id.split("/")[0], school = cat === "combat" ? schoolOf(id, meta.tags) : null;
+  return { id, cat, school, name: meta.name, mod: { ...mod, meta }, meta };
 });
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // full-screen effects (transitions, weather, impact frames) fill a 16:9 stage edge to edge instead of floating in it
@@ -117,7 +119,7 @@ function build() {
     const list = FX.filter((f) => f.cat === c.id);
     if (!list.length) continue;
     const grid = el("div", { className: "grid" });
-    const sec = el("section", { id: c.id }, [el("div", { className: "section-head" }, [el("h2", { textContent: c.name + "." }), el("p", { textContent: c.blurb })]), grid]);
+    const sec = el("section", { id: c.id }, [el("div", { className: "section-head" }, [el("h2", { textContent: c.name + "." }), el("p", { textContent: c.blurb })]), ...(c.id === "combat" ? [schoolChips(list)] : []), grid]);
     sections.push({ c, sec, list });
     for (const fx of list) {
       const cv = el("canvas", { ariaLabel: fx.name });
@@ -150,7 +152,24 @@ function build() {
 }
 
 // ---- filters
-const state = { cat: "all", q: "" };
+const state = { cat: "all", school: "all", q: "" };
+const VI = Object.fromEntries(SCHOOL_LIST.map(([id, vi]) => [id, vi]));
+// the schools of magic, a second row of chips under the combat heading
+function schoolChips(list) {
+  const box = el("div", { className: "chips schools" });
+  box.setAttribute("role", "toolbar");
+  box.setAttribute("aria-label", "Schools of magic");
+  for (const [id, vi, color] of [["all", "Tất cả"], ...SCHOOL_LIST]) {
+    const n = id === "all" ? list.length : list.filter((f) => f.school === id).length;
+    if (!n) continue;
+    const b = el("button", { className: "chip", type: "button", title: vi }, [...(color ? [el("i")] : []), id === "all" ? "all schools" : id, el("span", { textContent: n })]);
+    if (color) b.firstChild.style.background = color;
+    b.dataset.school = id;
+    b.addEventListener("click", () => setCat(id === "all" ? "combat" : "combat/" + id));
+    box.append(b);
+  }
+  return box;
+}
 function chips() {
   const box = $("#chips");
   const mk = (id, label, n) => {
@@ -162,10 +181,13 @@ function chips() {
   mk("all", "all", FX.length);
   for (const s of sections) mk(s.c.id, s.c.name, s.list.length);
 }
-function setCat(id, fromHash = false) {
+function setCat(path, fromHash = false) {
+  const [id, school] = path.split("/");
   state.cat = sections.some((s) => s.c.id === id) ? id : "all";
-  document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
-  if (!fromHash) history.replaceState(null, "", state.cat === "all" ? location.pathname : "#" + state.cat);
+  state.school = state.cat === "combat" && Object.hasOwn(VI, school ?? "") ? school : "all";
+  document.querySelectorAll("#chips .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
+  document.querySelectorAll(".schools .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.school === state.school)));
+  if (!fromHash) history.replaceState(null, "", state.cat === "all" ? location.pathname : "#" + state.cat + (state.school === "all" ? "" : "/" + state.school));
   filter();
   if (!fromHash) window.scrollTo({ top: 0 });
 }
@@ -176,12 +198,13 @@ function filter() {
     let any = false;
     for (const fx of s.list) {
       const t = tiles.find((x) => x.fx === fx);
-      const hit = (state.cat === "all" || state.cat === s.c.id) && (!q || [fx.id, fx.name, fx.meta.desc, ...fx.meta.tags].join(" ").toLowerCase().includes(q));
+      const hit = (state.cat === "all" || state.cat === s.c.id) && (state.school === "all" || state.school === fx.school) && (!q || [fx.id, fx.school ?? "", VI[fx.school] ?? "", fx.name, fx.meta.desc, ...fx.meta.tags].join(" ").toLowerCase().includes(q));
       t.fig.hidden = !hit;
       any ||= hit;
       shown += hit;
     }
-    s.sec.hidden = !any;
+    // an open school keeps its chips, so another can be picked when the search finds nothing in it
+    s.sec.hidden = !any && !(state.school !== "all" && state.cat === s.c.id);
   }
   $("#none").hidden = shown > 0;
 }
@@ -199,7 +222,7 @@ function openDetail(fx) {
   $("#d-desc").textContent = m.desc;
   const frames = Math.round(m.duration * m.fps) + (m.loop ? 0 : 1);
   $("#d-facts").replaceChildren(
-    ...[["kind", m.loop ? "loop" : "one-shot"], ["length", `${+m.duration.toFixed(2)} s, ${frames} frames at ${m.fps} fps`], ...(fx.mod.act ? [["acted", actFacts(fx.mod)]] : []), ["canvas", `${m.size[0]} × ${m.size[1]} px`], ["tags", m.tags.join(", ")]].flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]),
+    ...[["kind", m.loop ? "loop" : "one-shot"], ["length", `${+m.duration.toFixed(2)} s, ${frames} frames at ${m.fps} fps`], ...(fx.mod.act ? [["acted", actFacts(fx.mod)]] : []), ["canvas", `${m.size[0]} × ${m.size[1]} px`], ...(fx.school ? [["school", `${fx.school} (${VI[fx.school]})`]] : []), ["tags", m.tags.join(", ")]].flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]),
   );
   // controls
   $("#d-bg").replaceChildren(...BACKDROPS.concat("none").map((b) => btn(b, () => detail.setBg(b), b === m.bg, "bg")));

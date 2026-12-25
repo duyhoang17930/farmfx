@@ -1,9 +1,23 @@
 // Lôi, lightning. Lôi Ấn strikes blue, Phích Lịch gold out of the sky, Tịch Lôi Tử Quang violet.
+import { BONE } from "./creatures.js";
 import { pythonHead } from "./giants.js";
-import { ball, beat, bolt, chips, cloud, cos, cracks, dust, ease, EARTH, floor, floorRing, gather, glint, hex, hitStar, hold, hypot, INK, K, lerp, max, min, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, soft, sparks, stain, STONE, TAU, tube, WHITE } from "./kit.js";
+import { flat, limb, mass, orb, sculpt } from "./sculpt.js";
+import { ball, CREAM, beat, bolt, chips, cloud, cos, cracks, dust, ease, EARTH, floor, floorRing, gather, glint, hex, hitStar, hold, hypot, INK, K, lerp, max, min, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, soft, sparks, stain, STONE, TAU, tube, WHITE } from "./kit.js";
 
 const GOLD = ["#5a3a2a", "#c07a28", "#f8c038", "#ffec80", "#ffffff"], TU = ["#2c1a54", "#5e30b0", "#9c5cf0", "#d4a8ff", "#ffffff"], CLOUD = ramp(["#23263f", "#3c4468", "#5d6a90", "#8fa0c4", "#c9d6ec"]);
+const RAGE = ramp(["#3c1018", "#8c1f28", "#d8402c", "#ff8a48", "#ffe0a0"]);
 const boom = (p, x, y, u, r, C, o) => { floorRing(p, x, y, r * ease.outCubic(seg(u, 0, 0.6)), C, 1 - seg(u, 0.05, 0.6), K); hitStar(p, x, y - 10, r * 0.8, seg(u, 0, 0.3), C); sparks(p, x, y - 10, seg(u, 0, 0.7), 14, r, C, o.seed); };
+
+/** A yaksha's mask, 60 px tall: horns, flame brows, bulging eyes, tusks. P places it, roar drops its jaw. */
+const yaksha = (p, P, s, C, roar) => {
+  const T = [], o = 7 * roar, both = [-1, 1], ink = [INK, INK, INK, INK, INK];
+  for (const e of both) T.push(limb(soft(P([[e * 11, -14], [e * 23, -17], [e * 27, -28], [e * 21, -39]]), 2, false), (u) => max(0.8, 4.8 * (1 - u) ** 0.8 * s), BONE, { tone: 2, tex: (t, d, l, u) => (u < 0.6 && floor(d / 3) % 2 ? max(0, t - 1) : t) }), mass(P([[e * 16, -8], [e * 29, -15], [e * 26, -5], [e * 27, 3], [e * 17, 5]]), C, { tone: 2, w: 2 * s }));
+  T.push(flat(P([[-11, 6], [11, 6], [9, 19 + o], [-9, 19 + o]]), hex("#4a1020")), mass(soft(P([[-6, 16 + o], [0, 13 + o], [6, 16 + o], [5, 21 + o], [-5, 21 + o]]), 1), RAGE, { tone: 3, w: 2 * s }), mass(soft(P([[-16, 5], [-10.4, 15 + o], [-5, 18 + o], [5, 18 + o], [10.4, 15 + o], [16, 5], [14, 19 + o], [6, 27 + o], [-6, 27 + o], [-14, 19 + o]]), 1), C, { tone: 2, w: 4 * s }));
+  T.push(mass(soft(P([[-19.6, -6], [-16, -17], [-7, -21], [7, -21], [16, -17], [19.6, -6], [18, 4], [11, 10], [4, 9], [-4, 9], [-11, 10], [-18, 4]]), 1), C, { tone: 2, w: 7 * s }));
+  for (const e of both) T.push(mass(P([[e * 10, 4], [e * 18, 0], [e * 16.4, 6], [e * 10, 8]]), RAGE, { tone: 2, w: 1.6 * s }), flat(P([[e * 2.4, 0], [e * 4, -7], [e * 16.6, -10], [e * 16.4, -1], [e * 7, 3]]), INK), orb(...P([[e * 9.6, -3]])[0], 4.8 * s, 3.7 * s, [CREAM[2], CREAM[3], CREAM[4], CREAM[4], CREAM[4]]), orb(...P([[e * 8.2, -2.4]])[0], 1.7 * s, 2.1 * s, ink, { edge: 0 }), mass(P([[e * 1.4, -4], [e * 3, -9], [e * 9, -10], [e * 14, -18], [e * 14.6, -13], [e * 20, -17], [e * 17, -8], [e * 8, -7]]), RAGE, { tone: 2, w: 1.6 * s }));
+  T.push(orb(...P([[0, -14.6]])[0], 2.6 * s, 3.2 * s, RAGE, { tone: 3 }), mass(soft(P([[-2.6, -5], [2.6, -5], [6, 4], [3, 6.6], [-3, 6.6], [-6, 4]]), 1), C, { tone: 3, w: 2.4 * s })); for (const e of both) T.push(flat(P([[e * 1.4, 4], [e * 4, 3.4], [e * 3.4, 6], [e * 1.6, 6]]), INK));
+  for (const m of [-6.6, -2.2, 2.2, 6.6]) T.push(mass(P([[m - 2, 8.4], [m + 2, 8.4], [m, abs8(m) ? 13 : 11.6]]), BONE, { tone: 4, w: 0 })); for (const e of both) T.push(limb(soft(P([[e * 9.4, 18 + o], [e * 12.6, 13 + o], [e * 11.6, 3 + o * 0.8]]), 1, false), (u) => max(0.6, (2.4 - 2 * u) * s), BONE, { tone: 4 })); sculpt(p, T, C[0]);
+};
 
 export const LOI = {
   "thunder-python": { d: 1.3, size: [232, 112], origin: [47, 78], hit: 0.46, aim: "aimed", desc: "A python of lightning slithers through the air to the right and bites its target.",
@@ -41,14 +55,14 @@ export const LOI = {
       if (w > 0.8) { for (const s of [-1, 1]) bolt(p, s * 26, -160, s * 6, -30, C, b + s + 4, { w: w * 0.2, jag: 9 }); bolt(p, 4, -166, 0, -2, C, 7 + floor(b / 2), { w, jag: 12, fork: 1.6 }); p.glow(0, -20, 60, C[3], 0.5); }
       boom(p, 0, 0, hit, 58, C, o); dust(p, 0, 0, seg(hit, 0.04, 0.8), 46); chips(p, 0, 0, seg(hit, 0, 0.7), 11, 48, EARTH, o.seed, 44, 3.4);
     } },
-  "yaksha-thunder": { pal: GOLD, d: 1.6, size: [152, 168], origin: [76, 134], hit: 0.44, aim: "target", desc: "A yaksha's mask blazes in the air over the target and stabs down with a trident of lightning.",
+  "yaksha-thunder": { pal: GOLD, d: 1.6, size: [152, 184], origin: [76, 148], hit: 0.44, aim: "target", desc: "A yaksha's mask blazes in the air over the target and stabs down with a trident of lightning.",
     paint(p, t, C, o) {
       const k = hold(t, 0.02, 0.2, 0.62, 0.82), y = -96 - 6 * (1 - k), hit = seg(t, 0.44, 1), b = beat(t, 1.6, 18);
       if (k > 0.1) { const s = 0.6 + 0.4 * k, P = (pts) => pts.map(([a, c]) => [a * s, y + c * s]); p.glow(0, y, 44, C[2], 0.45 * k);
-        for (const a of [-1, 1]) { tube(p, P([[a * 13, -12], [a * 24, -20], [a * 22, -36]]), (v) => 4 - v * 3.2, C, { tone: 3 }); for (const [u, v] of [[-4, 24], [8, 20], [20, 12]]) bolt(p, a * 18 * s, y + u * 0.6, a * (32 + 4 * rand(b, u + 9, 2)), y + v - 14, C, b + u + a * 9 + 30, { w: 1.3, jag: 4, fork: 0 }); }
-        shape(p, P([[-18, -14], [-9, -20], [0, -15], [9, -20], [18, -14], [19, 2], [12, 14], [6, 22], [-6, 22], [-12, 14], [-19, 2]]), (X, Y) => (Y < y - 9 ? C[3] : X < -4 ? C[3] : C[2]), C[0]);
-        for (const a of [-1, 1]) { shape(p, P([[a * 3, -1], [a * 15, -9], [a * 13, 1], [a * 6, 3]]), WHITE, C[0]); p.rect(round(a * 8 * s - 1), round(y - 3), 2, 3, INK); } shape(p, P([[-3, 5], [0, 0], [3, 5], [0, 7]]), C[1], 0); shape(p, P([[-11, 9], [0, 11], [11, 9], [7, 18], [-7, 18]]), INK, C[0]); for (const a of [-8, -3, 3, 8]) shape(p, P([[a - 2, 9.5], [a + 2, 9.5], [a, abs8(a) ? 18 : 14]]), WHITE, 0); }
-      if (t > 0.34) { const u = ease.inQuad(seg(t, 0.34, 0.44)), z = lerp(-66, 0, u), q = 1 - seg(hit, 0.3, 0.6); if (q > 0.05) { bolt(p, 0, z - 62 * q, 0, z - 20, C, 3, { w: 4.4 * q, jag: 2, fork: 0 }); for (const a of [-1, 0, 1]) { p.beam(a * 13 * q, z - 22, a * 13 * q, z - (a ? 4 : 0), 5 * q, C[1]); p.beam(a * 13 * q, z - 22, a * 13 * q, z - (a ? 4 : 0), 3 * q, C[4]); } p.beam(-14 * q, z - 22, 14 * q, z - 22, 4 * q, C[1]); p.beam(-13 * q, z - 22, 13 * q, z - 22, 2 * q, C[3]); p.glow(0, z - 14, 30, C[3], 0.5 * q); } }
+        for (const a of [-1, 1]) for (const [u, v] of [[-4, 24], [8, 20], [20, 12]]) bolt(p, a * 18 * s, y + u * 0.6, a * (32 + 4 * rand(b, u + 9, 2)), y + v - 14, C, b + u + a * 9 + 30, { w: 1.3, jag: 4, fork: 0 });
+        yaksha(p, P, s, C, hold(t, 0.26, 0.38, 0.5, 0.62)); }
+      if (t > 0.34) { const u = ease.inQuad(seg(t, 0.34, 0.44)), z = lerp(-66, 0, u), q = 1 - seg(hit, 0.3, 0.6); if (q > 0.05) { const T = (P) => P.map(([m, n]) => [m * q, z + n * q]), lit = (X) => (X < -1 ? C[4] : X < 2 ? WHITE : C[3]); bolt(p, 0, z - 78 * q, 0, z - 40 * q, C, 3 + floor(b / 2), { w: 5 * q, jag: 3, fork: 0.6 }); p.poly(T([[-3, -76], [3, -76], [3, -30], [-3, -30]]), C[1]); p.poly(T([[-1.6, -76], [1.6, -76], [1.6, -30], [-1.6, -30]]), C[4]);
+        shape(p, T([[-20, -40], [-15, -33], [-6, -31], [-4, -36], [4, -36], [6, -31], [15, -33], [20, -40], [19, -26], [14, -24], [-14, -24], [-19, -26]]), (X) => (abs8(X) ? C[3] : C[2]), C[1]); for (const a of [-1, 1]) shape(p, T([[a * 19, -30], [a * 14, -26], [a * 14, -16], [a * 11, -16], [a * 15, 0], [a * 21, -16], [a * 18.6, -16]]), lit, C[1]); shape(p, T([[-3, -30], [3, -30], [3, -13], [7, -13], [0, 5], [-7, -13], [-3, -13]]), lit, C[1]); p.glow(0, z - 14, 30, C[3], 0.5 * q); } }
       if (hit > 0) { stain(p, 0, 0, 24 * (1 - hit), INK, 0.5); for (const a of [-1, 0, 1]) cracks(p, a * 13, 0, 18 * (1 - seg(hit, 0.5, 0.9)), 5, C[hit < 0.4 ? 3 : 1], a + 3); boom(p, 0, 0, hit, 50, C, o); chips(p, 0, 0, seg(hit, 0, 0.65), 9, 40, EARTH, 4, 34, 3); }
     } },
   "lightning-dance": { pal: GOLD, d: 1.8, size: [216, 160], origin: [108, 122], hit: 0.12, aim: "area", desc: "Streams of lightning dance across the field, each strike chasing the last from edge to edge.",

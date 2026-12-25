@@ -3,8 +3,9 @@
 // shrinking. Same entry format as skill-art.js: t runs 0..1, the origin is the feet, aimed things go right.
 import { effectOf, ELEMENTS, motes, SKILLS } from "./skill-art.js";
 import { breaker, foam, splash } from "./spells/thuy.js";
+import { raven } from "./spells/giants.js";
 import { noise2 } from "../../core/index.js";
-import { abs, ball, bolt, burning, chips, cloud, cos, cracks, CREAM, drop, dust, ease, flameLick, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, petal, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, spike, stain, STONE, TAU, tube } from "./spells/kit.js";
+import { abs, ball, bolt, burning, chips, cloud, cos, cracks, CREAM, drop, dust, ease, flameLick, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, petal, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, spike, stain, STONE, TAU, tube, WHITE } from "./spells/kit.js";
 
 const FIRE = ramp(ELEMENTS.fire), SMOKE = ramp(["#2c2531", "#4c414b", "#746669", "#a0918a", "#cdbfae"]), WOOD = ramp(["#2e1f26", "#5a3a30", "#86583c", "#b48350", "#e0b878"]), IRON = ramp(["#22222e", "#434758", "#6d7484", "#a2abb4", "#e0e8e4"]), SOIL = ramp(["#2f2429", "#553d35", "#7f5d44", "#aa8259", "#d6b482"]);
 
@@ -159,7 +160,13 @@ export const BLASTS = {
     } },
   "phoenix-strike": { ...SKILLS["phoenix-strike"],
     paint(p, t, C, o) {
-      if (t < 0.56) return SKILLS["phoenix-strike"].paint(p, t, C, o);
+      if (t < 0.56) {
+        const u = seg(t, 0.02, 0.56), at = (q) => [lerp(-64, 0, ease.inOutQuad(q)), -24 - 18 * sin(PI * q) + 6 * q], [x, y] = at(u), [x2, y2] = at(min(1, u + 0.03)), [x0, y0] = at(max(0, u - 0.03)), g = ease.outBack(min(1, u * 5)), a = Math.atan2(y2 - y0, x2 - x0 || 1) * (u < 0.5 ? 0.35 : 0.6), w = (t * 6) % 1, down = w < 0.62, f = down ? cos(PI * w / 0.62) : -cos(PI * (w - 0.62) / 0.38), c = cos(a), z = sin(a), pt = (m, n) => [x + (m * c - n * z) * g, y + (m * z + n * c) * g];
+        for (let i = 0; i < 14; i++) { const v = seg(t, 0.06 + i * 0.03, 0.32 + i * 0.03), q = seg(0.06 + i * 0.03, 0.02, 0.56); if (v <= 0 || v >= 1 || q >= 1) continue; const [m, n] = at(q); flameLick(p, m - 12, n + 10 * rand(i, 2, o.seed) + 8 * v, 11 * (1 - v), -5 * v); }
+        p.glow(x, y, 40, C[3], 0.5); flames(p, [[0, 0, 44, 4.6, 0], [-1, -2, 36, 3.8, 0.35], [-1, 3, 38, 3.8, 0.7]].map(([m, n, l, r, q], i) => [...pt(-12 + m, 1 + n), l * g, r * g, q, a - PI / 2 + (i - 1) * 0.2 + 0.1 * sin(t * 40 + i)]), C, t * 8);
+        raven(p, x, y, 1.12 * g, C, a, f, { eye: WHITE, ink: C[0], fold: down ? 0 : sin(PI * (w - 0.62) / 0.38) });
+        flames(p, [[13, -7, 13, 2.4, 0, -1.2], [11, -7, 11, 2.2, 0.4, -1.6], [15, -8, 11, 2, 0.7, -0.8]].map(([m, n, l, r, q, h]) => [...pt(m, n), l * g, r * g, q, h + a]), C, t * 8); return;
+      }
       // the bird breaks on its target: two wings of flame flung open, a crest between them, and feathers of fire falling
       const h = seg(t, 0.56, 1), g = ease.outBack(seg(h, 0, 0.2)) * (1 - ease.inQuad(seg(h, 0.4, 0.86))), L = [], y = -16 - 10 * h;
       stain(p, 0, 0, 22 * (1 - seg(h, 0.6, 0.98)), INK, 0.4); floorRing(p, 0, 0, 10 + 40 * ease.outCubic(seg(h, 0, 0.6)), C, 1 - seg(h, 0.08, 0.66), K);
@@ -240,7 +247,7 @@ Object.assign(BLASTS, {
       if (g > 0.05) { sigil(p, 0, 0, 30 * g, C, t * 5, 1, 6, 2); gather(p, 0, -8, seg(t, 0.03, 0.34), 16, 46, C); if (t > 0.18 && t < 0.34 && n % 2) bolt(p, -4, -194, 2, -70 - 60 * rand(n, 2, 2), C, n, { w: 1.2, jag: 8, fork: 1 }); }
       if (h <= 0) return;
       cracks(p, 0, 0, 44 * ease.outCubic(seg(h, 0, 0.08)) * (1 - seg(h, 0.8, 0.97)), 11, INK, 3); stain(p, 0, 1, 20 * (1 - seg(h, 0.7, 0.97)), INK, 0.5);
-      if (h < 0.34 && !(h > 0.1 && h < 0.14) && !(h > 0.22 && h < 0.25)) { const w = 8 * (1 - ease.inQuad(seg(h, 0.08, 0.34))) + 1; bolt(p, 10 * pulse(n, 0.21), -194, 0, 0, C, 7 + Math.floor(h / 0.12) * 3, { w, jag: 13, fork: 1.5 }); p.glow(0, -8, 90 * (1 - h), C[2], 0.7); }
+      if (h < 0.34 && !(h > 0.1 && h < 0.14) && !(h > 0.22 && h < 0.25)) { const w = 12 * (1 - ease.inQuad(seg(h, 0.12, 0.34))) + 1; for (const s of [-1, 1]) if (n % 3) bolt(p, s * 34, -190, s * 7, -34, C, n + s + 4, { w: w * 0.2, jag: 10 }); bolt(p, 6, -194, 0, -2, C, 7 + Math.floor(h / 0.12) * 3, { w, jag: 14, fork: 1.6 }); p.glow(0, -8, 90 * (1 - h), C[2], 0.7); }
       hitStar(p, 0, -6, 54, seg(h, 0, 0.16), C, 11); rubble(p, seg(h, 0, 0.62), 11, 46, 40, 3.6, SOIL, o.seed, seg(h, 0.8, 0.96)); dust(p, 0, 2, seg(h, 0.02, 0.6), 46, SMOKE, 9, 6);
       for (const d of [0, 0.08]) floorRing(p, 0, 0, 62 * ease.outCubic(seg(h, d, d + 0.34)), C, h > d ? 1 - seg(h, d, d + 0.34) : 0, K);
       if (h < 0.78) for (let i = 0; i < 6; i++) if (rand(i, n, 4) > 0.45) { const a = i * TAU / 6 + n, r = (18 + 26 * rand(i, n, 6)) * (1 - h * 0.6); bolt(p, cos(a) * 8, sin(a) * 4, cos(a) * r, sin(a) * r * K - 3, C, n + i, { w: 1.2, jag: 4, fork: 0 }); }

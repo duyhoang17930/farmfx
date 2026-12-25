@@ -5,7 +5,7 @@ import { ease, hex, noise2, ramp, rand, seg, TAU } from "../../core/index.js";
 import { asset, CREAM, GOLD, LEAF, STEEL, wave, WOOD } from "./art.js";
 import { ball, glint, shape, soft, tube, WHITE } from "./forge.js";
 import { chevron, drop, flameLick, leaf, nugget, shockRing as floorRing, zap } from "./fx-bits.js";
-import { cloud, hitStar } from "./spells/kit.js";
+import { bolt, cloud, flames as tongues, hitStar } from "./spells/kit.js";
 
 export const ELEMENTS = {
   fire: ["#5a2233", "#a8323a", "#e0603a", "#ffb048", "#fff0a8"], ice: ["#24406b", "#3a76b0", "#63b4dc", "#a6e4ee", "#f2ffff"],
@@ -176,8 +176,8 @@ export const SKILLS = {
     paint(p, t, C, o) {
       const k = hold(t, 0, 0.16, 0.8, 0.97), B = [[-26, 4, 0.22], [24, -8, 0.36], [2, 9, 0.5], [-4, -4, 0.66]], fl = max(...B.map((b) => (t >= b[2] && t < b[2] + 0.05 ? 1 : 0)));
       stain(p, 0, 0, 46 * k, INK, 0.28);
-      for (const [x, y, a] of B) { const u = seg(t, a, a + 0.09), v = seg(t, a, a + 0.28); if (u > 0 && u < 1) { const s = floor(t * 34); for (const w of [0, 1]) zap(p, x * 0.6, -92, x, y, C, s + w * 7, 13 - w * 6); zap(p, x * 0.8, -48, x + 16, -22, C, s + 3, 5); p.glowLine(x * 0.6, -90, x, y, 15, C[2], 0.5); hitStar(p, x, y - 2, 20, min(0.99, u), C); } if (v > 0 && v < 1) { floorRing(p, x, y, 19 * ease.outCubic(v), C, 1 - v, K); sparks(p, x, y - 3, v, 9, 22, C, o.seed + a * 9); } if (v >= 0.5) stain(p, x, y, 8 * (1 - seg(t, a + 0.2, a + 0.3)), INK, 0.4); }
-      cloud(p, flames([[-34, -96, 11], [-20, -102, 14], [-2, -106, 17], [17, -102, 15], [33, -96, 11], [-10, -94, 12], [12, -93, 12], [44, -92, 6], [-45, -92, 6]].map(([x, y, r], i) => [x * (0.6 + 0.4 * k) + wave(t, 2, i / 9), y, r * k])), fl ? [C[1], C[1], C[2], C[3], C[4]] : ramp(["#1f2138", "#2c3150", "#40486c", "#5d6a90", "#8492b4"]), 1);
+      for (const [j, [x, y, a]] of B.entries()) { const u = seg(t, a, a + 0.12), v = seg(t, a, a + 0.28); if (u > 0 && u < 1) { bolt(p, x * 0.5, -92, x, y, C, 5 + j * 4 + floor(u * 2.99), { w: 7 * (1 - u) ** 0.6 + 0.8, jag: 9, fork: 1.5 }); p.glow(x, y - 6, 40, C[2], 0.6 * (1 - u)); hitStar(p, x, y - 2, 26, u, C); } if (v > 0 && v < 1) { floorRing(p, x, y, 24 * ease.outCubic(v), C, 1 - v, K); sparks(p, x, y - 3, v, 9, 24, C, o.seed + a * 9); } if (v >= 0.2) stain(p, x, y, 10 * (1 - seg(t, a + 0.2, a + 0.3)), INK, 0.5); }
+      cloud(p, [[-34, -96, 11], [-20, -102, 14], [-2, -106, 17], [17, -102, 15], [33, -96, 11], [-10, -94, 12], [12, -93, 12], [44, -92, 6], [-45, -92, 6]].map(([x, y, r], i) => [x * (0.6 + 0.4 * k) + wave(t, 2, i / 9), y, r * k]), fl ? [C[1], C[1], C[2], C[3], C[4]] : ramp(["#1f2138", "#2c3150", "#40486c", "#5d6a90", "#8492b4"]), 1);
     } },
   "ball-lightning": { el: "storm", d: 0.8, size: [96, 72], origin: [52, 52], loop: true, desc: "A crackling sphere of lightning in flight to the right.",
     paint(p, t, C, o) {
@@ -339,11 +339,12 @@ export const SKILLS = {
         } else if (h < 1) { hitStar(p, X, Y, 15, seg(h, 0, 0.5), C, 6); sparks(p, X, Y, h, 9, 26, C, i + o.seed); }
       }
     } },
-  "war-cry": { el: "blood", d: 1.5, size: [144, 112], origin: [72, 82], hit: 0.14, desc: "A shout goes out in rings, dust lifts off the ground and strength rises.",
-    back(p, t, C, o) { stain(p, 0, 0, 26 * hold(t, 0.05, 0.2, 0.7, 0.95), C[1], 0.45); for (let i = 0; i < 3; i++) { const u = seg(t, 0.06 + i * 0.14, 0.46 + i * 0.14); if (u > 0 && u < 1) floorRing(p, 0, 0, 10 + 54 * ease.outCubic(u), C, 1 - u, K); } dust(p, 0, 0, seg(t, 0.08, 0.7), 42, CREAM, 12, 4.4); },
+  "war-cry": { el: "blood", d: 1.5, size: [160, 124], origin: [80, 86], hit: 0.14, desc: "A roar tears out of the body: a crown of red breath bursts from the ground, rings run out through the dust and strength rises.",
+    crown(p, t, C, front) { const u = seg(t, 0.08, 0.62), L = []; if (u <= 0 || u >= 1) return; for (let i = 0; i < 14; i++) { const a = (i + 0.5) * TAU / 14, s = sin(a); if (s >= 0 !== front) continue; const r = 13 + 32 * ease.outCubic(u), k = min(1, u * 7) * (1 - ease.inQuad(seg(u, 0.25 + 0.2 * rand(i, 1, 2), 1))); L.push([cos(a) * r, s * r * K, (30 + 12 * rand(i, 2, 2)) * k, 6.4 * k, i / 5, cos(a) * 0.75]); } tongues(p, L, C, t * 5); },
+    back(p, t, C, o) { stain(p, 0, 0, 30 * hold(t, 0.05, 0.2, 0.7, 0.95), C[0], 0.5); for (let i = 0; i < 3; i++) { const u = seg(t, 0.06 + i * 0.14, 0.46 + i * 0.14); if (u > 0 && u < 1) floorRing(p, 0, 0, 10 + 58 * ease.outCubic(u), C, 1 - u, K); } dust(p, 0, 0, seg(t, 0.08, 0.7), 50, CREAM, 12, 4.4); this.crown(p, t, C, false); },
     paint(p, t, C, o) {
-      for (let i = 0; i < 3; i++) { const u = seg(t, 0.05 + i * 0.13, 0.4 + i * 0.13); if (u <= 0 || u >= 1) continue; for (const s of [0, PI]) slash(p, 0, -22, 12 + 40 * ease.outCubic(u), 4.5 * (1 - u), s - 0.62, s + 0.62, 1, 0, C); }
-      const k = hold(t, 0.2, 0.36, 0.75, 0.96); motes(p, (t * 3) % 1, 14, 22, 40, C, o.seed, 1.6 * k); for (let i = 0; i < 3; i++) { const v = seg(t, 0.3 + i * 0.13, 0.68 + i * 0.13); if (v > 0 && v < 1) chevron(p, (i - 1) * 15, -16 - 34 * v, round3(4 * sin(PI * v)), C); } p.glow(0, -16, 34, C[2], 0.4 * k);
+      this.crown(p, t, C, true); for (let i = 0; i < 2; i++) { const u = seg(t, 0.05 + i * 0.16, 0.4 + i * 0.16); if (u <= 0 || u >= 1) continue; for (const s of [0, PI]) slash(p, 0, -24, 14 + 44 * ease.outCubic(u), 9 * (1 - u), s - 0.7, s + 0.7, 1, 0, C); }
+      hitStar(p, 0, -24, 36, seg(t, 0.06, 0.2), C); const k = hold(t, 0.2, 0.36, 0.75, 0.96); motes(p, (t * 3) % 1, 10, 22, 40, C, o.seed, 1.6 * k); for (let i = 0; i < 5; i++) { const v = seg(t, 0.32 + i * 0.09, 0.66 + i * 0.09); if (v > 0 && v < 1) chevron(p, [0, -17, 17, -8, 9][i], -10 - 42 * v, round3(6.4 * sin(PI * v)), C); } p.glow(0, -16, 38, C[2], 0.5 * k);
     } },
 };
 const round3 = (v) => max(1, Math.round(v));
@@ -413,8 +414,8 @@ export const REDRAWN = {
       chips(p, 0, 0, seg(t, 0.02, 0.75), 14, 64, C, o.seed, 34, 3.2); hitStar(p, 0, -3, 32, seg(t, 0, 0.16) || 0.01, C);
     } },
   "poison-cloud": { el: "poison", d: 3, size: [144, 110], origin: [72, 78], loop: true, desc: "A bank of poison gas that churns over a circle of ground, bubbles rising through it.", options: { spread: 1 },
-    back(p, t, C, o) { const s = o.spread; stain(p, 0, 0, 43 * s, C[1], 0.45); poison(p, t, C, o, false); }, paint(p, t, C, o) {
-      poison(p, t, C, o, true); for (let i = 0; i < 9; i++) { const v = (t * 2 + i / 9) % 1, x = cos(i * 2.4) * 36 * o.spread * rand(i, 1, o.seed) + 2 * sin(v * 9 + i), y = sin(i * 2.4) * 13 - 8 - 34 * v, r = 1 + 2.4 * sin(PI * v); if (v < 0.88) { p.ring(x, y, r, 1, C[4]); p.px(x - 1, y - 1, WHITE); } else for (let j = 0; j < 4; j++) p.px(x + cos(j * PI / 2) * 4, y + sin(j * PI / 2) * 4, C[4]); } p.glow(0, -10, 42 * o.spread, C[3], 0.2); } },
+    back(p, t, C, o) { const s = o.spread; stain(p, 0, 0, 46 * s, C[0], 0.5); poison(p, t, C, o, false); }, paint(p, t, C, o) {
+      poison(p, t, C, o, true); for (let i = 0; i < 6; i++) { const v = (t * 2 + i / 6) % 1, x = cos(i * 2.4) * 34 * o.spread * rand(i, 1, o.seed) + 2 * sin(v * 9 + i), y = sin(i * 2.4) * 10 - 18 - 28 * v, r = 1.4 + 2.6 * sin(PI * v); if (v < 0.88) { p.circle(x, y, r + 1, C[1]); p.circle(x, y, r, C[3]); p.px(x - 1, y - 1, WHITE); } else for (let j = 0; j < 4; j++) p.px(x + cos(j * PI / 2) * 4, y + sin(j * PI / 2) * 4, C[4]); } p.glow(0, -10, 42 * o.spread, C[3], 0.2); } },
   "speed-aura": { el: "wind", d: 1, size: [96, 72], origin: [56, 58], loop: true, desc: "Wind wraps a quick runner: streaks behind, bands round the body and kicked up dust. Faces right.",
     back(p, t, C) { wrap(p, t, C, false); for (let i = 0; i < 9; i++) { const v = (t * 2 + i * 0.37) % 1, y = -31 + i * 3.6, l = 5 + 11 * sin(PI * v); p.line(-9 - 28 * v - l * 0.6, y, -9 - 28 * v + l * 0.4, y, C[v < 0.4 ? 4 : v < 0.75 ? 3 : 2]); if (i % 3 === 1) p.line(-9 - 28 * v - l * 0.3, y + 1, -9 - 28 * v + l * 0.4, y + 1, C[2]); } cloud(p, Array.from({ length: 6 }, (_, i) => { const v = (t * 2 + i / 6) % 1; return [-5 - 24 * v, -1 - 7 * v * (i % 2), 4.2 * sin(PI * min(1, v + 0.12))]; }), CREAM, 0.85); },
     paint(p, t, C) { wrap(p, t, C, true); } },
@@ -423,13 +424,9 @@ function wrap(p, t, C, front) {
   for (let r = 0; r < 3; r++) { const a = (t * (r === 1 ? 2 : 1) + r / 3) * TAU, y = -6 - r * 10, R = 15 - r; for (let i = 0; i < 26; i++) { const q = a + i * 0.09, s = sin(q); if (s > 0 !== front) continue; const x = cos(q) * R, Y = y + s * R * 0.34; p.px(x, Y, C[i > 18 ? 4 : i > 8 ? 3 : 2]); if (i > 9) p.px(x, Y + 1, C[2]); } }
 }
 function poison(p, t, C, o, front) {
-  // one body of gas: puffs added up into a field, cut off where it thins, with an acid light along its upper edge
-  const s = o.spread, L = Array.from({ length: 20 }, (_, i) => { const a = i * 2.4, r = 38 * s * Math.sqrt((i + 0.5) / 20), g = sin(a) * r * K; return [cos(a) * r + 5 * wave(t, 1, i * 0.37), g - 5 - 4 * wave(t, 1, i * 0.61) - (i % 4 === 0 ? 11 : 0), (12 + 6 * rand(i, 2, o.seed)) * (1 + 0.16 * wave(t, 2, i * 0.23)), g]; }).filter((q) => (q[3] >= 0) === front);
-  const field = (x, y) => { let d = 0; for (const [a, b, r] of L) { const q = 1 - ((x - a) ** 2 + ((y - b) * 1.25) ** 2) / (r * r); if (q > 0) d += q * q; } return d; };
-  p.each(-56 * s, -36, 56 * s, 28, (x, y, sx, sy) => {
-    const d = field(x, y); if (d < 0.12) return; const up = d - field(x + 1.5, y - 3), curl = sin(x * 0.16 + sin(y * 0.2 + t * TAU) * 1.6 + d * 2.4);
-    p.blendPx(sx, sy, d < 0.24 && up > 0.03 ? C[4] : up > 0.4 ? C[3] : curl > 0.86 ? C[3] : up < -0.3 || curl < -0.6 ? C[1] : C[2], d < 0.24 ? 0.6 : 0.74);
-  });
+  // a slow bank of billows that turns over the ground, purple in its shade and acid on top
+  const s = o.spread, L = Array.from({ length: 17 }, (_, i) => { const a = i * 2.4 + TAU * t * (i % 3 ? 0 : 1), r = 40 * s * Math.sqrt((i + 0.5) / 17), g = sin(a) * r * K; return [cos(a) * r + 4 * wave(t, 1, i * 0.37), g - 7 - 3 * wave(t, 1, i * 0.61) - 15 * (1 - r / (44 * s)), (9 + 6 * rand(i, 2, o.seed)) * (1 + 0.1 * wave(t, 2, i * 0.23)), g]; });
+  cloud(p, L.filter((q) => (q[3] >= 0) === front), [C[0], C[1], C[1], C[2], C[3]], 4 / 6, { rim: false });
 }
 
 /** The module of one skill: { meta, draw, drawBack }. */
