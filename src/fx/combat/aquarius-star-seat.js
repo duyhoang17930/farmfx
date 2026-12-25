@@ -1,3 +1,3 @@
 import { spellEffect } from "../_kit/spells.js";
 
-export const { meta, draw } = spellEffect("aquarius-star-seat");
+export const { meta, draw, drawBack } = spellEffect("aquarius-star-seat");
