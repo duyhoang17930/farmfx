@@ -13,7 +13,7 @@ const IDS = new Set(SCHOOL_LIST.map(([id]) => id));
 const ELEMENT = { storm: "lightning", holy: "light", nature: "plant", heal: "healing", dark: "shadow", blade: "physical", blood: "physical" };
 // where the element of the colours says something else than the effect does
 const OWN = {
-  "black-hole": "space", "time-stop": "time", "shield-break": "physical",
+  "black-hole": "space", "time-stop": "time", "shield-break": "physical", "enemy-death": "physical", "ranged-hit": "physical",
   "boss-warning": "signs", "critical-number": "signs", "damage-number": "signs", "ground-telegraph": "signs", "stun-stars": "signs",
 };
 /** The school of the effect `id` ("combat/fireball") by its tags; a blow or a weapon that has none is physical. */

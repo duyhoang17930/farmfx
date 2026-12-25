@@ -2,7 +2,7 @@
 // ellipse, every stone has its own place to land, fire is tongues, smoke is round-lit puffs, and all of it goes away by
 // shrinking. Same entry format as skill-art.js: t runs 0..1, the origin is the feet, aimed things go right.
 import { effectOf, ELEMENTS, motes, SKILLS } from "./skill-art.js";
-import { breaker, foam, splash } from "./spells/thuy.js";
+import { foam, splash } from "./spells/thuy.js";
 import { runeBand } from "./spells/arcana.js";
 import { drake, drakeMouth } from "./spells/creatures.js";
 import { raven } from "./spells/giants.js";
@@ -105,31 +105,11 @@ export const BLASTS = {
       rubble(p, seg(u, 0, 0.8), 11, 82, 62, 3, WOOD, o.seed + 1, end, 0, 0, stave(p)); rubble(p, seg(u, 0, 0.8), 9, 70, 44, 3, STONE, o.seed + 4, end);
       burning(p, t, 5, 26, 11, C, hold(u, 0.18, 0.34, 0.62, 0.92)); 
     } },
-  "large-explosion": { el: "fire", d: 3.4, size: [304, 262], origin: [152, 184], hit: 0, desc: "A great blast: a sheet of fire, a ring that flattens the grass, and a column of smoke that opens into a cap.",
-    paint(p, t, C, o) {
-      const u = t, end = seg(t, 0.8, 0.99); scorch(p, 58, t); cracks(p, 0, 0, 66 * ease.outCubic(seg(u, 0, 0.07)) * (1 - end), 12, SMOKE[0], o.seed);
-      for (const d of [0, 0.05]) floorRing(p, 0, 0, 16 + 98 * ease.outCubic(seg(u, d, 0.3 + d)), C, 1 - seg(u, 0.04 + d, 0.3 + d), K); dust(p, 0, 0, seg(u, 0.01, 0.55), 100, CREAM, 17, 7);
-      // the stalk pulls smoke up into a cap that rolls over at its rim and thins from below
-      const rise = ease.outCubic(seg(u, 0.05, 0.62)), go = seg(u, 0.52, 0.97), L = [];
-      if (u > 0.05) { for (let i = 0; i < 12; i++) { const v = i / 11, w = seg(go, v * 0.4, 0.45 + v * 0.45); L.push([sin(i * 2.1 + t * 5) * (9 - 3 * v) + 8 * go, 2 - 92 * rise * v, (11 - 4 * sin(PI * v)) * min(1, rise * 2) * (1 - w)]); }
-        for (let i = 0; i < 17; i++) { const a = i * TAU / 17 * (i < 11 ? 17 / 11 : 17 / 6), q = i < 11 ? 1 : 0.45, w = seg(go, 0.3 + 0.3 * rand(i, 2, o.seed), 1), roll = sin(a) * 0.3; L.push([cos(a) * 42 * rise * q + 12 * go, -100 * rise - (i < 11 ? roll * 26 : 14) * rise - 10 * go, (13 + 6 * rand(i, 3, o.seed)) * min(1, rise * 1.5) * (1 - w)]); } }
-      const cap = L.map(([x, y, z], i) => [x, y, z, (i < 12 ? 1.1 - 0.3 * i / 11 : 0.98) - 1.05 * (u / 0.46) ** 1.4]); inferno(p, cap, C, SMOKE, { cx: 4 * go, cy: -78 * rise, seed: 2 }); p.glow(0, -84 * rise, 70, C[3], 0.6 * (1 - seg(u, 0.1, 0.5)));
-      explode(p, seg(u, 0, 0.62) || 0.004, 80, C, o.seed, { jets: 10, lift: 0.4 });
-      rubble(p, seg(u, 0, 0.66), 24, 112, 88, 4, STONE, o.seed, end); burning(p, t, 9, 42, 14, C, hold(u, 0.14, 0.3, 0.6, 0.94)); 
-    } },
   "ground-slam": { el: "earth", d: 1.6, size: [208, 128], origin: [104, 86], hit: 0, desc: "Something heavy comes down: the ground dents, slabs tip up round the dent, and stones and dust fly out.",
     paint(p, t, C, o) {
       const end = seg(t, 0.68, 0.98), g = ease.outBack(seg(t, 0, 0.1)) * (1 - ease.inQuad(end)); stain(p, 0, 0, 34 * (1 - end), INK, 0.45); stain(p, 0, 1, 20 * (1 - end), INK, 0.4);
       cracks(p, 0, 0, 68 * ease.outCubic(seg(t, 0, 0.14)) * (1 - end), 12, SOIL[0], o.seed); floorRing(p, 0, 0, 14 + 74 * ease.outCubic(seg(t, 0, 0.4)), C, 1 - seg(t, 0.04, 0.42), K);
       dust(p, 0, 0, seg(t, 0.02, 0.82), 78, CREAM, 14, 6); slabs(p, 13, 31, g, o.seed); rubble(p, seg(t, 0, 0.72), 17, 84, 42, 3.4, SOIL, o.seed, end); hitStar(p, 0, -3, 52, seg(t, 0, 0.17) || 0.01, C, 9);
-    } },
-  "ground-crack": { el: "earth", d: 2, size: [160, 136], origin: [80, 106], hit: 0.34, desc: "Cracks run through the ground, it bulges, and a spire of rock drives up out of it among smaller ones.",
-    paint(p, t, C, o) {
-      const pre = seg(t, 0, 0.32), end = seg(t, 0.76, 0.98), hit = seg(t, 0.34, 1), jit = t < 0.34 ? round(pre * 1.4 * sin(t * 190)) : 0; stain(p, 0, 0, 34 * pre * (1 - end), INK, 0.35);
-      cracks(p, jit, 0, 54 * ease.outQuad(pre) * (1 - end), 10, SOIL[0], o.seed); if (t < 0.34) { rubble(p, pre, 8, 26, 9, 2, SOIL, o.seed); slabs(p, 7, 13, 0.55 * pre, o.seed); return; }
-      floorRing(p, 0, 0, 12 + 50 * ease.outCubic(seg(hit, 0, 0.36)), C, 1 - seg(hit, 0.04, 0.4), K); const up = (i) => ease.outBack(seg(hit, i * 0.02, 0.1 + i * 0.02)) * (1 - ease.inQuad(seg(t, 0.78 + (i % 3) * 0.02, 0.97)));
-      for (const [x, y, h, w, l, i] of [[-15, -6, 34, 7, -0.24, 3], [16, -5, 40, 7.5, 0.22, 2], [0, 1, 72, 12, 0.05, 0], [-22, 4, 22, 6, -0.4, 5], [24, 5, 25, 6, 0.4, 4], [-9, 8, 28, 6.5, -0.16, 1], [11, 9, 21, 6, 0.2, 3]]) spike(p, x, y, h * up(i), w * min(1, up(i) * 1.3), l, SOIL);
-      slabs(p, 11, 32, up(1) * 0.8, o.seed + 2); dust(p, 0, 2, seg(hit, 0.01, 0.6), 50, CREAM, 11, 4.6); rubble(p, seg(hit, 0, 0.7), 13, 62, 46, 3, SOIL, o.seed, end);
     } },
   "rock-projectile": { el: "earth", d: 1.9, size: [248, 116], origin: [34, 88], hit: 0.5, desc: "A boulder hurled to the right skips off the ground once and breaks to pieces on its mark.", options: { size: 11 },
     paint(p, t, C, o) {
@@ -144,7 +124,6 @@ export const BLASTS = {
       const end = seg(t, 0.74, 0.98); scorch(p, 26, t); floorRing(p, 0, 0, 10 + 50 * ease.outCubic(seg(t, 0, 0.36)), C, 1 - seg(t, 0.03, 0.38), K);
       explode(p, seg(t, 0, 0.92) || 0.004, 40, C, o.seed, { jets: 6, lift: 0.65 }); burning(p, t, 6, 25, 12, C, hold(t, 0.16, 0.34, 0.6, 0.94)); rubble(p, seg(t, 0, 0.75), 12, 56, 40, 1.9, C, o.seed, end);
     } },
-  "heavy-slash": cleave("A slow, heavy overhead cut that lands ahead of the fighter and splits the ground.", "blade", true),
   "axe-cleave": { ...cleave("An axe swung over the shoulder in a hot arc, biting into the ground ahead.", "blade", false), pal: ["#653940", "#a95e4f", "#df8971", "#ffc18d", "#fff1c9"], options: { radius: 35 } },
   "magic-explosion": { el: "arcane", d: 2, size: [320, 264], origin: [160, 188], hit: 0.34, desc: "A cube folds out of nothing inside a cube, turns faster and faster, and bursts in a full ring of light and panes of broken space.",
     paint(p, t, C, o) {
@@ -211,14 +190,6 @@ function shaft(p, y, h, w, t, C, { flare = 0.35, a = 1 } = {}) {
 }
 
 Object.assign(BLASTS, {
-  "tidal-wave": { el: "water", d: 1.7, size: [256, 112], origin: [122, 84], hit: 0.5, desc: "A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks.", options: {},
-    paint(p, t, C, o) {
-      const x = lerp(-48, 38, ease.inOutQuad(seg(t, 0.04, 0.72))), k = ease.outCubic(seg(t, 0, 0.3)) * (1 - ease.inQuad(seg(t, 0.62, 0.86))), c = seg(t, 0.26, 0.6), h = seg(t, 0.5, 1);
-      stain(p, x - 8, 3, 54 * min(1, k * 2) * (1 - seg(t, 0.8, 0.98)), C[0], 0.5, 0.16);
-      if (k > 0.04) { breaker(p, x - 26, -5, 30 * k, c * 0.6, t + 0.4, [C[0], C[0], C[1], C[2], C[3]]); breaker(p, x, 0, 56 * k, c, t, C); }
-      if (h > 0) { foam(p, Array.from({ length: 13 }, (_, i) => [x + 40 + (i - 6) * 7 * (0.4 + h), 2 - 18 * sin(PI * min(1, h * 1.4)) * rand(i, 1, 2), 6.6 * sin(PI * min(1, h * 0.92 + 0.08)) ** 0.7 * (0.5 + 0.6 * rand(i, 2, 2)) * max(0, 1 - (h / (0.6 + 0.4 * rand(i, 5, 2))) ** 2)])); splash(p, x + 36, -6, seg(h, 0, 0.7), 14, 44, 32, C, o.seed); floorRing(p, x + 36, 2, 44 * ease.outCubic(seg(h, 0, 0.8)), C, 1 - seg(h, 0.05, 0.85), 0.34); }
-      splash(p, x - 18, -12, (t * 3) % 1, 5, 26 * k, 16 * k, C, 5);
-    } },
   "water-geyser": { el: "water", d: 1.6, size: [136, 152], origin: [68, 118], hit: 0.24, desc: "The ground wells up and a jet of water bursts skyward, opens like a palm and falls back in ropes of spray.", options: {},
     paint(p, t, C, o) {
       const k = hold(t, 0.16, 0.3, 0.6, 0.84), q = hold(t, 0, 0.2, 0.8, 0.97), H = 84 * k;

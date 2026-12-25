@@ -2,9 +2,9 @@
 // are the two great ones. Things climb out of the ground and go back into it.
 import { BONE, skull, waver } from "./figures.js";
 import { netherGate } from "./builds.js";
-import { banshee, direSkull } from "./haunts.js";
+import { direSkull } from "./haunts.js";
 import { boneStaff, colossus, deadTree, grave, graveHand, lantern, longArm, reaper, skeleton, soul } from "./risen.js";
-import { abs, ball, chips, cloud, cos, cracks, CREAM, dust, EARTH, ease, flames, floor, floorRing, hitStar, hold, INK, K, lerp, max, min, motes, noise2, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, stain, STONE, TAU, tube, veil, WHITE } from "./kit.js";
+import { abs, ball, chips, cloud, cos, cracks, CREAM, dust, EARTH, ease, flames, floor, floorRing, hitStar, hold, INK, K, lerp, max, min, motes, noise2, PI, pulse, ramp, rand, round, seg, shape, sigil, sin, slash, soft, sparks, stain, STONE, TAU, veil, WHITE } from "./kit.js";
 
 const NETHER = ["#1c1030", "#4a2a6c", "#8450b0", "#c898ec", "#fff0ff"];
 const PALE = ramp(["#0c2a2c", "#1c5450", "#3c907c", "#80d0a8", "#e0fff0"]), SOD = ramp(["#241c24", "#43322e", "#6a4c3a", "#96704e", "#c09a6c"]);
@@ -63,17 +63,6 @@ export const UNDEAD = {
       for (const a of [0.24, 0.42, 0.6, 0.76]) { const v = seg(t, a, a + 0.18); if (v > 0 && v < 1) { waver(p, L[0], L[1], 20 + 46 * ease.outQuad(v), C, { amp: 1.6, freq: 10, ph: v, squash: 0.85, c: v < 0.5 ? 4 : 3, w: v < 0.4 ? 2 : 1 }); floorRing(p, 0, 0, 70 * ease.outCubic(v), C, 1 - v, K); } }
       ghostRing(p, 57, 9, 19 * hold(t, 0.14, 0.3, 0.82, 0.95), C, t * 5, 0, PI); hitStar(p, L[0], L[1], 54, seg(t, 0.8, 0.92), C, 10); sparks(p, L[0], L[1], seg(t, 0.8, 1), 18, 62, C, o.seed); motes(p, t * 3, 14, 48, 96, C, 5, seg(t, 0.2, 0.3) * (1 - q));
     } },
-  "bodiless-spirit": { d: 2.4, size: [144, 152], origin: [72, 114], loop: true, aim: "area", desc: "A ghost with no body to go home to hangs wailing over a ring of cold fire, while lesser souls circle it like moths.",
-    orbit(p, t, C, front) { for (let i = 0; i < 4; i++) { const a = (t + i / 4) * TAU, z = sin(a); if (z > 0 === front) soul(p, cos(a) * 50, -34 + z * 14 + 9 * sin(a * 2 + i), 4.6 + 1.2 * z, -sin(a), 0.3 * cos(a) + 0.2 * cos(a * 2 + i), front ? C : [C[0], C[0], C[1], C[2], C[3]], t * 4 + i / 4); } },
-    back(p, t, C) { stain(p, 0, 0, 44 + 2 * pulse(t), C[0], 4 / 6); sigil(p, 0, 0, 46, C, t * TAU / 6, 1, 6, 2); for (let i = 0; i < 2; i++) { const v = (t + i / 2) % 1; floorRing(p, 0, 0, 12 + 48 * v, C, 1 - v, K); } ghostRing(p, 40, 9, 24, [C[0], C[1], C[1], C[2], C[3]], t * 3, PI, TAU); this.orbit(p, t, C, false); },
-    paint(p, t, C) {
-      const y = -68 + 4 * pulse(t), x = 6 * pulse(t, 1, 0.25); p.glow(x, y + 16, 58, C[3], 0.5);
-      for (let i = 0; i < 3; i++) { const v = (t * 2 + i / 3) % 1; if (v < 0.85) waver(p, x, y + 13, 14 + 36 * v, C, { amp: 1.4, freq: 9, ph: v + i, squash: 0.86, c: v < 0.4 ? 3 : 2, w: 1 }); }
-      for (const [i, d] of [0.12, 0.06].entries()) { const X = 6 * pulse(t, 1, 0.25 - d) + (i ? 9 : -10) * (1 + 0.3 * pulse(t, 2)), Y = -68 + 4 * pulse(t, 1, -d); flames(p, [[X, Y + 34, 62, 11, i * 0.4, 0.05 * (i ? 1 : -1)]], [C[0], C[0], C[1], C[1], C[1]], t * 2); }
-      for (const e of [-1, 1]) { const w = pulse(t, 2, e * 0.15), v = pulse(t, 1, e * 0.2); longArm(p, [[x + e * 10, y + 25], [x + e * (27 + 2 * v), y + 30 + 3 * w], [x + e * (34 + 3 * v), y + 12 + 3 * w]], 0.86, C, { grip: 0.3 + 0.25 * w, side: e, turn: e * 0.2, r: 6 }); }
-      banshee(p, x, y, 2.5, C, t * 2, { dx: -0.16 * pulse(t, 1), dy: 1, tail: 25, arms: false }); direSkull(p, x, y - 1, 1.24, C, 0.55 + 0.4 * pulse(t, 2), WHITE); for (const e of [-1, 1]) { const L = [[x + e * 1, y - 23], [x + e * 13, y - 19], [x + e * 17, y - 3], [x + e * (14 + 2 * pulse(t, 2, e / 5)), y + 15], [x + e * (17 + 3 * pulse(t, 2, 0.2 + e / 5)), y + 34]]; tube(p, soft(L, 1, false), (u) => 5 * (1 - u) ** 0.7 + 0.5, C, { tone: 1 }); }
-      this.orbit(p, t, C, true); ghostRing(p, 41, 9, 19, C, t * 3, 0, PI); for (let i = 0; i < 14; i++) { const v = (t * 2 + rand(i, 1, 3)) % 1, a = i * 2.4; if (v < 0.8) p.rect(round(cos(a) * 34 + 4 * sin(v * 6 + i)), round(sin(a) * 14 - 88 * v), 1, 2, C[v < 0.4 ? 4 : 3]); }
-    } },
   "undead-assassin": { d: 1.9, size: [336, 144], origin: [78, 108], hit: 0.42, aim: "aimed", desc: "A rent opens in the air and a reaper steps out; one breath later it is past its mark, and two great crescents hang where it crossed.",
     paint(p, t, C, o) {
       const D = 140, u = ease.inCubic(seg(t, 0.3, 0.42)), step = ease.outCubic(seg(t, 0.1, 0.26)), h = seg(t, 0.42, 1), gone = seg(t, 0.76, 0.9), rent = ease.outBack(seg(t, 0.02, 0.14)) * (1 - ease.inQuad(seg(t, 0.36, 0.5))), S = [INK, INK, C[0], C[1], C[2]];
@@ -111,4 +100,3 @@ export const UNDEAD = {
         for (const d of [0, 0.1, 0.2]) floorRing(p, 0, 0, 118 * ease.outCubic(seg(h, d, 0.56 + d)), C, 1 - seg(h, 0.05 + d, 0.56 + d), K); for (let i = 0; i < 12; i++) { const d = (i % 3) * 0.05, v = seg(h, 0.02 + d, 0.6 + d), a = i * TAU / 12 + 0.2, u = ease.outQuad(v); if (v > 0 && v < 1) soul(p, cos(a) * 112 * u, -70 + sin(a) * 70 * u, 8.4 * (1 - v) ** 0.7 * min(1, v * 9), cos(a), sin(a), C, t * 6 + i / 4); } chips(p, 0, -60, seg(h, 0.02, 0.7), 18, 96, BONE, o.seed, 28, 4); sparks(p, 0, -70, seg(h, 0, 0.5), 28, 112, C, o.seed); motes(p, t * 3, 18, 90, 90, C, 4, seg(h, 0.2, 0.3) * (1 - seg(h, 0.8, 1))); }
     } },
 };
-const NETHERR = ramp(NETHER);

@@ -1,8 +1,8 @@
 // The two great dragons of the spells, on the sculpt.js rig: the loong of the wind, long and maned, and the dragon of rock
 // that breaks out of the ground. Both face right with f = 1. Heads are two jaws on one hinge, so they can really bite.
 import { BONE } from "./creatures.js";
-import { floor, hex, lerp, max, min, PI, ramp, sin, soft, TAU } from "./kit.js";
-import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
+import { floor, lerp, max, min, PI, ramp, sin, soft, TAU } from "./kit.js";
+import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
 
 const GOLD = ramp(["#6a3a24", "#b8742c", "#f0b838", "#ffe878", "#fffbe0"]), MAW = ramp(["#2c0c20", "#5c1830", "#b03850", "#f07880", "#ffd0c8"]);
 /** placer() that can look left: f -1 mirrors the figure. */

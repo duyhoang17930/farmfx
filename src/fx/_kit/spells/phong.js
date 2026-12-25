@@ -1,26 +1,18 @@
 // Phong, wind. Wind Track is mint, Wind Coil a sharp teal, Wings of Wind a pale sky blue.
-import { beast } from "./creatures.js";
-import { turned } from "./figures.js";
 import { raven } from "./giants.js";
 import { wing } from "./hours.js";
 import { muse } from "./music.js";
 import { GALE, MISTY, sylph, zephyr } from "./peaks.js";
 import { loongBody, loongHead } from "./dragons.js";
 import { mass, sculpt } from "./sculpt.js";
-import { abs, cloud, cos, CREAM, cut, dust, EARTH, ease, floor, floorRing, ghost, hitStar, hold, INK, K, lerp, max, min, petal, PI, pulse, ramp, rand, round, seg, shift, sin, soft, sparks, stain, TAU, WHITE, windWing } from "./kit.js";
+import { abs, cloud, cos, CREAM, cut, dust, EARTH, ease, floorRing, ghost, hitStar, hold, INK, K, lerp, max, min, petal, PI, pulse, ramp, rand, round, seg, sin, soft, sparks, stain, WHITE, windWing } from "./kit.js";
 
 const COIL = ["#174a52", "#2b7f84", "#52b8ac", "#a4ead0", "#f6fff0"], WING = ["#35518a", "#6b95cc", "#a0cdec", "#d4f2f6", "#ffffff"];
 /** A ribbon of wind along f(u) -> [x, y], thickest in the middle; only the part from a to b. */
 const gust = (p, f, a, b, w, C, n = 26) => { if (b - a < 0.03) return; const P = Array.from({ length: n + 1 }, (_, i) => f(lerp(a, b, i / n))); for (const [m, c, dy] of [[1, C[2], 0.5], [0.62, C[3], 0], [0.3, C[4], -0.4]]) for (let i = 0; i < n; i++) { const W = w * m * sin(PI * min(1, (i + 0.7) / n)); if (W > 0.5) p.beam(P[i][0], P[i][1] + dy, P[i + 1][0], P[i + 1][1] + dy, W, c); } };
 
-/** Dust kicked up behind running feet. */
-const dustRun = (p, t) => cloud(p, Array.from({ length: 8 }, (_, i) => { const v = (t + i / 8) % 1; return [-6 - 50 * v, 1 - 9 * v * rand(i, 2, 1), 5.4 * sin(PI * v) ** 0.7 * (1 - v * 0.4)]; }), CREAM, 5 / 6);
 
 export const PHONG = {
-  "swift-wind": { d: 0.8, size: [256, 144], origin: [152, 112], loop: true, aim: "self", desc: "A wolf of wind gallops shoulder to shoulder with the runner, the air tearing off its back in long curling strokes. Faces right.",
-    curl(p, t, C, i, y, L, w) { const u = (t + i * 0.27) % 1, e = i % 2 ? -1 : 1, f = (v) => { if (v < 0.6) return [40 - L * v / 0.6, y + 4 * sin(v * 6 + i)]; const a = (v - 0.6) * 13, r = 12 * (1 - (v - 0.6) * 1.9), y0 = y + 4 * sin(3.6 + i); return [40 - L - sin(a) * r, y0 - e * (12 - cos(a) * r)]; }; gust(p, f, max(0, u * 1.5 - 0.62), min(1, u * 1.5), w, C, 40); },
-    back(p, t, C) { stain(p, -8, -4, 66, INK, 0.33, 0.16); for (const [i, y, L] of [[0, -74, 116], [1, -54, 134], [4, -34, 126]]) this.curl(p, t, C, i, y, L, 7.4); beast(p, -10, -8, 2.1, C, t, { eye: WHITE, mane: true, jaw: 0.35 }); },
-    paint(p, t, C) { shift(p, -24, 0, () => dustRun(p, t)); dustRun(p, t); for (const [i, y, L] of [[2, -14, 118], [3, 2, 96]]) this.curl(p, t, C, i, y, L, 6.4); } },
   "flash-step": { d: 1.1, size: [352, 176], origin: [100, 124], hit: 0.44, aim: "self", desc: "Wings of wind shut round the caster and burst; a hawk crosses the field in one beat, and where it lands the caster stands.",
     paint(p, t, C, o) {
       const D = 164, sh = ease.inQuad(seg(t, 0.02, 0.18)), u = ease.inOutQuad(seg(t, 0.2, 0.44)), h = seg(t, 0.44, 1); if (t < 0.24) { p.glow(0, -20, 46, C[2], 0.4); sculpt(p, [-1, 1].flatMap((s) => wing(s * lerp(6, 2, sh), -34, 1.5, s, lerp(0.8, -1, sh), ramp(C), MISTY)), C[0]); }
@@ -29,12 +21,6 @@ export const PHONG = {
       if (u > 0 && h <= 0) { for (let i = 3; i > 0; i--) if (u - i * 0.13 > 0) ghost(p, D * (u - i * 0.13), 0, (x) => [x > 2 ? C[4] : C[3], 5 - i]); raven(p, X, Y, 1.7 * min(1, u * 5 + 0.3), ramp(C), 0.12, 0.2 + 0.8 * abs(pulse(t, 5)), { eye: WHITE }); }
       if (h > 0) { if (h < 0.3) ghost(p, D, 0, () => [C[4], h < 0.16 ? 6 : 4]); const w = 1 - ease.inQuad(seg(h, 0.4, 0.7)); if (w > 0.1) sculpt(p, [-1, 1].flatMap((s) => wing(D + s * 6, -34, 1.3 * w, s, lerp(-1, 0.9, ease.outCubic(seg(h, 0, 0.3))), ramp(C), MISTY)), C[0]); hitStar(p, D, -20, 48, seg(h, 0, 0.2), C, 12); for (const v of [1, 0.7]) floorRing(p, D, 0, 58 * v * ease.outCubic(seg(h, 0, 0.7)), C, 1 - seg(h, 0.05, 0.7), K); dust(p, D, 0, seg(h, 0.02, 0.9), 48, CREAM, 10, 5); sparks(p, D, -18, seg(h, 0, 0.6), 14, 48, C, o.seed); }
     } },
-  "drifting-shadow": { d: 2.4, size: [208, 152], origin: [104, 112], loop: true, aim: "self", desc: "Four after-images walk a ring round the caster on ribbons of wind, leaves turning with them; nobody can tell which one is real.",
-    image(p, x, y, s, a, C) { ghost(p, x, y, (X, Y) => { const f = Y + 8 + 2 * sin(X * 0.9 + x * 0.3); if (f > 0 && (floor(Y) + 60) % 3 < f / 4) return 0; const e = X * s > 3 + (Y > -18 ? -1 : 0); return [e ? C[4] : Y < -17 ? C[3] : C[2], a]; }); },
-    ring(p, t, C, front) { const L = []; for (let i = 0; i < 4; i++) for (const [o, a] of [[0.2, 1], [0.1, 3], [0, 5]]) { const g = (t + i / 4) * TAU - o * 1.6; L.push([cos(g) * 64, sin(g) * 27, sin(g) > 0 ? -1 : 1, a]); } for (const [x, y, s, a] of L.filter((q) => q[1] > 0 === front).sort((a, b) => a[1] - b[1])) this.image(p, round(x), round(y), s, a, C); for (let i = 0; i < 12; i++) { const g = (t * (i % 2 ? 1 : 2) + i / 12) * TAU, y = sin(g) * 34; if (y > 0 !== front) continue; petal(p, cos(g) * 82, y - 14 - 46 * rand(i, 1, 2) + 5 * pulse(t, 2, i / 5), g * 2, 6, 2.4, front ? ramp(C) : ramp([C[0], C[0], C[1], C[2], C[3]]), 3); } },
-    wind(p, t, C, front) { for (let i = 0; i < 6; i++) { const y = 4 - i * 11, R = 70 + 8 * sin(i * 1.7), a0 = (t * (i % 2 ? 1 : 2) + i * 0.37) * TAU; for (const [q, w] of [[0, 1.5], [2.2, 1.1]]) { const f = (v) => { const a = a0 + q + v * w; return [cos(a) * R, y + sin(a) * R * 0.4]; }, mid = sin(a0 + q + w / 2) > 0; if (mid === front) gust(p, f, 0, 1, 4.4 - i * 0.4, front ? C : [C[0], C[0], C[1], C[2], C[3]], 18); } } },
-    back(p, t, C) { stain(p, 0, 0, 84, C[1], 0.34); this.wind(p, t, C, false); this.ring(p, t, C, false); },
-    paint(p, t, C) { this.ring(p, t, C, true); this.wind(p, t, C, true); } },
   "dragon-twister": { pal: COIL, d: 2, size: [248, 224], origin: [124, 176], hit: 0.3, aim: "target", desc: "Wind spins up into a column and a maned dragon of air climbs round it, dragging the target up with it.",
     paint(p, t, C, o) {
       const k = hold(t, 0.02, 0.24, 0.78, 0.97), H = 112 * k, W = (v) => (8 + 30 * v ** 1.4) * (0.35 + 0.65 * k), X = (v) => 6 * sin(t * 13 - v * 4) * v; stain(p, 0, 0, 34 * k, INK, 0.5); if (k < 0.04) return;
@@ -49,15 +35,6 @@ export const PHONG = {
       if (body.length > 6 && k > 0.3) { const [x, y] = body.at(-1), b = body.at(-6), f = x >= b[0] ? 1 : -1, tilt = max(-0.5, min(0.4, Math.atan2(y - b[1], abs(x - b[0]) + 3))); loongHead(p, x, y - 2 * k, 0.94 * k, f, C, t * 4, { a: tilt * 0.6, bite: 0.55 + 0.35 * pulse(t, 4) }); }
       for (let i = 0; i < 14; i++) { const v = (t * 1.8 + i / 14) % 1, a = v * 12 + i * 2, w = (W(v) + 12) * 1.12; if (sin(a) > -0.2) p.rect(round(cos(a) * w), round(-H * v + sin(a) * w * 0.3), 2, i % 4 ? 1 : 2, i % 3 ? C[4] : EARTH[3]); }
     } },
-  "wind-net": { pal: COIL, d: 2.6, size: [316, 288], origin: [156, 234], hit: 0.34, aim: "target", desc: "Four hawks of wind carry a net in overhead by its corners, let it fall, and wheel away as it draws tight round the target.",
-    paint(p, t, C, o) {
-      const g = ease.outCubic(seg(t, 0.02, 0.22)), u = ease.inQuad(seg(t, 0.22, 0.34)), s = ease.inOutQuad(seg(t, 0.36, 0.5)), q = 1 - ease.inQuad(seg(t, 0.78, 0.97)); stain(p, 0, 0, 58 * hold(t, 0.1, 0.34, 0.75, 0.97), C[0], 0.34); if (q < 0.04) return;
-      const top = lerp(-140, -72, u) + 9 * s, R = lerp(72, 64, u) * g * (1 - 0.42 * s) * (1 + 0.04 * pulse(t, 7)) * (0.3 + 0.7 * q), H = lerp(18, 72, u) - 6 * s, at = (a, v) => { const r = R * (u < 0.1 ? v : sin(min(1, v * 0.96 + 0.04) * PI / 2)); return [cos(a) * r, top + H * (1 - cos(v * PI / 2)) * 1 + sin(a) * r * K]; };
-      for (const front of [false, true]) { for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + t * 1.2 * (1 - s); if (sin(a) >= 0 !== front) continue; for (let j = 0; j < 8; j++) { p.line(...at(a, j / 8), ...at(a + 0.12, (j + 1) / 8), front ? C[4] : C[2]); } const e = at(a + 0.96, 1); if (front) { p.circle(e[0], e[1], 2, C[3]); p.px(e[0] - 1, e[1] - 1, WHITE); } }
-        for (const v of [0.25, 0.5, 0.75, 1]) for (let i = 0; i < 36; i++) { const a = i * TAU / 36; if (sin(a) >= 0 !== front) continue; const w = 1.4 * sin(v * 9 + i * 1.05 + t * 30); p.line(...at(a, v + w * 0.01), ...at(a + TAU / 36, v), front ? C[3] : C[1]); } }
-      gust(p, (v) => { const a = v * TAU * 1.5 + t * 14; return [cos(a) * R * 1.12, -6 - 40 * v + sin(a) * R * 0.4]; }, 0, seg(t, 0.3, 0.5) * q, 3.4, C, 40); floorRing(p, 0, 0, 78 * ease.outCubic(seg(t, 0.34, 0.56)), C, 1 - seg(t, 0.36, 0.56), K); dust(p, 0, 0, seg(t, 0.34, 0.66), 70, CREAM, 12, 6); hitStar(p, 0, -30, 48, seg(t, 0.48, 0.58), C); sparks(p, 0, -20, seg(t, 0.8, 1), 22, 66, C, o.seed);
-      const w = ease.outCubic(seg(t, 0, 0.2)), off = ease.inQuad(seg(t, 0.3, 0.62)); if (off < 1) for (const [i, [e, z]] of [[-1, -1], [1, -1], [-1, 1], [1, 1]].entries()) { const X = e * (lerp(150, 66, w) + 90 * off), Y = lerp(-190, -150, w) + z * 20 + 14 * u - 70 * off + 3 * pulse(t, 5, i / 4), S = 1.15 * min(1, w * 3) * (1 - seg(t, 0.52, 0.62)); if (S < 0.1) continue; if (u < 0.1) p.line(X, Y + 9, e * R * 0.8, top + H * 0.9 + z * 12, C[4]); turned(p, e > 0 && off === 0, (q) => raven(q, e > 0 && off === 0 ? -X : X, Y, S, ramp(C), e < 0 && off > 0 ? 0 : -0.1, pulse(t, 6, i / 4), { eye: WHITE })); }
-    } },
   "rending-gale": { pal: COIL, d: 2.2, size: [348, 316], origin: [191, 211], hit: 0.34, aim: "target", desc: "The old wind leans out of a cloud, fills his cheeks, and blows; blades of air come down on the target from every side at once.",
     back(p, t, C) { const k = ease.outBack(seg(t, 0, 0.16)) * (1 - ease.inQuad(seg(t, 0.78, 0.94))), f = hold(t, 0.12, 0.26, 0.6, 0.7), b = hold(t, 0.26, 0.32, 0.6, 0.68); if (k > 0.1) zephyr(p, 1.4 * b * pulse(t, 20), -142 + 5 * b, 1.35 * k, { puff: f, ph: t * 2, C: ramp(C) }); },
     paint(p, t, C, o) {
@@ -65,12 +42,6 @@ export const PHONG = {
       for (let i = 0; i < 13; i++) { const a0 = 0.3 + i * 0.026, u = seg(t, a0, a0 + 0.1), a = i * 2.05 + 0.3, x = 20 * (rand(i, 1, 2) - 0.5), y = -26 + 26 * (rand(i, 2, 2) - 0.5), g = Math.atan2(sin(a) * 0.62, cos(a)); if (u > 0 && u < 1) { const d = lerp(-124, 124, ease.inOutQuad(u)), X = x + cos(a) * d, Y = y + sin(a) * d * 0.62, at = (m, n) => [X + (cos(g) * m - sin(g) * n) * 1.35, Y + (sin(g) * m + cos(g) * n) * 1.35]; sculpt(p, [mass(soft([at(16, 0), at(8, -11), at(-6, -19), at(-16, -21), at(-5, -11), at(-1, 0), at(-5, 11), at(-16, 21), at(-6, 19), at(8, 11)], 1), ramp(C), { tone: 2, w: 9 })], C[0]); for (const s of [-1, 0, 1]) { const [m, n] = at(-14, s * 11), [q, r] = at(-42, s * 11); p.beam(m, n, q, r, 1.6, C[3]); } }
         const v = seg(t, a0 + 0.05, a0 + 0.3); cut(p, x, y, g, 104, 7, v, v > 0.5 ? D : C); }
       const h = seg(t, 0.66, 1); hitStar(p, 0, -26, 84, seg(h, 0, 0.35), C, 14); cut(p, 0, -26, 0.7, 160, 13, seg(h, 0, 0.45), C); cut(p, 0, -26, -0.7, 160, 13, seg(h, 0.04, 0.5), C); sparks(p, 0, -26, seg(h, 0, 0.8), 28, 110, C, o.seed); for (const v of [1, 0.7]) floorRing(p, 0, 0, 104 * v * ease.outCubic(seg(h, 0, 0.7)), C, 1 - seg(h, 0.05, 0.75), K); dust(p, 0, 0, seg(h, 0.03, 0.95), 86, CREAM, 13, 7);
-    } },
-  "soaring-wings": { pal: WING, d: 1.2, size: [200, 128], origin: [100, 90], loop: true, aim: "self", desc: "Great wings of wind beat at the flyer's back while the air streams down below. Draw the flyer lifted a little.",
-    back(p, t, C) { const f = pulse(t), y = -21 - 2 * f; p.glow(0, y, 50, C[2], 0.3); for (const s of [-1, 1]) windWing(p, s, s * 4, y, 58, f, 0, C); },
-    paint(p, t, C) {
-      stain(p, 0, 2, 15 + 2 * pulse(t), INK, 0.33); for (let i = 0; i < 6; i++) { const v = (t + i / 6) % 1, x = (i - 2.5) * 10; gust(p, (u) => [x + 5 * sin(u * 3 + i), -4 + 14 * v + u * 9], 0, 1, 2.6 * sin(PI * v), C, 8); }
-      floorRing(p, 0, 3, 12 + 24 * t, C, 1 - t, K); for (let i = 0; i < 4; i++) { const v = (t + i / 4) % 1, s = i % 2 ? 1 : -1, x = s * (30 + 12 * rand(i, 1, 1)) + 5 * sin(v * 6), y = -34 + 36 * v, k = sin(PI * v); if (k > 0.3) { p.line(x - 2, y + 1, x + 2, y - 1, C[4]); p.line(x - 1, y + 2, x + 2, y, C[2]); } }
     } },
   "guardian-wings": { pal: WING, d: 2, size: [216, 208], origin: [108, 160], loop: true, aim: "self", desc: "A sylph stands at the caster's back and folds her great wings forward round them both; a slow wind circles, and blows slide off.",
     back(p, t, C) { stain(p, 0, 1, 62, C[2], 0.34, 0.4); p.glow(0, -50, 80, C[2], 0.35 + 0.08 * pulse(t)); for (let i = 0; i < 3; i++) gust(p, (v) => { const a = PI + v * PI; return [cos(a) * 82, -10 - i * 26 + sin(a) * 20]; }, 0, 1, 3, [C[0], C[0], C[1], C[2], C[3]]); muse(p, 0, -96 + 1.6 * pulse(t), 1.15, { D: MISTY, H: ramp(["#6a5a88", "#b0a0c8", "#e4d8f0", "#fff8ff", "#ffffff"]), V: GALE, hands: [[-19, 22], [19, 22]], ph: t }); },

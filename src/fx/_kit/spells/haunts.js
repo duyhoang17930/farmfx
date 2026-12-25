@@ -1,7 +1,7 @@
 // What haunts the darker schools, on the sculpt.js rig: clawed hands, wailing souls, great skulls, ghost steeds, the straw
 // doll, the great spider, the hooded cobra, the venom brute. Drawn for a scale of 1 or so; the small versions that stand in
 // icons are in creatures.js. Every one of them has something that never holds still: hair, breath, cloth or smoke.
-import { abs, cos, CREAM, floor, hex, lerp, max, min, PI, pulse, ramp, rand, round, sin, soft, TAU, WHITE } from "./kit.js";
+import { abs, cos, CREAM, floor, hex, lerp, max, min, PI, pulse, ramp, round, sin, soft, TAU, WHITE } from "./kit.js";
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 
 const BONE = ramp(["#4a3a4a", "#937f7c", "#cbb99c", "#efe2bd", "#fffbe6"]), NIGHT = hex("#1a1426"), DARK = Array(5).fill(NIGHT), MAW = ramp(["#1c0c20", "#4c1838", "#a43c68", "#ec88a8", "#ffd8e0"]), both = [-1, 1], one = (c) => [c, c, c, c, c];

@@ -9,7 +9,7 @@ import { fragments } from "./spells/cosmos.js";
 import { raven } from "./spells/giants.js";
 import { wing } from "./spells/hours.js";
 import { sculpt } from "./spells/sculpt.js";
-import { abs, ball, bolt, burning, cloud, comet, cos, cracks, CREAM, dust, EARTH, ease, floor, flames, floorRing, gather, ghost, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, spike, stain, TAU, tube, WHITE } from "./spells/kit.js";
+import { abs, ball, bolt, burning, cloud, comet, cos, cracks, CREAM, dust, EARTH, ease, floor, flames, floorRing, gather, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, shift, sigil, sin, soft, sparks, spike, stain, TAU, tube, WHITE } from "./spells/kit.js";
 
 const SMOKE = ramp(["#2c2531", "#4c414b", "#746669", "#a0918a", "#cdbfae"]), ROCK = ramp(["#2b1d24", "#50333a", "#7b5147", "#a87858", "#d8ab78"]), GOLD = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]), PINK = ramp(["#5a2444", "#a8406e", "#ec8ab0", "#ffc4d8", "#fff2f6"]);
 const rnd = (i, k, o) => rand(i, k, o.seed ?? 1);
@@ -45,11 +45,6 @@ export const MAGIC = {
       const S = []; for (let i = 0; i < 4; i++) { const v = (t + i / 4) % 1; S.push([4 * sin(v * 5 + i * 2), -42 - 20 * v, 4 * sin(PI * v)]); } cloud(p, S, SMOKE, 5 / 6);
       for (let i = 0; i < 8; i++) { const v = (t * 2 + i / 8) % 1; p.px((rnd(i, 1, o) - 0.5) * 30 + 3 * sin(v * 8 + i), -10 - 46 * v, C[v < 0.6 ? 4 : 2]); } p.glow(0, -18, 28, C[3], 0.3);
     } },
-  "fire-arrow-impact": { el: "fire", d: 1.2, size: [112, 104], origin: [56, 76], hit: 0.02, options: { reach: 26 }, desc: "A fire arrow strikes: tongues of flame leap from the point and burn down round the shaft.",
-    paint(p, t, C, o) {
-      const R = o.reach, k = 1 - ease.inQuad(seg(t, 0.62, 0.97)); stain(p, 0, 0, R * 0.8 * k, INK, 0.5); floorRing(p, 0, 0, R * 1.5 * ease.outCubic(seg(t, 0, 0.42)), C, 1 - seg(t, 0.03, 0.42), K);
-      explode(p, seg(t, 0, 0.8) || 0.005, R * 0.92, C, o.seed, { jets: 5, lift: 0.8 }); pyre(p, t, 0, 1, 11, 26, C, hold(t, 0.24, 0.42, 0.62, 0.97), 2);
-    } },
   "meteor-strike": { el: "fire", d: 1.7, size: [192, 200], origin: [94, 158], hit: 0.4, desc: "A burning boulder falls out of the sky, bursts in tongues of fire and leaves a glowing crater.",
     paint(p, t, C, o) {
       const u = seg(t, 0, 0.4), h = seg(t, 0.4, 1);
@@ -68,15 +63,6 @@ export const MAGIC = {
       for (const [x, y, l, w, q] of [[-15, -13, 17, 2.9, 0], [-21, 12, 20, 3.2, 0.4], [-34, -9, 11, 2, 0.7]]) lance(p, x + 2 * pulse(t, 1, q), y + 1.5 * pulse(t, 1, q + 0.3), l, w, y * 0.004, C);
       lance(p, 0, 0, L, 7.4, 0, C, t * 1.4 % 1.4); glint(p, 0, 0, 3 + (floor(t * 12) & 1), C[4]); p.glow(-L * 0.4, 0, L * 0.6, C[3], 0.35);
       for (let i = 0; i < 7; i++) { const v = (t * 2 + rnd(i, 1, o)) % 1, s = 2.8 * (1 - v), x = -L * 0.6 - 74 * v, y = (rnd(i, 2, o) - 0.5) * 34 * (0.4 + v); if (s > 1) shape(p, [[x + s, y], [x, y - s], [x - s, y], [x, y + s]], C[3 + (i & 1)], C[1]); }
-    } },
-  "ice-ball": { el: "ice", d: 3, size: [100, 116], origin: [50, 100], loop: true, options: { radius: 17 }, desc: "A cut ball of ice hangs in the air, light walking over its facets, splinters circling it and cold rolling off below.",
-    orbit(p, t, C, o, front) { const r = o.radius; for (let i = 0; i < 6; i++) { const a = (t + i / 6) * TAU; if (sin(a) > 0 !== front) continue; const x = cos(a) * r * 1.75, y = -48 + 2 * pulse(t) + sin(a) * r * 0.6 + x * 0.22, l = 9 + 3 * (i & 1); lance(p, x, y - l / 2, l, 2.6, -PI / 2, front ? C : [C[0], C[0], C[1], C[2], C[3]]); } },
-    back(p, t, C, o) { stain(p, 0, 0, o.radius * 1.3, C[0], 0.4); for (let i = 0; i < 2; i++) { const v = (t * 2 + i / 2) % 1; floorRing(p, 0, 0, 8 + 24 * v, C, 0.8 * (1 - v), K); } this.orbit(p, t, C, o, false); },
-    paint(p, t, C, o) {
-      const r = o.radius, y = -48 + 2 * pulse(t), n = 7, P = (q, m, tw) => Array.from({ length: m }, (_, i) => { const a = i * TAU / m + tw; return [cos(a) * r * q, y + sin(a) * r * q]; }), A = P(1, n * 2, 0.1), B = P(0.5, n, 0.32);
-      p.glow(0, y, r * 2.1, C[3], 0.4); const face = (Q, s) => { const X = Q.reduce((m, q) => m + q[0], 0) / Q.length, Y = Q.reduce((m, q) => m + q[1], 0) / Q.length, l = (-X * 0.55 - (Y - y) * 0.84) / r + 0.24 * sin(t * TAU + s * 1.9); p.poly(Q, C[l > 0.5 ? 4 : l > 0 ? 3 : l > -0.5 ? 2 : 1]); };
-      shape(p, A, C[1], C[0]); for (let i = 0; i < n; i++) { const a = A[i * 2], b = A[i * 2 + 1], c = A[(i * 2 + 2) % (n * 2)], d = B[i], e = B[(i + 1) % n]; face([a, b, d], i); face([b, c, e, d], i + 3); } shape(p, B, (X, Y) => (X + Y - y < -r * 0.1 ? C[4] : C[3]), C[2]); p.polyline([...A, A[0]], C[0]); glint(p, -r * 0.45, y - r * 0.5, 3 + 2 * abs(pulse(t, 1)), C[4]);
-      this.orbit(p, t, C, o, true); const M = []; for (let i = 0; i < 6; i++) { const v = (t * 2 + i / 6) % 1; M.push([(rnd(i, 1, o) - 0.5) * r * 1.4, y + r + 24 * v, 3.6 * sin(PI * v)]); } cloud(p, M, C, 4 / 6);
     } },
   "ice-explosion": { el: "ice", d: 2.2, size: [288, 210], origin: [144, 150], hit: 0.19, options: { reach: 104 }, desc: "Cold is drawn in to a point, then three rings of great crystals burst outward from it, hang, and shatter.",
     paint(p, t, C, o) {
@@ -166,9 +152,6 @@ export const MAGIC = {
       const w = max(0.12, op), z = k * (0.7 + 0.3 * w); for (const [n, l, c] of [[7, 21, 2], [6, 15, 3]]) for (let i = 0; i < n; i++) { const a = -PI / 2 + ((i + 0.5) / n - 0.5) * lerp(0.9, n === 7 ? 4.2 : 3.4, w); petal(p, 0, y, a, l * z, 5 * z, PINK, c); } ball(p, 0, y - 2, 5 * z * w, 4.4 * z * w, GOLD, { bias: 0.5 }); p.glow(0, y, 40, GOLD[3], 0.5 * op * q); hitStar(p, 0, y, 38, seg(t, 0.4, 0.5), GOLD, 10);
       for (let i = 0; i < 14; i++) { const v = seg(t, 0.44 + i * 0.018, 0.72 + i * 0.018); if (v <= 0 || v >= 1) continue; const a = i * 2.4, r = 14 + 34 * v, x = cos(a) * r, Y = y + sin(a) * 14 - 22 * v; i % 3 ? petal(p, x, Y, v * 8 + i, 7 * (1 - v), 2.2, PINK, 3) : glint(p, x, Y, 4 * (1 - v), C[3], C[4]); }
     } },
-  "earth-shield": { el: "earth", d: 2.4, size: [88, 80], origin: [44, 62], loop: true, desc: "Slabs of cut rock wheel round the caster shoulder to shoulder, amber light in the runes on them.",
-    ring(p, t, C, front) { const S = []; for (let i = 0; i < 6; i++) { const a = (t + i) * TAU / 6; if (sin(a) >= 0 === front) S.push([cos(a), sin(a), i]); } for (const [c, s, i] of S.sort((a, b) => a[1] - b[1])) { const x = c * 28, y = s * 28 * K, z = -8 + 1.8 * pulse(t, 2, i / 6), w = 3.4 + 5.4 * abs(s), h = 21, d = c * 3.4; stain(p, x, y + 1, w + 2, INK, 0.35); const Y = y + z; shape(p, [[x - w, Y - 2], [x - w * 0.9, Y - h * 0.8], [x - w * 0.2 + d * 0.3, Y - h], [x + w * 0.86, Y - h * 0.84], [x + w, Y - 4], [x + w * 0.2, Y + 2]], (X, V) => (V < Y - h * 0.8 ? C[4] : (X - x) / w < -0.35 ? C[3] : (X - x) / w > 0.5 ? C[1] : front ? C[2] : C[1]), C[0]); if (front && s > 0.3) { const g = pulse(t, 2, i / 6) > -0.3 ? GOLD[3] : GOLD[2]; p.line(x, Y - 15, x, Y - 5, g); p.line(x - 2, Y - 12, x, Y - 15, g); p.line(x + 2, Y - 12, x, Y - 15, g); p.line(x - 2, Y - 8, x + 2, Y - 8, g); p.glow(x, Y - 10, 8, GOLD[3], 0.35); } } },
-    back(p, t, C, o) { stain(p, 0, 0, 33, C[0], 0.3); floorRing(p, 0, 0, 34, GOLD, 0.5, K); motes(p, (t * 2) % 1, 9, 26, 18, GOLD, o.seed); this.ring(p, t, C, false); }, paint(p, t, C) { this.ring(p, t, C, true); } },
   "speed-aura": { el: "wind", d: 1, size: [96, 72], origin: [56, 58], loop: true, desc: "Wind wraps a quick runner in broad ribbons that stream away behind, dust kicked up at the heels. Faces right.",
     back(p, t, C) { stain(p, 0, 0, 14, INK, 0.3); for (let i = 0; i < 5; i++) { const v = (t * 2 + i * 0.4) % 1, y = -31 + i * 7, x = -8 - 20 * v, l = 26 * sin(PI * v); tube(p, [[x - l, y + 2 * sin(i * 2 + v * 4)], [x - l * 0.5, y - 1], [x, y]], (q) => 0.4 + 2 * q * sin(PI * v), C, { tone: 3, ink: C[1] }); } for (let i = 0; i < 3; i++) ribbon(p, t * TAU + i * TAU / 3, 3.6, 16 - i, 5, -5 - i * 10, 5, 4.4, C, false); cloud(p, Array.from({ length: 6 }, (_, i) => { const v = (t * 2 + i / 6) % 1; return [-6 - 27 * v, -1 - 8 * v * (i % 2), 5 * sin(PI * min(1, v + 0.12))]; }), CREAM); },
     paint(p, t, C) { for (let i = 0; i < 3; i++) ribbon(p, t * TAU + i * TAU / 3, 3.6, 16 - i, 5, -5 - i * 10, 5, 4.4, C, true); } },

@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/License-MIT-C08C46?style=flat-square" alt="License MIT">
 </p>
 
-**<!-- count -->1903<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
+**<!-- count -->1758<!-- /count --> pixel art assets and animations for farming games, every one a small piece of
 code.** Crops that grow from seed to harvest, animals going about their day, tilled and watered soil, weather and
 seasons, and a farmer who hoes, waters, sows and harvests. Play them live, recolor them for another season, drop
 them into a browser game, or export sprite sheets for any engine.
@@ -65,8 +65,8 @@ system, with a library made for farms instead of fights..
 | **bosses** | 15 | ancient demon, ancient tree guardian, crystal golem, dark wizard, desert pharaoh, fire dragon… |
 | **biomes** | 62 | crystal cliff, crystal cluster, crystal grass, crystal ground, crystal rock, crystal shore… |
 | **dungeons** | 50 | ancient altar, ancient statue, arrow trap, boss chest, boss door, boss summoning circle… |
-| **combat** | 270 | agitation, aquarius star seat, arcane barrage, armor of light, arrow impact, arrow projectile… |
-| **skills** | 267 | agitation, aquarius star seat, arcane barrage, armor of light, arrow rain, ball lightning… |
+| **combat** | 194 | aquarius star seat, arcane barrage, armor of light, arrow impact, arrow projectile, arrow rain… |
+| **skills** | 198 | aquarius star seat, arcane barrage, armor of light, arrow rain, ball lightning, beast tide… |
 | **emotes** | 25 | angry, annoyed, broken heart, celebration, confused, crying… |
 | **particles** | 35 | ash, coin, crystal shard, dust, electric arc, ember… |
 | **lighting** | 26 | ambient light, building shadow, campfire light, canopy light, cave darkness, character shadow… |

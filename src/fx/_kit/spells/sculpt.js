@@ -1,7 +1,7 @@
 // Figures made of several parts that read as one body. Each part (a limb, a plate, an orb) is lit as a round thing from
 // the top left; where one lies over another the lower one is darkened along the seam; only the whole gets an outline.
 // So a wolf is a wolf and not a jointed doll. Parts are listed from the back to the front.
-import { abs, floor, hypot, max, min, sqrt } from "./kit.js";
+import { floor, hypot, max, min, sqrt } from "./kit.js";
 
 /** What at() of a part gives where the part is not. Not -1: that is plain white. */
 export const OUT = -9;

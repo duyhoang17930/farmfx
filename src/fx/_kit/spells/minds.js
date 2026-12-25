@@ -1,6 +1,6 @@
 // What the mind makes: the smile that waits in the dark, the mask of rage, the lion of courage, the tall ones who lurk, the
 // moth of dreams, for the psychic spells.
-import { abs, atan2, cos, floor, hypot, INK, lerp, max, min, PI, ramp, sin, soft, TAU, WHITE } from "./kit.js";
+import { abs, cos, floor, INK, lerp, max, min, PI, ramp, sin, soft, TAU, WHITE } from "./kit.js";
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { GOLD } from "./figures.js";
 

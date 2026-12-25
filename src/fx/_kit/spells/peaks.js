@@ -1,6 +1,6 @@
 // Wind and stone made into somebody: the sylph with her wings, the old face that blows, the golem, the gorgon, the worm of
 // the deep sand, the pharaoh's mask.
-import { abs, cloud, cos, floor, hypot, lerp, max, min, PI, ramp, sin, soft, TAU, WHITE } from "./kit.js";
+import { abs, cloud, cos, floor, hypot, lerp, max, min, ramp, sin, soft, TAU, WHITE } from "./kit.js";
 import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { GOLD, LEAF } from "./figures.js";
 import { wing } from "./hours.js";
