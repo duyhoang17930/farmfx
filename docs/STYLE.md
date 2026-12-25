@@ -183,7 +183,7 @@ one: that makes a jointed doll. Ready-made ones are in `creatures.js` (beasts, d
   branch spell covers one target, a third branch one fills the canvas. The badge shows the tier as one to four pips.
 - Fire is `flames`: tongues that end in a point, a dark rim, a hot heart that sits low, tips that tear off. Smoke is the
   `cloud` of `kit.js`: a round lit cap on each lump, a shadow crescent under it. Round puffs are for smoke, never for a standing fire.
-- Living things of the spells are in `creatures.js`, `giants.js`, `dragons.js` and `haunts.js` (hands, souls, skulls, steeds, snakes).
+- Living things of the spells are in `creatures.js`, `giants.js`, `dragons.js`, `haunts.js` (hands, souls, skulls, steeds, snakes) and `risen.js` (skeletons, the reaper, graves).
   Jaws are two parts on one hinge, and hair, cloth or smoke on every figure keeps moving, so nothing stands like a cut-out.
 - Lightning is `bolt` of `kit.js`: a crooked path that thins to a point, with branches that leave it forward and end sooner. A ring of
   current is `arcRing`. Never an even zigzag, never one width from end to end.

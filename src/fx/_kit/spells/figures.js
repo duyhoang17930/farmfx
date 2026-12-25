@@ -1,7 +1,7 @@
 // Things that turn up in many spells: skulls, wraiths, great hands, vines, beasts, dragons, portals, rifts, medals,
 // notes, wavering rings, wire boxes. Each is drawn at scale s for a hero 30 px tall and faces right; the rig passes a
 // mirrored painter for the other side.
-export { beast, BONE, dead, drake, drakeMouth, skull, spider, wraith } from "./creatures.js";
+export { beast, BONE, drake, drakeMouth, skull, spider, wraith } from "./creatures.js";
 import { abs, ball, cloud, cos, ease, floor, INK, lerp, max, min, noise2, petal, PI, ramp, rand, round, shape, sin, soft, TAU, tube, veil, WHITE } from "./kit.js";
 
 export const WOOD = ramp(["#2e1f26", "#5a3a30", "#86583c", "#b48350", "#e0b878"]), LEAF = ramp(["#1f3d2c", "#357039", "#5da53f", "#a5d84f", "#f0ffa0"]), GOLD = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]);
@@ -48,5 +48,3 @@ export function box(p, x, y, w, h, d, C, front, fill = 1) { const f = [[x - w, y
 export function shards(p, x, y, u, n, r, C, seed = 1, squash = 0.8) { if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const a = i * 2.4 + seed, q = r * (0.3 + 0.7 * rand(i, 1, seed)), d = q * (0.35 + 0.65 * ease.outCubic(u)), s = (2 + 5 * rand(i, 2, seed)) * (1 - u), z = a + u * 4 * (i % 2 ? 1 : -1); if (s < 0.8) continue; const X = x + cos(a) * d, Y = y + sin(a) * d * squash; p.poly([[-1, -0.7], [0.9, -1], [1, 0.8], [-0.7, 1]].map(([m, k]) => [X + (m * cos(z) - k * sin(z)) * s, Y + (m * sin(z) + k * cos(z)) * s]), C[2 + (i % 3)]); p.line(X - s, Y - s, X + s * 0.5, Y - s, C[4]); } }
 /** Smoke that hugs the ground or a body: soft-edged lumps in one mass, always moving. */
 export const murk = (p, x, y, rx, ry, C, t, k = 1, n = 14, r = 8, a = 1, seed = 1) => cloud(p, Array.from({ length: n }, (_, i) => { const w = i * 2.4 + t * TAU * (i % 2 ? 1 : -1), q = Math.sqrt((i + 0.5) / n); return [x + cos(w) * rx * q * k, y + sin(w) * ry * q * k, r * (0.6 + 0.5 * rand(i, 1, seed)) * k * (0.9 + 0.1 * sin(t * TAU * 2 + i))]; }), C, a);
-/** The skeleton of a hero, feet at (x, y). */
-export function bones(p, x, y, c, d, s = 1) { const X = (v) => x + v * s, Y = (v) => y + v * s; p.ellipse(X(0), Y(-25), 5 * s, 4.6 * s, c); p.rect(X(-3), Y(-22), 6 * s, 3 * s, c); for (const e of [-1, 1]) p.rect(X(e * 2.4) - 1, Y(-26), 2, 2, d); for (const i of [-2, 0, 2]) p.px(X(i), Y(-20), d); p.line(X(0), Y(-18), X(0), Y(-8), c); for (const v of [-17, -15, -13, -11]) p.line(X(-4), Y(v), X(4), Y(v), c); p.line(X(-3), Y(-8), X(3), Y(-8), c); for (const e of [-1, 1]) { p.line(X(e * 5), Y(-17), X(e * 7), Y(-9), c); p.line(X(e * 2), Y(-7), X(e * 3), Y(-1), c); p.line(X(e * 3), Y(-1), X(e * 5), Y(-1), c); } }

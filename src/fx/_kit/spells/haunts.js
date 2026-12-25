@@ -10,13 +10,13 @@ const taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) =>
 
 /** A long-fingered hand growing from the wrist at (x, y), pointing along a (0 is up): bony, jointed, clawed. grip 0 open
  *  .. 1 fist: the fingers fold joint by joint over the palm. side -1 puts the thumb on the other side. */
-export function claws(p, x, y, s, C, { a = 0, grip = 0, arm = 14, side = 1, nail = BONE, ink = C[0], tone = 2 } = {}) {
+export function claws(p, x, y, s, C, { a = 0, grip = 0, arm = 14, side = 1, nail = BONE, ink = C[0], tone = 2, clip = 1e9 } = {}) {
   if (s < 0.12) return; const q = placer(x, y, s, a), at = (m, n) => q(m * side, n), T = [], k = 1 - grip;
   if (arm) T.push(limb([at(0, arm), at(0, arm * 0.4), at(0, 0)], (u) => (5 - 1.6 * sin(PI * min(1, u * 0.7 + 0.25))) * s, C, { tone, tex: (t, d, l) => (abs(l - 0.1) < 0.1 || abs(l + 0.45) < 0.08 ? max(0, t - 1) : t) }));
   T.push(mass(soft([at(-4.4, 2), at(-7, -5), at(-6.8, -11.6), at(0, -13.4), at(6.8, -11.6), at(7, -5), at(4.4, 2)], 1), C, { tone, w: 4 * s }));
   const finger = (b, L, w, r) => { const A = w * (0.35 + 0.65 * k), dir = (g) => [sin(A) * abs(cos(g)) + w * 0.1, -cos(g)], g1 = 0.35 * grip, g2 = 2.3 * grip, g3 = 3 * grip, J = [b, [b[0] + dir(g1)[0] * L * 0.52, b[1] + dir(g1)[1] * L * 0.52]]; J.push([J[1][0] + dir(g2)[0] * L * 0.46, J[1][1] + dir(g2)[1] * L * 0.46]); J.push([J[2][0] + dir(g3)[0] * 7.4 - w * 2 * k, J[2][1] + dir(g3)[1] * 7.4]); const P = J.map(([m, n]) => at(m, n)); T.push(taper([P[0], P[1]], 2.5 * r * s, 2 * r * s, C, { tone }, 0), taper([P[1], P[2]], 2.1 * r * s, 1.7 * r * s, C, { tone: tone + (grip > 0.5 ? 1 : 0) }, 0), orb(...P[1], 2.5 * r * s, 2.5 * r * s, C, { tone: tone + 1 }), taper([P[2], [(P[2][0] + P[3][0]) / 2 + side * w * 1.4 * s, (P[2][1] + P[3][1]) / 2], P[3]], 1.8 * r * s, 0.3, nail, { tone: 3 })); };
   finger([-5.2, -10.6], 12, -0.5, 0.95); finger([-1.8, -12], 15, -0.16, 1); finger([1.9, -12], 14.4, 0.18, 1); finger([5.3, -10.4], 11, 0.52, 0.9);
-  const th = [[-5, -2.6], [lerp(-12, -9.6, grip), lerp(-7, -8, grip)], [lerp(-14, -3.4, grip), lerp(-13.4, -11, grip)], [lerp(-12.4, 2.6, grip), lerp(-20, -12.6, grip)]].map(([m, n]) => at(m, n)); T.push(taper([th[0], th[1]], 2.9 * s, 2.3 * s, C, { tone }, 0), taper([th[1], th[2]], 2.2 * s, 1.7 * s, C, { tone: tone + 1 }, 0), taper([th[2], th[3]], 1.7 * s, 0.3, nail, { tone: 3 }, 0)); sculpt(p, T, ink);
+  const th = [[-5, -2.6], [lerp(-12, -9.6, grip), lerp(-7, -8, grip)], [lerp(-14, -3.4, grip), lerp(-13.4, -11, grip)], [lerp(-12.4, 2.6, grip), lerp(-20, -12.6, grip)]].map(([m, n]) => at(m, n)); T.push(taper([th[0], th[1]], 2.9 * s, 2.3 * s, C, { tone }, 0), taper([th[1], th[2]], 2.2 * s, 1.7 * s, C, { tone: tone + 1 }, 0), taper([th[2], th[3]], 1.7 * s, 0.3, nail, { tone: 3 }, 0)); sculpt(p, T, ink, { clip });
 }
 
 /** A great skull seen from the front, 20 units across and 28 high: heavy brow, sunken temples, burning sockets, long
