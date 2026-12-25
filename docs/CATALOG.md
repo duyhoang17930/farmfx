@@ -1515,8 +1515,8 @@ animated combat hits, spells, projectiles and status effects.
 | frozen | `combat/frozen` | loop 2s | 72×66 | Frozen stiff: clear ice stands round the body in one block, crystals crowd its foot and cold spills off it. |
 | frozen seal | `combat/frozen-seal` | one-shot 2.8s | 208×216 | Four steles rise at the corners of a great circle, a coffin freezes in the middle, and a seal of light is pressed down on it. Tier 3 ice, Frozen Coffin. |
 | future sight | `combat/future-sight` | loop 2.8s | 168×144 | An eye with a clock for an iris opens over the caster and three paths run out ahead: two that will not happen, one that will. Tier 4 time, Ruler of Hours. |
-| giants tread | `combat/giants-tread` | one-shot 2s | 216×328 | An armoured foot the size of a barn comes down out of the clouds, stands a moment, and lifts; its print stays in the ground. Tier 3 space, Ruler of Space. |
-| gravity well | `combat/gravity-well` | one-shot 2.2s | 192×168 | The ground sags like cloth under a weight nobody can see; stones float up, then all come down at once. Tier 2 space, Rhythm of Space. |
+| giants tread | `combat/giants-tread` | one-shot 2.4s | 256×372 | The sky splits, an armoured leg the height of a tower comes down through the split and stamps; what it leaves is a print you could farm in. Tier 3 space, Ruler of Space. |
+| gravity well | `combat/gravity-well` | one-shot 2.6s | 272×240 | A black star opens overhead and the ground sags beneath it like cloth; boulders rise to circle it, then star and stones come down as one. Tier 2 space, Rhythm of Space. |
 | great stone wall | `combat/great-stone-wall` | one-shot 2.2s | 200×144 | A mountain screen: slab after slab of rock heaves out of the ground into one giant wall. Tier 2 earth, Rock Barrier. |
 | great wave | `combat/great-wave` | one-shot 2s | 368×144 | The sea stands up: a towering breaker with claws of foam and two more behind it sweep to the right and crash. Tier 2 water, Raging Waves. |
 | gripping mire | `combat/gripping-mire` | one-shot 2.2s | 136×96 | The ground turns to mire; hands of mud climb out of it and hold on to the target's legs. Tier 1 earth, Earth Wave. |
@@ -1553,7 +1553,7 @@ animated combat hits, spells, projectiles and status effects.
 | ice shell | `combat/ice-shell` | one-shot 2s | 120×128 | Plates of ice fly in and close over the target one by one, a coat it cannot move in. Tier 1 ice, Creeping Ice. |
 | ice spikes | `combat/ice-spikes` | one-shot 1.7s | 180×100 | Crystals break out of the ground one after another in a line to the right. |
 | imprint seal | `combat/imprint-seal` | one-shot 2.4s | 208×176 | A square seal comes down on a flame that somebody else cast, lifts its print, and stamps out a second flame in the wrong colours. Tier 1 chaos, Change of Order. |
-| instant shift | `combat/instant-shift` | one-shot 1.3s | 216×96 | The body folds to a line and is gone; the same line stands up far to the right and unfolds. Tier 2 space, Rhythm of Space. |
+| instant shift | `combat/instant-shift` | one-shot 1.5s | 264×136 | The body steps into a slit in the air, runs as light between two rings, and bursts out of the other in a spray of broken space. Tier 2 space, Rhythm of Space. |
 | invulnerability | `combat/invulnerability` | loop 2.4s | 88×84 | A globe of golden plates turns slowly round the body, light sliding over its curve. |
 | jamming wave | `combat/jamming-wave` | loop 1.8s | 144×120 | Static closes round the target in a drum of tall sound bars, skipping and tearing as every station talks at once. Tier 2 sound, Sound String. |
 | knockback | `combat/knockback` | one-shot 1.6s | 176×80 | A character lands hard: the floor dents and cracks under their feet, two rings of dust roll out along the floor one after the other, and pebbles hop away. |
@@ -1576,7 +1576,7 @@ animated combat hits, spells, projectiles and status effects.
 | melee hit | `combat/melee-hit` | one-shot 0.9s | 128×88 | A heavy, soft thud: a white-hot lumpy blob cools to cream in a warm pool of light, inked wedges jab out and snap back, a squashed ring of dust puffs swells and drifts, clods drop. |
 | mending hours | `combat/mending-hours` | one-shot 2.2s | 152×152 | A shattering plays backward: the broken pieces of the body fly home along the arcs they left by, the cracks run shut, and it stands whole. Tier 2 time, Turning Back. |
 | meteor strike | `combat/meteor-strike` | one-shot 1.7s | 192×200 | A burning boulder falls out of the sky, bursts in tongues of fire and leaves a glowing crater. |
-| mind cannon | `combat/mind-cannon` | one-shot 2s | 360×152 | A thought is pressed smaller and smaller between three rings, and then it is let go. Tier 3 space, Ruler of Space. |
+| mind cannon | `combat/mind-cannon` | one-shot 2.2s | 400×188 | A thought is pressed smaller and smaller behind three rings of runes, and then it is let go: a bore of light with two more wound about it. Tier 3 space, Ruler of Space. |
 | mind crushing movement | `combat/mind-crushing-movement` | one-shot 2.6s | 208×200 | A score unrolls round the target, its notes hammer down in time, and the last chord bursts the mind. Tier 3 psychic, Soul Road. |
 | mind prison | `combat/mind-prison` | one-shot 2.6s | 160×152 | Rings of runes turn about the target on three axes and lock; consciousness stays inside. Tier 3 psychic, Soul Road. |
 | mind wall | `combat/mind-wall` | one-shot 2.2s | 144×112 | A wall of thought, cell by cell of violet glass, that flares wherever something tries to push through. Tier 1 psychic, Spirit Ripple. |
@@ -1600,7 +1600,7 @@ animated combat hits, spells, projectiles and status effects.
 | rending curse | `combat/rending-curse` | one-shot 2.2s | 336×200 | Four chains take hold and four steeds of the dead haul on them, until the soul's outline comes apart like torn cloth. Tier 3 curse, Ghostly Torment. |
 | rending gale | `combat/rending-gale` | one-shot 1.4s | 200×152 | Blades of wind tear through the target from every side, and the wounds open after they have passed. Tier 2 wind, Wind Coil. |
 | repelling wave | `combat/repelling-wave` | one-shot 1.5s | 216×128 | A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. Tier 2 water, Raging Waves. |
-| repulsion | `combat/repulsion` | one-shot 1.4s | 200×144 | Space draws one breath in and shoves everything out: a bare ring of force, dust and stones on its lip. Tier 1 space, Mind Control. |
+| repulsion | `combat/repulsion` | one-shot 1.6s | 252×204 | Everything is breathed in to one black point; then it is let go, and a dome of bare force ploughs the ground up in a ring. Tier 1 space, Mind Control. |
 | rewind | `combat/rewind` | one-shot 2.2s | 208×160 | The clock behind the caster spins back; the last few steps are taken again in reverse, and where they end, so do the wounds. Tier 2 time, Turning Back. |
 | rock projectile | `combat/rock-projectile` | one-shot 1.9s | 248×116 | A boulder hurled to the right skips off the ground once and breaks to pieces on its mark. |
 | rock thorns | `combat/rock-thorns` | one-shot 2s | 136×104 | A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. Tier 2 earth, Rock Barrier. |
@@ -1630,12 +1630,12 @@ animated combat hits, spells, projectiles and status effects.
 | soul puppeteer | `combat/soul-puppeteer` | one-shot 2.4s | 144×184 | A great hand opens overhead and lets down strings; they hook the target and it dances to the fingers. Tier 3 psychic, Soul Road. |
 | soul spider | `combat/soul-spider` | one-shot 2.4s | 144×192 | A pale spider lets itself down on one thread over a web, bites, and goes back up with a soul in its legs. Tier 2 curse, Evil Spider. |
 | sound bow | `combat/sound-bow` | one-shot 1.9s | 328×152 | A harp that is also a bow: draw all its strings, and the arrow is a bar of music. Tier 2 sound, Sound String. |
-| space barrier | `combat/space-barrier` | loop 3s | 128×128 | Clear panes hang round the body at every angle, turning; from outside there is always one in the way. Tier 3 space, Ruler of Space. |
-| space compass | `combat/space-compass` | one-shot 2.8s | 216×200 | A compass is laid on the ground, its needle hunts and settles, and along the axis it names space shuts like a vice. Tier 3 space, Ruler of Space. |
-| space compression | `combat/space-compression` | one-shot 1.9s | 160×152 | A box of space closes on the target, smaller at each beat, until there is no room left in it. Tier 2 space, Rhythm of Space. |
-| space prison | `combat/space-prison` | one-shot 2.8s | 168×160 | Six walls fold up out of the ground and lock; the prison turns over once to show there is no door. Tier 3 space, Ruler of Space. |
-| spatial blade | `combat/spatial-blade` | one-shot 1.5s | 256×112 | One flat stroke, and for a moment the picture on either side of it no longer lines up. Tier 2 space, Rhythm of Space. |
-| spatial scar | `combat/spatial-scar` | one-shot 1.8s | 168×144 | The air over the target tears along a crooked line; the dark behind it shows, stars and all, and the edges cut. Tier 2 space, Rhythm of Space. |
+| space barrier | `combat/space-barrier` | loop 3.6s | 168×152 | A ball of six-sided crystal turns about the body inside two brass rings; a bolt that strikes it only lights the cells and runs off. Tier 3 space, Ruler of Space. |
+| space compass | `combat/space-compass` | one-shot 3s | 308×248 | A brass compass is laid on the ground, its needle hunts and locks; on the axis it names, two toothed cliffs of night rise and slam shut. Tier 3 space, Ruler of Space. |
+| space compression | `combat/space-compression` | one-shot 2.2s | 212×216 | A crystal box with another folded inside it shuts on the target, a quarter turn smaller at each beat, until there is no room left in it. Tier 2 space, Rhythm of Space. |
+| space prison | `combat/space-prison` | one-shot 3s | 224×200 | Pillars rise, walls of glass fill between them, chains fly in and a lock shuts; then the whole cell folds down to a marble and is gone. Tier 3 space, Ruler of Space. |
+| spatial blade | `combat/spatial-blade` | one-shot 1.7s | 296×144 | One flat stroke leaves a slit with stars in it, and the two halves of the picture slide apart along it before they snap back. Tier 2 space, Rhythm of Space. |
+| spatial scar | `combat/spatial-scar` | one-shot 2.2s | 216×192 | A crooked line runs up the air and splits: behind it hang the stars and a ringed world, and the edges cut whatever they draw in. Tier 2 space, Rhythm of Space. |
 | spear thrust | `combat/spear-thrust` | one-shot 0.75s | 196×76 | A piercing stab: a bundle of streaks shoots out from the hand to a point, a long four-point star flares at the tip with a pierce ring, sparks and speed lines. |
 | speed aura | `combat/speed-aura` | loop 1s | 96×72 | Wind wraps a quick runner in broad ribbons that stream away behind, dust kicked up at the heels. Faces right. |
 | spirit convergence | `combat/spirit-convergence` | one-shot 3s | 264×264 | Souls stream in from every quarter and feed one burning skull; it swells, opens its jaws, and everything it swallowed comes out at once. Tier 3 undead, Calamity of the Dead. |
@@ -1661,7 +1661,7 @@ animated combat hits, spells, projectiles and status effects.
 | tidal wave | `combat/tidal-wave` | one-shot 1.7s | 256×112 | A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks. |
 | time freeze | `combat/time-freeze` | one-shot 3s | 264×240 | One tick, and the next does not come: stones, sparks and falling leaves hang where they were, until the hour breaks like glass. Tier 1 time, Flow of Time. |
 | time haste | `combat/time-haste` | loop 1.6s | 120×112 | The clock underfoot runs away with itself: its hand sweeps round in a fan of light while golden arrows race up round the body. Tier 1 time, Flow of Time. |
-| time lag | `combat/time-lag` | loop 3.6s | 152×144 | Inside the bubble stones hang in mid-fall, a dropped leaf takes a minute to land, and every step leaves its ghost. Tier 2 space, Rhythm of Space. |
+| time lag | `combat/time-lag` | loop 4.2s | 184×208 | Under the bubble the clockwork of the world turns slow: stones, a leaf and an arrow hang in the air, each trailing its own ghosts. Tier 2 space, Rhythm of Space. |
 | time loop | `combat/time-loop` | loop 2.6s | 168×128 | A brass serpent with its tail in its teeth turns round the target; whatever happens inside happens again. Tier 2 time, Turning Back. |
 | time slow | `combat/time-slow` | loop 3.2s | 128×168 | A great pendulum hangs over the target and swings once where it should swing ten times; everything under it wades. Tier 1 time, Flow of Time. |
 | time stop | `combat/time-stop` | one-shot 2.4s | 144×104 | A clock face opens on the ground, its hands race, slam to twelve and everything holds. |
@@ -1682,8 +1682,8 @@ animated combat hits, spells, projectiles and status effects.
 | venom transformation | `combat/venom-transformation` | one-shot 2.6s | 168×168 | Living venom climbs the body in black ropes, closes over it, and bursts into a hulk that is all claws and grin; it roars, then drains away. Tier 3 poison, Venom Change. |
 | vine growth | `combat/vine-growth` | one-shot 2s | 96×104 | A seed cracks the ground and a vine races upward, winding on nothing, leaf after leaf after flower. Tier 1 plant, Demon Vine. |
 | vine snare | `combat/vine-snare` | one-shot 2s | 104×96 | Thorned vines burst up round the target, coil shut and drag it down. |
-| void claw | `combat/void-claw` | one-shot 2s | 192×152 | A claw cut out of the night sky reaches in from nowhere, closes, and the air inside it breaks like glass. Tier 1 space, Mind Control. |
-| void rampart | `combat/void-rampart` | one-shot 2.4s | 192×176 | A starry black rampart stands up bay by bay out of the void; whatever hits it goes in and does not come out. Tier 3 space, Ruler of Space. |
+| void claw | `combat/void-claw` | one-shot 2.2s | 240×200 | The air cracks open on the night sky, a clawed hand of stars reaches out, shuts on the target and drags its catch back in. Tier 1 space, Mind Control. |
+| void rampart | `combat/void-rampart` | one-shot 2.8s | 288×216 | A black rampart stands up bay by bay out of the void with an aurora on its crown; fire, ice and rock go into it and do not come out. Tier 3 space, Ruler of Space. |
 | wall of light | `combat/wall-of-light` | one-shot 2.4s | 184×144 | An unseen brush paints a mural on the air: a frame, a sun over hills and two cranes, and the picture hardens into a wall of light. Tier 2 light, Light's Blessing. |
 | war cry | `combat/war-cry` | one-shot 1.5s | 160×124 | A roar tears out of the body: a crown of red breath bursts from the ground, rings run out through the dust and strength rises. |
 | water curtain | `combat/water-curtain` | loop 2s | 192×120 | A wide curtain of water falls out of the air in front of the caster and shields everyone behind it. Tier 3 water, Curtain of Heaven. |
@@ -1775,8 +1775,8 @@ skill icons grouped by progression branch.
 | frost field | `skills/active/frost-field` | loop 1s | 32×32 | The badge of a cast skill. Ice races out across the ground from the caster's feet, crystals pushing up behind its edge. |
 | frozen seal | `skills/active/frozen-seal` | loop 1s | 32×32 | The badge of a cast skill. Four steles rise at the corners of a great circle, a coffin freezes in the middle, and a seal of light is pressed down on it. |
 | future sight | `skills/active/future-sight` | loop 1s | 32×32 | The badge of a cast skill. An eye with a clock for an iris opens over the caster and three paths run out ahead: two that will not happen, one that will. |
-| giants tread | `skills/active/giants-tread` | loop 1s | 32×32 | The badge of a cast skill. An armoured foot the size of a barn comes down out of the clouds, stands a moment, and lifts; its print stays in the ground. |
-| gravity well | `skills/active/gravity-well` | loop 1s | 32×32 | The badge of a cast skill. The ground sags like cloth under a weight nobody can see; stones float up, then all come down at once. |
+| giants tread | `skills/active/giants-tread` | loop 1s | 32×32 | The badge of a cast skill. The sky splits, an armoured leg the height of a tower comes down through the split and stamps; what it leaves is a print you could farm in. |
+| gravity well | `skills/active/gravity-well` | loop 1s | 32×32 | The badge of a cast skill. A black star opens overhead and the ground sags beneath it like cloth; boulders rise to circle it, then star and stones come down as one. |
 | great stone wall | `skills/active/great-stone-wall` | loop 1s | 32×32 | The badge of a cast skill. A mountain screen: slab after slab of rock heaves out of the ground into one giant wall. |
 | great wave | `skills/active/great-wave` | loop 1s | 32×32 | The badge of a cast skill. The sea stands up: a towering breaker with claws of foam and two more behind it sweep to the right and crash. |
 | gripping mire | `skills/active/gripping-mire` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to mire; hands of mud climb out of it and hold on to the target's legs. |
@@ -1804,7 +1804,7 @@ skill icons grouped by progression branch.
 | ice shell | `skills/active/ice-shell` | loop 1s | 32×32 | The badge of a cast skill. Plates of ice fly in and close over the target one by one, a coat it cannot move in. |
 | ice spikes | `skills/active/ice-spikes` | loop 1s | 32×32 | The badge of a cast skill. Crystals break out of the ground one after another in a line to the right. |
 | imprint seal | `skills/active/imprint-seal` | loop 1s | 32×32 | The badge of a cast skill. A square seal comes down on a flame that somebody else cast, lifts its print, and stamps out a second flame in the wrong colours. |
-| instant shift | `skills/active/instant-shift` | loop 1s | 32×32 | The badge of a cast skill. The body folds to a line and is gone; the same line stands up far to the right and unfolds. |
+| instant shift | `skills/active/instant-shift` | loop 1s | 32×32 | The badge of a cast skill. The body steps into a slit in the air, runs as light between two rings, and bursts out of the other in a spray of broken space. |
 | jamming wave | `skills/active/jamming-wave` | loop 1s | 32×32 | The badge of a cast skill. Static closes round the target in a drum of tall sound bars, skipping and tearing as every station talks at once. |
 | leaf storm | `skills/active/leaf-storm` | loop 1s | 32×32 | The badge of a cast skill. Leaves spin up round the caster and fly out in a cutting ring. |
 | light arrow | `skills/active/light-arrow` | loop 1s | 32×32 | The badge of a cast skill. A bow of light bends in the caster's hands and looses one shining arrow far to the right. |
@@ -1818,7 +1818,7 @@ skill icons grouped by progression branch.
 | melancholy | `skills/active/melancholy` | loop 1s | 32×32 | The badge of a cast skill. A small grey cloud hangs over the target's head, weeps, and rains on nobody else. |
 | mending hours | `skills/active/mending-hours` | loop 1s | 32×32 | The badge of a cast skill. A shattering plays backward: the broken pieces of the body fly home along the arcs they left by, the cracks run shut, and it stands whole. |
 | meteor strike | `skills/active/meteor-strike` | loop 1s | 32×32 | The badge of a cast skill. A burning boulder falls out of the sky, bursts on the ground and leaves glowing cracks. |
-| mind cannon | `skills/active/mind-cannon` | loop 1s | 32×32 | The badge of a cast skill. A thought is pressed smaller and smaller between three rings, and then it is let go. |
+| mind cannon | `skills/active/mind-cannon` | loop 1s | 32×32 | The badge of a cast skill. A thought is pressed smaller and smaller behind three rings of runes, and then it is let go: a bore of light with two more wound about it. |
 | mind crushing movement | `skills/active/mind-crushing-movement` | loop 1s | 32×32 | The badge of a cast skill. A score unrolls round the target, its notes hammer down in time, and the last chord bursts the mind. |
 | mind prison | `skills/active/mind-prison` | loop 1s | 32×32 | The badge of a cast skill. Rings of runes turn about the target on three axes and lock; consciousness stays inside. |
 | mind wall | `skills/active/mind-wall` | loop 1s | 32×32 | The badge of a cast skill. A wall of thought, cell by cell of violet glass, that flares wherever something tries to push through. |
@@ -1837,7 +1837,7 @@ skill icons grouped by progression branch.
 | rending curse | `skills/active/rending-curse` | loop 1s | 32×32 | The badge of a cast skill. Four chains take hold and four steeds of the dead haul on them, until the soul's outline comes apart like torn cloth. |
 | rending gale | `skills/active/rending-gale` | loop 1s | 32×32 | The badge of a cast skill. Blades of wind tear through the target from every side, and the wounds open after they have passed. |
 | repelling wave | `skills/active/repelling-wave` | loop 1s | 32×32 | The badge of a cast skill. A ring of water bursts from the caster's feet and rolls outward, shoving everyone back. |
-| repulsion | `skills/active/repulsion` | loop 1s | 32×32 | The badge of a cast skill. Space draws one breath in and shoves everything out: a bare ring of force, dust and stones on its lip. |
+| repulsion | `skills/active/repulsion` | loop 1s | 32×32 | The badge of a cast skill. Everything is breathed in to one black point; then it is let go, and a dome of bare force ploughs the ground up in a ring. |
 | rewind | `skills/active/rewind` | loop 1s | 32×32 | The badge of a cast skill. The clock behind the caster spins back; the last few steps are taken again in reverse, and where they end, so do the wounds. |
 | rock thorns | `skills/active/rock-thorns` | loop 1s | 32×32 | The badge of a cast skill. A ring of stone thorns bursts out round the caster, points outward, and keeps everyone off. |
 | root cage | `skills/active/root-cage` | loop 1s | 32×32 | The badge of a cast skill. Roots arch over from every side, weave through one another and tighten into a cage. |
@@ -1863,12 +1863,12 @@ skill icons grouped by progression branch.
 | soul puppeteer | `skills/active/soul-puppeteer` | loop 1s | 32×32 | The badge of a cast skill. A great hand opens overhead and lets down strings; they hook the target and it dances to the fingers. |
 | soul spider | `skills/active/soul-spider` | loop 1s | 32×32 | The badge of a cast skill. A pale spider lets itself down on one thread over a web, bites, and goes back up with a soul in its legs. |
 | sound bow | `skills/active/sound-bow` | loop 1s | 32×32 | The badge of a cast skill. A harp that is also a bow: draw all its strings, and the arrow is a bar of music. |
-| space barrier | `skills/active/space-barrier` | loop 1s | 32×32 | The badge of a cast skill. Clear panes hang round the body at every angle, turning; from outside there is always one in the way. |
-| space compass | `skills/active/space-compass` | loop 1s | 32×32 | The badge of a cast skill. A compass is laid on the ground, its needle hunts and settles, and along the axis it names space shuts like a vice. |
-| space compression | `skills/active/space-compression` | loop 1s | 32×32 | The badge of a cast skill. A box of space closes on the target, smaller at each beat, until there is no room left in it. |
-| space prison | `skills/active/space-prison` | loop 1s | 32×32 | The badge of a cast skill. Six walls fold up out of the ground and lock; the prison turns over once to show there is no door. |
-| spatial blade | `skills/active/spatial-blade` | loop 1s | 32×32 | The badge of a cast skill. One flat stroke, and for a moment the picture on either side of it no longer lines up. |
-| spatial scar | `skills/active/spatial-scar` | loop 1s | 32×32 | The badge of a cast skill. The air over the target tears along a crooked line; the dark behind it shows, stars and all, and the edges cut. |
+| space barrier | `skills/active/space-barrier` | loop 1s | 32×32 | The badge of a cast skill. A ball of six-sided crystal turns about the body inside two brass rings; a bolt that strikes it only lights the cells and runs off. |
+| space compass | `skills/active/space-compass` | loop 1s | 32×32 | The badge of a cast skill. A brass compass is laid on the ground, its needle hunts and locks; on the axis it names, two toothed cliffs of night rise and slam shut. |
+| space compression | `skills/active/space-compression` | loop 1s | 32×32 | The badge of a cast skill. A crystal box with another folded inside it shuts on the target, a quarter turn smaller at each beat, until there is no room left in it. |
+| space prison | `skills/active/space-prison` | loop 1s | 32×32 | The badge of a cast skill. Pillars rise, walls of glass fill between them, chains fly in and a lock shuts; then the whole cell folds down to a marble and is gone. |
+| spatial blade | `skills/active/spatial-blade` | loop 1s | 32×32 | The badge of a cast skill. One flat stroke leaves a slit with stars in it, and the two halves of the picture slide apart along it before they snap back. |
+| spatial scar | `skills/active/spatial-scar` | loop 1s | 32×32 | The badge of a cast skill. A crooked line runs up the air and splits: behind it hang the stars and a ringed world, and the edges cut whatever they draw in. |
 | spirit convergence | `skills/active/spirit-convergence` | loop 1s | 32×32 | The badge of a cast skill. Souls stream in from every quarter and feed one burning skull; it swells, opens its jaws, and everything it swallowed comes out at once. |
 | spirit tower | `skills/active/spirit-tower` | loop 1s | 32×32 | The badge of a cast skill. A tower of pale glass climbs storey by storey out of a sea of cloud; its lamps wake, and the dragon that guards it winds up to the spire. |
 | spreading infection | `skills/active/spreading-infection` | loop 1s | 32×32 | The badge of a cast skill. It starts as one spot. Each spot throws out threads, each thread ends in a new spot, and soon there is no clean ground. |
@@ -1887,7 +1887,7 @@ skill icons grouped by progression branch.
 | tidal wave | `skills/active/tidal-wave` | loop 1s | 32×32 | The badge of a cast skill. A wave rears up out of the ground, curls over in claws of foam, rolls to the right and breaks. |
 | time freeze | `skills/active/time-freeze` | loop 1s | 32×32 | The badge of a cast skill. One tick, and the next does not come: stones, sparks and falling leaves hang where they were, until the hour breaks like glass. |
 | time haste | `skills/active/time-haste` | loop 1s | 32×32 | The badge of a cast skill. The clock underfoot runs away with itself: its hand sweeps round in a fan of light while golden arrows race up round the body. |
-| time lag | `skills/active/time-lag` | loop 1s | 32×32 | The badge of a cast skill. Inside the bubble stones hang in mid-fall, a dropped leaf takes a minute to land, and every step leaves its ghost. |
+| time lag | `skills/active/time-lag` | loop 1s | 32×32 | The badge of a cast skill. Under the bubble the clockwork of the world turns slow: stones, a leaf and an arrow hang in the air, each trailing its own ghosts. |
 | time loop | `skills/active/time-loop` | loop 1s | 32×32 | The badge of a cast skill. A brass serpent with its tail in its teeth turns round the target; whatever happens inside happens again. |
 | time slow | `skills/active/time-slow` | loop 1s | 32×32 | The badge of a cast skill. A great pendulum hangs over the target and swings once where it should swing ten times; everything under it wades. |
 | time stop | `skills/active/time-stop` | loop 1s | 32×32 | The badge of a cast skill. A clock face opens on the ground, its hands race, slam to twelve and everything holds. |
@@ -1908,8 +1908,8 @@ skill icons grouped by progression branch.
 | venom transformation | `skills/active/venom-transformation` | loop 1s | 32×32 | The badge of a cast skill. Living venom climbs the body in black ropes, closes over it, and bursts into a hulk that is all claws and grin; it roars, then drains away. |
 | vine growth | `skills/active/vine-growth` | loop 1s | 32×32 | The badge of a cast skill. A seed cracks the ground and a vine races upward, winding on nothing, leaf after leaf after flower. |
 | vine snare | `skills/active/vine-snare` | loop 1s | 32×32 | The badge of a cast skill. Thorned vines burst up round the target, coil shut and drag it down. |
-| void claw | `skills/active/void-claw` | loop 1s | 32×32 | The badge of a cast skill. A claw cut out of the night sky reaches in from nowhere, closes, and the air inside it breaks like glass. |
-| void rampart | `skills/active/void-rampart` | loop 1s | 32×32 | The badge of a cast skill. A starry black rampart stands up bay by bay out of the void; whatever hits it goes in and does not come out. |
+| void claw | `skills/active/void-claw` | loop 1s | 32×32 | The badge of a cast skill. The air cracks open on the night sky, a clawed hand of stars reaches out, shuts on the target and drags its catch back in. |
+| void rampart | `skills/active/void-rampart` | loop 1s | 32×32 | The badge of a cast skill. A black rampart stands up bay by bay out of the void with an aurora on its crown; fire, ice and rock go into it and do not come out. |
 | wall of light | `skills/active/wall-of-light` | loop 1s | 32×32 | The badge of a cast skill. An unseen brush paints a mural on the air: a frame, a sun over hills and two cranes, and the picture hardens into a wall of light. |
 | war cry | `skills/active/war-cry` | loop 1s | 32×32 | The badge of a cast skill. A roar tears out of the body: a crown of red breath bursts from the ground, rings run out through the dust and strength rises. |
 | water curtain | `skills/active/water-curtain` | loop 1s | 32×32 | The badge of a cast skill. A wide curtain of water falls out of the air in front of the caster and shields everyone behind it. |
