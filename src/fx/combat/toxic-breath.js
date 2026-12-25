@@ -1,3 +1,3 @@
 import { spellEffect } from "../_kit/spells.js";
 
-export const { meta, draw } = spellEffect("toxic-breath");
+export const { meta, draw, drawBack } = spellEffect("toxic-breath");
