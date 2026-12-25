@@ -1,3 +1,3 @@
-import { blast } from "../_kit/blasts.js";
+import { basic } from "../_kit/basics.js";
 
-export const { meta, draw } = blast("rock-projectile");
+export const { meta, draw } = basic("rock-projectile");

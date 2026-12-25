@@ -1,7 +1,5 @@
-import * as recipe from "../_kit/pixel-recipes/spawn/disintegrate.js";
-import { combatEvents } from "../_kit/combat-events.js";
+import { basic } from "../_kit/basics.js";
 
-const overrides = {};
-export const meta = { ...recipe.meta, events: combatEvents("enemy-death", recipe.meta), name: "enemy death",
-  tags: [...recipe.meta.tags, "combat", "enemy-death"], options: { ...recipe.meta.options, ...overrides } };
-export const { draw, drawBack, create, actorAlpha } = recipe;
+export const { meta, draw } = basic("enemy-death");
+// the body is gone once the light has broken it
+export const actorAlpha = (t) => (t < 0.42 ? 1 : 0);

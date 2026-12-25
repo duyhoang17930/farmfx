@@ -1,3 +1,3 @@
-import { magic } from "../_kit/magic.js";
+import { basic } from "../_kit/basics.js";
 
-export const { meta, draw, drawBack } = magic("speed-aura");
+export const { meta, draw, drawBack } = basic("speed-aura");

@@ -1,3 +1,3 @@
-import { magic } from "../_kit/magic.js";
+import { basic } from "../_kit/basics.js";
 
-export const { meta, draw } = magic("fireball");
+export const { meta, draw } = basic("fireball");

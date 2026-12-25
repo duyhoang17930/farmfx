@@ -15,7 +15,7 @@ import { abs, chips, cos, cracks, CREAM, cut, dust, EARTH, ease, flames, floorRi
 const HOT = ["#653940", "#c0563c", "#f89048", "#ffd078", "#fffbe0"], AIR = ["#2c5f7c", "#4ca4c8", "#94dce8", "#e0fbff", "#ffffff"], ROSE = ["#5e1238", "#a01f4e", "#e8447c", "#ff9cb4", "#fff0f4"], GOLDEN = ["#6a3a18", "#b8701a", "#f0b42e", "#ffe27a", "#fffbe0"], WRATH = ["#4a0a1c", "#a3142a", "#ec3c2c", "#ff9a3a", "#fff09a"];
 const draw = (p, parts, ink = STEEL[0]) => sculpt(p, parts, ink);
 /** A smooth ribbon of light along an ellipse, from angle a0 to a1: w(q) is its width, q running 0..1; it lies inside the rim. */
-const ribbon = (p, x, y, rx, ry, a0, a1, w, tones, keep = () => true) => {
+export const ribbon = (p, x, y, rx, ry, a0, a1, w, tones, keep = () => true) => {
   const N = max(4, Math.ceil(abs(a1 - a0) * 12)), at = (q, m) => { const a = lerp(a0, a1, q), d = w(q) * m; return [x + cos(a) * (rx - d), y + sin(a) * (ry - d * ry / rx)]; };
   tones.forEach((c, j) => { const m = [1, 0.6, 0.26][j]; for (let i = 0; i < N; i++) { const q = i / N, r = (i + 1.15) / N; if (keep(lerp(a0, a1, q + 0.5 / N))) p.poly([at(q, 0), at(min(1, r), 0), at(min(1, r), m), at(q, m)], c); } });
 };

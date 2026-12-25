@@ -1,3 +1,3 @@
-import { skillEffect } from "../_kit/skill-art.js";
+import { basic } from "../_kit/basics.js";
 
-export const { meta, draw } = skillEffect("flame-pillar");
+export const { meta, draw } = basic("flame-pillar");

@@ -1,3 +1,3 @@
-import { skillEffect } from "../_kit/skill-art.js";
+import { basic } from "../_kit/basics.js";
 
-export const { meta, draw } = skillEffect("bubble-trap");
+export const { meta, draw } = basic("bubble-trap");
