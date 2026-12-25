@@ -1,5 +1,5 @@
 // Thủy, water. Water Ward is clear aqua, Raging Waves deep sea blue with foam, Curtain of Heaven bright and glassy.
-import { abs, bubble, cloud, comet, cos, drop, ease, floor, floorRing, gather, glint, hitStar, hold, INK, K, lerp, max, min, noise2, PI, pulse, ramp, rand, round, seg, shape, shift, sin, soft, stain, TAU, tube, WHITE } from "./kit.js";
+import { abs, bubble, cloud, comet, cos, drop, ease, floor, floorRing, gather, hitStar, hold, INK, K, lerp, max, min, noise2, PI, pulse, ramp, rand, round, seg, shape, shift, sin, soft, stain, TAU, tube, WHITE } from "./kit.js";
 import { loongBody } from "./dragons.js";
 import { BRINE, CORAL, dolphin, JADE, koi, maiden, PEARL, river, tentacle, turtle } from "./tide.js";
 
@@ -17,7 +17,7 @@ export const breaker = (p, x, y, h, k, t, C) => { if (h < 3) return; const c = h
   shape(p, P, (X, Y) => { const v = (y - Y) / h, u = (X - x) / h, q = Math.hypot(u - 0.42, (v - 0.46) * 1.1), w = sin(q * 27 + 1.5 * noise2(u * 3, v * 3, 5) + t * 34), in0 = q < 0.47 + 0.05 * sin(v * 9) && v < 0.9; return v > 0.94 ? C[4] : in0 ? (w > 0.72 ? C[2] : q < 0.3 ? C[0] : C[1]) : w > 0.86 ? C[4] : w > 0.35 ? C[3] : q > 1.05 && w > -0.3 ? C[3] : C[2]; }, C[0]); const n = 8; foam(p, Array.from({ length: n }, (_, i) => { const u = i / (n - 1); return [lerp(x - h * 0.1, x + c * 1.4, u), y - h * (1.02 - 0.5 * u * u) + 1.5 * sin(t * 40 + i), h * (0.075 + 0.05 * rand(i, 1, 4)) * (0.6 + u * 0.7)]; })); for (let i = 0; i < 5; i++) { const X = x + c * (1.1 + 0.1 * i), Y = y - h * (0.62 - 0.08 * k) + i * 1.5 - 5; p.line(X, Y, X + 2, Y + 3 + h * 0.05, FOAM[4]); } foam(p, Array.from({ length: 9 }, (_, i) => [lerp(x - h * 1.2, x + h * 0.6, i / 8), y + 1 + sin(t * 30 + i * 2), h * (0.06 + 0.05 * rand(i, 2, 2))])); };
 
 export const THUY = {
-  "water-dispel": { d: 2.2, size: [256, 176], origin: [84, 132], hit: 0.3, aim: "self", desc: "A sea maiden holds up a great round mirror of water before the caster; three shots sink into it and come out as fish.",
+  "water-dispel": { d: 2.2, size: [264, 176], origin: [84, 132], hit: 0.3, aim: "self", desc: "A sea maiden holds up a great round mirror of water before the caster; three shots sink into it and come out as fish.",
     back(p, t, C) { const k = hold(t, 0.02, 0.16, 0.84, 0.97); if (k > 0.1) { p.glow(-4, -76, 50 * k, C[3], 0.3); maiden(p, -4, -92 - 14 * (1 - k), 1.05 * k, { hands: [[9, 13 + pulse(t)], [21, 25 + pulse(t)]], lean: 0.06, ph: t * 2 }); } },
     paint(p, t, C, o) {
       const k = hold(t, 0.04, 0.18, 0.82, 0.96), x = 36, W = 22 * k, H = 48 * k, y = -44, HIT = [[0.3, -62], [0.46, -28], [0.62, -48]]; if (k < 0.04) return; stain(p, x, 1, 24 * k, C[0], 0.34); for (const [i, [a, y1]] of HIT.entries()) { const u = seg(t, a - 0.16, a); if (u > 0 && u < 1) comet(p, lerp(136, x + 6, u), y1, 8, 38, PI, RAGE, t * 14 + i * 0.3); }

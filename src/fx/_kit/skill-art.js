@@ -114,7 +114,7 @@ const flames = (list) => list.filter((q) => q[2] > 0.6);
 // id: { el, d: seconds, size, origin, hit: when it lands (0..1), loop, desc, back(p,t,C,o), paint(p,t,C,o) }
 export const SKILLS = {
   // ---- fire
-  "meteor-strike": { el: "fire", d: 1.7, size: [168, 192], origin: [72, 158], hit: 0.4, desc: "A burning boulder falls out of the sky, bursts on the ground and leaves glowing cracks.",
+  "meteor-strike": { el: "fire", d: 1.7, size: [192, 216], origin: [84, 170], hit: 0.4, desc: "A burning boulder falls out of the sky, bursts on the ground and leaves glowing cracks.",
     paint(p, t, C, o) {
       const u = seg(t, 0, 0.4), hit = seg(t, 0.4, 1);
       if (t < 0.4) {
@@ -372,7 +372,7 @@ function orbitRocks(p, t, C, front) {
 
 // ---- skills that were already here under these names, redrawn on the same ground plane
 export const REDRAWN = {
-  "fire-arrow-impact": { el: "fire", d: 1.2, size: [112, 104], origin: [56, 76], hit: 0.02, desc: "A fire arrow strikes: a flash, a small burst and flames that burn down where it stuck.", options: { reach: 26 },
+  "fire-arrow-impact": { el: "fire", d: 1.2, size: [136, 128], origin: [68, 88], hit: 0.02, desc: "A fire arrow strikes: a flash, a small burst and flames that burn down where it stuck.", options: { reach: 26 },
     paint(p, t, C, o) {
       const R = o.reach, f = seg(t, 0, 0.45), b = min(1, f * 8 + 0.3) * (1 - f * f), k = 1 - seg(t, 0.55, 0.96); stain(p, 0, 0, R * 0.8 * k, INK, 0.4); floorRing(p, 0, 0, R * 1.3 * ease.outCubic(seg(t, 0, 0.4)), C, 1 - seg(t, 0, 0.4), K);
       for (let i = 0; i < 7; i++) { const a = i * TAU / 7 + 0.4, r = R * 0.62; const s = (8 + 5 * rand(i, 1, o.seed)) * min(1, t * 7) * k; if (s > 1.2) flameLick(p, cos(a) * r, sin(a) * r * K, s, wave(t, 5, i / 7) * 3); }

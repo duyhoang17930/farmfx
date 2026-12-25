@@ -1,6 +1,6 @@
 // Wind and stone made into somebody: the sylph with her wings, the old face that blows, the golem, the gorgon, the worm of
 // the deep sand, the pharaoh's mask.
-import { abs, cloud, cos, floor, hypot, lerp, max, min, PI, ramp, sin, soft, TAU, WHITE } from "./kit.js";
+import { abs, cos, floor, hypot, lerp, max, min, ramp, sin, soft, TAU } from "./kit.js";
 import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { GOLD, LEAF } from "./figures.js";
 import { wing } from "./hours.js";
@@ -11,14 +11,6 @@ export const GALE = ramp(["#2b4a78", "#5c94c0", "#9cd0e4", "#dcf6f4", "#ffffff"]
 
 /** The sylph, head at (x, y), 75 px: the muse in blowing gauze between two feathered wings, up -1..1 their beat. */
 export function sylph(p, x, y, s, up = 0, o = {}) { if (s < 0.15) return; sculpt(p, both.flatMap((e) => wing(x + e * 4 * s, y + 13 * s, 1.35 * s, e, up, GALE, MISTY)), GALE[0]); muse(p, x, y, s, { D: MISTY, H: ramp(["#6a5a88", "#b0a0c8", "#e4d8f0", "#fff8ff", "#ffffff"]), V: GALE, ...o }); }
-
-/** The old wind: a face in a cloud, middle at (x, y), 70 px across at s = 1; puff 0..1 fills his cheeks and rounds his mouth. */
-export function zephyr(p, x, y, s, { puff = 0, ph = 0, C = GALE } = {}) {
-  if (s < 0.12) return; const at = placer(x, y, s), M = at.all, T = [], w = (o) => sin(ph * TAU + o); cloud(p, [[-27, -14, 14], [27, -13, 14], [-14, -26, 15], [14, -27, 15], [0, -30, 14], [-34, 3, 11], [34, 4, 11], [-29, 18, 10], [30, 18, 10], [-42, -8, 7], [43, -6, 7]].map(([m, n, r], i) => [...at(m + 1.6 * w(i), n + w(i * 2)), r * s]), MISTY);
-  for (const [m, l] of [[-20, 26], [20, 26], [-14, 34], [14, 33], [-7, 30], [7, 31], [0, 38]]) T.push(limb(soft(M([[m * 0.9, 12], [m * 1.05 + 2 * w(m), 14 + l * 0.5], [m * 0.8 + 4 * w(m + 1), 14 + l]]), 2, false), (u) => max(0.4, 5.4 * (1 - u) ** 0.8 * s), MISTY, { tone: abs(m) > 13 ? 1 : 2 })); T.push(mass(soft(M([[-23, -8], [-17, -23], [0, -27], [17, -23], [23, -8], [22 + 3 * puff, 8], [12, 20], [0, 23], [-12, 20], [-22 - 3 * puff, 8]]), 1), C, { tone: 2, w: 9 * s }));
-  for (const e of both) T.push(orb(...at(e * (14 + 2 * puff), 6), (7 + 3.4 * puff) * s, (6 + 3 * puff) * s, C, { tone: 3 }), mass(soft(M([[e * 5, -7], [e * 16, -9], [e * 16, -4], [e * 7, -3]]), 1), one(C[0]), { w: 0 }), orb(...at(e * 10.6, -6), 2 * s, 1.7 * s, one(WHITE), { edge: 0 }), limb(soft(M([[e * 3, -10], [e * 11, -16], [e * 21, -14], [e * 29, -19 + w(e)]]), 2, false), (u) => max(0.5, 3.6 * (1 - u * 0.8) * s), MISTY, { tone: 3 }));
-  T.push(mass(soft(M([[-2.4, -9], [2.4, -9], [5, 3], [0, 6], [-5, 3]]), 1), C, { tone: 3, w: 3 * s }), orb(...at(0, 13), (6 + 2 * puff) * s, (3.4 + 3.4 * puff) * s, C, { tone: 3 }), orb(...at(0, 13), (3.6 + 1.6 * puff) * s, (1.4 + 3.2 * puff) * s, one(C[0]), { edge: 0 })); for (const e of both) T.push(taper(M([[e * 1, 8], [e * 9, 8], [e * 19, 14 + w(e + 2)]]), 2.6 * s, 0.8 * s, MISTY, { tone: 3 })); sculpt(p, T, C[0]);
-}
 
 /** The golem from the front, down to his hips at y, 100 px across and 96 tall at s = 1. hands in his own px; lit 0..1 his runes. */
 export function golem(p, x, y, s, { hands = [[-44, -6], [44, -6]], C = GRANITE, E = RUNE, G = LEAF, lit = 1, ph = 0, clip = 1e9, jaw = 0 } = {}) {

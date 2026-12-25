@@ -45,12 +45,12 @@ export const MAGIC = {
       for (let i = 0; i < 6; i++) { const v = (t * 2 + i / 6) % 1, x = (rnd(i, 3, o) - 0.5) * 30 + 5 * sin(v * 6 + i), y = -58 - 40 * v; flames(p, [[x, y, 13 * (1 - v), 3.4 * (1 - v), v, 0.2 * sin(i)]], C, t * 5); }
       for (let i = 0; i < 14; i++) { const v = (t * 2 + i / 14) % 1; p.rect(round((rnd(i, 1, o) - 0.5) * 60 + 6 * sin(v * 8 + i)), round(-14 - 92 * v), v < 0.4 ? 2 : 1, 2, C[v < 0.35 ? 4 : v < 0.7 ? 3 : 2]); }
     } },
-  "fire-arrow-impact": { el: "fire", d: 1.2, size: [112, 104], origin: [56, 76], hit: 0.02, options: { reach: 26 }, desc: "A fire arrow strikes: tongues of flame leap from the point and burn down round the shaft.",
+  "fire-arrow-impact": { el: "fire", d: 1.2, size: [136, 128], origin: [68, 88], hit: 0.02, options: { reach: 26 }, desc: "A fire arrow strikes: tongues of flame leap from the point and burn down round the shaft.",
     paint(p, t, C, o) {
       const R = o.reach, k = 1 - ease.inQuad(seg(t, 0.62, 0.97)); stain(p, 0, 0, R * 0.8 * k, INK, 0.5); floorRing(p, 0, 0, R * 1.5 * ease.outCubic(seg(t, 0, 0.42)), C, 1 - seg(t, 0.03, 0.42), K);
       explode(p, seg(t, 0, 0.8) || 0.005, R * 0.92, C, o.seed, { jets: 5, lift: 0.8 }); pyre(p, t, 0, 1, 11, 26, C, hold(t, 0.24, 0.42, 0.62, 0.97), 2);
     } },
-  "meteor-strike": { el: "fire", d: 1.9, size: [312, 332], origin: [150, 253], hit: 0.4, desc: "A burning boulder as big as a cart falls out of the sky, bursts in a crown of fire and leaves a glowing crater.",
+  "meteor-strike": { el: "fire", d: 1.9, size: [344, 376], origin: [162, 283], hit: 0.4, desc: "A burning boulder as big as a cart falls out of the sky, bursts in a crown of fire and leaves a glowing crater.",
     paint(p, t, C, o) {
       const u = seg(t, 0, 0.4), h = seg(t, 0.4, 1);
       if (t < 0.4) {
@@ -59,8 +59,8 @@ export const MAGIC = {
         comet(p, x, y, 27 * g, (66 + 46 * k) * g, a, C, t * 9); const r0 = 22 * g; shape(p, Array.from({ length: 12 }, (_, i) => { const b = i * TAU / 12 + t * 7, r = r0 * (0.84 + 0.26 * rand(i, 3, 5)); return [x + cos(b) * r, y + sin(b) * r]; }), (X, Y) => { const m = X - x, z = Y - y, c = cos(t * 7), s = sin(t * 7), n = noise2((m * c + z * s) / 8 + 3, (z * c - m * s) / 8, 4), l = -m * 0.5 + z; return abs(n) < 0.09 ? C[4] : abs(n) < 0.15 ? C[2] : l > r0 * 0.62 ? C[3] : l > r0 * 0.3 ? ROCK[4] : l > -r0 * 0.15 ? ROCK[3] : l > -r0 * 0.6 ? ROCK[2] : ROCK[1]; }, ROCK[0]); embers(p, 0.12 + 0.5 * ((t * 4) % 1), 12, 60, C, floor(t * 4), x + 10, y - 16); return;
       }
       const c = 1 - ease.inQuad(seg(h, 0.7, 0.97)); stain(p, 0, 0, 62 * c, INK, 0.5); cracks(p, 0, 0, 84 * c * ease.outCubic(seg(h, 0, 0.08)), 13, C[h < 0.45 ? 3 : 1], 4); if (c > 0.1) p.ellipse(0, 1, 34 * c, 34 * c * K, (d) => (d > 0.82 ? ROCK[0] : d > 0.6 ? C[1] : d > 0.32 + 0.1 * pulse(t, 5) ? C[2] : C[3]));
-      for (const d of [0, 0.09]) floorRing(p, 0, 0, 16 + 104 * ease.outCubic(seg(h, d, d + 0.42)), C, h > d ? 1 - seg(h, d, d + 0.45) : 0, K);
-      dust(p, 0, 1, seg(h, 0.03, 0.72), 96, CREAM, 15, 6); explode(p, seg(h, 0, 0.96) || 0.004, 78, C, o.seed, { jets: 9, lean: -0.25 }); burning(p, t, 9, 36, 19, C, hold(h, 0.24, 0.4, 0.62, 0.94)); rubble(p, seg(h, 0, 0.7), 17, 96, 74, 5.6, ROCK, o.seed, seg(h, 0.8, 0.97));
+      
+      rubble(p, seg(h, 0, 0.7), 17, 96, 74, 5.6, ROCK, o.seed, seg(h, 0.8, 0.97)); explode(p, seg(h, 0, 0.96) || 0.004, 78, C, o.seed, { jets: 9, lean: -0.25 }); burning(p, t, 9, 36, 19, C, hold(h, 0.24, 0.4, 0.62, 0.94));
     } },
   "ice-shard": { el: "ice", d: 0.8, size: [176, 64], origin: [146, 32], loop: true, options: { length: 44 }, desc: "A lance of ice flying right, splinters riding beside it, cold air peeling off into a wake of frost.",
     paint(p, t, C, o) {
@@ -98,18 +98,21 @@ export const MAGIC = {
       for (const [x, y, h, l] of [[-14, 4, 13, -0.4], [-6, 6, 9, -0.15], [4, 7, 11, 0.12], [13, 4, 15, 0.4]]) spike(p, x, y, h, 3, l, C); const M = []; for (let i = 0; i < 6; i++) { const v = (t + i / 6) % 1, e = i & 1 ? 1 : -1; M.push([e * (10 + 14 * v), 4 + (i % 3), 3.4 * sin(PI * v)]); } cloud(p, M, C, 4 / 6);
       for (let i = 0; i < 4; i++) glint(p, (rnd(i, 1, o) - 0.5) * 26, -6 - 30 * rnd(i, 2, o), 3 * max(0, pulse(t, 2, i / 4)), C[4]); p.glow(0, -18, 24, C[3], 0.25);
     } },
-  "chain-lightning": { el: "storm", d: 1.6, size: [372, 184], origin: [44, 136], hit: 0.14, desc: "A heavy bolt leaps from the hand and vaults from target to target, bursts on each and leaves it shut in a cage of current.",
+  "chain-lightning": { el: "storm", d: 1.7, size: [388, 212], origin: [44, 160], hit: 0.14, desc: "A charge is wound up in the palm and let go: it vaults from target to target, earths itself through each, and leaves them twitching with current.",
     paint(p, t, C, o) {
-      const T = [[8, -26], [96, -22], [186, -22], [276, -22]], n = floor(t * 1.6 * 16); if (t < 0.12) { const u = t / 0.12; gather(p, 8, -26, max(0.01, u), 18, 40, C, o.seed); ball(p, 8, -26, 3 + 7 * u, 3 + 7 * u, C, { bias: 0.4 }); p.glow(8, -26, 34, C[3], 0.7 * u); }
-      const S = T.slice(1).map(([x], i) => { const a = 0.12 + i * 0.1; return [x, a, seg(t, a + 0.05, a + 0.5), hold(t, a + 0.06, a + 0.12, 0.74, 0.94), i]; });
-      for (const [x, , h, g] of S) if (h > 0) { stain(p, x, 0, 32 * g, INK, 0.45); cracks(p, x, 0, 34 * g, 9, C[h < 0.5 ? 3 : 1], x); for (const d of [0, 0.16]) floorRing(p, x, 0, 50 * ease.outCubic(seg(h, d, d + 0.7)), C, h > d ? 1 - seg(h, d, d + 0.7) : 0, K); }
-      // the cage: bars of current from the ground up over the target, turning; the far bars first
-      const cage = (near) => { for (const [x, , h, g, i] of S) if (h > 0 && g > 0.1) for (let j = 0; j < 6; j++) { const a = j * TAU / 6 + t * 7 + i, s = sin(a); if (s > 0 !== near || rand(j, n, i + 3) < 0.14) continue; const R = 25 * g, H = 54 * g, P = [[x + cos(a) * R, s * R * K], [x + cos(a) * R * 1.05, s * R * K - H * 0.55], [x + 2 * cos(a), -H]]; bolt(p, ...P[0], ...P[1], C, n + j * 5 + i, { w: near ? 3 : 2, jag: 4, fork: 0.5, end: 1 }); bolt(p, ...P[1], ...P[2], C, n + j * 7 + i, { w: near ? 3 : 2, jag: 4, fork: 0, end: 0.6 }); } }; cage(false);
-      for (let i = 0; i < 3; i++) { const a = 0.1 + i * 0.1, on = ease.outQuad(seg(t, a, a + 0.05)), off = seg(t, 0.46 + i * 0.05, 0.7 + i * 0.05); if (on <= 0 || off >= 1) continue; const [x0, y0] = T[i], [x1, y1] = T[i + 1], mx = (x0 + x1) / 2, my = -66 - 8 * (i % 2), w = 11 * (1 - ease.inQuad(off)) * (n % 2 ? 1 : 0.85); if (w < 0.8) continue;
-        const u = min(1, on * 2), v = max(0, on * 2 - 1); bolt(p, x0, y0, lerp(x0, mx, u), lerp(y0, my, u), C, n * 3 + i, { w, jag: 9, fork: 0.9, end: 0.95 }); if (v > 0) bolt(p, mx, my, lerp(mx, x1, v), lerp(my, y1, v), C, n * 5 + i + 40, { w, jag: 9, fork: 0.9, end: 0.7 }); }
-      cage(true); for (const [x, , h, , i] of S) if (h > 0) { hitStar(p, x, -22, 52, seg(h, 0, 0.4) || 0.02, C, 9); sparks(p, x, -22, seg(h, 0, 0.8), 16, 50, C, i + 4); }
+      const T = [[8, -28], [96, -24], [186, -24], [276, -24]], n = floor(t * 1.7 * 20), HIT = [0.13, 0.2, 0.27], sd = o.seed + 3;
+      if (t < 0.14) { const u = t / 0.14; gather(p, 8, -28, max(0.01, u * 0.98), 22, 46, C, o.seed); for (let i = 0; i < 4; i++) { const a = i * TAU / 4 + n * 1.3; bolt(p, 8 + cos(a) * 20 * u, -28 + sin(a) * 20 * u, 8, -28, C, n + i, { w: 1.6, jag: 4, fork: 0.6 }); } p.circle(8, -28, 5 * u, C[4]); p.glow(8, -28, 40, C[3], 0.8 * u); }
+      for (let i = 0; i < 3; i++) { const [x] = T[i + 1], h = seg(t, HIT[i], HIT[i] + 0.62), g = 1 - seg(t, 0.78, 0.96); if (h <= 0) continue; stain(p, x, 0, 30 * g, INK, 0.45); cracks(p, x, 0, 38 * g * ease.outCubic(seg(h, 0, 0.1)), 9, C[h < 0.35 ? 4 : h < 0.6 ? 2 : 1], x); p.glow(x, 0, 46, C[2], 0.5 * (1 - h)); }
+      // the chain: one path that lasts, flickers on three beats and comes apart from the hand outward
+      const k = t < 0.36 ? 1 : 0.75 - 0.5 * seg(t, 0.36, 0.6), flick = [1, 0.7, 0.45, 0.9, 0.6, 1, 0.4, 0.8][n % 8]; for (let i = 0; i < 3; i++) { const a = HIT[i] - 0.06, on = seg(t, a, a + 0.06), gone = seg(t, 0.5 + i * 0.05, 0.74 + i * 0.05); if (on <= 0 || gone >= 1) continue; const [x0, y0] = T[i], [x1, y1] = T[i + 1], mx = (x0 + x1) / 2, my = -78 - 10 * (i % 2), s = sd + i * 7 + (t > 0.36 ? 50 : 0) + (t > 0.46 ? 50 : 0), w = 3 + 8 * k * flick, u = min(1, on * 2), v = on * 2 - 1;
+        bolt(p, x0, y0, lerp(x0, mx, u), lerp(y0, my, u), C, s, { w, jag: 9, fork: 1.1, end: 0.95, gone }); if (v > 0) bolt(p, mx, my, lerp(mx, x1, v), lerp(my, y1, v), C, s + 40, { w, jag: 9, fork: 1.1, end: 0.8, gone }); if (on < 1) p.glow(lerp(x0, x1, on), v > 0 ? lerp(my, y1, v) : lerp(y0, my, u), 26, C[4], 0.8); }
+      for (let i = 0; i < 3; i++) { const [x, y] = T[i + 1], h = seg(t, HIT[i], HIT[i] + 0.62); if (h <= 0 || h >= 1) continue; const q = 1 - h;
+        // earthed: a stroke through the target into the ground and out over it, then short arcs that jump round where it stands
+        if (h < 0.5) for (let j = 0; j < 6; j++) { const a = (j + 0.5 * rand(j, i, 3)) * TAU / 6, r = 46 * ease.outCubic(seg(h, 0, 0.12)); bolt(p, x, -2, x + cos(a) * r, sin(a) * r * K, C, j + i * 9 + floor(h * 9) * 3, { w: 1 + 5 * (1 - h * 2), jag: 6, fork: 0.8, end: 0.1 }); }
+        if (h < 0.4) bolt(p, x, y - 8, x, 0, C, n + i, { w: 6 * (1 - h * 2), jag: 7, fork: 0.8, end: 0.9 }); hitStar(p, x, y, 48, seg(h, 0, 0.26) || 0.02, C, 9); p.glow(x, y, 50, C[3], 0.6 * q * q);
+        for (let j = 0; j < 3; j++) { if (rand(j, n + i * 9, 3) > 0.25 + 0.6 * q) continue; const a = rand(j, n, 7 + i) * TAU, b = a + 1 + rand(j, n, 8), R = 17; bolt(p, x + cos(a) * R, y + sin(a) * R * 1.25, x + cos(b) * R, y + sin(b) * R * 1.25, C, n * 3 + j + i, { w: 1.2 + 1.6 * q, jag: 7, fork: 0.7, end: 0.5 }); } embers(p, h * 1.1, 18, 52, C, o.seed + i, x, y); }
     } },
-  "magic-missile": { el: "arcane", d: 1.7, size: [336, 216], origin: [44, 160], hit: 0.5, options: { height: 40, reach: 210 }, desc: "Magic is drawn in to a star at the hand; the star spreads wings and flies as a bird of light, weaves to its target, and shatters.",
+  "magic-missile": { el: "arcane", d: 1.7, size: [352, 216], origin: [44, 160], hit: 0.5, options: { height: 40, reach: 210 }, desc: "Magic is drawn in to a star at the hand; the star spreads wings and flies as a bird of light, weaves to its target, and shatters.",
     paint(p, t, C, o) {
       const Y = -o.height, X = o.reach, x0 = 16, pre = seg(t, 0, 0.18), u = seg(t, 0.18, 0.5), h = seg(t, 0.5, 1), at = (v) => { const e = ease.inQuad(max(0, v)) * 0.6 + max(0, v) * 0.4; return [lerp(x0, X, e), Y - 34 * sin(e * TAU) * (1 - e * 0.35)]; }, D = [C[0], C[1], C[2], C[3], WHITE];
       if (pre < 1) sigil(p, 0, 0, 34 * ease.outBack(pre), C, t * 5, pre, 7, 3);

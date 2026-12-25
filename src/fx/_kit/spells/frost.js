@@ -1,7 +1,7 @@
 // What the cold is made of, for the ice spells: clear prisms and the clusters they grow in, the great snowflake, a lotus of
 // ice that can shut, the casket with somebody asleep on its lid, the snow queen, the frost giant, the lance.
-import { abs, atan2, cos, floor, hypot, INK, K, lerp, max, min, PI, ramp, rand, shape, sin, soft, TAU, veil, WHITE } from "./kit.js";
-import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
+import { abs, cos, floor, hypot, K, lerp, max, min, PI, ramp, rand, shape, sin, soft, TAU, veil, WHITE } from "./kit.js";
+import { limb, mass, orb, placer, sculpt } from "./sculpt.js";
 import { muse } from "./music.js";
 
 const both = [-1, 1], one = (c) => [c, c, c, c, c], taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.4, lerp(r0, r1, u)), C, o);

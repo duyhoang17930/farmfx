@@ -18,33 +18,30 @@ export function veil(p, pts, fn) {
   const X = pts.map((q) => q[0]), Y = pts.map((q) => q[1]);
   p.each(min(...X), min(...Y), max(...X), max(...Y), (x, y, sx, sy) => { if (!within(pts, x, y)) return; const q = fn(x, y); if (q) q[1] >= 6 ? p.put(sx, sy, q[0]) : p.blendPx(sx, sy, q[0], q[1] / 6); });
 }
-/** The path of a discharge: long straight runs and short kicks back, first to one side and then to the other. */
-function crooked(x0, y0, x1, y1, seed, jag) {
-  const L = hypot(x1 - x0, y1 - y0) || 1, n = max(2, round(L / (jag * 1.9 + 7))), nx = -(y1 - y0) / L, ny = (x1 - x0) / L, h = rand(1, seed, 41) < 0.5 ? 1 : -1, bow = (rand(2, seed, 41) - 0.5) * jag * 1.8, pts = [[x0, y0]];
-  for (let i = 1; i < n; i++) { const e = i % 2 ? h : -h, u = (i + e * h * 0.24 + (rand(i, seed, 5) - 0.5) * 0.3) / n, d = e * jag * (0.45 + 0.75 * rand(i, seed, 31)) + bow * sin(PI * u); pts.push([x0 + (x1 - x0) * u + nx * d, y0 + (y1 - y0) * u + ny * d]); }
-  pts.push([x1, y1]); return pts;
+/** The path of a discharge, broken at every scale: halved again and again, each half thrown a little to one side. */
+export function crooked(x0, y0, x1, y1, seed, jag) {
+  let P = [[x0, y0], [x1, y1]], L = hypot(x1 - x0, y1 - y0), A = min(L * 0.2, jag * 1.5 + L * 0.03), n = 0;
+  while (L > 4.5 && n < 7) { const Q = [P[0]]; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], [c, d] = P[i], l = hypot(c - a, d - b) || 1, k = (rand(i, seed, 17 + n) - 0.5) * 2 * A, u = 0.5 + (rand(i, seed, 47 + n) - 0.5) * 0.3; Q.push([a + (c - a) * u - (d - b) / l * k, b + (d - b) * u + (c - a) / l * k], P[i]); } P = Q; L /= 2; A *= 0.56; n++; }
+  return P;
 }
-/** A strip along P with sharp corners, r(u) to each side. */
-function strip(p, P, r, c) {
-  const n = P.length - 1, E = P.map(([x, y], i) => { const q = (j) => { const a = P[j], b = P[j + 1], l = hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }, m = q(max(0, i - 1)), k = q(min(n - 1, i)), X = m[0] + k[0], Y = m[1] + k[1], l = hypot(X, Y) || 1, z = r(i / n) * min(1.7, 2 / l); return [x + X / l * z, y + Y / l * z, x - X / l * z, y - Y / l * z]; });
-  for (let i = 0; i < n; i++) { const a = E[i], b = E[i + 1]; p.poly([[a[0], a[1]], [b[0], b[1]], [b[2], b[3]], [a[2], a[3]]], c); }
-}
-/** Lightning with a body: one bold crooked blade of light, dark round the edge, white inside, with a few forks that leave
- *  it at the outside of a corner and run out to a point. w is its width at the root, `end` how much of it reaches the tip. */
-export function bolt(p, x0, y0, x1, y1, C, seed, { w = 2.4, jag = 6, fork = 1, end = 0.55 } = {}) {
-  const main = crooked(x0, y0, x1, y1, seed, jag), L = hypot(x1 - x0, y1 - y0), h = w * 0.55 + 0.35, arms = [[main, h, h * end]];
-  const grow = (P, r, reach, depth, sd) => { let last = -2; for (let i = 1; i < P.length - 1; i++) { if (i - last < 2 || rand(i, sd, 7) > 0.5 * fork) continue; last = i; const [a, b, c] = [P[i - 1], P[i], P[i + 1]], g = atan2(b[1] - a[1], b[0] - a[0]), o = atan2(c[1] - b[1], c[0] - b[0]), turn = sin(o - g) > 0 ? -1 : 1, l = reach * (0.55 + 0.6 * rand(i, sd, 10)); if (l < 7) continue; const A = g + turn * 0.22 * rand(i, sd, 9), Q = crooked(b[0], b[1], b[0] + cos(A) * l, b[1] + sin(A) * l, sd + i * 13, jag * 0.6), k = r * 0.62; arms.push([Q, k, 0.1]); if (depth) grow(Q, k, l * 0.5, 0, sd + i * 7 + 1); } };
-  if (fork) grow(main, h, min(L * 0.4, jag * 5.5), w > 3.4 ? 1 : 0, seed);
-  for (const [m, add, c] of h > 2.6 ? [[1, 1.7, C[1]], [1, 0.4, C[2]], [0.74, 0, C[3]], [0.44, 0, C[4]]] : [[1, 1.2, C[1]], [1, 0, C[3]], [0.5, 0, C[4]]]) for (const [P, r0, r1] of arms) {
-    if (m < 0.6 && r0 < 0.8) continue; strip(p, P, (u) => lerp(r0, r1, u ** 1.2) * m + add * (1 - 0.7 * u * (r1 < 0.2 ? 1 : 0)), c); if (!add) for (let i = 0; i < P.length - 1; i++) if (lerp(r0, r1, i / P.length) * m > 0.3) p.line(...P[i], ...P[i + 1], c);
-  }
-  for (let i = 0; i < main.length - 1; i++) p.glowLine(...main[i], ...main[i + 1], max(5, w * 3.6), C[2], 0.42); return main;
+/** Lightning: a white thread in a sheath of light, broken at every scale, that splits as it goes; branches leave it the way it
+ *  is heading, split again and thin out to nothing. w is its strength at the root, `end` how much of it reaches the tip.
+ *  gone 0..1: the channel cools, comes apart and is left as beads of light. */
+export function bolt(p, x0, y0, x1, y1, C, seed, { w = 2.4, jag = 6, fork = 1, end = 0.55, gone = 0 } = {}) {
+  const main = crooked(x0, y0, x1, y1, seed, jag), L = hypot(x1 - x0, y1 - y0), h = w * 0.27 + 0.35, arms = [[main, h, h * end]];
+  const grow = (P, r, len, depth, sd) => { const n = P.length - 1, m = min(6, max(1, round(len / 34))); for (let i = 0; i < m; i++) { if (rand(i, sd, 7) > 0.72 * fork) continue; const j = max(1, min(n - 1, round(n * (0.1 + 0.75 * (i + rand(i, sd, 8)) / m)))), k = max(0, j - 5), [a, b] = P[k], [c, d] = P[j], l = len * (0.2 + 0.28 * rand(i, sd, 10)) * (1 - 0.35 * j / n); if (l < 7) continue; const A = atan2(d - b, c - a) + ((i + sd) % 2 ? 1 : -1) * (0.35 + 0.6 * rand(i, sd, 9)), Q = crooked(c, d, c + cos(A) * l, d + sin(A) * l, sd * 3 + i * 13 + 5, jag * 0.8), z = r * (0.5 + 0.2 * rand(i, sd, 12)); arms.push([Q, z, 0.1]); if (depth) grow(Q, z, l, depth - 1, sd * 5 + i * 7 + 1); } };
+  if (fork) grow(main, h, L, L > 60 ? 2 : 1, seed);
+  const live = arms.map(([P, r0, r1], q) => P.map(([x, y], i) => { const u = i / (P.length - 1); return [x, y, lerp(r0, r1, u) * (0.75 + 0.5 * rand(floor(i / 2), seed + q, 23)) * (1 - 0.6 * gone), gone > 0 && rand(floor(i / (gone > 0.6 ? 1 : 2)), seed + q, 29) < gone * 1.15]; }));
+  for (const [m, add, c] of [[1.25, 1, C[2]], [1, 0.1, C[3]], [0.62, -0.1, C[4]]]) for (const P of live) for (let i = 1; i < P.length; i++) { const [x, y, r, off] = P[i], [a, b] = P[i - 1], z = r * m + add; if (off || (c === C[4] && (gone > 0.45 || z < 0.22))) continue; if (add === 1 && r < 0.45) continue; z < 0.8 ? p.line(a, b, x, y, c) : p.beam(a, b, x, y, z * 2, c); }
+  for (const [q, P] of live.entries()) { const st = q ? 6 : 4; for (let i = 0; i + 1 < P.length; i += st) { const j = min(P.length - 1, i + st); if (P[i][3]) continue; const R = 5 + P[i][2] * (q ? 4 : 5); p.glowLine(P[i][0], P[i][1], P[j][0], P[j][1], R, C[2], (q ? 0.3 : 0.5) * (1 - gone)); if (!q && w > 5) p.glowLine(P[i][0], P[i][1], P[j][0], P[j][1], R * 2.4, C[1], 0.45 * (1 - gone)); } }
+  return main;
 }
 /** A ring of current running over the ground, or upright with squash 1: a few crackling arcs that chase each other round it,
  *  each thick in the middle and drawn out to points. k 0..1 is how much of the ring is alight. */
 export function arcRing(p, x, y, r, C, seed, { w = 2, squash = K, k = 1, jag = 0.09 } = {}) {
-  if (r < 4 || k <= 0) return; const N = r < 24 ? 3 : r < 60 ? 5 : 7, h = w * 0.55 + 0.4, all = Array.from({ length: N }, (_, i) => { const a0 = (i + 0.5 * rand(i, seed, 3)) * TAU / N, len = TAU / N * min(1.05, k) * (0.6 + 0.4 * rand(i, seed, 4)), n = max(3, round(len * r / 8)); return Array.from({ length: n + 1 }, (_, j) => { const a = a0 + len * j / n, q = r * (1 + (j % 2 ? 1 : -1) * jag * (0.35 + 0.6 * rand(j, seed + i, 5)) * sin(PI * j / n)); return [x + cos(a) * q, y + sin(a) * q * squash]; }); });
-  for (const [m, add, c] of [[1, 1, C[1]], [1, 0, C[3]], [0.5, 0, C[4]]]) if (h * m > 0.5) for (const P of all) strip(p, P, (u) => (h * m + add) * sin(PI * min(1, max(0, u))) ** 0.7, c);
+  if (r < 4 || k <= 0) return; const N = r < 24 ? 3 : r < 60 ? 5 : 7, h = w * 0.32 + 0.35, all = Array.from({ length: N }, (_, i) => { const a0 = (i + 0.5 * rand(i, seed, 3)) * TAU / N, len = TAU / N * min(1.05, k) * (0.6 + 0.4 * rand(i, seed, 4)), n = max(4, round(len * r / 4)); return Array.from({ length: n + 1 }, (_, j) => { const a = a0 + len * j / n, q = r * (1 + jag * 1.5 * ((rand(j, seed + i, 5) - 0.5) + 1.2 * (rand(floor(j / 3), seed + i, 6) - 0.5))); return [x + cos(a) * q, y + sin(a) * q * squash, h * sin(PI * (j + 0.3) / (n + 0.6))]; }); });
+  for (const [m, add, c] of [[1.2, 0.9, C[2]], [1, 0, C[3]], [0.5, 0, C[4]]]) for (const P of all) for (let i = 1; i < P.length; i++) { const z = P[i][2] * m + add; z < 0.8 ? z > 0.25 && p.line(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1], c) : p.beam(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1], z * 2, c); }
+  for (const P of all) p.glowLine(P[0][0], P[0][1], P[P.length - 1][0], P[P.length - 1][1], 6 + w * 2, C[2], 0.35);
 }
 /** Where the small lobes of a puff sit: [heading, distance, size], heading and size in the puff's own radius. */
 const LOBES = [[-1.9, 0.6, 0.52], [-0.75, 0.66, 0.46], [-2.95, 0.64, 0.48], [0.35, 0.66, 0.42], [2.2, 0.6, 0.44], [1.25, 0.56, 0.4]];
@@ -62,15 +59,35 @@ export function cloud(p, list, C, a = 1, { rim = true, tone = 0 } = {}) {
     const near = (X, Y, R) => { const u = (x - X) * f / R + 0.32, v = (y - Y) / R + 0.44; return sqrt(u * u + v * v); }, l = 1.12 - 0.62 * near(cx, cy, r) - 0.52 * near(X, Y, R) + 0.16 * (1 - 2 * j / h), edge = rim && (j === h - 1 || own[k + w] < 0 || (f > 0 ? i === w - 1 || own[k + 1] < 0 : !i || own[k - 1] < 0));
     const c = edge && l < 0.2 ? at(1) : l > 0.62 ? at(4) : l > 0.12 ? at(3) : l > -0.3 || r < 2.4 ? at(2) : at(1); if (a >= 1) p.px(i + x0, j + y0, c); else p.blend(i + x0, j + y0, c, a); }
 }
-/** Tongues of flame as one body: dark rim, two bands, a hot heart that sits low. list: [x, y, length, half width, phase,
- *  heading (0 up, PI / 2 right)]. ph runs in whole turns over a loop. */
-export function flames(p, list, C, ph) {
-  const L = list.filter((q) => q[2] > 2 && q[3] > 0.6).map(([x, y, l, w, o = 0, a = 0]) => ({ x, y, l, w, o: (o - ph) * TAU, c: cos(a), s: sin(a) })); if (!L.length) return; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  for (const q of L) { const e = q.w * 1.9; for (const [m, n] of [[q.x, q.y], [q.x + q.s * q.l, q.y - q.c * q.l]]) { x0 = min(x0, m - e); y0 = min(y0, n - e); x1 = max(x1, m + e); y1 = max(y1, n + e); } }
-  // a wide ring of fire is mostly empty: each 8 px column only knows the tongues that can reach it
-  const N = floor((x1 - x0) / 8) + 2, cols = Array.from({ length: N }, () => []); for (const q of L) { const e = q.w * 2.8 + 1, ex = q.x + q.s * q.l, ey = q.y - q.c * q.l; q.t = min(q.y, ey) - e; q.b = max(q.y, ey) + e; for (let i = max(0, floor((min(q.x, ex) - e - x0) / 8)); i <= min(N - 1, floor((max(q.x, ex) + e - x0) / 8)); i++) cols[i].push(q); }
-  p.shade(x0, y0, x1, y1, (X, Y) => { const near = cols[max(0, min(N - 1, floor((X - x0) / 8)))]; let b = 0; for (const q of near) { if (Y < q.t || Y > q.b) continue; const dx = X - q.x, dy = Y - q.y, s = (dx * q.s - dy * q.c) / q.l, m = dx * q.c + dy * q.s; if (s >= 1) continue; const e = s * q.l / q.w; if (e <= -0.9 || abs(m) > q.w * (s < 0 ? 1 : 1.45 * min(1, 1.082 - s) + 0.95 * min(1, s + 0.082)) || 1 - 0.62 * s <= b) continue; const r = s < 0 ? q.w * sqrt(1 - (e / 0.9) ** 2) : q.w * (1 - s) ** 0.8 * (1 + 0.55 * sin(PI * min(1, s * 2.2)) * (1 - s)) * (1 + 0.16 * sin(s * 9 + q.o * 2) * min(1, s * 3)), c = q.w * 0.95 * sin(s * 4.4 + q.o) * max(0, s) ** 0.8, d = 1 - abs(m - c) / r; if (d <= 0) continue; const v = min(d, 0.12 + 0.9 * d) * (1 - 0.62 * max(0, s)) + (s > 0 ? 0 : 0.16 * e); if (v > b) { b = v; if (b >= 0.7) return C[4]; } } return b <= 0 ? 0 : b < 0.17 ? C[1] : b < 0.42 ? C[2] : b < 0.7 ? C[3] : C[4]; });
+// Turbulence that repeats: 32 cells across, 4 (and 8 at half the size) down, so a fire may run up through it for ever.
+const TURB = Array.from({ length: 12 }, (_, j) => Float32Array.from({ length: 32 }, (_, i) => rand(i, j, 77) * 2 - 1));
+const turb1 = (x, y, o, n) => { const i = floor(x), j = floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), A = TURB[o + (((j % n) + n) % n)], B = TURB[o + (((j + 1) % n + n) % n)], q = i & 31, r = (i + 1) & 31; return (A[q] + (A[r] - A[q]) * a) * (1 - b) + (B[q] + (B[r] - B[q]) * a) * b; };
+/** -1..1. cell: its size in px; ph in whole turns, each turn carries it up by four cells. */
+export const turb = (x, y, cell, ph = 0) => 0.66 * turb1(x / cell, y / cell + ph * 4, 0, 4) + 0.34 * turb1(x / cell * 2 + 7, y / cell * 2 + ph * 8, 4, 8);
+/** Fire as a body of hot gas, no outline and no parts: puffs [x, y, r, heat] melt into one another, turbulence tears their
+ *  edge, and the heat at each place picks its tone. heat 1.2 is white, 0.7 orange, 0.35 dark red; below 0.2 it is smoke of
+ *  the ramp S, if there is one. ph turns the turbulence, cell is its size, amp how far it tears, eat 0..1 opens holes. */
+export function gas(p, puffs, C, { S = null, ph = 0, cell = 9, amp = 4, eat = 0, thin = 0.16, mx = 0, my = 0, zoom = 1, full = 2.2 } = {}) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const L = puffs.filter((q) => q[2] > 0.7); if (!L.length || eat >= 1) return;
+  for (const [x, y, r] of L) { x0 = min(x0, x - r); y0 = min(y0, y - r); x1 = max(x1, x + r); y1 = max(y1, y + r); } const A = Math.ceil(amp) + 2; x0 = floor(x0) - A; y0 = floor(y0) - A;
+  const w = min(520, Math.ceil(x1) + A - x0), h = min(520, Math.ceil(y1) + A - y0), D = new Float32Array(w * h), H = new Float32Array(w * h);
+  for (const [x, y, r, e] of L) { const r2 = r * r; for (let j = max(0, floor(y - r - y0)), J = min(h - 1, Math.ceil(y + r - y0)); j <= J; j++) { const dy = j + y0 + 0.5 - y, q0 = r2 - dy * dy; if (q0 <= 0) continue; const m = sqrt(q0); for (let i = max(0, Math.ceil(x - m - x0 - 0.5)), I = min(w - 1, floor(x + m - x0 - 0.5)), k = j * w + i; i <= I; i++, k++) { const dx = i + x0 + 0.5 - x, q = (q0 - dx * dx) / r2, z = q * q; D[k] += z; H[k] += z * e; } } }
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const X = (i + x0 - mx) / zoom, Y = (j + y0 - my) / zoom, n = turb(X, Y, cell, ph), m = turb(X + 91, Y + 37, cell, ph), a = round(i + n * amp), b = round(j + m * amp * 0.8); if (a < 1 || b < 1 || a >= w || b >= h) continue; const k = b * w + a, d = D[k]; if (d < thin) continue;
+    if (eat > 0 && (!S || H[k] >= 0.3 * d) && 0.5 + 0.5 * m - 0.28 * min(1, d) < eat * 1.2 - 0.25) continue; const e = H[k] / d, v = e * (0.3 + 0.7 * sqrt(min(1, d / full))) + (0.15 * n + 0.17 * turb(X + 13, Y + 5, cell * 0.42, ph * 2)) * min(1, e * 2);
+    if (S && e < 0.36 + 0.1 * n) { const q = k - 4 * w - 3, g = q > 0 ? d - D[q] : d, l = 0.42 + 0.34 * g + 0.16 * m - 0.12 * j / h - (e > 0.16 ? 0.3 : 0); p.blend(i + x0, j + y0, S[max(0, min(4, floor(l * 4.4)))], min(0.92, 0.2 + d * 0.8) * (1 - eat) ** 0.7); continue; }
+    p.px(i + x0, j + y0, v > 1.04 ? WHITE : v > 0.78 ? C[4] : v > 0.54 ? C[3] : v > 0.3 ? C[2] : v > 0.16 || !S ? C[1] : C[0]);
+  }
 }
+/** Tongues of flame as one body of gas. list: [x, y, length, half width, phase, heading (0 up, PI / 2 right)].
+ *  ph runs in whole turns over a loop. */
+export function flames(p, list, C, ph) {
+  const L = [], Q = list.filter((q) => q[2] > 2 && q[3] > 0.6); if (!Q.length) return; let W = 0;
+  for (const [x, y, l, w, o = 0, a = 0] of Q) { W += w; const n = max(6, min(18, Math.ceil(l / (w * 0.42)))), c = cos(a), s = sin(a), f = (o - ph) * TAU, reach = l * (1.2 + 0.16 * sin(f + o * 9)); for (let j = 0; j < n; j++) { const u = j / (n - 1), m = w * (1.15 * sin(u * 4.4 + f) + 0.45 * sin(u * 8.5 + f * 2)) * u ** 0.9, d = reach * u, r = w * 1.12 * (1 - u) ** 0.8 * (0.82 + 0.4 * sin(PI * min(1, u * 1.9))) * (u > 0.45 ? 1 + 0.35 * sin(u * 17 + f * 2) : 1); L.push([x + s * d + c * m, y - c * d + s * m, max(1.3, r), 1.12 - 0.7 * u]); } }
+  W /= Q.length; gas(p, L, C, { ph, cell: max(3.4, min(11, W * 0.85)), amp: min(8, 0.5 + W * 0.44), full: 3.4, thin: 0.15 });
+}
+/** One small lick of fire, h px high, its tip pushed sway px aside: flameLick of fx-bits as gas, without an outline. */
+export const lick = (p, x, y, h, sway, C) => flames(p, [[x, y, h * 1.4, h * 0.36, x * 0.137, sway * 0.06]], C, sway * 0.14);
 /** A comet: a hot head with tongues of its own ramp streaming away behind it. a is where it is heading; ph in whole turns. */
 export function comet(p, x, y, r, len, a, C, ph) {
   if (r < 0.8) return; const b = a - PI / 2, c = cos(a), s = sin(a);

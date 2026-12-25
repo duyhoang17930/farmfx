@@ -2,7 +2,7 @@
 // notes, wavering rings, wire boxes. Each is drawn at scale s for a hero 30 px tall and faces right; the rig passes a
 // mirrored painter for the other side.
 export { beast, BONE, drake, drakeMouth, skull, spider, wraith } from "./creatures.js";
-import { abs, ball, cloud, cos, ease, floor, INK, lerp, max, min, noise2, petal, PI, ramp, rand, round, shape, sin, soft, TAU, tube, veil, WHITE } from "./kit.js";
+import { ball, cloud, cos, ease, floor, INK, lerp, max, min, noise2, petal, PI, ramp, rand, round, shape, sin, soft, TAU, tube, veil } from "./kit.js";
 
 export const WOOD = ramp(["#2e1f26", "#5a3a30", "#86583c", "#b48350", "#e0b878"]), LEAF = ramp(["#1f3d2c", "#357039", "#5da53f", "#a5d84f", "#f0ffa0"]), GOLD = ramp(["#6a3a24", "#b8742c", "#eab044", "#ffe08a", "#fffbe0"]);
 /** The same painter seen in a mirror at x = 0. */

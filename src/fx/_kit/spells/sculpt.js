@@ -1,7 +1,7 @@
 // Figures made of several parts that read as one body. Each part (a limb, a plate, an orb) is lit as a round thing from
 // the top left; where one lies over another the lower one is darkened along the seam; only the whole gets an outline.
 // So a wolf is a wolf and not a jointed doll. Parts are listed from the back to the front.
-import { abs, floor, hypot, max, min, sqrt } from "./kit.js";
+import { abs, floor, hypot, max, min, round, sqrt, turb } from "./kit.js";
 
 /** What at() of a part gives where the part is not. Not -1: that is plain white. */
 export const OUT = -9;
@@ -39,12 +39,26 @@ export function orb(x, y, rx, ry, C, { tone = 2, tex, edge = 1 } = {}) {
 /** One flat colour, for eyes, mouths, teeth. */
 export const flat = (pts, c, edge = 0) => ({ C: null, edge, box: box(pts), at: (x, y) => (inside(pts, x, y) ? c : OUT) });
 
+let glow = null; const near = new Uint8Array(CAP * CAP), above = new Uint8Array(CAP * CAP);
+/** Everything sculpted inside fn is alive with light: no outline, an edge that wavers, and light of the ramp C breaking out
+ *  along it, `up` px deep where it faces the sky and thin below; vein: how much of the body shows seams of it. */
+export function aglow(o, fn) { const old = glow; glow = { ph: 0, amp: 1.2, up: 3, vein: 0.05, ...o }; try { fn(); } finally { glow = old; } }
+function lightUp(p, parts, ax, ay, w, h, { C, ph, amp, up, vein }) {
+  for (let j = 0, n = 0; j < h; j++) for (let i = 0; i < w; i++, n++) { if (!ids[n]) { near[n] = above[n] = 0; continue; } above[n] = j ? min(200, above[n - w] + 1) : 1; near[n] = min(200, 1 + min(i ? near[n - 1] : 0, j ? near[n - w] : 0)); }
+  for (let n = w * h - 1; n >= 0; n--) if (ids[n]) near[n] = min(near[n], 1 + min((n + 1) % w ? near[n + 1] : 0, n + w < w * h ? near[n + w] : 0));
+  p.shade(ax - 2, ay - 2, ax + w + 2, ay + h + 2, (x, y) => {
+    const q = turb(x, y, 7, ph), a0 = floor(x) - ax, b0 = floor(y) - ay, deep = a0 >= 0 && b0 >= 0 && a0 < w && b0 < h && near[b0 * w + a0] > 4, i = deep ? a0 : a0 + round(q * amp), j = deep ? b0 : b0 + round(turb(x + 60, y, 7, ph) * amp); if (i < 0 || j < 0 || i >= w || j >= h) return 0; const n = j * w + i, id = ids[n]; if (!id) return 0; if (tones[n] < 0) return raw[n];
+    const u = above[n] / (up * (0.85 + 0.9 * q)), part = parts[id - 1]; if (near[n] < 2) return u <= 1.1 ? C[4] : C[2]; if (u > 0 && u < 0.55) return C[3]; if (u > 0 && u < 1.1) return C[2]; if (vein && near[n] > 2 && part.edge && abs(turb(x + 17, y + 5, 11, ph * 0.5)) < vein) return C[3];
+    let e = 0; for (const m of [i ? ids[n - 1] : 0, i < w - 1 ? ids[n + 1] : 0, j ? ids[n - w] : 0, j < h - 1 ? ids[n + w] : 0]) if (m > id) e = max(e, parts[m - 1].edge); return part.C[max(0, min(4, tones[n] - e))];
+  });
+}
 /** Draw the parts as one figure. ink: its outline (0 for none). clip: nothing is drawn below this y. */
 export function sculpt(p, parts, ink, { clip = 1e9 } = {}) {
   parts = parts.filter(Boolean); if (!parts.length) return; const f = p.fx < 0 ? -1 : 1; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const { box: [a, b, c, d] } of parts) { x0 = min(x0, a); y0 = min(y0, b); x1 = max(x1, c); y1 = max(y1, d); } y1 = min(y1, clip);
   const ax = floor(x0) - 1, ay = floor(y0) - 1, w = min(CAP, Math.ceil(x1) + 1 - ax), h = min(CAP, Math.ceil(y1) + 1 - ay); if (h < 2 || w < 2) return; ids.fill(0, 0, w * h);
   // front to back, so a covered pixel is never worked out
   for (let i = parts.length - 1; i >= 0; i--) { const q = parts[i], [a, b, c, d] = q.box, i0 = max(0, floor(a) - ax), i1 = min(w - 1, Math.ceil(c) - ax), j0 = max(0, floor(b) - ay), j1 = min(h - 1, Math.ceil(min(d, clip)) - ay); for (let j = j0; j <= j1; j++) for (let k = i0; k <= i1; k++) { const n = j * w + k, Y = ay + j + 0.5; if (ids[n] || Y > clip) continue; const v = q.at(ax + k + 0.5, Y, f); if (v === OUT) continue; ids[n] = i + 1; if (v > 4 || v < 0) { raw[n] = v; tones[n] = -1; } else tones[n] = v; } }
+  if (glow) return lightUp(p, parts, ax, ay, w, h, glow);
   p.shade(ax, ay, ax + w, ay + h, (x, y) => {
     const i = floor(x) - ax, j = floor(y) - ay, n = j * w + i; if (i < 0 || j < 0 || i >= w || j >= h) return 0; const id = ids[n], L = i ? ids[n - 1] : 0, R = i < w - 1 ? ids[n + 1] : 0, U = j ? ids[n - w] : 0, D = j < h - 1 ? ids[n + w] : 0;
     if (!id) return ink && (L || R || U || D) ? ink : 0; if (tones[n] < 0) return raw[n]; let e = 0; for (const m of [L, R, U, D]) if (m > id) e = max(e, parts[m - 1].edge); return parts[id - 1].C[max(0, min(4, tones[n] - e))];

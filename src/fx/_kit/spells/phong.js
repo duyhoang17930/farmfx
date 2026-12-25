@@ -1,13 +1,14 @@
 // Phong, wind. Wind Track is mint, Wind Coil a sharp teal, Wings of Wind a pale sky blue.
+import { RITES } from "./rites.js";
 import { beast } from "./creatures.js";
 import { turned } from "./figures.js";
 import { raven } from "./giants.js";
 import { wing } from "./hours.js";
 import { muse } from "./music.js";
-import { GALE, MISTY, sylph, zephyr } from "./peaks.js";
+import { GALE, MISTY, sylph } from "./peaks.js";
 import { loongBody, loongHead } from "./dragons.js";
-import { mass, sculpt } from "./sculpt.js";
-import { abs, cloud, cos, CREAM, cut, dust, EARTH, ease, floor, floorRing, ghost, hitStar, hold, INK, K, lerp, max, min, petal, PI, pulse, ramp, rand, round, seg, shift, sin, soft, sparks, stain, TAU, WHITE, windWing } from "./kit.js";
+import { sculpt } from "./sculpt.js";
+import { abs, cloud, cos, CREAM, dust, EARTH, ease, floor, floorRing, ghost, hitStar, hold, INK, K, lerp, max, min, petal, PI, pulse, ramp, rand, round, seg, shift, sin, sparks, stain, TAU, WHITE, windWing } from "./kit.js";
 
 const COIL = ["#174a52", "#2b7f84", "#52b8ac", "#a4ead0", "#f6fff0"], WING = ["#35518a", "#6b95cc", "#a0cdec", "#d4f2f6", "#ffffff"];
 /** A ribbon of wind along f(u) -> [x, y], thickest in the middle; only the part from a to b. */
@@ -58,14 +59,7 @@ export const PHONG = {
       gust(p, (v) => { const a = v * TAU * 1.5 + t * 14; return [cos(a) * R * 1.12, -6 - 40 * v + sin(a) * R * 0.4]; }, 0, seg(t, 0.3, 0.5) * q, 3.4, C, 40); floorRing(p, 0, 0, 78 * ease.outCubic(seg(t, 0.34, 0.56)), C, 1 - seg(t, 0.36, 0.56), K); dust(p, 0, 0, seg(t, 0.34, 0.66), 70, CREAM, 12, 6); hitStar(p, 0, -30, 48, seg(t, 0.48, 0.58), C); sparks(p, 0, -20, seg(t, 0.8, 1), 22, 66, C, o.seed);
       const w = ease.outCubic(seg(t, 0, 0.2)), off = ease.inQuad(seg(t, 0.3, 0.62)); if (off < 1) for (const [i, [e, z]] of [[-1, -1], [1, -1], [-1, 1], [1, 1]].entries()) { const X = e * (lerp(150, 66, w) + 90 * off), Y = lerp(-190, -150, w) + z * 20 + 14 * u - 70 * off + 3 * pulse(t, 5, i / 4), S = 1.15 * min(1, w * 3) * (1 - seg(t, 0.52, 0.62)); if (S < 0.1) continue; if (u < 0.1) p.line(X, Y + 9, e * R * 0.8, top + H * 0.9 + z * 12, C[4]); turned(p, e > 0 && off === 0, (q) => raven(q, e > 0 && off === 0 ? -X : X, Y, S, ramp(C), e < 0 && off > 0 ? 0 : -0.1, pulse(t, 6, i / 4), { eye: WHITE })); }
     } },
-  "rending-gale": { pal: COIL, d: 2.2, size: [348, 316], origin: [191, 211], hit: 0.34, aim: "target", desc: "The old wind leans out of a cloud, fills his cheeks, and blows; blades of air come down on the target from every side at once.",
-    back(p, t, C) { const k = ease.outBack(seg(t, 0, 0.16)) * (1 - ease.inQuad(seg(t, 0.78, 0.94))), f = hold(t, 0.12, 0.26, 0.6, 0.7), b = hold(t, 0.26, 0.32, 0.6, 0.68); if (k > 0.1) zephyr(p, 1.4 * b * pulse(t, 20), -142 + 5 * b, 1.35 * k, { puff: f, ph: t * 2, C: ramp(C) }); },
-    paint(p, t, C, o) {
-      const D = [C[0], C[1], C[1], C[2], C[3]], b = hold(t, 0.28, 0.34, 0.6, 0.68); stain(p, 0, 0, 56 * hold(t, 0, 0.2, 0.78, 0.95), INK, 0.33); if (b > 0) for (let i = 0; i < 11; i++) { const x = (i - 5) * 11, v = (t * 5 + i * 0.37) % 1; gust(p, (q) => [x * (0.2 + 1 * q) + 5 * sin(q * 7 + i), -122 + 128 * q], max(0, v * 1.4 - 0.4), min(1, v * 1.4), 6 * b, C, 14); }
-      for (let i = 0; i < 13; i++) { const a0 = 0.3 + i * 0.026, u = seg(t, a0, a0 + 0.1), a = i * 2.05 + 0.3, x = 20 * (rand(i, 1, 2) - 0.5), y = -26 + 26 * (rand(i, 2, 2) - 0.5), g = Math.atan2(sin(a) * 0.62, cos(a)); if (u > 0 && u < 1) { const d = lerp(-124, 124, ease.inOutQuad(u)), X = x + cos(a) * d, Y = y + sin(a) * d * 0.62, at = (m, n) => [X + (cos(g) * m - sin(g) * n) * 1.35, Y + (sin(g) * m + cos(g) * n) * 1.35]; sculpt(p, [mass(soft([at(16, 0), at(8, -11), at(-6, -19), at(-16, -21), at(-5, -11), at(-1, 0), at(-5, 11), at(-16, 21), at(-6, 19), at(8, 11)], 1), ramp(C), { tone: 2, w: 9 })], C[0]); for (const s of [-1, 0, 1]) { const [m, n] = at(-14, s * 11), [q, r] = at(-42, s * 11); p.beam(m, n, q, r, 1.6, C[3]); } }
-        const v = seg(t, a0 + 0.05, a0 + 0.3); cut(p, x, y, g, 104, 7, v, v > 0.5 ? D : C); }
-      const h = seg(t, 0.66, 1); hitStar(p, 0, -26, 84, seg(h, 0, 0.35), C, 14); cut(p, 0, -26, 0.7, 160, 13, seg(h, 0, 0.45), C); cut(p, 0, -26, -0.7, 160, 13, seg(h, 0.04, 0.5), C); sparks(p, 0, -26, seg(h, 0, 0.8), 28, 110, C, o.seed); for (const v of [1, 0.7]) floorRing(p, 0, 0, 104 * v * ease.outCubic(seg(h, 0, 0.7)), C, 1 - seg(h, 0.05, 0.75), K); dust(p, 0, 0, seg(h, 0.03, 0.95), 86, CREAM, 13, 7);
-    } },
+  "rending-gale": { pal: COIL, ...RITES["rending-gale"] },
   "soaring-wings": { pal: WING, d: 1.2, size: [200, 128], origin: [100, 90], loop: true, aim: "self", desc: "Great wings of wind beat at the flyer's back while the air streams down below. Draw the flyer lifted a little.",
     back(p, t, C) { const f = pulse(t), y = -21 - 2 * f; p.glow(0, y, 50, C[2], 0.3); for (const s of [-1, 1]) windWing(p, s, s * 4, y, 58, f, 0, C); },
     paint(p, t, C) {

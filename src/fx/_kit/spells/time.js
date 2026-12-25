@@ -7,8 +7,8 @@ import { loongBody, loongHead } from "./dragons.js";
 import { LEAF, shards, waver } from "./figures.js";
 import { BRASS, chronos, clockHood, floorClock, greatClock, hourStaff, ICY, NUMERALS, pendulum, roman, SAND, sandHorse, SLATE, wheel, wing } from "./hours.js";
 import { muse } from "./music.js";
-import { flat, limb, mass, orb, OUT, placer, sculpt } from "./sculpt.js";
-import { abs, atan2, ball, chain, chips, cloud, cos, tube, cracks, CREAM, dust, EARTH, ease, floor, floorRing, gather, ghost, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, noise2, nugget, petal, PI, pulse, ramp, rand, round, seg, shape, sin, soft, sparks, stain, STONE, TAU, veil, WHITE } from "./kit.js";
+import { limb, mass, orb, OUT, placer, sculpt } from "./sculpt.js";
+import { abs, ball, chain, chips, cloud, cos, tube, cracks, CREAM, dust, EARTH, ease, floor, floorRing, gather, ghost, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, noise2, nugget, petal, PI, pulse, ramp, rand, round, seg, shape, sin, soft, sparks, stain, STONE, TAU, veil, WHITE } from "./kit.js";
 
 const HOUR = ["#1c2648", "#2c5c8c", "#48a8c8", "#a0e8ec", "#f8ffff"], AGE = ["#33222c", "#6c4a3c", "#a8824c", "#dcc078", "#fff4cc"], EMBER = ramp(["#2c1830", "#7c4430", "#c88038", "#ffcc68", "#fff6d0"]), GOWN = ramp(["#2c2454", "#4c5ca0", "#78a4d8", "#b8e4f0", "#ffffff"]), HOURS2 = ramp(["#1c1830", "#342c50", "#5c5078", "#9088a8", "#d8d0e0"]), HAIR = ramp(["#3c2440", "#7c4848", "#c08850", "#f0c878", "#fff4cc"]);
 /** A toothed wheel, upright; a turns it; for the icons. */

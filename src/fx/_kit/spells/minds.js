@@ -1,8 +1,7 @@
 // What the mind makes: the smile that waits in the dark, the mask of rage, the lion of courage, the tall ones who lurk, the
 // moth of dreams, for the psychic spells.
-import { abs, atan2, cos, floor, hypot, INK, lerp, max, min, PI, ramp, sin, soft, TAU, WHITE } from "./kit.js";
+import { abs, cos, INK, lerp, max, min, PI, ramp, sin, soft, TAU, WHITE } from "./kit.js";
 import { flat, limb, mass, orb, placer, sculpt } from "./sculpt.js";
-import { GOLD } from "./figures.js";
 
 const both = [-1, 1], one = (c) => [c, c, c, c, c], taper = (P, r0, r1, C, o, n = 1) => limb(n ? soft(P, n, false) : P, (u) => max(0.4, lerp(r0, r1, u)), C, o);
 export const PALE = ramp(["#4a3a58", "#8a7c98", "#c4bcc8", "#ece8e4", "#ffffff"]), SHADE = ramp(["#0c0816", "#1a1030", "#30204c", "#503470", "#8458a0"]), RAGE = ramp(["#3c0c1c", "#8c1c28", "#d43c30", "#f8784c", "#ffc890"]), FLAME = ramp(["#6c1820", "#c83c24", "#f88430", "#ffd050", "#fffbd0"]), FUR = ramp(["#5a2c24", "#a05c30", "#dc9c48", "#ffd888", "#fff8d8"]);
@@ -19,17 +18,6 @@ export function nightmare(p, x, y, s, { jaw = 0.4, ph = 0, V = RAGE[3], C = SHAD
   const lip = (u) => [u * 11.4, 13 - 5.4 * u * u], low = (u) => [u * 11.4, 14 - 5.4 * u * u + (4 + j * 1.05) * (1 - u * u) ** 0.6], U = Array.from({ length: 13 }, (_, i) => i / 6 - 1); T.push(flat(M([...U.map(lip), ...U.map(low).reverse()]), INK)); if (jaw > 0.3) T.push(orb(...at(0, 15 + j * 0.86), 5 * s, 2.4 * s, RAGE, { tone: 1 }));
   for (let i = 0; i < 12; i++) { const u = (i + 0.5) / 6 - 1, [m, n] = lip(u), [m2, n2] = low(u), l = (2.6 + jaw * 3 * (1 - abs(u))) * (i % 3 ? 1 : 1.35); T.push(flat(M([[m - 0.95, n - 0.2], [m + 0.95, n - 0.2], [m, n + l]]), PALE[4]), flat(M([[m2 - 0.9, n2 + 0.2], [m2 + 0.9, n2 + 0.2], [m2, n2 - l * 0.8]]), PALE[i % 2 ? 3 : 4])); }
   sculpt(p, T, C[0]); for (const e of both) p.glow(...at(e * 5.8, -3.8), 9 * s, V, 0.6);
-}
-
-/** The mask of rage, 40 px across at s = 1: horns, tusks, eyes that start out of it, hair that is fire. hot 0..1 whitens it. */
-export function oni(p, x, y, s, { ph = 0, bite = 0.5, C = RAGE, a = 0 } = {}) {
-  if (s < 0.1) return; const at = placer(x, y, s, a), M = at.all, T = [], j = 5 * bite; for (let i = 0; i < 13; i++) { const g = -PI * (0.02 + 0.96 * i / 12), l = 17 + 7 * sin(ph * TAU * 2 + i * 2.1) + (i % 2 ? 5 : 0), b = g + 0.24 * sin(ph * TAU + i); T.push(taper(M([[cos(g) * 13, -5 + sin(g) * 11], [cos(g) * (13 + l * 0.5), -5 + sin(g) * (11 + l * 0.55)], [cos(b) * (13 + l), -7 + sin(b) * (11 + l)]]), 5.4 * s, 0.4 * s, FLAME, { tone: 2 + (i % 2) })); }
-  T.push(mass(soft(M([[-17, -6], [-13, -16], [0, -19], [13, -16], [17, -6], [18, 4], [13, 14 + j], [6, 20 + j], [-6, 20 + j], [-13, 14 + j], [-18, 4]]), 1), C, { tone: 2, w: 8 * s }));
-  for (const e of both) { T.push(taper(M([[e * 8, -15], [e * 14, -24], [e * 13, -35], [e * 8, -41]]), 4.4 * s, 0.4 * s, PALE, { tone: 2, tex: (t, d) => (floor(d / (3 * s)) % 3 === 0 ? max(0, t - 1) : t) }), taper(M([[e * 17, -1], [e * 24, -8], [e * 25, -14]]), 4 * s, 0.5 * s, C, { tone: 2 }), limb(soft(M([[e * 3, 4], [e * 8, 2], [e * 13, 5], [e * 14, 11]]), 1, false), 3.2 * s, C, { tone: 3 }));
-    T.push(orb(...at(e * 7.6, -4), 5.4 * s, 4.6 * s, GOLD, { tone: 4 }), orb(...at(e * 6.8, -3.6), 2 * s, 2.4 * s, one(INK), { edge: 0 }), orb(...at(e * 6.2, -4.4), 0.7 * s, 0.7 * s, one(WHITE), { edge: 0 }), taper(M([[e * 1.6, -3], [e * 6, -9.6], [e * 15, -13]]), 3.4 * s, 1.6 * s, C, { tone: 3 }), taper(M([[e * 2, -6.4], [e * 7, -11.4], [e * 17, -17]]), 1.4 * s, 0.5 * s, FLAME, { tone: 3 })); }
-  T.push(mass(soft(M([[-4.6, 5], [-2, -2], [2, -2], [4.6, 5], [2, 7], [-2, 7]]), 1), C, { tone: 3, w: 3 * s })); for (const e of both) T.push(orb(...at(e * 2.4, 5), 1.2 * s, 0.9 * s, one(C[0]), { edge: 0 }));
-  T.push(flat(soft(M([[-12, 9], [0, 11], [12, 9], [9, 14 + j], [0, 16 + j], [-9, 14 + j]]), 1), INK)); for (let i = -3; i <= 3; i++) if (abs(i) !== 2) T.push(flat(M([[i * 2.8 - 1.3, 10.6], [i * 2.8 + 1.3, 10.6], [i * 2.8 + 0.9, 13.4], [i * 2.8 - 0.9, 13.4]]), PALE[4])); for (const e of both) T.push(taper(M([[e * 8.4, 15 + j], [e * 9.6, 9], [e * 8.4, 3]]), 2.2 * s, 0.4 * s, PALE, { tone: 3 }), taper(M([[e * 6, 10], [e * 5.8, 15 + j * 0.6]]), 1.5 * s, 0.3 * s, PALE, { tone: 4 })); T.push(orb(...at(0, 14.4 + j), 4 * s, 1.6 * s, C, { tone: 3 }));
-  sculpt(p, T, C[0]); for (const e of both) p.glow(...at(e * 7.6, -4), 11 * s, FLAME[3], 0.4);
 }
 
 /** The lion's head from the front, 60 px across its mane at s = 1. roar 0..1; ph moves the mane, which is half fire. */

@@ -7,7 +7,7 @@ import { claws } from "./haunts.js";
 import { shockRing } from "../fx-bits.js";
 import { dome, fragments, gash, ring3, upheaval } from "./cosmos.js";
 import { funnel, harlequin, littleWorld, mask, maskedGate, PLUM, readingEye, sabre, scytheOf, TEAL } from "./disorder.js";
-import { abs, atan2, chips, comet, cos, cracks, CREAM, cut, dust, EARTH, ease, flameLick, flames, floor, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, PI, pulse, pyre, ramp, rand, round, seg, shape, sigil, sin, sparks, stain, STONE, TAU, tube, WHITE } from "./kit.js";
+import { abs, atan2, chips, comet, cos, cracks, CREAM, dust, EARTH, ease, flameLick, flames, floor, glint, hitStar, hold, hypot, INK, K, lerp, max, min, nugget, PI, pulse, pyre, ramp, rand, round, seg, shape, sigil, sin, sparks, stain, STONE, TAU, tube, WHITE } from "./kit.js";
 
 const FIRE = ramp(["#6a1c24", "#c83c28", "#f88830", "#ffd458", "#fffbe0"]), ICE = ramp(["#1c3468", "#3c74c0", "#70b8f0", "#b8ecff", "#ffffff"]), VOLT = ramp(["#6a4a10", "#d09020", "#ffd840", "#fff490", "#ffffff"]);
 /** Squares that hop out of place: chaos on the edge of a thing. */
