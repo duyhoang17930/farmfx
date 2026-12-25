@@ -1449,7 +1449,7 @@ animated combat hits, spells, projectiles and status effects.
 | black hole | `combat/black-hole` | one-shot 2.2s | 136×120 | A hole opens in the air, drags everything round it in, then collapses. |
 | black maw | `combat/black-maw` | one-shot 2.3s | 192×144 | The ground turns to a black pool, the pool grows teeth, and the mouth it always was swallows what stands on it. Tier 3 shadow, Rule of Night. |
 | blade flurry | `combat/blade-flurry` | one-shot 1.2s | 120×104 | Nine fast cuts from every side, then one heavy one. |
-| blazing fist | `combat/blazing-fist` | one-shot 1.4s | 336×144 | A giant fist of flame forms at the caster's shoulder and drives across to the right. Tier 2 fire, Fierce Fist. |
+| blazing fist | `combat/blazing-fist` | one-shot 1.7s | 392×184 | Fire winds in and sets into a giant molten fist; it draws back, punches across through rings of heat, and blows a pillar of flame out of what it hits. Tier 2 fire, Fierce Fist. |
 | blinding light | `combat/blinding-light` | one-shot 2s | 96×104 | An eye of light bursts before the target's face; a hot white band stays across its eyes and stars reel round its head. Tier 1 light, Radiance. |
 | blossom swap | `combat/blossom-swap` | one-shot 2s | 208×112 | Two great buds close, one here and one far right; a stream of petals crosses between them, and they open with what was in the other. Tier 4 plant, Hundred Flowers. |
 | bodiless spirit | `combat/bodiless-spirit` | loop 2.2s | 104×112 | A ghost with no body to go home to turns slowly in its own cold light. Tier 1 undead, Undead. |
@@ -1501,10 +1501,10 @@ animated combat hits, spells, projectiles and status effects.
 | fearless | `combat/fearless` | one-shot 1.9s | 128×144 | A lion's heart catches fire in the chest and the black fear round the body is blown to rags. Tier 2 psychic, Chain of Hearts. |
 | fire arrow impact | `combat/fire-arrow-impact` | one-shot 1.2s | 112×104 | A fire arrow strikes: tongues of flame leap from the point and burn down round the shaft. |
 | fire breath | `combat/fire-breath` | one-shot 1.4s | 172×112 | A cone of flame poured out to the right from the caster's mouth. |
-| fire fissure | `combat/fire-fissure` | one-shot 1.7s | 208×128 | A blow on the ground splits it open to the right, and fire jets out of the crack. Tier 2 fire, Fierce Fist. |
+| fire fissure | `combat/fire-fissure` | one-shot 2s | 256×160 | A blow on the ground tears it open to the right; a wall of fire stands up out of the rift behind the split and blows out at its end. Tier 2 fire, Fierce Fist. |
 | fireball | `combat/fireball` | loop 1.2s | 136×56 | A fireball flying right: a white-hot heart in a body of flame, its tail tearing into tongues, smoke and embers. |
 | fireball impact | `combat/fireball-impact` | one-shot 1.6s | 160×148 | A fireball bursts: tongues of flame leap out of the ground, embers rain, and the last fires burn low. |
-| flame burst | `combat/flame-burst` | one-shot 1.4s | 232×136 | A seed of fire streaks to the right, swells, and blows up in rings of flame. Tier 1 fire, Burning Will. |
+| flame burst | `combat/flame-burst` | one-shot 1.4s | 248×140 | A seed of fire streaks to the right, swells, and blows up in rings of flame. Tier 1 fire, Burning Will. |
 | flame pillar | `combat/flame-pillar` | one-shot 1.6s | 112×152 | A ring lights on the ground, then a pillar of fire roars up out of it. |
 | flame rain | `combat/flame-rain` | one-shot 2s | 256×232 | Fire pours down over the battlefield like rain, splashing where each drop lands. Tier 3 fire, Heavenfire Funeral. |
 | flash step | `combat/flash-step` | one-shot 0.7s | 192×88 | The caster is gone in a blink: an after-image, a streak of wind, and a landing far to the right. Tier 1 wind, Wind Track. |
@@ -1534,7 +1534,7 @@ animated combat hits, spells, projectiles and status effects.
 | heavenly water dome | `combat/heavenly-water-dome` | loop 2.4s | 240×176 | Water springs from a crown high overhead and falls all round in one vast dome, a lotus of foam turning at its top. Tier 3 water, Curtain of Heaven. |
 | heavenly waterfall | `combat/heavenly-waterfall` | one-shot 2.2s | 184×240 | The sky opens and a whole waterfall drops on the target, pounding the ground in a cloud of spray. Tier 3 water, Curtain of Heaven. |
 | heavy slash | `combat/heavy-slash` | one-shot 1.3s | 160×116 | A slow, heavy overhead cut that lands ahead of the fighter and splits the ground. |
-| hellfire meteor | `combat/hellfire-meteor` | one-shot 2.4s | 240×296 | A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. Tier 3 fire, Heavenfire Funeral. |
+| hellfire meteor | `combat/hellfire-meteor` | one-shot 2.4s | 256×296 | A huge rock out of hell, cracked with lava, bears down slowly and flattens everything under it. Tier 3 fire, Heavenfire Funeral. |
 | holy beam | `combat/holy-beam` | one-shot 1.6s | 136×184 | A shaft of light comes down on the target, feathers turning in it, and flares over a seal on the ground. |
 | holy rampart | `combat/holy-rampart` | one-shot 2.6s | 248×200 | A cathedral front of light rises out of the ground: towers, pointed arches and a rose window that blazes when it is whole. Tier 3 light, Staff of Falling Light. |
 | holy sanctuary | `combat/holy-sanctuary` | loop 2.4s | 208×144 | A sacred circle lies on the ground inside a ring of slender light pillars; within it nothing evil can stand. Tier 2 light, Light's Blessing. |
@@ -1557,7 +1557,7 @@ animated combat hits, spells, projectiles and status effects.
 | invulnerability | `combat/invulnerability` | loop 2.4s | 88×84 | A globe of golden plates turns slowly round the body, light sliding over its curve. |
 | jamming wave | `combat/jamming-wave` | loop 1.8s | 144×120 | Static closes round the target in a drum of tall sound bars, skipping and tearing as every station talks at once. Tier 2 sound, Sound String. |
 | knockback | `combat/knockback` | one-shot 1.6s | 176×80 | A character lands hard: the floor dents and cracks under their feet, two rings of dust roll out along the floor one after the other, and pebbles hop away. |
-| large explosion | `combat/large-explosion` | one-shot 3.4s | 264×262 | A great blast: a sheet of fire, a ring that flattens the grass, and a column of smoke that opens into a cap. |
+| large explosion | `combat/large-explosion` | one-shot 3.4s | 304×262 | A great blast: a sheet of fire, a ring that flattens the grass, and a column of smoke that opens into a cap. |
 | leaf storm | `combat/leaf-storm` | one-shot 1.7s | 168×128 | Leaves spin up round the caster and fly out in a cutting ring. |
 | light arrow | `combat/light-arrow` | one-shot 1.3s | 264×104 | A bow of light bends in the caster's hands and looses one shining arrow far to the right. Tier 3 light, Staff of Falling Light. |
 | lightning bolt | `combat/lightning-bolt` | one-shot 1.8s | 200×248 | Sparks gather over a mark on the ground, then a thick forked bolt splits the air, blows the ground open and leaves it crackling. |
@@ -1575,7 +1575,7 @@ animated combat hits, spells, projectiles and status effects.
 | melancholy | `combat/melancholy` | loop 2.4s | 104×120 | A small grey cloud hangs over the target's head, weeps, and rains on nobody else. Tier 1 psychic, Spirit Ripple. |
 | melee hit | `combat/melee-hit` | one-shot 0.9s | 128×88 | A heavy, soft thud: a white-hot lumpy blob cools to cream in a warm pool of light, inked wedges jab out and snap back, a squashed ring of dust puffs swells and drifts, clods drop. |
 | mending hours | `combat/mending-hours` | one-shot 2.2s | 152×152 | A shattering plays backward: the broken pieces of the body fly home along the arcs they left by, the cracks run shut, and it stands whole. Tier 2 time, Turning Back. |
-| meteor strike | `combat/meteor-strike` | one-shot 1.7s | 168×200 | A burning boulder falls out of the sky, bursts in tongues of fire and leaves a glowing crater. |
+| meteor strike | `combat/meteor-strike` | one-shot 1.7s | 192×200 | A burning boulder falls out of the sky, bursts in tongues of fire and leaves a glowing crater. |
 | mind cannon | `combat/mind-cannon` | one-shot 2s | 360×152 | A thought is pressed smaller and smaller between three rings, and then it is let go. Tier 3 space, Ruler of Space. |
 | mind crushing movement | `combat/mind-crushing-movement` | one-shot 2.6s | 208×200 | A score unrolls round the target, its notes hammer down in time, and the last chord bursts the mind. Tier 3 psychic, Soul Road. |
 | mind prison | `combat/mind-prison` | one-shot 2.6s | 160×152 | Rings of runes turn about the target on three axes and lock; consciousness stays inside. Tier 3 psychic, Soul Road. |
@@ -1723,7 +1723,7 @@ skill icons grouped by progression branch.
 | black hole | `skills/active/black-hole` | loop 1s | 32×32 | The badge of a cast skill. A hole opens in the air, drags everything round it in, then collapses. |
 | black maw | `skills/active/black-maw` | loop 1s | 32×32 | The badge of a cast skill. The ground turns to a black pool, the pool grows teeth, and the mouth it always was swallows what stands on it. |
 | blade flurry | `skills/active/blade-flurry` | loop 1s | 32×32 | The badge of a cast skill. Nine fast cuts from every side, then one heavy one. |
-| blazing fist | `skills/active/blazing-fist` | loop 1s | 32×32 | The badge of a cast skill. A giant fist of flame forms at the caster's shoulder and drives across to the right. |
+| blazing fist | `skills/active/blazing-fist` | loop 1s | 32×32 | The badge of a cast skill. Fire winds in and sets into a giant molten fist; it draws back, punches across through rings of heat, and blows a pillar of flame out of what it hits. |
 | blinding light | `skills/active/blinding-light` | loop 1s | 32×32 | The badge of a cast skill. An eye of light bursts before the target's face; a hot white band stays across its eyes and stars reel round its head. |
 | blossom swap | `skills/active/blossom-swap` | loop 1s | 32×32 | The badge of a cast skill. Two great buds close, one here and one far right; a stream of petals crosses between them, and they open with what was in the other. |
 | bodiless spirit | `skills/active/bodiless-spirit` | loop 1s | 32×32 | The badge of a cast skill. A ghost with no body to go home to turns slowly in its own cold light. |
@@ -1764,7 +1764,7 @@ skill icons grouped by progression branch.
 | far reaching curse | `skills/active/far-reaching-curse` | loop 1s | 32×32 | The badge of a cast skill. A thread is drawn from the caster's web clean across the field; a small spider runs along it and the mark closes on whoever is at the end. |
 | fearless | `skills/active/fearless` | loop 1s | 32×32 | The badge of a cast skill. A lion's heart catches fire in the chest and the black fear round the body is blown to rags. |
 | fire breath | `skills/active/fire-breath` | loop 1s | 32×32 | The badge of a cast skill. A cone of flame poured out to the right from the caster's mouth. |
-| fire fissure | `skills/active/fire-fissure` | loop 1s | 32×32 | The badge of a cast skill. A blow on the ground splits it open to the right, and fire jets out of the crack. |
+| fire fissure | `skills/active/fire-fissure` | loop 1s | 32×32 | The badge of a cast skill. A blow on the ground tears it open to the right; a wall of fire stands up out of the rift behind the split and blows out at its end. |
 | flame burst | `skills/active/flame-burst` | loop 1s | 32×32 | The badge of a cast skill. A seed of fire streaks to the right, swells, and blows up in rings of flame. |
 | flame pillar | `skills/active/flame-pillar` | loop 1s | 32×32 | The badge of a cast skill. A ring lights on the ground, then a pillar of fire roars up out of it. |
 | flame rain | `skills/active/flame-rain` | loop 1s | 32×32 | The badge of a cast skill. Fire pours down over the battlefield like rain, splashing where each drop lands. |

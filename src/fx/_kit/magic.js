@@ -2,7 +2,7 @@
 // the skills. Same entry format as skill-art.js. Three rules: one large shape carries the idea, a body is a mass in the
 // steps of its ramp and never a cloud of dots, and white is kept for the moment of the hit.
 import { noise2 } from "../../core/index.js";
-import { fireburst, plume, rubble } from "./blasts.js";
+import { explode, rubble } from "./blasts.js";
 import { effectOf } from "./skill-art.js";
 import { abs, ball, bolt, burning, cloud, comet, cos, cracks, CREAM, dust, EARTH, ease, floor, flames, floorRing, gather, ghost, glint, hitStar, hold, hypot, INK, K, lerp, max, min, motes, petal, PI, pulse, pyre, ramp, rand, round, seg, shape, sigil, sin, soft, sparks, spike, stain, TAU, tube, WHITE } from "./spells/kit.js";
 
@@ -43,10 +43,9 @@ export const MAGIC = {
   "fire-arrow-impact": { el: "fire", d: 1.2, size: [112, 104], origin: [56, 76], hit: 0.02, options: { reach: 26 }, desc: "A fire arrow strikes: tongues of flame leap from the point and burn down round the shaft.",
     paint(p, t, C, o) {
       const R = o.reach, k = 1 - ease.inQuad(seg(t, 0.62, 0.97)); stain(p, 0, 0, R * 0.8 * k, INK, 0.5); floorRing(p, 0, 0, R * 1.5 * ease.outCubic(seg(t, 0, 0.42)), C, 1 - seg(t, 0.03, 0.42), K);
-      plume(p, seg(t, 0.16, 1), 9, 34, SMOKE, o.seed, 7, 0.55); fireburst(p, seg(t, 0, 0.6), R, C, o.seed, 9, -2); pyre(p, t, 0, 1, 11, 26, C, hold(t, 0.24, 0.42, 0.62, 0.97), 2);
-      hitStar(p, 0, -8, R * 1.3, seg(t, 0, 0.2) || 0.01, C); sparks(p, 0, -8, seg(t, 0, 0.55), 12, R * 1.5, C, o.seed);
+      explode(p, seg(t, 0, 0.8) || 0.005, R * 0.92, C, o.seed, { jets: 5, lift: 0.8 }); pyre(p, t, 0, 1, 11, 26, C, hold(t, 0.24, 0.42, 0.62, 0.97), 2);
     } },
-  "meteor-strike": { el: "fire", d: 1.7, size: [168, 200], origin: [72, 158], hit: 0.4, desc: "A burning boulder falls out of the sky, bursts in tongues of fire and leaves a glowing crater.",
+  "meteor-strike": { el: "fire", d: 1.7, size: [192, 200], origin: [94, 158], hit: 0.4, desc: "A burning boulder falls out of the sky, bursts in tongues of fire and leaves a glowing crater.",
     paint(p, t, C, o) {
       const u = seg(t, 0, 0.4), h = seg(t, 0.4, 1);
       if (t < 0.4) {
@@ -55,8 +54,7 @@ export const MAGIC = {
       }
       const c = 1 - ease.inQuad(seg(h, 0.6, 0.97)); stain(p, 0, 0, 34 * c, INK, 0.5); if (c > 0.1) p.ellipse(0, 1, 19 * c, 19 * c * K, (d) => (d > 0.8 ? ROCK[0] : d > 0.56 ? C[1] : d > 0.3 + 0.1 * pulse(t, 5) ? C[2] : C[3])); cracks(p, 0, 0, 42 * c, 9, C[h < 0.35 ? 3 : 1], 4);
       for (const d of [0, 0.09]) floorRing(p, 0, 0, 10 + 56 * ease.outCubic(seg(h, d, d + 0.42)), C, h > d ? 1 - seg(h, d, d + 0.45) : 0, K);
-      plume(p, seg(h, 0.12, 0.98), 20, 58, SMOKE, o.seed, 12, 0.95); fireburst(p, seg(h, 0, 0.58), 50, C, o.seed, 13, -2); burning(p, t, 6, 20, 11, C, hold(h, 0.24, 0.4, 0.55, 0.9)); rubble(p, seg(h, 0, 0.7), 11, 54, 40, 3.6, ROCK, o.seed, seg(h, 0.78, 0.97)); dust(p, 0, 1, seg(h, 0.03, 0.72), 52, CREAM, 10, 5);
-      hitStar(p, 0, -8, 56, seg(h, 0, 0.17) || 0.01, C, 10); sparks(p, 0, -8, seg(h, 0, 0.45), 14, 58, C, o.seed);
+      dust(p, 0, 1, seg(h, 0.03, 0.72), 56, CREAM, 11, 4.4); explode(p, seg(h, 0, 0.94) || 0.004, 47, C, o.seed, { jets: 7, lean: -0.25 }); burning(p, t, 6, 20, 11, C, hold(h, 0.24, 0.4, 0.55, 0.9)); rubble(p, seg(h, 0, 0.7), 11, 54, 40, 3.6, ROCK, o.seed, seg(h, 0.78, 0.97));
     } },
   "ice-shard": { el: "ice", d: 0.8, size: [176, 64], origin: [146, 32], loop: true, options: { length: 44 }, desc: "A lance of ice flying right, splinters riding beside it, cold air peeling off into a wake of frost.",
     paint(p, t, C, o) {
