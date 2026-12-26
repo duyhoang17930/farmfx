@@ -19,7 +19,9 @@
     "demo": "node tools/serve.mjs 8080 demo",
     "demo:assets": "node tools/demo-assets.mjs",
     "map": "node tools/archipelago-map.mjs",
-    "maps": "node tools/maps.mjs"
+    "maps": "node tools/maps.mjs",
+    "sfx": "node tools/sfx/build.mjs",
+    "sfx:check": "node tools/sfx/check.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.10"

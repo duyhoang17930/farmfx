@@ -438,6 +438,20 @@ Each variant links to its own PNG sheet, JSON metadata, and GIF preview.
 The [audio index](audio/game-audio.json) lists 90 original mono WAV files for gameplay, UI, ambience, and music.
 Use its `loop` flag to identify continuous cues. Run `node tools/game-audio.mjs` to regenerate the WAV files.
 
+### sound effects for every asset
+
+`audio/sfx/` holds 1335 sounds (1774 mono Ogg files, counting the takes of sounds that repeat), written for these
+assets and synthesized in code. [Its index](audio/sfx/index.json) says which asset plays what and when: the sound of
+`player/axe-swing` starts with the clip and its blow falls on the clip's `contact` event.
+
+```bash
+npm run gallery      # then open /gallery/sounds.html to see and hear each asset together
+npm run sfx          # render it all again (needs ffmpeg), or a part: node tools/sfx/build.mjs combat ui
+npm run sfx:check    # measure loudness, peaks, loop seams and timing
+```
+
+[docs/AUDIO.md](docs/AUDIO.md) covers the index, the recipe format, and the sources behind the sounds.
+
 ## make your own.
 
 ```bash
