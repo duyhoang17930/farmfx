@@ -54,18 +54,36 @@ function expand(layers, depth = 0) {
   });
 }
 
+/** How many calls these make when not told; every other take makes one fewer. */
+const CALLS = { bark: 2, quack: 3, caw: 3, croak: 2, cluck: 4, cheep: 3, cry: 4 };
+
 /** Render a recipe. o: { id (seeds it), duration, contact, loop, cues, variant }. Returns samples, not yet levelled. */
 export function render(recipe, o) {
   const { layers, opts } = parse(recipe), D = o.duration, loop = !!o.loop, v = o.variant ?? 0;
   const cues = { e: D, c: o.contact ?? 0, ...(o.cues ?? {}) }, tail = loop ? 0 : opts.tail ?? 0.6;
-  const N = len(D), out = new Float32Array(loop ? N : len(D + tail)), sway = rng(hash(o.id) + v * 7919), pitch = v ? sway.x(0.93, 1.07) : 1;
+  const N = len(D), out = new Float32Array(loop ? N : len(D + tail)), sway = rng(hash(o.id) + v * 7919), pitch = v ? sway.x(0.9, 1.11) : 1;
   expand(layers).forEach((L, li) => {
     const { a, r: rel, lp: low, hp: high, rev, ...p } = L.p, bed = !L.at && !L.to && !L.dur && (HELD.has(L.src) || TONAL.has(L.src));
     (L.at ?? ["0"]).forEach((at, k) => {
-      const R = rng(hash(`${o.id}/${li}/${L.src}/${k}`) + v * 104729), start = time(at, cues), q = { ...p };
+      const R = rng(hash(`${o.id}/${li}/${L.src}/${k}`) + v * 104729), due = time(at, cues), q = { ...p };
+      if (L.src === "boom" && q.f === undefined) q.f = rng(hash(`${o.id}/boom`)).x(38, 75); // each blast its own depth
+      if (L.src === "flame" && loop && bed) q.bed = 1;
       const scale = pitch * (k && !TONAL.has(L.src) && !p.exact ? R.x(0.94, 1.06) : 1);
       if (typeof q.f === "number" && scale !== 1 && !p.exact) q.f *= scale;
+      // another take is another blow, not the same one retuned: what follows the contact falls a little differently, the
+      // parts weigh differently and it lands harder or softer. The contact itself does not move.
+      let start = due, level = 1, stretch = 1;
+      if (v && !loop) {
+        const T = rng(hash(`${o.id}/take/${li}/${k}`) + v * 15485863), hit = o.contact ?? 0, gap = Math.abs(due - hit);
+        const M = rng(hash(`${o.id}/when/${due.toFixed(3)}`) + v * 32452843); // layers that start together stay together
+        if (gap > 0.004) start = Math.max(0, due + M.in(-1, 1) * Math.min(o.contact === undefined ? 0.015 : 0.03, gap * 0.3));
+        if (li) level = T.x(0.6, 1.5);
+        if (L.src === "struck") { q.hard = clamp((p.hard ?? 0.7) + T.in(-0.22, 0.15), 0.1, 1); q.ring = (p.ring ?? 1) * T.x(0.75, 1.3); }
+        if (CALLS[L.src] && v % 2) q.n = Math.max(1, (p.n ?? CALLS[L.src]) - 1);
+        if (start >= hit && !L.to && !TONAL.has(L.src)) stretch = T.x(0.78, 1.25);
+      }
       let s = L.to ? time(L.to, cues) - start : L.dur ? +L.dur : HELD.has(L.src) || TONAL.has(L.src) ? D - start : LENGTH[L.src] ?? D - start;
+      s *= stretch;
       s = Math.max(0.02, s);
       let x;
       if (loop && bed) {
@@ -82,13 +100,14 @@ export function render(recipe, o) {
       }
       if (rev) reverse(x);
       if (low) x = lp(x, low); if (high) x = hp(x, high);
-      norm(x, L.g * (k ? R.in(0.86, 1) : 1));
+      norm(x, L.g * level * (k ? R.in(0.86, 1) : 1));
       if (!loop) return add(out, x, start);
       const i0 = Math.round(start * SR);
       for (let i = 0; i < x.length; i++) out[(((i0 + i) % N) + N) % N] += x[i];
     });
   });
   let mix = out;
+  if (v && !loop) mix = add(mix, hp(mix, 1800), 0, sway.in(-0.5, 0.7)); // brighter or duller, as a blow falls
   if (opts.sat) mix = drive(norm(mix), opts.sat);
   if (opts.wet) {
     if (loop) { // run it round twice and keep the second time, so the room is already ringing at the start
@@ -99,8 +118,8 @@ export function render(recipe, o) {
   return { samples: mix, opts };
 }
 
-/** Level a sound: to `lufs` (loudest 400 ms), under a true peak of -1.9 dB (Vorbis puts a little back), no DC, no silence hanging off the end. */
-export function master(x, { lufs = -18, loop = false, maxPeak = 0.8 } = {}) {
+/** Level a sound: to `lufs` (loudest 400 ms), under a true peak of -2.3 dB (Vorbis puts a little back), no DC and only 12 ms of silence after the end. */
+export function master(x, { lufs = -18, loop = false, maxPeak = 0.77 } = {}) {
   if (loop) { let m = 0; for (const v of x) m += v; m /= x.length; for (let i = 0; i < x.length; i++) x[i] -= m; }
   else x = hp(x, 22);
   for (let pass = 0; pass < 3; pass++) {
@@ -112,5 +131,6 @@ export function master(x, { lufs = -18, loop = false, maxPeak = 0.8 } = {}) {
   const floor = 0.0006; let end = x.length; while (end > len(0.03) && Math.abs(x[end - 1]) < floor) end--;
   end = Math.min(x.length, end + len(0.005)); x = x.slice(0, end);
   const f = Math.min(len(0.012), end); for (let i = 0; i < f; i++) x[end - 1 - i] *= i / f;
-  return x;
+  const y = new Float32Array(end + len(0.012)); y.set(x); // Vorbis smears a little noise past the end; let it fall on silence
+  return y;
 }

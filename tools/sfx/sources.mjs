@@ -10,17 +10,17 @@ import {
 // ---- struck bodies. Ratios of the first modes, ring time of the lowest (s), how much faster high ones die,
 // level of the contact click and its brightness
 const BODY = {
-  wood:    { m: [1, 2.57, 4.2, 5.95, 8.1], ring: 0.045, damp: 0.75, click: 0.7, tone: 2600, f: 260 },
-  hollow:  { m: [1, 1.52, 2.41, 3.2, 4.4], ring: 0.09, damp: 0.8, click: 0.4, tone: 1500, f: 150 }, // box, barrel
+  wood:    { m: [1, 2.57, 4.2, 5.95, 8.1], ring: 0.014, damp: 0.3, click: 0.7, tone: 2600, f: 260 },
+  hollow:  { m: [1, 1.52, 2.41, 3.2, 4.4], ring: 0.03, damp: 0.5, click: 0.4, tone: 1500, f: 150 }, // box, barrel
   bamboo:  { m: [1, 2.756, 5.404], ring: 0.07, damp: 0.7, click: 0.4, tone: 4000, f: 620 },
-  stone:   { m: [1, 1.63, 2.38, 3.71, 5.2, 7.3], ring: 0.028, damp: 0.5, click: 1, tone: 4200, f: 620 },
+  stone:   { m: [1, 1.63, 2.38, 3.71, 5.2, 7.3], ring: 0.012, damp: 0.3, click: 1.6, tone: 7000, f: 620 },
   boulder: { m: [1, 1.7, 2.6, 3.9], ring: 0.07, damp: 0.7, click: 0.9, tone: 1400, f: 95 },
-  metal:   { m: [1, 1.51, 2.32, 2.756, 3.9, 5.404, 7.1, 8.933], ring: 0.34, damp: 0.45, click: 0.5, tone: 7000, f: 900 },
-  blade:   { m: [1, 1.83, 2.756, 3.61, 5.404, 6.7, 8.933, 11.2], ring: 0.5, damp: 0.35, click: 0.6, tone: 9000, f: 1350 },
-  plate:   { m: [1, 1.73, 2.33, 3.91, 4.11, 6.3, 6.7, 8.2], ring: 0.42, damp: 0.55, click: 0.6, tone: 3600, f: 330 }, // shield, door
+  metal:   { m: [1, 1.51, 2.32, 2.756, 3.9, 5.404, 7.1, 8.933], ring: 0.13, damp: 0.3, click: 0.5, tone: 7000, f: 900 },
+  blade:   { m: [1, 1.83, 2.756, 3.61, 5.404, 6.7, 8.933, 11.2], ring: 0.2, damp: 0.25, click: 0.6, tone: 9000, f: 1350 },
+  plate:   { m: [1, 1.73, 2.33, 3.91, 4.11, 6.3, 6.7, 8.2], ring: 0.14, damp: 0.35, click: 0.6, tone: 3600, f: 330 }, // shield, door
   anvil:   { m: [1, 1.42, 2.09, 2.83, 3.7, 4.9], ring: 0.75, damp: 0.4, click: 0.8, tone: 8000, f: 1750 },
   coin:    { m: [1, 1.42, 1.93, 2.67, 3.36], ring: 0.16, damp: 0.25, click: 0.25, tone: 12000, f: 3900 },
-  glass:   { m: [1, 2.32, 4.25, 6.63, 9.38], ring: 0.22, damp: 0.5, click: 0.35, tone: 11000, f: 1900 },
+  glass:   { m: [1, 2.32, 4.25, 6.63, 9.38], ring: 0.14, damp: 0.25, click: 0.8, tone: 14000, f: 2800 },
   crystal: { m: [1, 2.01, 2.92, 4.17, 5.43], ring: 0.7, damp: 0.45, click: 0.2, tone: 12000, f: 1500 },
   ice:     { m: [1, 1.71, 2.9, 4.3, 6.1], ring: 0.05, damp: 0.35, click: 0.9, tone: 9000, f: 1700 },
   bone:    { m: [1, 2.3, 3.9, 6.2], ring: 0.032, damp: 0.5, click: 0.6, tone: 5000, f: 900 },
@@ -42,20 +42,20 @@ function struck(s, r, { mat = "wood", f, hard = 0.7, ring = 1, click = 1 } = {})
 }
 
 // ---- weight
-/** A body blow or a kick of the ground: a sine that falls in pitch. */
-const thump = (s, r, { f = 60, from = 3, drop = 0.03, d, k = 1.5 } = {}) => {
+/** A body blow or a kick of the ground: a low thud. A long fall in pitch makes it a kick drum, so only blasts ask for one. */
+const thump = (s, r, { f = 60, from = 1.4, drop = 0.012, d, k = 1.2 } = {}) => {
   let ph = 0;
-  const o = buf(s), T = d ?? s / 5;
+  const o = buf(s), T = d ?? Math.min(s / 5, 3.5 / f);
   for (let i = 0; i < o.length; i++) { const t = i / SR; ph += (f * (1 + (from - 1) * Math.exp(-t / drop))) / SR; o[i] = Math.sin(TAU * ph) * Math.min(1, t / 0.0015) * Math.exp(-t / T); }
   return norm(drive(o, k));
 };
 /** An explosion: a crack of pressure, the body of the blast closing down, a drop below hearing, and what is left. */
-function boom(s, r, { size = 1, bright = 1, dirt = 1 } = {}) {
+function boom(s, r, { size = 1, bright = 1, dirt = 1, f = 44, sub = dirt ? 1.1 : 0.65 } = {}) {
   const n = len(s), T = 0.16 * size + 0.12, o = new Float32Array(n);
   const body = shape(filt(noise(n, r), "lp", (u, i) => 90 + 5200 * bright * Math.exp(-i / SR / (0.05 + 0.06 * size)), 0.8), perc(0.002, T));
   add(o, norm(body), 0, 1);
   add(o, norm(shape(lp(noise(n, r, "brown"), 170 / Math.sqrt(size)), perc(0.012, T * 2.1))), 0, 0.9);
-  add(o, thump(Math.min(s, 0.9), r, { f: 44 / Math.sqrt(size), from: 4, drop: 0.045, d: 0.13 * size + 0.08 }), 0, 1.1);
+  add(o, thump(Math.min(s, 0.9), r, { f: Math.max(34, f / Math.sqrt(size)), from: 4, drop: 0.045, d: 0.13 * size + 0.08, k: 1.5 }), 0, sub);
   add(o, norm(shape(hp(noise(len(0.05), r), 1500), perc(0.0003, 0.006))), 0, 0.55 * bright);
   drive(o, 1.9);
   if (dirt) add(o, debris(s * 0.9, r, { mat: "stone", rate: 34 * dirt, size: 0.8 }), 0.06, 0.16 * dirt);
@@ -141,8 +141,9 @@ const crackle = (s, r, { rate = 14, f = 1600 } = {}) => {
   }
   return norm(o);
 };
-/** Burning. size 0.3 is a candle, 1 a camp fire, 2 a wall of flame. */
-function flame(s, r, { size = 1, crack: ck = 1, hiss = 1, hz = 8 } = {}) {
+/** Burning. size 0.3 is a candle, 1 a camp fire, 2 a wall of flame. A fire that stays (`bed`) is quiet gas with loud,
+    separate snaps; one that flares past in a blow is mostly the roar. */
+function flame(s, r, { size = 1, crack: ck = 1, hiss = 1, hz = 8, bed = 0 } = {}) {
   const n = len(s), x = noise(n, r), a = drift(n, hz, r), b = drift(n, hz * 2.7, r), c = drift(n, 1.3, r);
   const o = norm(bp(x, (u, i) => (260 / Math.pow(size, 0.45)) * Math.pow(2, 0.7 * a[i]), 0.7)); // the lapping of the gas
   add(o, norm(lp(noise(n, r, "brown"), 120)), 0, 0.5 * Math.min(1.4, size));
@@ -151,6 +152,10 @@ function flame(s, r, { size = 1, crack: ck = 1, hiss = 1, hz = 8 } = {}) {
   for (let i = 0; i < n; i++) h[i] *= Math.pow(0.5 + 0.5 * c[i], 2) * 0.16 * hiss * (0.7 + 0.3 * a[i]);
   add(o, h);
   add(o, bp(x, (u, i) => 780 * Math.pow(2, 0.5 * b[i]), 0.9), 0, 0.45 * size);
+  if (ck && bed) {
+    gain(norm(drive(norm(o), 1.5)), Math.max(0.12, 0.16 * Math.pow(size, 1.2)));
+    return norm(add(o, crackle(s, r, { rate: 9 * ck, f: 3000 }), 0, Math.sqrt(ck)));
+  }
   if (ck) add(o, crackle(s, r, { rate: 13 * ck }), 0, 0.5 * ck);
   return norm(drive(norm(o), 1.5));
 }
@@ -199,7 +204,7 @@ function splash(s, r, { size = 1, deep = 0.6 } = {}) {
 const wave = (s, r, { peak = 0.45, size = 1 } = {}) => {
   const n = len(s), e = (u) => (u < peak ? (u / peak) ** 1.8 : Math.exp(-(u - peak) * 5.5)), x = noise(n, r, "pink");
   const o = norm(shape(filt(x, "lp", (u) => 260 + 6200 * e(u), 0.6), (t, u) => e(u)));
-  add(o, shape(rumble(s, r, { f: 75 / size }), (t, u) => e(u)), 0, 0.75 * size);
+  add(o, shape(rumble(s, r, { f: 75 / size }), (t, u) => e(u)), 0, 0.12 * size);
   return norm(add(o, shape(sizzle(s, r, { f: 4200 }), (t, u) => (u < peak ? 0 : (1 - u) ** 2 * Math.min(1, (u - peak) * 12))), 0, 0.3));
 };
 const rain = (s, r, { rate = 900, heavy = 0.5 } = {}) => {
@@ -446,8 +451,8 @@ function voice(s, r, { f = [[0, 120], [1, 90]], form = [[600, 5, 1], [1100, 6, 0
   const air = noise(n, r); for (let i = 0; i < n; i++) src[i] += air[i] * breath;
   const o = new Float32Array(n);
   for (const [c, q, g] of form) add(o, bp(src, (u) => (c / size) * (open ? 0.7 + 0.3 * open(u) : 1), q), 0, g);
-  add(o, lp(src, (form[0][0] / size) * 0.8), 0, 0.25);
-  norm(o);
+  norm(o); add(o, norm(lp(src, (form[0][0] / size) * 0.8)), 0, 0.12); // the chest; more of it hides the throat
+  o.set(lp(o, Math.max(6000, (form[form.length - 1][0] / size) * 1.5))); norm(o);
   const e = env ?? swell(s, 0.04, s * 0.35, 1);
   shape(o, (t, u) => e(t, u) * (am ? 1 - am[1] * (0.5 + 0.5 * Math.sin(TAU * am[0] * t)) : 1));
   return norm(drive(o, k));

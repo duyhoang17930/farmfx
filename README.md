@@ -440,7 +440,7 @@ Use its `loop` flag to identify continuous cues. Run `node tools/game-audio.mjs`
 
 ### sound effects for every asset
 
-`audio/sfx/` holds 1335 sounds (1774 mono Ogg files, counting the takes of sounds that repeat), written for these
+`audio/sfx/` holds 1336 sounds (1778 mono Ogg files, counting the takes of sounds that repeat), written for these
 assets and synthesized in code. [Its index](audio/sfx/index.json) says which asset plays what and when: the sound of
 `player/axe-swing` starts with the clip and its blow falls on the clip's `contact` event.
 

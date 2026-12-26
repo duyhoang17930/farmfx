@@ -12,10 +12,10 @@ buff-expire: arp@.2*.6 f:880 notes:0/-5/-8/-12 gap:.1 voice:chime ring:.6; whoos
 build-complete: struck@.03*.8 mat:hollow f:150; thump@.03*.8 f:80; struck@.1*.5 mat:wood f:260; arp@.3*.7 f:392 notes:0/4/7/12 gap:.07 voice:harp; bell@.52=1.3*.4 f:1568; rustle@.05=.4*.2; sparkle@.5=.6*.2 | wet:.2 t60:1.1
 build-footprint: blip=.08*.6 f:740
 build-placement: whoosh@0=.1*.3 f:700 peak:.9; struck@.1*.9 mat:hollow f:130 hard:.9; thump@.1*1 f:70; struck@.16*.5 mat:wood f:240; grains@.12=.35*.4 rate:600 f:1300; debris@.2=.4*.2 mat:wood
-build-preview: hum*.3 f:120; blip@.1=.1*.4 f:880; blip@1.1=.1*.4 f:880; pad*.3 f:220 chord:0/7
+build-preview: pad*.3 f:293.66 chord:0/7; blip@.1,.24*.5=.08 f:987.77; blip@1.1,1.24*.5=.08 f:1318.5; ratchet@.55=.3*.12 rate:16 mat:wood f:700
 building-demolish: crack@.02*.8 mat:wood n:9; boom@.03=1.1*.8 bright:.5; timbers@.08*.9; crumble@.05=.9*.7 r:.5; debris@.2=.9*.6 mat:wood rate:30; debris@.25=.8*.5
 building-upgrade: struck@.04,.15*.7 mat:anvil f:1500; struck@.1*.5 mat:wood f:240; arp@.3*.75 f:440 notes:0/4/7/11/14 gap:.065 voice:harp; bell@.6=1.3*.45 f:1760; sparkle@.55=.6*.25; thump@.04*.6 f:80 | wet:.25 t60:1.2
-chopping-impact: struck@.02*1 mat:wood f:230 hard:.9; thump@.02*.7 f:105 d:.05; crack@.02=.15*.5 mat:wood n:4 spread:.04; debris@.1=.5*.4 mat:wood rate:22; rustle@.05=.35*.15
+chopping-impact: struck@.02*1 mat:wood f:330 hard:.6 lp:3000; thump@.02*.35 f:120 d:.012; crack@.02=.1*.5 mat:wood n:3 spread:.025 lp:1800; debris@.08=.25*.07 mat:wood rate:30; rustle@.04=.2*.05
 coin-burst: coins@.02*1 n:12 spread:.5; whoosh@0=.2*.25 f:2300; chime@.05*.3 f:2093; coins@.45*.5 n:6
 coin-collect: coins@.05,.35*.5 n:2 spread:.1; struck@.72=.35*.6 mat:coin f:3520 exact:1; struck@.79=.5*.8 mat:coin f:4699 exact:1; tone@.72=.07*.25 f:987.77 wave:tri; tone@.79=.3*.3 f:1318.5 wave:tri
 coin-drop: struck@.02*.4 mat:coin; struck@.4*1 mat:coin; struck@.67*.65 mat:coin f:4100; struck@.8*.45 mat:coin f:4250; struck@.88,.93,.965,.99*.25 mat:coin f:4300
@@ -57,9 +57,9 @@ low-energy-warning: tone@.03=.12*.7 f:523 wave:tri h:1/.3; tone@.23=.12*.7 f:440
 machine-overheat: steam*.6 f:3000; sizzle*.5; tone@.07,1.07*.5=.35 f:740 wave:pulse h:1; ratchet*.2 rate:14; rumble*.4 f:90
 machine-smoke: air*.4 f:380; steam*.3 f:900; motor*.35 f:46; struck@.1,.6,1.1,1.6*.3=.2 mat:plate f:200 ring:.2
 machine-steam: steam@.03=.6*.9 f:3200 r:.35; steam@1.1=.6*.85 f:3300 r:.35; air*.2 f:1500; tick@.03,1.1*.3
-mining-impact: struck@.03*1 mat:stone f:700 hard:1; struck@.03=.4*.5 mat:metal f:1900 ring:.4; thump@.03*.6 f:110 d:.04; debris@.08=.5*.5 rate:28
+mining-impact: struck@.03*1 mat:stone f:1100 hard:1; struck@.03*.5 mat:metal f:2900 ring:.12; thump@.03*.2 f:140 d:.012; debris@.06=.2*.08 rate:40
 ore-break: crack@.02*1; struck@.02=.7*.5 mat:metal f:1500 ring:.6; boom@.02=.5*.5 bright:.6 dirt:0; debris@.05=.8*.7; debris@.1=.7*.35 mat:metal; crumble@.03=.4*.4 r:.3
-ore-pick-impact: struck@.02*.9 mat:metal f:1750 ring:.6 hard:1; struck@.02*.8 mat:stone f:760; thump@.02*.5 f:120 d:.035; debris@.07=.3*.3
+ore-pick-impact: struck@.02*.9 mat:metal f:2300 ring:.8 hard:1; struck@.02*.8 mat:stone f:1200; thump@.02*.2 f:140 d:.012; debris@.05=.14*.07 rate:40
 player-shadow: 
 portal-swirl: portal*.8 f:110; whoosh@.1,1.1*.35=.8 f:900; sparkle*.2 scale:lydian rate:7 | wet:.4 t60:1.8
 power-pulse: thump@.05*.8 f:55; hum@.05=.8*.5 f:110 r:.5; whoosh@.05=.6*.6 f:800 peak:.2; charge@.05=.3*.3 f:200; tone@.3=.6*.3 f:220 h:1/.5/.3
@@ -67,7 +67,7 @@ rare-item-drop: struck@.03*.3 mat:coin; arp@.4*.8 f:587.33 notes:0/7/12/16 gap:.
 recipe-unlock: paper@.03=.35*.7; struck@.1*.3 mat:wood; arp@.28*.75 f:523.25 notes:0/2/7/12 gap:.08 voice:harp; chime@.55*.4 f:1568; bubbles@.3=.5*.2 lo:400 hi:900 | wet:.2
 resource-break: crack@.02*1; crumble@.03=.5*.7 r:.3; debris@.05=.8*.8 rate:34; thump@.02*.7 f:85; debris@.1=.6*.4 mat:wood
 resource-crack: crack@.02*.9 n:4; crack@.27*.4 n:3; crack@.5*.3 n:3; crumble@.05=.4*.3 r:.3
-resource-hit: struck@.02*1 mat:stone; thump@.02*.6 f:100 d:.045; debris@.08=.35*.35
+resource-hit: struck@.02*1 mat:stone f:950; thump@.02*.25 f:130 d:.012; debris@.05=.14*.07 rate:40
 resource-respawn: crumble@.1=.4*.35; drip@.2*.5 f:392; drip@.33*.6 f:587; struck@.35*.4 mat:stone f:500; sparkle@.35=.6*.3; whoosh@.1=.4*.3 f:900 peak:.7 | wet:.2
 resource-spawn: whoosh@.05=.35*.35 f:900 peak:.8; struck@.33*.6 mat:stone f:480; drip@.3*.5 f:523; harp@.36*.4 f:784; sparkle@.38=.5*.25
 rock-break: crack@.02*1 n:7; boom@.02=.6*.6 bright:.5 dirt:0; crumble@.03=.6*.7 r:.4; debris@.05=.9*.9 rate:36; struck@.02*.6 mat:boulder
@@ -77,7 +77,7 @@ skill-unlock: struck@.05*.5 mat:crystal f:784; charge@0=.35*.25 f:196 wave:tri; 
 smelting-sparks: sizzle@.08=.8*.7 r:.5; crackle@.08=.8*.9 rate:46 f:3200; ignite@.1*.5; struck@.1*.25 mat:anvil
 smoke: air*.7 f:420; steam*.2 f:1100
 speed-trail: whoosh@.03=.6*1 f:1500 peak:.25; wind@.1=.7*.4 f:1100 r:.5; sparkle@.1=.5*.15
-stone-pick-impact: struck@.02*1 mat:stone f:640 hard:1; struck@.02*.35 mat:metal f:2100 ring:.25; thump@.02*.5 f:115 d:.04; debris@.07=.32*.45
+stone-pick-impact: struck@.02*1 mat:stone f:1100 hard:1; struck@.02*.35 mat:metal f:2900 ring:.12; thump@.02*.2 f:140 d:.012; debris@.05=.12*.07 rate:40
 swimming-splash: splash@.03*.6; splash@.38*.9 size:1.2; bubbles@.1=.8*.4; stream@.1=.7*.2 r:.4
 teleport-in: suck@0=.35*.6; warp@.05=.5*.6 f:1600 to:260; arcanehit@.35*.6; chime@.4*.4 f:1174; sparkle@.4=.7*.3 | wet:.35 t60:1.5
 teleport-out: warp@.05=.75*.7 f:240 to:1900; sparkle@.1=.7*.35 up:1; suck@.35=.5*.7; drip@.86*.6 f:1400; whoosh@.6=.4*.4 f:2400 peak:.6 | wet:.35 t60:1.5
@@ -88,14 +88,14 @@ water-splash: splash@.05*1 size:1; bubbles@.1=.6*.3; rain@.15=.5*.2 rate:260 r:.
 watering-droplets: rain@.05=.9*.9 rate:700 r:.4; bubbles@.1=.8*.35 lo:700 hi:2600 rate:40; stream@.05=.7*.25 size:.6 r:.3
 welding-sparks: zap@.05=.8*.8 f:120 snaps:70 r:.3; sizzle@.08=.8*.6 r:.4; crackle@.1=.9*.6 rate:50 f:3600
 wildflower-pick: crack@.05=.08*.5 mat:wood f:900 n:2 spread:.01; rustle@.02=.25*.8 rate:1200; harp@.1*.35 f:1174
-woodcut-impact: struck@.02*1 mat:wood f:215 hard:1; crack@.02=.12*.6 mat:wood n:3 spread:.03; thump@.02*.7 f:100 d:.05; debris@.1=.3*.3 mat:wood
+woodcut-impact: struck@.02*1 mat:wood f:330 hard:.6 lp:3000; thump@.02*.35 f:120 d:.012; crack@.02=.1*.5 mat:wood n:3 spread:.025 lp:1800; debris@.08=.2*.07 mat:wood rate:30
 `;
 
 export const PLAYER = `
-axe-swing: whoosh@c-.16=.2*.7 f:900 peak:.85; struck@c*1 mat:wood f:220 hard:1; thump@c*.7 f:100 d:.05; crack@c=.12*.5 mat:wood n:3 spread:.03 | var:3
+axe-swing: whoosh@c-.16=.2*.12 f:900 peak:.85; struck@c*1 mat:wood f:330 hard:.6 lp:3000; thump@c*.35 f:120 d:.012; crack@c=.1*.5 mat:wood n:3 spread:.025 lp:1800 | var:3
 bow-aim: creak@.05=.5*.5 f:560 rate:40 up:1.4; cloth@.55=.2*.12; creak@.75=.25*.15 f:600 rate:18
 bow-shoot: creak@.03..c-.03*.45 f:540 rate:44 up:1.8 r:.02; harp@c=.3*.6 f:118 bright:.9; struck@c=.08*.4 mat:wood; whoosh@c=.34*1 f:2400 peak:.14 | var:3
-building: struck@c*1 mat:wood f:260 hard:1; struck@c=.3*.5 mat:metal f:1300 ring:.25; thump@c*.5 f:110 d:.04; whoosh@c-.14=.16*.35 f:900 | var:3
+building: struck@c*1 mat:wood f:360 hard:.7 lp:3600; struck@c=.3*.3 mat:metal f:1900 ring:.4; thump@c*.3 f:120 d:.012; whoosh@c-.14=.16*.12 f:900 | var:3
 celebration: cheer@.02*.7; whoosh@.05=.25*.25 f:1100; arp@.1*.5 f:523.25 notes:0/4/7/12 gap:.08 voice:chime ring:.6; struck@.75*.3 mat:wood f:130
 climbing: grains@.05=.12*.6 rate:700 f:1500; struck@.06*.5=.15 mat:wood f:170; cloth@.2=.2*.3; grains@.5=.12*.6 rate:700 f:1600; struck@.52*.5=.15 mat:wood f:180; cloth@.68=.2*.3 | var:2
 crafting: struck@c*.9 mat:wood f:280; struck@c=.3*.5 mat:metal f:1200 ring:.25; scrape@.12=.25*.35 mat:wood f:520; ratchet@.8=.2*.3 rate:20 | var:2
@@ -108,7 +108,7 @@ fishing-cast: whoosh@c-.2=.26*.8 f:1500 peak:.8; ratchet@c=.42*.45 rate:44 up:.5
 fishing-catch: ratchet@.03..c*.45 rate:30; creak@.1..c*.3 f:620 rate:40; splash@c*.9 size:1.2; flap@c+.08=.35*.4 hz:15 f:750; arp@c+.14*.6 f:587.33 notes:0/4/7/12 gap:.06 voice:harp
 fishing-reel: ratchet*.8 rate:22; creak*.2 f:620 rate:18; stream*.12 size:.6
 fishing-wait: stream*.35 size:.7 foam:.2; drip@.4*.25 f:620; drip@1.15*.2 f:740
-hammer-swing: whoosh@c-.16=.2*.6 f:760 peak:.85; struck@c=.7*1 mat:anvil f:1450 ring:.7; struck@c*.6 mat:wood f:190; thump@c*.7 f:88 | var:3
+hammer-swing: whoosh@c-.16=.2*.2 f:760 peak:.85; struck@c=.7*1 mat:anvil f:1450 ring:.7; struck@c*.6 mat:wood f:190; thump@c*.7 f:88 | var:3
 harvesting: rustle@.1..c+.08*.8 rate:1500; crack@c=.1*.7 mat:wood f:620 n:3 spread:.03; drip@c+.02*.5 f:480; whoosh@c=.25*.2 f:1300 | var:3
 heavy-attack: grunt@c-.2=.28*.5 f:190 size:1 up:1; charge@.05..c-.12*.25 f:120; whoosh@c-.15=.2*1 f:720 peak:.88 body:1; cut@c*.9; thump@c*1 f:58; struck@c=.8*.4 mat:blade f:900; debris@c+.03=.4*.3 | var:2
 hoe-swing: whoosh@c-.16=.2*.5 f:850 peak:.85; thump@c*.8 f:92 d:.05; grains@c=.2*.9 rate:1500 f:1300; struck@c=.2*.35 mat:metal f:1250 ring:.15; debris@c+.05=.3*.25 | var:3
@@ -122,13 +122,13 @@ knockback: flesh@.01*.9; grunt@.03=.28*.6 f:190; whoosh@.02=.4*.5 f:800 peak:.2;
 landing: thump@c*.8 f:78 d:.05; struck@c*.4=.15 mat:wood f:120 hard:.3; grains@c=.2*.6 rate:1200 f:1300; cloth@c+.02=.15*.3 | var:3
 level-up: arp@.03*.8 f:392 notes:0/4/7/12/16/19 gap:.085 voice:harp; arp@.03*.5 f:784 notes:0/4/7/12/16/19 gap:.085 voice:chime ring:.8; choir@.45=1.2*.5 f:392 chord:0/4/7/12 a:.04; drum@.46*.6 f:78; sparkle@.5=1*.35; whoosh@.1=.7*.35 f:1300 | wet:.35 t60:1.8
 magic-cast: charge@.02..c-.02*.5 f:220 wave:tri; sparkle@.1..c*.35 up:1.2 rate:20 scale:lydian; whoosh@c-.05=.4*.7 f:1900 peak:.25; arcanehit@c*.7 | wet:.3 t60:1.4 var:2
-pickaxe-swing: whoosh@c-.16=.2*.6 f:900 peak:.85; struck@c*1 mat:stone f:700 hard:1; struck@c=.4*.6 mat:metal f:1850 ring:.5; thump@c*.6 f:110 d:.04; debris@c+.05=.3*.35 | var:3
+pickaxe-swing: whoosh@c-.16=.2*.04 f:900 peak:.85; struck@c*1 mat:stone f:1100 hard:1; struck@c*.45 mat:metal f:2900 ring:.12; thump@c*.2 f:140 d:.012; debris@c+.03=.12*.07 rate:40 | var:3
 pulling: creak@.05=.3*.35 f:360; scrape@.05=.3*.7 f:360 r:.12; scrape@.45=.3*.65 f:370 r:.12; struck@.02,.42*.25=.1 mat:wood f:125
 pushing: scrape@.05=.32*.8 f:330 r:.12; scrape@.45=.32*.75 f:340 r:.12; rumble*.2 f:80; struck@.02,.42*.25=.1 mat:wood f:125
 respawn: suck@0=.4*.4 f:1500 low:.3; choir@.1=1.1*.6 f:329.63 chord:0/4/7/12 a:.2; arp@.3*.7 f:659.26 notes:0/4/7/12 gap:.09 voice:chime ring:.9; sparkle@.3=.9*.3; struck@.8*.2 mat:wood f:130 | wet:.4 t60:1.8
 run: struck@.02,.287*.4=.1 mat:wood f:130 hard:.4; grains@.02=.1*.8 rate:1200 f:1400; grains@.287=.1*.75 rate:1200 f:1500; thump@.02,.287*.5 f:88 d:.03; cloth@.12=.12*.15; cloth@.39=.12*.15
 scythe-swing: whoosh@c-.2=.36*1 f:1300 peak:.55; swing@c-.14=.28*.6 f:2100 steel:.6; rustle@c-.02=.35*.8 rate:2000 r:.2; crack@c=.12*.35 mat:wood f:900 n:4 spread:.06 | var:3
-shield-block: struck@c=.8*1 mat:plate f:340 ring:.7; struck@c=.4*.5 mat:blade f:1500 ring:.3; thump@c*.8 f:85; crack@c=.05*.4 n:2 spread:.01; grunt@c+.02=.15*.2 f:180 | var:3
+shield-block: struck@c=.6*1 mat:plate f:480 ring:.5; struck@c=.4*.5 mat:blade f:1700 ring:.4; thump@c*.3 f:110 d:.02; crack@c=.05*.4 n:2 spread:.01; grunt@c+.02=.15*.12 f:180 | var:3
 shovel-dig: struck@c-.03=.2*.45 mat:metal f:1100 ring:.2; grains@c-.02=.22*1 rate:1700 f:1200; thump@c*.5 f:95 d:.05; grains@.62=.25*.6 rate:900 f:1400; debris@.66=.3*.25 | var:3
 sleeping: snore*1 f:72; cloth@1.2=.3*.08
 sowing: cloth@.12=.18*.3; grains@c=.3*.9 rate:420 f:2600 tick:.002; rustle@c-.05=.2*.2; struck@c+.1,c+.15,c+.19*.2=.06 mat:wood f:700 | var:3
@@ -191,7 +191,7 @@ export const EXPLORATION = `
 artifact-discovery: grains@.02=.35*.5 rate:900 f:1500; struck@.27*.5=1.2 mat:crystal f:659; arp@.3*.75 f:440 notes:0/3/7/10/15 gap:.08 voice:harp; bell@.75*.5 f:880; choir@.4=1.1*.35 f:220 chord:0/7/10 vowel:o; sparkle@.6=.8*.25 | wet:.45 t60:2 tail:.9
 cave-discovery: wind@.03..e+.2*.5 f:200 q:3 a:.3 r:.5; crumble@.05=.4*.4; drip@.4*.35 f:900; drip@.85*.3 f:1150; dread@.2=1.3*.35 f:65 chord:0/7; harp@.87*.5 f:440; harp@1.02*.55 f:659 | wet:.6 t60:2.8 size:1.8 tail:1
 fossil-discovery: grains@.02=.4*.7 rate:1100 f:1600; scrape@.1=.3*.3 mat:bone f:700; struck@.47*.7 mat:bone f:620; arp@.5*.7 f:392 notes:0/5/7/12 gap:.09 voice:harp; chime@.87*.35 f:1174 | wet:.3 t60:1.5
-gather-swing: whoosh@c-.15=.19*.8 f:950 peak:.85; struck@c*.8 mat:stone f:620; thump@c*.6 f:105 d:.045; debris@c+.05=.25*.25
+gather-swing: whoosh@c-.15=.19*.2 f:950 peak:.85; struck@c*.8 mat:stone f:1000; thump@c*.25 f:130 d:.012; debris@c+.03=.12*.07 rate:40
 island-construction: struck@.05,.27,.5,.7,.9*.6=.3 mat:wood f:260; struck@.17,.37,.6,.8*.4=.3 mat:metal f:1300 ring:.3; thump@.05,.5,.9*.5 f:85; crumble@.05=1*.3; harp@1*.5 f:784; harp@1.08*.5 f:1046
 island-emerge: rumble@0..e*.8 r:.5; wave@.02=1.2*.8 peak:.4; crumble@.05=.9*.6 r:.4; splash@.3,.5,.73*.45 size:1.8; boom@.1=.9*.4 bright:.3 dirt:0; arp@.75*.6 f:392 notes:0/4/7/12 gap:.07 voice:harp | tail:.9 wet:.2
 island-expand: crumble@.05=.9*.6 r:.3; struck@.07,.2,.37,.63*.5 mat:boulder; splash@.15,.4*.35 size:1.3; rumble@0..e*.4 r:.4; arp@.8*.6 f:440 notes:0/4/7 gap:.07 voice:harp
@@ -242,7 +242,8 @@ strong-wind: wind*1 f:480 q:2.4 gust:.9 howl:.9 hz:1; rustle*.4 rate:1500; flap@
 sun-rays: song@.4=1.2*.4; song@2.6=1.3*.3 f:4300; wind*.35 f:420 q:1.4; buzz@1.7=1*.08 f:205 a:.4 r:.5 | wet:.25
 sunrise: crowing@.35=1.4*.6 f:590; song@.05=.5*.25; song@1.2=.6*.3 f:4200; pad@0=1.65*.4 f:293.66 chord:0/4/7/14 | wet:.45 t60:2
 sunset: pad@0=1.7*.6 f:196 chord:0/4/9/14; harp@.1*.35 f:587; harp@.45*.35 f:493.88; harp@.8*.4 f:392; crickets@.6=1.3*.25 a:.5 | wet:.5 t60:2.2
-thunderstorm: rain*.9 rate:2200 heavy:1.1; wind*.4 f:420 gust:.8; bolt@.6*.7; thunder@.7=3.2*.9; thunder@3.2=2*.45 near:.15
+thunderstorm: rain*.9 rate:2200 heavy:1.1; wind*.4 f:420 gust:.8; rumble*.12 f:46; thunder@.4=2.4*.3 near:.12; thunder@2.7=2.2*.22 near:.1
+thunder: bolt@.02*1 tail:.3; thunder@.18=3.4*.9 near:.5; thunder@.9=2.4*.5 near:.2 | wet:.12 t60:2 size:1.8 dur:3.6 tail:1.2 var:4
 volcanic-smoke: rumble*1 f:48; air*.4 f:260; bubbles*.3 lo:50 hi:190 rate:9; crackle*.15 rate:4; boom@2.4=1.3*.25 bright:.25
 wind-gust: wind@0..e*1 f:560 q:2 gust:.6 howl:.7 a:.5 r:.8; whoosh@.05=1.5*.7 f:720 peak:.42; rustle@.2..e*.5 rate:1600 a:.3 r:.6
 `;
@@ -261,7 +262,7 @@ cave: air*.35 f:240; drip@.6,1.9,4.4,5.1,7.2*.45 f:960; wind*.35 f:190 q:4 howl:
 village: air*.2 f:500; song@1.2=1*.15; struck@2.4,2.85,3.3*.12=.5 mat:anvil f:1600; bark@5.3=.6*.1; murmur*.35; cluck@6.8=.8*.1 | loop dur:8 wet:.35 t60:1.4
 river: stream*.9 size:1.2 foam:.5; bubbles*.3 lo:350 hi:1400 rate:16 | loop dur:6
 pond: stream*.2 size:.6 foam:.1; croak@1=.7*.25; drip@2.4,4.8*.3 f:600; buzz@3.2=1*.06 f:60 thin:1 a:.3 r:.4 | loop dur:6
-ocean: wave@0=4.4*.9 peak:.45 size:1.3; wave@3.4=4.6*.8 peak:.42 size:1.2; rumble*.25 f:50 | loop dur:8
+ocean: wave@0=4.4*.9 peak:.45 size:1.3; wave@3.4=4.6*.8 peak:.42 size:1.2; rumble*.05 f:50 | loop dur:8
 waterfall: stream*.9 size:2 foam:1.3; rumble*.35 f:70; air*.35 f:1800 | loop dur:4
 lava: bubbles*.9 lo:50 hi:260 rate:16 rise:.2; rumble*.6 f:48; sizzle*.12; flame*.25 size:1.6 crack:.4 | loop dur:5
 `;
@@ -303,7 +304,7 @@ crystal-hum: pad*.5 f:329.63 chord:0/7/12; struck@.3,1.6*.3=1.4 mat:crystal f:13
 laser: hum*.5 f:120 buzz:1; zap*.25 f:240 bright:1.3 snaps:4; tone@0,.5,1,1.5*.12=.3 f:1760; air*.12 f:5000 | loop dur:2
 laser-fire: charge=.22*.5 f:500; blip@.2=.35*.8 f:2600 to:500 wave:saw; zap@.2=.35*.5 f:240 r:.2; boom@.2=.4*.3 dirt:0 | dur:.7
 laser-receive: tone=.12*.5 f:880 wave:tri; tone@.1=.12*.55 f:1108 wave:tri; tone@.2=.35*.6 f:1318 wave:tri; hum@.1=.6*.3 f:120 r:.4 | dur:.8
-torch: flame*.9 size:.6 hz:10; crackle*.35 rate:8 | loop dur:3
+torch: flame*1 size:.6 hz:10 crack:.8 | loop dur:3
 web: rustle=.25*.6 rate:900; cloth=.25*.6 f:2600; creak@.02=.2*.3 f:900 rate:80 | dur:.4 var:2
 bones: rattle=.5*1 rate:22; struck*.6 mat:bone | dur:.6 var:2
 `;
@@ -384,8 +385,8 @@ barrel-break: timbers*1; struck*.6 mat:hollow f:120; struck@.12,.3*.3=.4 mat:met
 crate-hit: struck*1 mat:hollow f:190; struck*.4 mat:wood f:330 | dur:.4 var:3
 crate-break: crack*1 mat:wood n:9 spread:.15; struck*.6 mat:hollow f:180; debris@.05=.7*.7 mat:wood rate:34 | dur:1 var:2
 pot-break: shatter*1 mat:pot n:22; struck*.6 mat:pot; debris@.1=.5*.5 mat:pot | dur:.9 var:3
-campfire: flame*.9 size:1; crackle*.6 rate:11 | loop dur:4
-fireplace: flame*.8 size:1.1 crack:.6; crackle*.5 rate:9; rumble*.2 | loop dur:4 lp:7000
+campfire: flame*1 size:1 | loop dur:4
+fireplace: flame*1 size:1.1; rumble*.06 | loop dur:4 lp:7000
 candle: flame*.8 size:.3 crack:.3 hiss:.4 | loop dur:3
 stove: flame*.4 size:.6; bubbles*.6 lo:220 hi:800 rate:12; struck@1.4*.1=.4 mat:plate f:420 | loop dur:3
 cooking-pot: bubbles*1 lo:200 hi:820 rate:20; flame*.3 size:.6; steam*.12 | loop dur:3
@@ -404,7 +405,7 @@ bed: cloth=.4*.9 f:1100; creak@.1=.3*.3 f:380; thump@.12*.3 f:85; cloth@.35=.4*.
 sit: creak=.2*.5 f:420; struck@.02*.4 mat:wood f:190 hard:.3; cloth=.2*.4 | dur:.4 var:2
 lamp-on: click*.8 f:1500; tone@.03=.25*.15 f:220; ignite@.03*.25 size:.4 | dur:.4
 lamp-hum: hum*.5 f:120; flame*.4 size:.3 crack:.1 | loop dur:2
-torch: flame*.9 size:.55 hz:10; crackle*.3 rate:7 | loop dur:3
+torch: flame*1 size:.55 hz:10 crack:.7 | loop dur:3
 minecart: motor*.15 f:40; rumble*.6 f:90; struck@.1,.24,.85,.99*.6=.2 mat:metal f:520 ring:.3; scrape*.3 mat:metal f:700 | loop dur:1.5
 cart: creak@.1,.8*.4=.3 f:280 rate:18; struck@.05,.4,.75,1.1*.4=.2 mat:wood f:170; grains*.5 rate:900 f:1300 | loop dur:1.4
 wheelbarrow: creak@.1,.7*.5=.25 f:620 rate:22; grains*.6 rate:900 f:1300; struck@.3,.95*.25=.15 mat:plate f:300 | loop dur:1.2
@@ -428,7 +429,7 @@ watermill: stream*.7 size:1.4; creak@.4,2.4*.35=.6 f:180 rate:10; splash@.5,1.5,
 smithy: struck@.1,.62,1.2,2.1,2.6*.6=.8 mat:anvil f:1550; flame*.35 size:1; air@1.6=.7*.25 f:500 a:.2 r:.4 | loop dur:3.2 wet:.2
 tavern: murmur*1; struck@.7,1.9,3*.12=.4 mat:glass f:1900; laugh@2.2=.6*.1 f:210; harp@.3,1.3,2.3,3.3*.15 f:392; harp@.8,1.8,2.8*.13 f:523 | loop dur:4 wet:.3
 market: murmur*1; coins@.9,2.7*.12 n:3; paper@1.8=.3*.08; cluck@3.1=.7*.08 | loop dur:4 wet:.15
-church-bell: bell=3.4*1 f:196; bell@1.7=3.4*.95 f:196 | dur:4.5 wet:.35 t60:2.8 size:1.6
+church-bell: bell=3.4*1 f:392 bright:1.3; bell@1.7=3.4*.95 f:392 bright:1.3 | dur:4.5 wet:.35 t60:2.8 size:1.6
 clock-tower: tick@0,1,2,3*.6 f:900; tick@.5,1.5,2.5,3.5*.5 f:760; ratchet*.1 rate:4 | loop dur:4 wet:.3
 bakery: flame*.5 size:.7; crackle*.2 rate:5; struck@.8,2*.1=.4 mat:plate f:480; thump@1.4,1.7*.15 f:95 | loop dur:3
 lab: bubbles*.7 lo:350 hi:1300 rate:14; hum*.25 f:60; tone@.4,1.9*.08=.12 f:1760; zap*.05 | loop dur:3
@@ -436,7 +437,7 @@ magic-tower: pad*.5 f:196 chord:0/7/14; sparkle*.35 scale:lydian rate:5; hum*.1 
 power-station: hum*.9 f:60 buzz:.8; motor*.3 f:50; zap*.1 snaps:4; air*.2 f:900 | loop dur:3
 factory: motor*.5 f:52; struck@.4,1.4,2.4*.4=.4 mat:plate f:180; steam@.9,2.1*.3=.35; rumble*.35; ratchet*.2 rate:11 | loop dur:3
 shrine: chime@.2,1.7,3.1*.4=1.2 f:1174; pad*.35 f:293.66 chord:0/7/12; wind*.25 f:420; rustle*.08 | loop dur:4 wet:.5 t60:2.4
-barn: moo@.5=1.4*.35 f:92; rustle*.15 rate:400; cluck@2.4=.8*.25; creak@3.1=.5*.08 f:230 | loop dur:4 lp:3500
+barn: moo@.5=1.4*.35 f:132; rustle*.15 rate:400; cluck@2.4=.8*.25; creak@3.1=.5*.08 f:230 | loop dur:4 lp:3500
 coop: cluck@.2=.85*.6; cluck@1.7=.6*.4 n:2; cluck@2.8=.85*.5 f:510; rustle*.12 rate:400 | loop dur:4
 sheep-pen: baa@.3=.8*.5; baa@2.2=.7*.35 f:215; rustle*.12 rate:400 | loop dur:4
 pigsty: oink@.3=.5*.6; oink@1.6=.45*.45 f:110; squelch@2.4=.6*.2 f:260; oink@3.1=.5*.5 f:88 | loop dur:4
@@ -556,11 +557,11 @@ export const STEP = `
 grass: rustle=.13*1 rate:2200 f:3400; grains@.01=.1*.5 rate:900 f:1500; thump=.06*.4 f:95 d:.02
 dirt: grains=.11*1 rate:1500 f:1150; thump=.07*.6 f:88 d:.025; struck*.3=.08 mat:wood f:125 hard:.2
 gravel: grains=.16*1 rate:900 f:2100 tick:.003; grains@.04=.12*.6 rate:700 f:1500 tick:.004; thump=.06*.4 f:95 d:.02
-stone: struck*.7=.09 mat:stone f:420 hard:.5; struck@.045*.35=.08 mat:stone f:520 hard:.4; grains=.06*.35 rate:900 f:2300; thump=.05*.4 f:115 d:.018
+stone: struck*.9=.09 mat:stone f:800 hard:.5 lp:3000; struck@.045*.35=.08 mat:stone f:950 hard:.4 lp:3000; grains=.06*.2 rate:900 f:2300; thump=.05*.2 f:115 d:.01
 sand: grains=.18*1 rate:4000 f:2000 q:.6 tick:.0008; thump=.08*.35 f:80 d:.025
 snow: grains=.17*1 rate:2400 f:1500 q:.9 tick:.0014; creak@.02=.12*.35 f:780 rate:120 up:1.5; thump=.08*.35 f:80 d:.025
 ice: struck*.6=.1 mat:ice f:1100 hard:.4; grains=.09*.6 rate:1200 f:3600; scrape@.02=.08*.2 mat:glass f:1200
-wood: struck*.9=.14 mat:hollow f:150 hard:.4; struck@.05*.35=.1 mat:wood f:230 hard:.4; creak@.03=.12*.06 f:380
+wood: struck*.9=.14 mat:hollow f:210 hard:.7; struck@.05*.35=.1 mat:wood f:330 hard:.6; creak@.03=.12*.06 f:380
 metal: struck*.7=.25 mat:plate f:340 ring:.35 hard:.5; struck@.05*.3=.2 mat:metal f:760 ring:.2; thump=.05*.3 f:110 d:.02
 mud: squelch=.17*1 f:330; thump=.08*.5 f:78 d:.03; bubbles@.08=.1*.4 lo:220 hi:620 rate:40
 water: splash=.26*.9 size:.6 deep:.4; drip@.12*.4 f:760
@@ -571,18 +572,18 @@ ash: grains=.15*1 rate:2600 f:1300 tick:.001; crackle=.12*.35 rate:40; thump=.07
 `;
 
 export const MATERIAL = `
-wood-hit: struck*1 mat:wood f:225 hard:.95; thump*.6 f:102 d:.045; crack=.1*.45 mat:wood n:3 spread:.025 | dur:.4 var:4
+wood-hit: struck*1 mat:wood f:330 hard:.6 lp:3000; thump*.35 f:120 d:.012; crack=.1*.5 mat:wood n:3 spread:.025 lp:1800 | dur:.4 var:4
 wood-break: timbers*1; debris@.06=.7*.6 mat:wood; thump*.5 f:80 | dur:1 var:2
-stone-hit: struck*1 mat:stone f:660 hard:1; struck*.35 mat:metal f:1900 ring:.3; thump*.5 f:112 d:.04; debris@.05=.3*.35 | dur:.5 var:4
+stone-hit: struck*1 mat:stone f:1100 hard:1; struck*.35 mat:metal f:2900 ring:.12; thump*.2 f:140 d:.012; debris@.03=.1*.07 rate:40 | dur:.5 var:4
 stone-break: crack*1 n:7; boom=.6*.5 bright:.5 dirt:0; crumble@.02=.5*.6 r:.35; debris@.05=.8*.8 rate:34 | dur:1.1 var:2
-ore-hit: struck*.8 mat:stone f:760 hard:1; struck*.8=.6 mat:metal f:1750 ring:.6; thump*.5 f:118 d:.035; debris@.06=.3*.3 | dur:.6 var:4
+ore-hit: struck*.8 mat:stone f:1200 hard:1; struck*.8=.6 mat:metal f:2300 ring:.8; thump*.2 f:140 d:.012; debris@.04=.14*.07 rate:40 | dur:.6 var:4
 ore-break: crack*1; struck*.6=.9 mat:metal f:1450 ring:.7; crumble@.02=.4*.45 r:.3; debris@.05=.7*.6; debris@.08=.6*.4 mat:metal | dur:1.1 var:2
 crystal-hit: struck*.9=.9 mat:crystal f:1318; crack=.1*.5 mat:glass n:3 spread:.02; thump*.35 f:120 d:.03 | dur:.9 var:4 wet:.12
 crystal-break: shatter*1 mat:crystal n:36; crack=.2*.7 mat:glass; struck*.4=1 mat:crystal f:988; thump*.4 f:95 | dur:1.2 var:2 wet:.18
 glass-break: shatter*1 mat:glass n:34 | dur:.9 var:2
 bone-hit: struck*1 mat:bone f:760; rattle@.02=.14*.4 rate:26; thump*.3 f:120 d:.03 | dur:.35 var:3
 bone-break: crack*1 mat:bone n:6; rattle@.03=.45*.9 rate:28 | dur:.7 var:2
-metal-hit: struck*1=.7 mat:metal f:900; struck*.4 mat:plate f:360 ring:.4; thump*.3 f:130 d:.03 | dur:.7 var:4
+metal-hit: struck*1=.7 mat:metal f:1500 hard:1 ring:.6; struck*.3 mat:plate f:620 ring:.4; crack=.05*.4 n:2 spread:.01 | dur:.7 var:4
 plant-hit: rustle=.2*1 rate:2000; crack=.08*.5 mat:wood f:800 n:3 spread:.03; swing=.14*.3 f:1700 | dur:.3 var:4
 plant-break: rustle=.4*1 rate:2200 r:.25; crack=.14*.7 mat:wood f:700 n:5 spread:.07 | dur:.6 var:2
 mushroom-hit: squelch=.12*.7 f:480; struck*.5=.12 mat:hollow f:240 hard:.2; thump*.4 f:130 d:.03 | dur:.3 var:3
@@ -617,7 +618,7 @@ egg: struck*.7=.09 mat:pot f:1250 hard:.4; struck@.06*.3=.08 mat:pot f:1350 hard
 bone: struck*.8 mat:bone f:1000; struck@.05*.5=.1 mat:bone f:1250 | dur:.22 var:2
 shell: struck*.7=.14 mat:pot f:1700; grains=.1*.3 rate:1200 f:2600 | dur:.25 var:2
 key: struck*.7=.3 mat:metal f:2300 ring:.4; chain@.03=.2*.6 f:3000 rate:26 | dur:.45 var:2
-coin: struck*.9=.4 mat:coin; struck@.055*.6=.4 mat:coin f:4500 | dur:.5 var:2
+coin: struck*.9=.4 mat:coin; struck@.055*.6=.4 mat:coin f:4500; grains=.02*.3 rate:6000 f:9000 hp:6000; grains@.055=.02*.2 rate:6000 f:9000 hp:6000 | dur:.5 var:2
 pouch: coins*.8 n:6 spread:.3 f:3300; cloth=.18*.6 f:900 | dur:.5 var:2
 electronic: click*.7 f:1500; struck@.03*.4=.1 mat:plastic f:1100; tone@.04=.06*.3 f:1760 wave:pulse | dur:.2 var:2
 mechanical: struck*.7=.25 mat:metal f:760 ring:.25; ratchet@.04=.12*.5 rate:30 | dur:.35 var:2
@@ -670,7 +671,7 @@ ice-arrow: whoosh=.3*.9 f:2700 peak:.15; harp=.22*.4 f:122 bright:.9; freeze=.35
 ice-staff: freeze=.22*.6; icehit@.14*.7; whoosh@.12=.35*.6 f:2100 peak:.2; sparkle@.15=.5*.25 f:3136 | dur:.9 var:2 wet:.2
 iron-shield: struck*1=.8 mat:plate f:320 ring:.7; thump*.8 f:80; crack=.05*.3 n:2 spread:.01 | dur:.8 var:3
 iron-sword: swing=.25*1 f:1750 steel:.3 | dur:.35 var:3
-lightning-staff: charge=.15*.35 f:240; spark@.12*1; zap@.13=.4*.7 r:.25 snaps:50; bolt@.13*.4 tail:.2 | dur:.9 var:2
+lightning-staff: charge=.15*.35 f:240; spark@.12*1; zap@.13=.4*.7 r:.25 snaps:50; bolt@.13*.4 tail:0 | dur:.9 var:2
 longbow: creak=.3*.4 f:480 rate:40 up:1.8 r:.02; harp@.3=.3*.65 f:92 bright:.9; whoosh@.3=.4*1 f:2200 peak:.14; struck@.3*.35=.1 mat:wood | dur:.75 var:3
 magic-bow: harp=.8*.6 f:293.66 bright:.8; harp@.01=.8*.5 f:440 bright:.8; whoosh=.35*.8 f:2400 peak:.15; sparkle@.02=.6*.35 scale:lydian | dur:1 var:2 wet:.3
 magic-staff: charge=.18*.35 f:260 wave:tri; arcanehit@.15*.8; whoosh@.14=.35*.5 f:1500 peak:.2; tone@.15=.5*.3 f:523 to:262 | dur:1 var:2 wet:.3
@@ -681,28 +682,28 @@ spear: whoosh=.2*1 f:1700 peak:.6 sharp:2.8; cloth=.08*.2 | dur:.28 var:3
 steel-sword: swing=.23*1 f:2050 steel:.5; struck@.03*.15=.5 mat:blade f:2100 | dur:.45 var:3
 stone-sword: whoosh=.28*1 f:1000 peak:.5 body:.8; grains@.05=.12*.12 rate:700 | dur:.35 var:3
 wooden-bow: creak=.18*.35 f:560 rate:44 up:1.6 r:.02; harp@.18=.24*.6 f:138 bright:.8; whoosh@.18=.3*.9 f:2400 peak:.14 | dur:.55 var:3
-wooden-shield: struck*1 mat:hollow f:170 hard:.8; struck*.5 mat:wood f:260; thump*.7 f:86 | dur:.5 var:3
+wooden-shield: struck*1 mat:wood f:240 hard:.9 ring:1.6; struck*.5 mat:hollow f:330; struck*.15=.2 mat:metal f:1300 ring:.3; thump*.3 f:110 | dur:.5 var:3
 wooden-sword: whoosh=.24*1 f:1250 peak:.45 | dur:.3 var:3
 sword-hit: cut*1; struck*.3=.5 mat:blade f:1800 | dur:.5 var:4
 blunt-hit: flesh*1; struck*.5=.2 mat:wood f:160 | dur:.4 var:4
-arrow-hit: struck*.9 mat:wood f:245 hard:1; flesh*.4; tone@.01=.3*.25 f:96 h:1/.5/.4 | dur:.45 var:3
+arrow-hit: struck*1 mat:wood f:520 hard:.7 lp:3500; crack=.08*.5 mat:wood n:3 spread:.02 lp:2500 | dur:.45 var:3
 draw: scrape=.22*.6 mat:blade f:1300; struck@.2*.5=.7 mat:blade f:1900 | dur:.8 var:2
 `;
 
 export const TOOL = `
 advanced-sprinkler: sprinkler*.9 rate:9; rain*.6 rate:700 heavy:.2; stream*.2 size:.6 | loop dur:2
-axe: whoosh@0=.17*.6 f:900 peak:.9; struck@.16*1 mat:wood f:220 hard:1; thump@.16*.7 f:100; crack@.16=.1*.5 mat:wood n:3 spread:.03 | dur:.55 var:3
+axe: whoosh@0=.17*.12 f:900 peak:.9; struck@.16*1 mat:wood f:330 hard:.6 lp:3000; thump@.16*.35 f:120 d:.012; crack@.16=.1*.5 mat:wood n:3 spread:.025 lp:1800 | dur:.55 var:3
 backpack: cloth=.24*.8 f:1000; latch@.04*.35 f:2000; cloth@.18=.2*.5 | dur:.45
 bucket: struck*.5=.4 mat:plate f:480 ring:.35; splash@.1*.8 size:.9; bubbles@.12=.5*.6 lo:260 hi:900 up:1 rate:46 | dur:.8 var:2
 bug-net: whoosh=.3*.9 f:1500 peak:.5; cloth@.2=.18*.6 f:2400 | dur:.42 var:3
 chainsaw: motor*.9 f:98 rough:.9 whine:.5; sawing*.6; crackle*.2 rate:40 | loop dur:1.6
 compass: latch*.4 f:2300; tick@.12*.4 f:2700; tick@.22*.3 f:2600 | dur:.35
 fishing-bait: squelch=.12*.7 f:620; drip@.12*.6 f:640 | dur:.35
-fishing-hook: struck*.6=.3 mat:metal f:2900 ring:.3; whistle@.03=.2*.12 f:2600 to:1800; drip@.25*.7 f:680 | dur:.5
+fishing-hook: struck*.6=.3 mat:metal f:2900 ring:.12; whistle@.03=.2*.12 f:2600 to:1800; drip@.25*.7 f:680 | dur:.5
 fishing-rod: whoosh=.28*.9 f:1500 peak:.6; ratchet@.2=.4*.5 rate:42 up:.5; drip@.62*.7 f:540 | dur:.85 var:2
 golden-sprinkler: sprinkler*.9 rate:12; rain*.7 rate:900 heavy:.25; sparkle*.15 rate:4 | loop dur:2
 grappling-hook: whoosh=.35*.8 f:1200 peak:.4; chain=.42*.6 rate:36; struck@.42*1=.5 mat:metal f:1300; crack@.42=.08*.4; ratchet@.55=.35*.5 rate:26 | dur:1
-hammer: whoosh=.16*.5 f:780 peak:.9; struck@.15*.9=.6 mat:anvil f:1450 ring:.6; struck@.15*.7 mat:wood f:200; thump@.15*.6 f:92 | dur:.7 var:3
+hammer: whoosh=.16*.2 f:780 peak:.9; struck@.15*.9=.6 mat:anvil f:1450 ring:.6; struck@.15*.7 mat:wood f:200; thump@.15*.6 f:92 | dur:.7 var:3
 hand-drill: motor=.6*.7 f:130 whine:1 a:.06 r:.1; grains=.6*.6 rate:1500 f:2600; scrape=.6*.4 f:900 | dur:.7
 hoe: whoosh=.17*.5 f:850 peak:.9; thump@.16*.8 f:92; grains@.16=.2*.9 rate:1500 f:1250; struck@.16*.3=.2 mat:metal f:1200 ring:.15 | dur:.5 var:3
 irrigation-pipe: stream*.7 size:.8 foam:.2; bubbles*.4 lo:220 hi:800 rate:16; hum*.05 | loop dur:3 wet:.2
@@ -710,7 +711,7 @@ jackhammer: struck@0,.05,.1,.15,.2,.25,.3,.35,.4,.45,.5,.55*.6=.08 mat:metal f:7
 lantern: click*.5 f:1500; struck@.02*.3=.3 mat:glass f:1700; ignite@.06*.5 size:.5 | dur:.5
 magnifying-glass: struck*.4=.4 mat:glass f:2300; tone@.03=.25*.3 f:880 to:1174 wave:tri; tone@.2=.25*.3 f:1318 wave:tri | dur:.6 wet:.15
 milking-bucket: milk@0,.4,.8,1.2*.8=.22; bubbles*.25 lo:300 hi:900 rate:8 | dur:1.5
-pickaxe: whoosh=.17*.55 f:900 peak:.9; struck@.16*1 mat:stone f:700 hard:1; struck@.16*.6=.5 mat:metal f:1850 ring:.5; thump@.16*.6 f:110; debris@.2=.3*.3 | dur:.6 var:3
+pickaxe: whoosh=.17*.04 f:900 peak:.9; struck@.16*1 mat:stone f:1100 hard:1; struck@.16*.45 mat:metal f:2900 ring:.12; thump@.16*.2 f:140 d:.012; debris@.19=.12*.07 rate:40 | dur:.6 var:3
 scarecrow: rustle=.3*.9 rate:1500 f:2900; creak@.05=.3*.3 f:300; struck*.3 mat:wood f:210 | dur:.5
 scythe: whoosh=.34*1 f:1300 peak:.55; swing@.05=.28*.6 f:2100 steel:.6; rustle@.14=.3*.8 rate:2000 r:.15 | dur:.5 var:3
 seed-bag: cloth=.16*.4; grains@.05=.3*1 rate:420 f:2700 tick:.002 | dur:.42 var:3

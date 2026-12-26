@@ -3,7 +3,7 @@ export const MACROS = {
   // what a body feels
   flesh: "thump=.25 f:95 d:.05; struck*.5 mat:boulder f:190 ring:.4 hard:.4; squelch=.12*.25 f:700; cloth=.12*.3",
   cut: "swing=.16*.5 f:3000 peak:.12; struck*.35 mat:blade f:1900 ring:.35; thump=.2*.7 f:110 d:.04; squelch=.14*.45 f:900",
-  clash: "struck=.9 mat:blade f:1500 ring:.9 hard:1; struck@.012=.8*.7 mat:blade f:2130 ring:.7 hard:1; struck*.6 mat:plate f:410 ring:.4; crack=.08*.5 n:3 spread:.02",
+  clash: "struck=.9 mat:blade f:1500 ring:.3 hard:1; struck@.012=.8*.7 mat:blade f:2130 ring:.26 hard:1; struck*.6 mat:plate f:410 ring:.4; crack=.08*.5 n:3 spread:.02",
   // elements landing
   fireblast: "boom=1.5 dirt:.4; ignite=.9*.8 size:1.5; flame@.05=1.1*.55 size:1.7 a:.05 r:.95; crackle@.2=1*.25 rate:22 r:.7",
   firelick: "ignite=.5*.9 size:.7; flame=.6*.6 size:1 a:.03 r:.5",

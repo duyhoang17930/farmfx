@@ -3,12 +3,12 @@
 export const ANIMALS = `
 bee: buzz=1.6 f:225 a:.2 r:.4
 butterfly: flutter=1.2 hz:11 f:2600 a:.1 r:.3
-calf: moo=.9 f:235 size:.62
+calf: moo=.9 f:270 size:.62
 cat: meow=.62 | purr=1.8
 chick: cheep=.7 n:3
 chicken: cluck=.85 | cluck=.4 n:2 f:500
 coastal-livestock: moo=1.2 f:135 size:.9
-cow: moo=1.7 f:98
+cow: moo=1.7 f:140
 crab: rattle=.5 mat:plastic f:1500 rate:16; bubbles=.6*.35 lo:900 hi:2600 rate:14
 crow: caw=1.1
 deer: grunt=.35 f:170 size:1.2; snort@.02=.3*.4 f:700
@@ -51,7 +51,7 @@ turtle: snort=.5*.7 f:900; grains@.1=.4*.3 rate:300 f:1500
 `;
 
 export const ENEMIES = `
-angry-boar: oink=.5 f:62 size:1.3; snort@.35=.35*.6 | snort@.05=.35*.5; grunt@c-.12=.4*.8 f:110 size:1.5; whoosh@c-.12=.2*.5 f:700; flesh@c*1; rockhit@c*.3 | squeal=.35 f:520 size:1.2; flesh*.5 | squeal=.8 f:470 size:1.3; thump@.6*.8 f:70; cloth@.6*.4
+angry-boar: oink=.5 f:62 size:1.3; snort@.35=.35*.6 | snort@.05=.35*.5; grunt@c-.12=.4*.8 f:110 size:1.5; whoosh@c-.12=.2*.5 f:700; flesh@c*1; crack@c=.2*.35 mat:stone n:4 f:300 | squeal=.35 f:520 size:1.2; flesh*.5 | squeal=.8 f:470 size:1.3; thump@.6*.8 f:70; cloth@.6*.4
 bat: squeak=.4 f:5200 n:3; flutter=.6*.5 hz:14 f:1500 | flap@.1..c*.6 hz:13 f:900; squeak@c-.1=.14*.8 f:4600; cut@c*.6 | squeak=.14 f:4300; flap=.2*.5 hz:16 | squeak=.35 f:3600 n:3; flap=.4*.5 hz:18 f:800; thump@.5*.4 f:140
 blue-slime: squelch=.45 f:420; bubbles=.6*.5 lo:300 hi:900 | squelch@.1=.3*.5 f:480; whoosh@c-.12=.2*.35 f:600; splash@c*.8 size:1; squelch@c=.25*.9 f:380 | squelch=.2 f:620; drip*.6 f:520 | squelch=.45 f:360; splash@.15*.9 size:1.2; drip@.45,.6*.5 f:640; bubbles@.3=.6*.4 lo:300 hi:900
 carnivorous-plant: creak=.5*.6 f:420; rustle=.6*.4; squelch@.2=.3*.4 | rustle@.05=.35*.4; hiss@.1=.35*.5 f:3600; whoosh@c-.1=.16*.6 f:900; crack@c=.15*.7 mat:wood; squelch@c=.3*.7 f:340 | crack=.15*.7 mat:wood; screech=.3*.5 f:900 size:.8 | screech=.6*.5 f:700 rough:.8; creak=.8*.7 f:360 up:.5; rustle@.3=.7*.6 r:.4; squelch@.4=.4*.4
@@ -90,7 +90,7 @@ skeleton: rattle=.5 rate:18; struck@.45*.6 mat:bone f:700 | rattle@.1..c-.05*.35
 skeleton-archer: rattle=.45 rate:16; creak@.2=.25*.3 f:560 | creak@.12..c-.05*.6 f:540 rate:42 up:1.8 r:.02; rattle@.1=.3*.25; harp@c=.3*.5 f:110 bright:.9; whoosh@c=.35*.9 f:2300 peak:.15 | struck*.9 mat:bone; rattle=.22*.7 rate:36 | rattle@.05=.65*1 rate:34; struck@.5*.5 mat:wood; struck@.62,.8*.6 mat:bone f:900
 skeleton-knight: rattle=.45*.7 rate:16; struck@.1=.4*.5 mat:plate f:380 ring:.3 | rattle@.1..c-.05*.3; whoosh@c-.12=.18*.7 f:1000; cut@c*.7; clash@c*.7 | struck=.5 mat:plate f:440 ring:.4; struck*.6 mat:bone | rattle@.1=.65*.9 rate:32; struck@.3,.5,.66*.6=.5 mat:plate f:360 ring:.4; thump@.5*.6
 skeleton-mage: rattle=.45*.7 rate:15; whisper=.8*.5; chime@.3*.2 f:932 | charge@.05..c*.45 f:140; whisper@.1..c*.4; arcanehit@c*1 | struck*.9 mat:bone; rattle=.2*.6 rate:36; blip=.15*.2 f:900 to:300 | rattle@.1=.6*.9 rate:32; wail@.1=.8*.4; arcanehit@.55*.5 | wet:.2 t60:1.4
-snow-wolf: howl=1.3 f:480 size:.9 | growl@.1..c-.05*.5; bark@c-.06=.2*.8 f:360 n:1; cut@c*.8; icehit@c*.4 | bark=.18 f:560 n:1 size:.9; flesh*.4 | howl=.7*.8 f:560 size:.9; growl@.2=.4*.4; thump@.6*.7 f:80
+snow-wolf: howl=1.3 f:480 size:.9 | growl@.1..c-.05*.5; bark@c-.06=.2*.8 f:360 n:1; cut@c*.8; icehit@c*.4 | bark=.42 f:660 n:2 size:.75; icehit*.25; flesh*.3 | howl=.7*.8 f:560 size:.9; growl@.2=.4*.4; thump@.6*.7 f:80
 spider: rattle=.5*.8 rate:28 f:1700; hiss@.15=.35*.25 | rattle@.05..c*.4 rate:34 f:1800; cut@c*.7; crack@c=.1*.7 mat:bone; squelch@c=.15*.4 | screech=.2*.6 f:1700 size:.65; crack=.1*.5 mat:bone | screech=.45*.6 f:1400 size:.75; rattle@.2=.5*.7 rate:24; squelch@.35=.25*.5
 stone-golem: scrape=.7*.8 f:300; growl=.8*.4 size:2.8 | scrape@.1..c-.1*.4 f:320; whoosh@c-.16=.2*.7 f:380 body:1; rockhit@c*1.1; thump@c*.9 f:50 | rockhit*.6; scrape=.2*.4 | growl=.8*.6 size:3; crack@.2,.38*.7; rockhit@.55*1; crumble@.5=.8*.8 r:.4; debris@.6=.7*.5
 swamp-monster: squelch=.7*.7 f:210; bubbles=.8*.6 lo:100 hi:420; moan=.8*.4 f:85 size:1.5 | squelch@.05..c*.5 f:240; whoosh@c-.14=.2*.6 f:520; splash@c*.9 size:1.5; flesh@c*.7; squelch@c=.3*.7 f:210 | squelch=.25 f:320; grunt=.25*.5 f:110 size:1.5 | moan=.9*.7 f:75 size:1.6; squelch@.2=.6*.8 f:200; splash@.55*.8 size:1.7; bubbles@.6=.6*.5 lo:90 hi:380

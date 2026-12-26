@@ -21,6 +21,9 @@ sounds["player/axe-swing"];  // { files: ["player/axe-swing-1.ogg", ...], loop: 
 - Do not delay a sound to meet the blow. The wind-up is in the file, and `contact` is where the blow falls. Change
   the clip's speed and you have to change the sound's playback rate with it.
 - An `at` on a cue is a delay in seconds, where two sounds follow each other (a lock, then the door).
+- `weather/thunderstorm` is a loop of rain, wind and far thunder with no strike in it. Its `strike` cue plays one of
+  the near thunderclaps (`weather/thunder`) with the flash the picture draws, 1.85 s into each round. Skip it at random
+  so the storm does not keep time.
 - With several `files`, take one at random and avoid the last one. A playback rate of 0.95 to 1.05 hides repeats further.
 - `steps/*` stands for the ground underfoot: ask the tile, whose `step` cue names the surface.
 - `voices/<name>` is one syllable of speech. Play a random take every 80 to 100 ms while the text types.
@@ -53,13 +56,16 @@ master volume by that.
 A sound is one line in `tools/sfx/recipes/`:
 
 ```
-axe-swing: whoosh@c-.16=.2*.7 f:900 peak:.85; struck@c*1 mat:wood f:220 hard:1; thump@c*.7 f:100 d:.05 | var:3
+axe-swing: whoosh@c-.16=.2*.12 f:900 peak:.85; struck@c*1 mat:wood f:330 hard:.6 lp:3000; thump@c*.35 f:120 d:.012 | var:3
 ```
 
 Layers are split by `;`. `whoosh` is the source, `@c-.16` starts it 0.16 s before contact, `=.2` is its length, `*.7`
 its level, and the rest are the source's settings. After `|` come settings for the whole sound: reverb (`wet`, `t60`),
 `loop`, `dur`, and `var` for the number of takes. The header of `mix.mjs` has the full syntax. Contact times come from
 the asset's own `meta`, so retiming an animation and rebuilding moves the blow in its sound.
+
+Takes are different blows, not one blow at other pitches: `render` moves the parts that are not on the contact, and
+changes their weight, length, hardness and brightness. The contact stays where it is.
 
 | file | holds |
 | --- | --- |
@@ -77,6 +83,15 @@ The same code renders the same sound each time. `node tools/sfx/build.mjs --wav 
 whether something sharp happens at the contact. Its notes list the sounds whose sharpest moment is elsewhere, usually a spell that is cast at
 contact and lands later. These are measurements. They do not say whether a sound is pleasant or fits, so listen in
 the gallery (`npm run gallery`) before shipping. The animals and the voices are the most stylized.
+
+Common sounds were also compared by measurement with recordings and with the effects of open-source games: how fast
+they die, how bright they are, how pitched, how uneven. That is where the short dry wood and stone, the loud separate
+snaps over a quiet fire, and the shallow pitch drop of a blow come from. The files were only measured. None is in this
+repository and none was used to make a sound. They came from [Luanti](https://github.com/luanti-org/minetest_game),
+[0 A.D.](https://github.com/0ad/0ad), [Veloren](https://github.com/veloren/veloren),
+[Wesnoth](https://github.com/wesnoth/wesnoth), [ESC-50](https://github.com/karolpiczak/ESC-50),
+[Wikimedia Commons](https://commons.wikimedia.org) and the
+[Yellowstone sound library](https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm).
 
 ## sources
 
