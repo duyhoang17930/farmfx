@@ -3,6 +3,7 @@
 //
 //   node tools/maps.mjs                    every map, records/maps/<id>.png and index.html
 //   node tools/maps.mjs home-farm crypt    just these
+//   node tools/maps.mjs --index            only the pages: index.json (for the gallery) and index.html
 //   node tools/maps.mjs --list | --out DIR | --jobs 4
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,7 +18,7 @@ import { DEPTHS, WILDS } from "./maps/wild.mjs";
 import { ARENAS, HALLS } from "./maps/spells.mjs";
 
 const GROUPS = [["Nông trại, thị trấn và biển", FARM], ["Trong nhà", ROOMS], ["Vùng hoang dã", WILDS], ["Hầm ngục và trùm", DEPTHS], ["Chiến trường phép thuật", ARENAS], ["Thư viện kỹ năng", HALLS]], MAPS = Object.assign({}, ...GROUPS.map((g) => g[1]));
-const args = process.argv.slice(2), flags = {}, picked = []; for (let i = 0; i < args.length; i++) if (args[i] === "--list" || args[i] === "--child") flags[args[i].slice(2)] = true; else if (args[i].startsWith("--")) flags[args[i].slice(2)] = args[++i]; else picked.push(args[i]);
+const args = process.argv.slice(2), flags = {}, picked = []; for (let i = 0; i < args.length; i++) if (args[i] === "--list" || args[i] === "--child" || args[i] === "--index") flags[args[i].slice(2)] = true; else if (args[i].startsWith("--")) flags[args[i].slice(2)] = args[++i]; else picked.push(args[i]);
 const OUT = flags.out ?? join(ROOT, "records", "maps"), list = picked.length ? picked : Object.keys(MAPS), bad = list.filter((id) => !MAPS[id]);
 if (bad.length) { console.error(`no map ${bad.join(", ")}`); process.exit(1); } mkdirSync(OUT, { recursive: true });
 if (flags.list) for (const [t, g] of GROUPS) console.log(`${t}: ${Object.keys(g).join(" ")}`);
@@ -26,9 +27,11 @@ else if (flags.child) for (const id of list) {
   const { W, H, rgba } = await s.render(); save(join(OUT, id + ".png"), encodePNG(W, H, rgba)); writeFileSync(join(OUT, id + ".json"), JSON.stringify({ id, size: [W, H], sprites: s.sprites.length, used: [...s.used].sort(), missed: s.missed }));
   console.log(`${id}  ${W}x${H}  ${s.sprites.length} sprites, ${s.used.size} assets${s.missed.length ? "  | " + s.missed.join("; ").slice(0, 400) : ""}`);
 } else {
-  const queue = [...list], run = async () => { for (let id; (id = queue.shift()); ) await new Promise((done) => execFile(process.execPath, [fileURLToPath(import.meta.url), id, "--child", "--out", OUT], { maxBuffer: 1e8 }, (e, out, err) => { process.stdout.write(out); if (e) { process.exitCode = 1; console.error(`${id} FAILED\n${err.slice(0, 900)}`); } done(); })); };
+  const queue = flags.index ? [] : [...list], run = async () => { for (let id; (id = queue.shift()); ) await new Promise((done) => execFile(process.execPath, [fileURLToPath(import.meta.url), id, "--child", "--out", OUT], { maxBuffer: 1e8 }, (e, out, err) => { process.stdout.write(out); if (e) { process.exitCode = 1; console.error(`${id} FAILED\n${err.slice(0, 900)}`); } done(); })); };
   await Promise.all(Array.from({ length: +(flags.jobs ?? Math.min(6, availableParallelism())) }, run)); const used = new Set(), info = {}; for (const id of Object.keys(MAPS)) { const f = join(OUT, id + ".json"); if (existsSync(f) && existsSync(join(OUT, id + ".png"))) { info[id] = JSON.parse(readFileSync(f, "utf8")); info[id].used.forEach((u) => used.add(u)); } }
   const world = ALL.filter((id) => !/^(ui|portraits|transitions)\//.test(id)), left = world.filter((id) => !used.has(id)), n = Object.keys(info).length;
+  const IDS = ["farm", "rooms", "wilds", "depths", "arenas", "halls"];
+  writeFileSync(join(OUT, "index.json"), JSON.stringify({ groups: GROUPS.map(([name, g], i) => ({ id: IDS[i], name, maps: Object.keys(g).filter((id) => info[id]).map((id) => ({ id, name: g[id][0], size: info[id].size, used: info[id].used })) })) }));
   writeFileSync(join(OUT, "index.html"), page(info, `${n} bản đồ · ${used.size}/${world.length} asset có mặt (không tính giao diện, chân dung, chuyển cảnh)`)); console.log(`${n} maps, ${used.size}/${world.length} world assets -> ${join(OUT, "index.html")}`); if (left.length && !picked.length) { const by = {}; for (const id of left) (by[id.split("/")[0]] ??= []).push(id.split("/").slice(1).join("/")); console.log("not on any map:\n" + Object.entries(by).map(([k, v]) => `  ${k} (${v.length}): ${v.slice(0, 40).join(" ")}`).join("\n")); }
 }
 function page(info, line) {

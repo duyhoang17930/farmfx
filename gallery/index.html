@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>farmfx</title>
-<meta name="description" content="Pixel art assets and animations for farming games, every one a small piece of code. Play them, recolor them, export sprite sheets.">
+<meta name="description" content="Pixel art assets, maps and sound effects for farming games, every one made in code. Play them, hear them, recolor them, export sprite sheets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&family=Funnel+Sans:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap">
@@ -17,7 +17,7 @@
     <svg class="mark" viewBox="0 0 7 7" shape-rendering="crispEdges" role="img" aria-label="farmfx"><rect x="0" y="4" width="7" height="3" fill="#7a5230"/><rect x="3" y="1" width="1" height="3" fill="#8bd450"/><rect x="1" y="1" width="2" height="1" fill="#8bd450"/><rect x="4" y="0" width="2" height="1" fill="#8bd450"/></svg>
     <div>
       <h1>farmfx.</h1>
-      <p class="sub"><span id="count">0</span> farm pixel art assets, every one a small piece of code.</p>
+      <p class="sub">Farm pixel art, the places it builds and the sounds it makes, all from code.</p>
     </div>
   </div>
   <nav class="links">
@@ -27,13 +27,22 @@
   </nav>
 </header>
 <div class="bar">
-  <div class="bar-in">
-    <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
-    <input id="q" type="search" placeholder="search" aria-label="Search effects" autocomplete="off">
+  <div class="bar-in tabs-in">
+    <nav class="tabs" aria-label="Library">
+      <a href="#all" data-view="assets">assets <span></span></a>
+      <a href="#maps" data-view="maps">maps <span></span></a>
+      <a href="#sounds" data-view="sounds">sounds <span></span></a>
+    </nav>
+    <input id="q" type="search" placeholder="search all three" aria-label="Search assets, maps and sounds" autocomplete="off">
   </div>
+  <div class="bar-in"><div class="chips" id="chips" role="toolbar" aria-label="Categories"></div></div>
 </div>
-<main id="grid"></main>
-<p class="empty" id="none" hidden>Nothing matches that. Try fire, slash or loop.</p>
+<main>
+  <div id="grid" data-pane="assets"></div>
+  <div id="maps" data-pane="maps" hidden></div>
+  <div id="sounds" data-pane="sounds" hidden></div>
+  <p class="empty" id="none" hidden></p>
+</main>
 <dialog class="detail" id="detail" aria-labelledby="d-name">
   <div class="sheet">
     <div>
@@ -43,6 +52,8 @@
       <h2 id="d-name"></h2>
       <div class="id" id="d-id"></div>
       <p id="d-desc"></p>
+      <div class="cues" id="d-cues"></div>
+      <p class="onmaps" id="d-maps" hidden></p>
       <dl class="facts" id="d-facts"></dl>
       <div class="controls">
         <div class="row"><label>play</label><button class="btn" id="d-play" type="button">pause</button><button class="btn" id="d-again" type="button">again</button><span id="d-speed" class="row"></span></div>
@@ -58,6 +69,19 @@
     <div class="sheetout" id="d-sheet"></div>
   </div>
 </dialog>
+<dialog class="detail viewer" id="map" aria-labelledby="m-name">
+  <div class="m-bar">
+    <h2 id="m-name"></h2><span class="id" id="m-id"></span>
+    <button class="btn" id="m-hear" type="button">hear this place</button>
+    <span class="row"><button class="btn" id="m-out" type="button" aria-label="Zoom out">−</button><span id="m-zoom"></span><button class="btn" id="m-in" type="button" aria-label="Zoom in">+</button></span>
+    <span class="row"><button class="btn" id="m-prev" type="button">previous</button><button class="btn" id="m-next" type="button">next</button></span>
+    <a class="btn" id="m-shot">save image</a>
+    <button class="btn" id="m-close" type="button">close</button>
+  </div>
+  <div class="m-view" id="m-view"><img id="m-img" alt="" draggable="false"></div>
+  <div class="m-used" id="m-used" aria-label="Assets on this map"></div>
+</dialog>
+<div class="strip" id="strip" hidden><b id="s-name"></b><label>volume <input id="s-vol" type="range" min="0" max="1" step="0.01"></label><button class="btn" id="s-stop" type="button">stop</button></div>
 <!--/BODY-->
 <script type="module" src="app.js"></script>
 </body>

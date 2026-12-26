@@ -76,7 +76,7 @@ The same code renders the same sound each time. `node tools/sfx/build.mjs --wav 
 `check.mjs` decodes the shipped files and measures them: peaks, loudness, silence, loop length and seams, and
 whether something sharp happens at the contact. Its notes list the sounds whose sharpest moment is elsewhere, usually a spell that is cast at
 contact and lands later. These are measurements. They do not say whether a sound is pleasant or fits, so listen in
-`/gallery/sounds.html` before shipping. The animals and the voices are the most stylized.
+the gallery (`npm run gallery`) before shipping. The animals and the voices are the most stylized.
 
 ## sources
 

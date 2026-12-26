@@ -366,8 +366,8 @@ The moving loot target, building ghost and hit detection are driven by game stat
 ## small maps
 
 `npm run maps` fills a couple of hundred small maps with the library: farms, streets, rooms, the coast, the wilds, dungeon rooms, a
-lair for every boss, and a battlefield for every branch of spells. They go to `records/maps`, with an `index.html` to browse
-them. `node tools/maps.mjs --list` names them, `node tools/maps.mjs home-farm harbor` draws just those. The maps are laid out in
+lair for every boss, and a battlefield for every branch of spells. They go to `records/maps` and show
+up in the maps tab of the gallery (`npm run gallery`). `node tools/maps.mjs --list` names them, `node tools/maps.mjs home-farm harbor` draws just those. The maps are laid out in
 `tools/maps/`, each in a few lines.
 
 ## archipelago overview map
@@ -445,7 +445,7 @@ assets and synthesized in code. [Its index](audio/sfx/index.json) says which ass
 `player/axe-swing` starts with the clip and its blow falls on the clip's `contact` event.
 
 ```bash
-npm run gallery      # then open /gallery/sounds.html to see and hear each asset together
+npm run gallery      # every asset with its sounds, and a sounds tab
 npm run sfx          # render it all again (needs ffmpeg), or a part: node tools/sfx/build.mjs combat ui
 npm run sfx:check    # measure loudness, peaks, loop seams and timing
 ```
@@ -460,7 +460,7 @@ node tools/render.mjs crops/pumpkin      # records/crops/pumpkin/contact.png: lo
 node tools/check.mjs crops/pumpkin       # spills, seams, unseeded randomness, slow frames
 node tools/index.mjs                     # update the registry, asset index, catalog and this README
 node tools/preview.mjs crops/pumpkin     # its GIF in docs/preview and the grid at the top of this README
-node tools/serve.mjs                     # the gallery, locally
+node tools/serve.mjs                     # the site: assets, maps and sounds
 ```
 
 Then go round: look at the contact sheet, fix the worst thing, render again. [docs/AUTHORING.md](docs/AUTHORING.md)

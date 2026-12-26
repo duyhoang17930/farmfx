@@ -1,5 +1,7 @@
 // The gallery: every effect playing live from its own code. Tiles start when they scroll into view; a click
-// opens one effect with its options, a sprite sheet and the code to use it.
+// opens one effect with its options, its sounds, a sprite sheet and the code to use it. The maps (maps.js) and the
+// sounds (sounds.js) are the other two views; the address after # says which is open: #combat/ice, #asset/player/run,
+// #maps/farm, #maps/home-farm, #sounds/ui, and ?words for a search.
 
 import { effects, categories } from "../src/fx/index.js";
 import { characterArt } from "../src/fx/characters/_art.js";
@@ -7,6 +9,9 @@ import { portraitArt } from "../src/fx/portraits/_art.js";
 import { SCHOOL_LIST, schoolOf } from "../src/fx/_kit/schools.js";
 import { FIGURE_SEASONS, figurePalette } from "../src/fx/_kit/figure-colors.js";
 import { createFrame, clearFrame, createFx, createAct, actBounds, composite, backdrop, drawActor, painterFor, stockActor, actorAlphaOf, hex, toHex, PAL, BACKDROPS } from "../src/core/index.js";
+import { lib, loadSounds, cuesOf, play, stop, dock, wireAudio, built } from "./audio.js";
+import { buildSounds, filterSounds } from "./sounds.js";
+import { buildMaps, filterMaps, mapsWith, mapOf, isGroup, openMap, wireMaps } from "./maps.js";
 
 const REPO = "https://github.com/duyhoang17930/farmfx";
 const FX = Object.entries(effects).map(([id, mod]) => {
@@ -14,6 +19,7 @@ const FX = Object.entries(effects).map(([id, mod]) => {
   const cat = id.split("/")[0], school = cat === "combat" ? schoolOf(id, meta.tags) : null;
   return { id, cat, school, name: meta.name, mod: { ...mod, meta }, meta };
 });
+const BY_ID = new Map(FX.map((f) => [f.id, f]));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // full-screen effects (transitions, weather, impact frames) fill a 16:9 stage edge to edge instead of floating in it
 const isScreen = (fx) => fx.meta.size[0] >= 320 && Math.abs(fx.meta.size[0] / fx.meta.size[1] - 16 / 9) < 0.05;
@@ -110,10 +116,9 @@ class Player {
 }
 
 // ---- tiles
-const tiles = [];
+const tiles = [], tileOf = new Map();
 const sections = [];
 function build() {
-  $("#count").textContent = FX.length;
   const main = $("#grid");
   for (const c of categories) {
     const list = FX.filter((f) => f.cat === c.id);
@@ -129,18 +134,19 @@ function build() {
         el("figcaption", {}, [el("b", { textContent: fx.name }), el("small", { textContent: fx.meta.loop ? "loop" : `${+fx.meta.duration.toFixed(2)}s` })]),
       ]);
       const t = { fx, fig, cv, player: null, visible: false, hover: false };
-      fig.addEventListener("click", () => openDetail(fx));
-      fig.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), openDetail(fx)));
+      fig.addEventListener("click", () => open(`asset/${fx.id}`));
+      fig.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open(`asset/${fx.id}`)));
       fig.addEventListener("pointerenter", () => (t.hover = true));
       fig.addEventListener("pointerleave", () => (t.hover = false));
       grid.append(fig);
       tiles.push(t);
+      tileOf.set(fig, t).set(fx, t);
     }
     main.append(sec);
   }
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
-      const t = tiles.find((x) => x.fig === e.target);
+      const t = tileOf.get(e.target);
       t.visible = e.isIntersecting;
       if (t.visible && !t.player) {
         t.player = isScreen(t.fx) ? new Player(t.cv, t.fx, 16 / 9, 1) : new Player(t.cv, t.fx, 6 / 5, 1.25);
@@ -152,7 +158,7 @@ function build() {
 }
 
 // ---- filters
-const state = { cat: "all", school: "all", q: "" };
+const state = { view: "assets", cat: "all", school: "all", maps: "all", sounds: "all", q: "" };
 const VI = Object.fromEntries(SCHOOL_LIST.map(([id, vi]) => [id, vi]));
 // the schools of magic, a second row of chips under the combat heading
 function schoolChips(list) {
@@ -165,48 +171,103 @@ function schoolChips(list) {
     const b = el("button", { className: "chip", type: "button", title: vi }, [...(color ? [el("i")] : []), id === "all" ? "all schools" : id, el("span", { textContent: n })]);
     if (color) b.firstChild.style.background = color;
     b.dataset.school = id;
-    b.addEventListener("click", () => setCat(id === "all" ? "combat" : "combat/" + id));
+    b.addEventListener("click", () => go(id === "all" ? "combat" : "combat/" + id));
     box.append(b);
   }
   return box;
 }
+const VIEWS = { assets: { chips: [], base: "" }, maps: { chips: null, base: "maps", need: "The maps are not drawn yet. Run npm run maps, then load this page again." }, sounds: { chips: null, base: "sounds", need: "The sounds are not rendered yet. Run npm run sfx, then load this page again." } };
+/** The row of chips for the view that is open. */
 function chips() {
-  const box = $("#chips");
-  const mk = (id, label, n) => {
-    const b = el("button", { className: "chip", type: "button" }, [label, el("span", { textContent: n })]);
-    b.dataset.cat = id;
-    b.addEventListener("click", () => setCat(id));
-    box.append(b);
-  };
-  mk("all", "all", FX.length);
-  for (const s of sections) mk(s.c.id, s.c.name, s.list.length);
+  const v = VIEWS[state.view], on = state.view === "assets" ? state.cat : state[state.view], list = v.chips ?? [];
+  $("#chips").replaceChildren(...(list.length ? [{ id: "all", name: "all", n: list.reduce((n, c) => n + c.n, 0) }, ...list] : []).map((c) => {
+    const b = el("button", { className: "chip", type: "button" }, [c.name, el("span", { textContent: c.n })]);
+    b.setAttribute("aria-pressed", String(c.id === on));
+    b.addEventListener("click", () => go([v.base, c.id === "all" ? (v.base ? "" : "all") : c.id].filter(Boolean).join("/")));
+    return b;
+  }));
 }
-function setCat(path, fromHash = false) {
-  const [id, school] = path.split("/");
-  state.cat = sections.some((s) => s.c.id === id) ? id : "all";
-  state.school = state.cat === "combat" && Object.hasOwn(VI, school ?? "") ? school : "all";
-  document.querySelectorAll("#chips .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
-  document.querySelectorAll(".schools .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.school === state.school)));
-  if (!fromHash) history.replaceState(null, "", state.cat === "all" ? location.pathname : "#" + state.cat + (state.school === "all" ? "" : "/" + state.school));
-  filter();
-  if (!fromHash) window.scrollTo({ top: 0 });
+
+/** A search is words, or one key: sound:<id> and map:<id> find assets, asset:<id> finds maps. */
+function query() {
+  const q = state.q.trim().toLowerCase(), m = q.match(/^(sound|map|asset):(\S+)$/);
+  return m ? { key: m[1], value: m[2], words: [q] } : { words: q ? q.split(/\s+/) : [] };
 }
-function filter() {
-  const q = state.q.trim().toLowerCase();
-  let shown = 0;
+function filterAssets(q) {
+  let all = 0, shown = 0;
+  const on = q.key === "map" ? new Set(mapOf(q.value)?.used ?? []) : null;
   for (const s of sections) {
     let any = false;
     for (const fx of s.list) {
-      const t = tiles.find((x) => x.fx === fx);
-      const hit = (state.cat === "all" || state.cat === s.c.id) && (state.school === "all" || state.school === fx.school) && (!q || [fx.id, fx.school ?? "", VI[fx.school] ?? "", fx.name, fx.meta.desc, ...fx.meta.tags].join(" ").toLowerCase().includes(q));
-      t.fig.hidden = !hit;
+      const found = on ? on.has(fx.id) : q.key === "sound" ? cuesOf(fx.id).some((c) => c.sound === q.value || (c.sound === "steps/*" && q.value.startsWith("steps/"))) : q.words.every((w) => (fx.text ??= [fx.id, fx.school ?? "", VI[fx.school] ?? "", fx.name, fx.meta.desc, ...fx.meta.tags].join(" ").toLowerCase()).includes(w));
+      const hit = found && (state.cat === "all" || state.cat === s.c.id) && (state.school === "all" || state.school === fx.school);
+      tileOf.get(fx).fig.hidden = !hit;
       any ||= hit;
+      all += found;
       shown += hit;
     }
     // an open school keeps its chips, so another can be picked when the search finds nothing in it
     s.sec.hidden = !any && !(state.school !== "all" && state.cat === s.c.id);
   }
-  $("#none").hidden = shown > 0;
+  return { all, shown };
+}
+function filter() {
+  const q = query(), n = { assets: filterAssets(q), maps: filterMaps(state.maps, q), sounds: filterSounds(state.sounds, q) };
+  for (const a of document.querySelectorAll(".tabs a")) a.querySelector("span").textContent = VIEWS[a.dataset.view].chips ? n[a.dataset.view].all : "";
+  const here = n[state.view], none = $("#none"), missing = VIEWS[state.view].chips === null;
+  none.hidden = here.shown > 0;
+  if (missing) none.textContent = ready ? VIEWS[state.view].need : "Loading…";
+  else if (here.all) none.textContent = `Nothing here matches, but ${here.all} elsewhere in ${state.view} ${here.all === 1 ? "does" : "do"}: press all.`;
+  else { const other = Object.keys(n).filter((k) => k !== state.view && n[k].all); none.textContent = other.length ? `No ${state.view} match that, but there are ${other.map((k) => `${n[k].all} ${k}`).join(" and ")}.` : "Nothing matches that. Try fire, slash or barn."; }
+}
+
+// ---- the address
+let ready = false;
+/** Move to another view or category. */
+function go(path) {
+  history.pushState(null, "", "#" + path + (state.q && !query().key ? "?" + encodeURIComponent(state.q) : ""));
+  route();
+  scrollTo({ top: 0 });
+}
+/** Open an asset or a map over what is there; closing it goes back. */
+function open(path) {
+  history.pushState({ over: true }, "", "#" + path);
+  route();
+}
+const base = () => { const v = VIEWS[state.view], c = state.view === "assets" ? (state.cat === "all" ? "all" : state.cat + (state.school === "all" ? "" : "/" + state.school)) : v.base + (state[state.view] === "all" ? "" : "/" + state[state.view]); return c + (state.q ? "?" + encodeURIComponent(state.q) : ""); };
+function shut() {
+  if (history.state?.over) return history.back();
+  history.replaceState(null, "", "#" + base());
+  route();
+}
+function route() {
+  const [path, words] = location.hash.slice(1).split("?"), [top, ...rest] = path.split("/"), id = rest.join("/");
+  const fx = top === "asset" ? BY_ID.get(id) : null, map = top === "maps" ? mapOf(id) : null;
+  if (!fx && $("#detail").open) $("#detail").close();
+  if (!map && $("#map").open) $("#map").close();
+  if (!fx && !map) { dock(document.body); if (state.over) stop(); }
+  state.over = !!(fx || map);
+  if (fx) return openDetail(fx);
+  if (map) { if (state.view !== "maps") { state.view = "maps"; settle(); } return openMap(map); }
+  if (top !== "asset") {
+    state.view = top === "maps" || top === "sounds" ? top : "assets";
+    if (state.view === "maps") state.maps = isGroup(id) ? id : "all";
+    else if (state.view === "sounds") state.sounds = VIEWS.sounds.chips?.some((c) => c.id === id) ? id : "all";
+    else {
+      state.cat = sections.some((s) => s.c.id === top) ? top : "all";
+      state.school = state.cat === "combat" && Object.hasOwn(VI, id) ? id : "all";
+    }
+    try { state.q = decodeURIComponent(words ?? ""); } catch { state.q = ""; }
+    if ($("#q").value !== state.q) $("#q").value = state.q;
+  }
+  settle();
+}
+function settle() {
+  for (const p of document.querySelectorAll("[data-pane]")) p.hidden = p.dataset.pane !== state.view;
+  for (const a of document.querySelectorAll(".tabs a")) { if (a.dataset.view === state.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+  document.querySelectorAll(".schools .chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.school === state.school)));
+  chips();
+  filter();
 }
 
 // ---- detail
@@ -238,8 +299,42 @@ function openDetail(fx) {
   $("#d-play").textContent = "pause";
   $("#d-sheet").replaceChildren();
   code(fx);
-  d.showModal();
+  stop();
+  cueButtons(fx);
+  if (!d.open) d.showModal();
+  dock(d);
   d.scrollTop = 0;
+}
+/** Options that put an asset in the state a cue is about, as far as it has one. */
+function stateFor(meta, on) {
+  const has = meta.options, o = {};
+  if ("state" in has && meta.clips?.includes?.(on)) o.state = on;
+  if ("anim" in has && (on === "talk" || on === "walk")) o.anim = on;
+  if ("open" in has) o.open = on === "open" ? (typeof has.open === "number" ? 1 : true) : has.open === true ? true : typeof has.open === "number" ? 0 : false;
+  if ("active" in has) o.active = !/^(stop|jam|locked)$/.test(on);
+  return o;
+}
+const AGAIN = { talk: [14, 95], type: [12, 60], step: [4, 380] }; // these are said many times over
+function cueButtons(fx) {
+  const box = $("#d-cues"), cues = cuesOf(fx.id), why = lib?.assets[fx.id]?.silent, maps = mapsWith(fx.id), own = { ...detail.opts };
+  box.hidden = !cues.length && !why;
+  box.replaceChildren(...(why ? [el("small", { textContent: `silent: ${why}` })] : []), ...[...new Set(cues.map((c) => c.on))].map((on) => {
+    const list = cues.filter((c) => c.on === on).map((c) => ({ ...c, sound: c.sound === "steps/*" ? "steps/grass" : c.sound })), b = el("button", { type: "button", className: "cue", title: list.map((c) => c.sound).join(", ") }, [el("i"), on]);
+    b.addEventListener("click", () => {
+      const p = detail;
+      play(`${fx.name}: ${on}`, list, { again: AGAIN[on], rate: p.speed, begin: () => {
+        // the picture starts over with the sound; an act winds up first, and the sound waits for it
+        for (const k of ["state", "anim", "open", "active"]) if (k in own) p.opts[k] = own[k]; else delete p.opts[k];
+        Object.assign(p.opts, stateFor(fx.meta, on));
+        p.restart();
+        return p.acted ? Math.max(0, -p.inst.t) / p.speed : 0;
+      } });
+    });
+    return b;
+  }));
+  const m = $("#d-maps");
+  m.hidden = !maps.length;
+  m.replaceChildren(...(maps.length === 1 ? ["On the map ", el("a", { href: `#maps/${maps[0].id}`, textContent: maps[0].name })] : ["On ", el("a", { href: `#maps?asset:${fx.id}`, textContent: `${maps.length} maps` })]));
 }
 // what the body does around the effect, in a line: the wind-up, the freeze, the recovery
 function actFacts(mod) {
@@ -341,9 +436,10 @@ function sheet() {
 }
 function wireDetail() {
   const d = $("#detail");
-  $("#d-close").addEventListener("click", () => d.close());
-  d.addEventListener("close", () => (detail = null));
-  d.addEventListener("click", (e) => e.target === d && d.close());
+  $("#d-close").addEventListener("click", shut);
+  d.addEventListener("cancel", (e) => { e.preventDefault(); shut(); });
+  d.addEventListener("close", () => { if (!d.open) detail = null; });
+  d.addEventListener("click", (e) => e.target === d && shut());
   $("#d-play").addEventListener("click", (e) => {
     detail.playing = !detail.playing;
     e.target.setAttribute("aria-pressed", String(detail.playing));
@@ -406,17 +502,39 @@ function frameLoop(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
   if (detail) detail.tick(dt);
-  else for (const t of tiles) if (t.visible && t.player && !t.fig.hidden && (!reduced || t.hover)) t.player.tick(dt);
+  else if (state.view === "assets" && !state.over) for (const t of tiles) if (t.visible && t.player && !t.fig.hidden && (!reduced || t.hover)) t.player.tick(dt);
   requestAnimationFrame(frameLoop);
 }
 
 build();
-chips();
+VIEWS.assets.chips = sections.map((s) => ({ id: s.c.id, name: s.c.name, n: s.list.length }));
 wireDetail();
+wireAudio();
+wireMaps({ close: shut, to: (id) => { history.replaceState(history.state, "", "#maps/" + id); route(); } });
 $("#q").addEventListener("input", (e) => {
   state.q = e.target.value;
+  history.replaceState(null, "", "#" + base());
   filter();
 });
-setCat(location.hash.slice(1) || "all", true);
-addEventListener("hashchange", () => setCat(location.hash.slice(1) || "all", true));
+// links inside an open asset or map go over it, so that closing comes back here
+addEventListener("click", (e) => {
+  const a = e.target.closest?.("a[href^='#']");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const to = a.getAttribute("href").slice(1);
+  if (to.startsWith("asset/") || (to.startsWith("maps/") && mapOf(to.slice(5)))) open(to);
+  else if (a.dataset.view) go(to);
+  else { state.q = ""; go(to); }
+});
+addEventListener("popstate", route);
+route();
 requestAnimationFrame(frameLoop);
+const has = (id) => BY_ID.has(id);
+await Promise.all([
+  loadSounds().then((l) => { if (l) VIEWS.sounds.chips = buildSounds($("#sounds"), has); }),
+  buildMaps($("#maps"), has).then((c) => { VIEWS.maps.chips = c; }),
+]);
+ready = true;
+// a site built without them does not offer them
+if (built) for (const a of document.querySelectorAll(".tabs a")) a.hidden = !VIEWS[a.dataset.view].chips;
+if (detail) { const id = detail.fx.id; settle(); cueButtons(BY_ID.get(id)); } else route();
